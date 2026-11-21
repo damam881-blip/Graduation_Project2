@@ -2,9 +2,9 @@
 
 **Project:** Networking Fundamentals Learning Mobile Application - graduation MVP
 **Handoff date:** 2026-11-18 (Revision 15)
-**Revision:** 15 - N3-05 approved AI knowledge exporter is complete: the active published version is resolved, approved bilingual lesson prose is exported to server-only `aiSections/**`, and quiz IDs/checkpoint/answer keys/explanations are rejected before any write. `flutter analyze` 0 issues, `flutter test` **44/44** (7 suites), backend combined regression **273/273** (16 files) + `fixtures:verify` 17/17; only N3-07 remains.
-**Last completed task:** N3-05 - approved AI knowledge exporter (`functions/scripts/ai-export.cjs`, `export-ai.cjs`, `docs/ai-export-n3.md`, 9 tests), with the D-09 read path and `firestore.rules` unchanged
-**Current phase:** Step 5 = **N3 Approved content and catalog** - IN PROGRESS (N3-01, N3-02, N3-03, N3-04, N3-05, N3-06 done; N3-07 next)
+**Revision:** 16 - N3-07 complete: course-01 (Networking Fundamentals) content reviewed and improved (lesson-01-01 and lesson-01-02 expanded with bilingual teaching-quality sections, LAN/WAN, topology comparison, key terms), staged as v004, published, verified on RKGYC042G6T lesson reader, and AI export run (24 sections). `flutter analyze` 0 issues, `flutter test` 44/44, backend regression 273/273 + fixtures:verify 17/17. N3 step complete.
+**Last completed task:** N3-07 - content review and first-course end-to-end teaching quality (course-01 content improved, staged/published as v004, verified on device, AI export 24 sections)
+**Current phase:** Step 5 = **N3 Approved content and catalog** - COMPLETE (N3-01..N3-07 done)
 
 ---
 
@@ -38,6 +38,13 @@
   - N3 addendum 2 (2026-11-18): `POST /deleteAccount` - complete and verified end to end; contract in `api-contract.md` 5.6 and `openapi.yaml`. `functions/src/delete-account.ts` executes the `data-model.md` section 7 purge order in one request (tombstone + profile `status = "deleted"` in one transaction, Auth deletion, 5-subcollection recursive purge, profile removal, tombstone -> `purged`), resuming after a partial failure and failing closed (`403 FORBIDDEN`) on an already-`purged` tombstone. `ensureProfile` now enforces the **V-20 tombstone guard** so a stale token cannot resurrect a deleted or purged profile. New error code `DELETION_UNAVAILABLE` (503).
   - Windows reproducibility: `.gitattributes` pins LF for `backend/**`, because `content.n3` (byte checks) and `eslint-config-google` (`linebreak-style`) both reject CRLF on a default `core.autocrlf=true` clone. Verified green: content.n3 19/19, catalog 11/11, lint clean.
   - N3-06 Flutter catalog + course detail + lesson reader - complete and verified on the physical device (commits `62572fc`, `1cdcf6c`):
+- N3-07 content review and first-course end-to-end teaching quality - complete and verified:
+  - course-01 (Networking Fundamentals) lessons reviewed and expanded: lesson-01-01 now defines network/node/link/LAN/WAN with examples and key terms (4 sections); lesson-01-02 now compares star/bus/ring/mesh with pros/cons and selection guidance (4 sections). Bilingual EN/AR maintained; checkpoints unchanged.
+  - `content.n3.test.mjs` 19/19 and `catalog.test.cjs` 11/11 after edits.
+  - Staged as `v004` (391 documents, checksum `d996be32…89b51`), published; pointer now `v004`.
+  - AI export run on v004: 24 sections, checksum `967aa007…97b48`, 1 batch.
+  - Device verified on RKGYC042G6T: course detail showed "15 min read" for both lessons; lesson reader rendered the new expanded sections; no Flutter exceptions/overflows.
+  - Fixtures reseeded afterwards (pointer restored to v001, 424 docs, verify 17/17).
     - new `mobile/lib/features/content/`: D-09 read models and `ContentRepository` (pointer -> published version doc -> ordered children; `formatVersion == 1`, stale-item guard, six-course cap, fail-closed locks, `CONTENT_LOCKED`/`CONTENT_OFFLINE`/`CONTENT_UNAVAILABLE`, per-version in-memory cache)
     - catalog keeps its visual design but shows real titles and Open/Locked from `users/{uid}/courseProgress`; loading, retry and empty states added
     - course detail lists real lessons; lesson reader renders ordered text/image/video sections, checkpoint question/options (answer key stays server-side), Arabic/RTL through the existing `MyApp.changeLanguage`, and a cached offline read
@@ -63,7 +70,7 @@
     - `functions/scripts/ai-export.cjs` resolves the active pointer (or an explicit published `--version`), reads path-scoped courses/lessons with the Admin SDK, and builds one EN + one AR section per approved lesson under `contentVersions/{version}/aiSections/**`. It ignores `quizId`/`checkpoint`, never reads `quizBanks/**` or checkpoint keys, rejects answer-key/explanation fields, strips Markdown, hashes each section, and fails closed on any V-11 violation.
     - `functions/scripts/export-ai.cjs` CLI: `validate` (read-only), `export` (idempotent batches), `preview` (metadata only). CLI verified in namespace `demo-networking-aiexport-cli`: 1 course / 1 lesson / 2 sections, checksum `dab859ab...9678e41`, orders 1 and 2, `written: 2`, `batches: 1`.
     - `backend/tests/ai-export.n3.test.mjs` 9/9 in namespace `demo-networking-aiexport`: bilingual shape, ID grammar, no assessment tokens, plain text, deterministic checksum, unapproved/leak fail-closed, pinned server-only writes, idempotence, client denial under real rules with D-09 lesson read unchanged, and non-published fail-closed.
-- **Confirmed N3 queue (from the N1-N7 roadmap):** N3-01 catalog (done) -> N3-02 content read path (done) -> N3-03 Git-managed bilingual content (done) -> N3-04 validated importer/publish/rollback (done) -> N3-05 AI knowledge exporter (done) -> N3-06 Flutter catalog/lesson reader (done) -> N3-07 content review and first course end-to-end.
+- **Confirmed N3 queue (from the N1-N7 roadmap):** N3-01 catalog (done) -> N3-02 content read path (done) -> N3-03 Git-managed bilingual content (done) -> N3-04 validated importer/publish/rollback (done) -> N3-05 AI knowledge exporter (done) -> N3-06 Flutter catalog/lesson reader (done) -> N3-07 content review and first course end-to-end (done). **N3 step complete.**
 
 ---
 
@@ -349,7 +356,7 @@ cd .. && node --test <six files>  -> tests 43, pass 43, fail 0
 - **Physical device `RKGYC042G6T`:** all five gaps verified end to end (sign-in, sign-out, delete with backend evidence, Learn nav, quiz focus mode), logcat clean.
 
 **PENDING / NOT DONE**
-- **Step 5 (N3) is in progress.** N3-01, N3-02, N3-03, N3-04, N3-05, and N3-06 are complete; only N3-07 (content review and first-course end-to-end teaching quality) remains.
+- **Step 5 (N3) is complete.** N3-01..N3-07 done. Remaining courses (02-06) still carry the original thin content; populate them using the course-01 template without changing core architecture (out of N3 scope, deferred to N4/N7 or a content pass).
 - Lesson bodies and media are imported by N3-04 into `v004` (validated, stage/publish/rollback verified); the reseeded `v001` fixtures still seed placeholder sections for the demo. Publishing `v004` is an explicit CLI action, not automatic on fixture seed.
 - The local asset store serves SVGs over `http://<laptop-ip>:8081`; a deployed environment must supply `CONTENT_ASSET_BASE_URL` pointing to HTTPS Storage.
 - Rules and indexes are not deployed; deployment is out of MVP scope.

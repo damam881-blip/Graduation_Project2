@@ -17,8 +17,8 @@
       "sectionId": "sec-01",
       "type": "text",
       "text": {
-        "en": "In a **star** topology every device connects to a central switch. It is easy to manage, but the central device is a single point of failure.",
-        "ar": "في طوبولوجيا **النجمة** يتصل كل جهاز بمبدل مركزي. يسهل إدارتها، لكن الجهاز المركزي يمثل نقطة فشل واحدة."
+        "en": "A **topology** is the shape of a network: how nodes and links are arranged. In a **star** topology every device connects to a central switch. It is easy to add or remove devices and to troubleshoot, but the central switch is a single point of failure: if it fails, the whole network stops.",
+        "ar": "**الطوبولوجيا** هي شكل الشبكة: كيف تُرتب العقد والروابط. في طوبولوجيا **النجمة** يتصل كل جهاز بمبدل مركزي. يسهل إضافة الأجهزة أو إزالتها واستكشاف الأخطاء، لكن المبدل المركزي يمثل نقطة فشل واحدة: إذا تعطل، توقفت الشبكة بأكملها."
       }
     },
     {
@@ -42,8 +42,17 @@
       "sectionId": "sec-03",
       "type": "text",
       "text": {
-        "en": "A **mesh** topology offers redundant paths, so one failed link does not isolate a device. A **bus** shares one backbone and is rarely used in new designs.",
-        "ar": "توفر طوبولوجيا **الشبكة المتداخلة** مسارات احتياطية، فلا يؤدي فشل رابط واحد إلى عزل جهاز. تشترك طوبولوجيا **الناقل** في خط رئيسي واحد ونادرا ما تستخدم في التصاميم الجديدة."
+        "en": "A **bus** topology shares one backbone cable; it is cheap but a single break or heavy traffic can bring it down, so it is rare in new designs. A **ring** passes data from node to node in a circle, which is orderly but can be slow to repair. A **mesh** provides multiple paths between nodes, so one failed link does not isolate a device; full mesh is expensive, so partial mesh is common in practice.",
+        "ar": "تشترك طوبولوجيا **الناقل** في كابل رئيسي واحد؛ إنها رخيصة، لكن كسرًا واحدًا أو حركة مرور كثيفة قد توقفها، لذا نادرًا ما تُستخدم في التصاميم الجديدة. تمرر طوبولوجيا **الحلقة** البيانات من عقدة إلى عقدة في دائرة، وهي منظمة لكن إصلاحها قد يكون بطيئًا. توفر طوبولوجيا **الشبكة المتداخلة** مسارات متعددة بين العقد، فلا يؤدي فشل رابط واحد إلى عزل جهاز؛ الشبكة المتداخلة الكاملة مكلفة، لذا تُستخدم الشبكة المتداخلة الجزئية عادة في الممارسة."
+      }
+    },
+    {
+      "order": 4,
+      "sectionId": "sec-04",
+      "type": "text",
+      "text": {
+        "en": "Choosing a topology depends on cost, reliability, and ease of management. Modern LANs almost always use a star (or a star of switches) because it is simple and flexible. Mesh is reserved for links where redundancy matters, such as between buildings or data centers. Key terms: **star**, **bus**, **ring**, **mesh**, and **single point of failure**.",
+        "ar": "يعتمد اختيار الطوبولوجيا على التكلفة والموثوقية وسهولة الإدارة. تستخدم شبكات LAN الحديثة النجمة (أو نجمة من المبدلات) تقريبًا دائمًا لأنها بسيطة ومرنة. تُخصص الشبكة المتداخلة للروابط التي تتطلب التكرار، كتلك بين المباني أو مراكز البيانات. مصطلحات رئيسية: **نجمة**، **ناقل**، **حلقة**، **شبكة متداخلة**، **نقطة فشل واحدة**."
       }
     }
   ],

@@ -17,8 +17,8 @@
       "sectionId": "sec-01",
       "type": "text",
       "text": {
-        "en": "A **network** connects devices so they can exchange data and share resources. Each device is a *node*, and each connection between nodes is a *link*.",
-        "ar": "تربط **الشبكة** الأجهزة لتبادل البيانات ومشاركة الموارد. كل جهاز هو *عقدة*، وكل اتصال بين العقد هو *رابط*."
+        "en": "A **network** connects devices so they can exchange data and share resources. Each device is a *node*, and each connection between nodes is a *link*. Nodes may be computers, phones, printers, or servers; links may be cables, fiber, or wireless radio. A network can be as small as two laptops sharing a file, or as large as the global Internet.",
+        "ar": "تربط **الشبكة** الأجهزة لتبادل البيانات ومشاركة الموارد. كل جهاز هو *عقدة*، وكل اتصال بين العقد هو *رابط*. قد تكون العقد حواسيب أو هواتف أو طابعات أو خوادم؛ وقد تكون الروابط كابلات أو ألياف ضوئية أو موجات لاسلكية. يمكن أن تكون الشبكة صغيرة كحاسوبين يتبادلان ملفًا، أو كبيرة كالإنترنت العالمي."
       }
     },
     {
@@ -40,8 +40,17 @@
       "sectionId": "sec-03",
       "type": "text",
       "text": {
-        "en": "A **LAN** covers a small area such as a room or building. A **WAN** spans cities or countries and usually relies on a service provider.",
-        "ar": "تغطي **الشبكة المحلية** مساحة صغيرة كغرفة أو مبنى. تمتد **الشبكة الواسعة** بين المدن أو الدول وتعتمد عادة على مزود خدمة."
+        "en": "A **LAN** (Local Area Network) covers a small area such as a room, office, or building and is usually owned by one organization. A **WAN** (Wide Area Network) spans cities or countries and usually relies on a service provider. The Internet itself is the largest WAN.",
+        "ar": "تغطي **الشبكة المحلية** (LAN) مساحة صغيرة كغرفة أو مكتب أو مبنى وتملكها عادة منظمة واحدة. تمتد **الشبكة الواسعة** (WAN) بين المدن أو الدول وتعتمد عادة على مزود خدمة. إن الإنترنت نفسه هو أكبر شبكة واسعة."
+      }
+    },
+    {
+      "order": 4,
+      "sectionId": "sec-04",
+      "type": "text",
+      "text": {
+        "en": "Why networks exist: to share printers and files, to let applications talk to servers, and to give many users access to the same information. Key terms to remember: **node** (a device), **link** (a connection), **LAN** (local), and **WAN** (wide).",
+        "ar": "لماذا توجد الشبكات: لمشاركة الطابعات والملفات، ولجعل التطبيقات تتحدث إلى الخوادم، ولمنح مستخدمين كثيرين الوصول إلى المعلومة نفسها. مصطلحات رئيسية لتتذكرها: **عقدة** (جهاز)، **رابط** (اتصال)، **شبكة محلية** (محلية)، **شبكة واسعة** (واسعة)."
       }
     }
   ],
