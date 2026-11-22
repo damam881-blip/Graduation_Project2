@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:networking_fundamentals/l10n/app_localizations.dart';
 
 import 'ai_tutor_screen.dart';
 
 class QuizResultScreen extends StatelessWidget {
   const QuizResultScreen({super.key});
- Widget _buildNavItem(IconData icon, String label, bool isSelected, [VoidCallback? onTap]) {
+
+  Widget _buildNavItem(IconData icon, String label, bool isSelected, [VoidCallback? onTap]) {
     final item = Column(
       mainAxisSize: MainAxisSize.min,
       children: [
@@ -31,9 +33,10 @@ class QuizResultScreen extends StatelessWidget {
 
     return GestureDetector(onTap: onTap, child: item);
   }
+
   @override
   Widget build(BuildContext context) {
-    // قائمة الأسئلة الـ 10 الكاملة مع إجاباتها وشرحها وتحديد الصحيح والخاطئ منها
+    final l10n = AppLocalizations.of(context)!;
     final List reviewQuestions = [
       {
         'num': 'QUESTION 01',
@@ -114,7 +117,6 @@ class QuizResultScreen extends StatelessWidget {
       body: SafeArea(
         child: Column(
           children: [
-            // 1. الشريط العلوي (Header)
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 12.0),
               child: Row(
@@ -129,9 +131,9 @@ class QuizResultScreen extends StatelessWidget {
                         constraints: const BoxConstraints(),
                       ),
                       const SizedBox(width: 14),
-                      const Text(
-                        'IPv4 assessment • Evaluation',
-                        style: TextStyle(fontSize: 12, color: Colors.grey),
+                      Text(
+                        l10n.ipv4AssessmentEvaluation,
+                        style: const TextStyle(fontSize: 12, color: Colors.grey),
                       ),
                     ],
                   ),
@@ -142,27 +144,24 @@ class QuizResultScreen extends StatelessWidget {
                       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
                       padding: const EdgeInsets.symmetric(horizontal: 10),
                     ),
-                    child: const Text('عربي', style: TextStyle(color: Color(0xFF0284C7), fontSize: 11)),
+                    child: const Text('العربية', style: TextStyle(color: Color(0xFF0284C7), fontSize: 11)),
                   ),
                 ],
               ),
             ),
 
-            // محتوى الشاشة القابل للتمرير
             Expanded(
               child: SingleChildScrollView(
                 padding: const EdgeInsets.symmetric(horizontal: 20.0),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    // عنوان النتيجة الرئيسية
-                    const Text(
-                      'A stronger foundation',
-                      style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: Colors.white),
+                    Text(
+                      l10n.strongerFoundation,
+                      style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: Colors.white),
                     ),
                     const SizedBox(height: 14),
 
-                    // كارت النتيجة المئوية الكبير (80%)
                     Container(
                       padding: const EdgeInsets.all(20),
                       decoration: BoxDecoration(
@@ -181,16 +180,15 @@ class QuizResultScreen extends StatelessWidget {
                             ],
                           ),
                           const SizedBox(height: 4),
-                          const Text('8 correct • Unlocked 80%', style: TextStyle(fontSize: 12, color: Colors.green, fontWeight: FontWeight.bold)),
+                          Text(l10n.correctUnlocked(8, 80), style: const TextStyle(fontSize: 12, color: Colors.green, fontWeight: FontWeight.bold)),
                           const SizedBox(height: 6),
-                          const Text('2 incorrect • Unanswered 0 • Completed 10 of 10', style: TextStyle(fontSize: 10, color: Colors.grey)),
+                          Text(l10n.incorrectUnansweredCompleted(2, 0, 10, 10), style: const TextStyle(fontSize: 10, color: Colors.grey)),
                         ],
                       ),
                     ),
 
                     const SizedBox(height: 16),
 
-                    // كارت بدء الكورس التالي (Start Routing essentials)
                     Container(
                       padding: const EdgeInsets.all(16),
                       decoration: BoxDecoration(
@@ -201,9 +199,9 @@ class QuizResultScreen extends StatelessWidget {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          const Text('You\'ve unlocked Routing essentials!', style: TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: Colors.white)),
+                          Text(l10n.unlockedRoutingEssentials, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: Colors.white)),
                           const SizedBox(height: 4),
-                          const Text('You\'ve met the 70% minimum passing threshold required to move to the next course.', style: TextStyle(fontSize: 11, color: Colors.grey)),
+                          Text(l10n.metPassingThreshold, style: const TextStyle(fontSize: 11, color: Colors.grey)),
                           const SizedBox(height: 12),
                           SizedBox(
                             width: double.infinity,
@@ -211,7 +209,7 @@ class QuizResultScreen extends StatelessWidget {
                             child: ElevatedButton.icon(
                               onPressed: () {},
                               icon: const Icon(Icons.add, size: 16, color: Colors.white),
-                              label: const Text('Start Routing essentials', style: TextStyle(fontSize: 13, color: Colors.white, fontWeight: FontWeight.bold)),
+                              label: Text(l10n.startRoutingEssentials, style: const TextStyle(fontSize: 13, color: Colors.white, fontWeight: FontWeight.bold)),
                               style: ElevatedButton.styleFrom(
                                 backgroundColor: const Color(0xFF0284C7),
                                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
@@ -224,25 +222,24 @@ class QuizResultScreen extends StatelessWidget {
 
                     const SizedBox(height: 24),
 
-                    // عنوان قسم المراجعة
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: const [
-                        Text('Review every answer', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Colors.white)),
-                        Text('10 questions', style: TextStyle(fontSize: 11, color: Colors.grey)),
+                      children: [
+                        Text(l10n.reviewEveryAnswer, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Colors.white)),
+                        Text(l10n.tenQuestions, style: const TextStyle(fontSize: 11, color: Colors.grey)),
                       ],
                     ),
                     const SizedBox(height: 6),
-                    const Text('This is a breakdown of all 10 answers. Pay close attention to any incorrect answers.', style: TextStyle(fontSize: 11, color: Colors.grey)),
+                    Text(l10n.breakdownOfAnswers, style: const TextStyle(fontSize: 11, color: Colors.grey)),
 
                     const SizedBox(height: 16),
 
-                    // عرض كل الأسئلة الـ 10 ديناميكياً باستخدام List.generate
                     ...List.generate(reviewQuestions.length, (index) {
                       final q = reviewQuestions[index];
                       return Padding(
                         padding: const EdgeInsets.only(bottom: 12),
                         child: _buildReviewItem(
+                          l10n: l10n,
                           questionNum: q['num'],
                           isCorrect: q['isCorrect'],
                           questionText: q['question'],
@@ -255,7 +252,6 @@ class QuizResultScreen extends StatelessWidget {
 
                     const SizedBox(height: 20),
 
-                    // زر العودة للمسار السفلي
                     SizedBox(
                       width: double.infinity,
                       height: 44,
@@ -265,7 +261,7 @@ class QuizResultScreen extends StatelessWidget {
                           side: const BorderSide(color: Color(0xFF1E293B)),
                           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
                         ),
-                        child: const Text('Return to learning path', style: TextStyle(fontSize: 13, color: Colors.white)),
+                        child: Text(l10n.returnToLearningPath, style: const TextStyle(fontSize: 13, color: Colors.white)),
                       ),
                     ),
                     const SizedBox(height: 30),
@@ -276,7 +272,7 @@ class QuizResultScreen extends StatelessWidget {
           ],
         ),
       ),
-       bottomNavigationBar: Container(
+      bottomNavigationBar: Container(
         padding: const EdgeInsets.symmetric(vertical: 8),
         decoration: const BoxDecoration(
           color: Color(0xFF0F172A),
@@ -285,24 +281,23 @@ class QuizResultScreen extends StatelessWidget {
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceAround,
           children: [
-            _buildNavItem(Icons.menu_book, 'Learn', true),
-            _buildNavItem(Icons.grid_view_outlined, 'Tools', false),
-            _buildNavItem(Icons.psychology_outlined, 'AI Tutor', false, () {
-              // الاختبار أُرسل بالفعل: المحادثة متاحة مرة أخرى
+            _buildNavItem(Icons.menu_book, l10n.navLearn, true),
+            _buildNavItem(Icons.grid_view_outlined, l10n.navTools, false),
+            _buildNavItem(Icons.psychology_outlined, l10n.navAiTutor, false, () {
               Navigator.push(
                 context,
                 MaterialPageRoute(builder: (context) => const AiTutorScreen()),
               );
             }),
-            _buildNavItem(Icons.person_outline, 'Profile', false),
+            _buildNavItem(Icons.person_outline, l10n.navProfile, false),
           ],
         ),
       ),
     );
   }
 
-  // مساعد لإنشاء كارت مراجعة السؤال (سواء صح أو خطأ)
   Widget _buildReviewItem({
+    required AppLocalizations l10n,
     required String questionNum,
     required bool isCorrect,
     required String questionText,
@@ -336,19 +331,17 @@ class QuizResultScreen extends StatelessWidget {
           const SizedBox(height: 8),
           Text(questionText, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: Colors.white)),
           const SizedBox(height: 10),
-          
-          // إجابة الطالب
-          const Text('Your answer:', style: TextStyle(fontSize: 10, color: Colors.grey)),
+
+          Text(l10n.yourAnswer, style: const TextStyle(fontSize: 10, color: Colors.grey)),
           const SizedBox(height: 2),
           Text(
             userAnswer,
             style: TextStyle(fontSize: 12, color: isCorrect ? Colors.green : Colors.red, fontWeight: FontWeight.bold),
           ),
 
-          // لو الإجابة خاطئة نعرض الإجابة الصحيحة
           if (!isCorrect && correctAnswer != null) ...[
             const SizedBox(height: 6),
-            const Text('Correct answer:', style: TextStyle(fontSize: 10, color: Colors.grey)),
+            Text(l10n.correctAnswer, style: const TextStyle(fontSize: 10, color: Colors.grey)),
             const SizedBox(height: 2),
             Text(correctAnswer, style: const TextStyle(fontSize: 12, color: Colors.green, fontWeight: FontWeight.bold)),
           ],

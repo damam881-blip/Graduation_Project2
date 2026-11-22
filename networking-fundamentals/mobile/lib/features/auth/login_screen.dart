@@ -1,10 +1,11 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import 'package:networking_fundamentals/l10n/app_localizations.dart';
 
 import '../../core/api/api_client.dart';
 import '../../core/api/profile_api.dart';
-import 'courses/courses_catalog_screen.dart'; // استيراد صفحة الكورسات للزائر
-import 'courses/learning_path_screen.dart'; // استيراد شاشة مسار التعلم للمستخدم المسجل
+import 'courses/courses_catalog_screen.dart';
+import 'courses/learning_path_screen.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -50,21 +51,20 @@ class _LoginScreenState extends State<LoginScreen> {
       if (!mounted) return;
 
       if (result is ApiFailure) {
-        // The Auth sign-in already succeeded, so a profile failure is a
-        // retryable warning, never a failed sign-in (api-contract.md §6.7).
         setState(() {
           _isLoading = false;
         });
 
+        final l10n = AppLocalizations.of(context)!;
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(
-              'Signed in, but your profile was not synced. ${result.message}',
+              l10n.profileSyncWarning(result.message),
             ),
             backgroundColor: Colors.orange,
             duration: const Duration(seconds: 8),
             action: SnackBarAction(
-              label: 'Retry',
+              label: l10n.retry,
               textColor: Colors.white,
               onPressed: _provisionAgain,
             ),
@@ -77,6 +77,7 @@ class _LoginScreenState extends State<LoginScreen> {
     } on FirebaseAuthException catch (e) {
       if (!mounted) return;
 
+      final l10n = AppLocalizations.of(context)!;
       String message;
 
       switch (e.code) {
@@ -84,22 +85,22 @@ class _LoginScreenState extends State<LoginScreen> {
         case 'wrong-password':
         case 'invalid-credential':
         case 'invalid-login-credentials':
-          message = 'Incorrect email or password.';
+          message = l10n.incorrectEmailOrPassword;
           break;
         case 'invalid-email':
-          message = 'Please enter a valid email address.';
+          message = l10n.validEmailRequired;
           break;
         case 'user-disabled':
-          message = 'This account has been disabled.';
+          message = l10n.accountDisabled;
           break;
         case 'too-many-requests':
-          message = 'Too many attempts. Please try again later.';
+          message = l10n.tooManyAttempts;
           break;
         case 'network-request-failed':
-          message = 'Cannot connect to the Firebase Emulator.';
+          message = l10n.cannotConnectEmulator;
           break;
         default:
-          message = e.message ?? 'Sign-in failed.';
+          message = e.message ?? l10n.signInFailed;
       }
 
       ScaffoldMessenger.of(context).showSnackBar(
@@ -111,9 +112,10 @@ class _LoginScreenState extends State<LoginScreen> {
     } catch (e) {
       if (!mounted) return;
 
+      final l10n = AppLocalizations.of(context)!;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text('Unexpected error: $e'),
+          content: Text(l10n.unexpectedError('$e')),
           backgroundColor: Colors.red,
         ),
       );
@@ -126,23 +128,22 @@ class _LoginScreenState extends State<LoginScreen> {
     }
   }
 
-  /// Retries the profile provisioning after a warning and enters the app
-  /// as soon as it succeeds.
   Future<void> _provisionAgain() async {
     final result = await ProfileApi.provision();
 
     if (!mounted) return;
 
     if (result is ApiFailure) {
+      final l10n = AppLocalizations.of(context)!;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(
-            'Profile sync still failing. ${result.message}',
+            l10n.profileSyncStillFailing(result.message),
           ),
           backgroundColor: Colors.orange,
           duration: const Duration(seconds: 8),
           action: SnackBarAction(
-            label: 'Retry',
+            label: l10n.retry,
             textColor: Colors.white,
             onPressed: _provisionAgain,
           ),
@@ -163,8 +164,9 @@ class _LoginScreenState extends State<LoginScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return Scaffold(
-      backgroundColor: const Color(0xFF0F172A), // خلفية كحلي داكن
+      backgroundColor: const Color(0xFF0F172A),
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 16.0),
@@ -173,7 +175,6 @@ class _LoginScreenState extends State<LoginScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                // زر الرجوع واللوجو وزر اللغة
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
@@ -182,14 +183,14 @@ class _LoginScreenState extends State<LoginScreen> {
                         IconButton(
                           onPressed: _isLoading
                               ? null
-                              : () => Navigator.pop(context), // للرجوع لشاشة الترحيب
+                              : () => Navigator.pop(context),
                           icon: const Icon(Icons.arrow_back, color: Colors.white),
                           padding: EdgeInsets.zero,
                           constraints: const BoxConstraints(),
                         ),
                         const SizedBox(width: 16),
-                        const Text(
-                          'NETWORKING FUNDAMENTALS',
+                        Text(
+                          l10n.networkingFundamentalsUpper,
                           style: TextStyle(fontSize: 10, color: Colors.grey, letterSpacing: 0.5),
                         ),
                       ],
@@ -200,27 +201,25 @@ class _LoginScreenState extends State<LoginScreen> {
                         side: const BorderSide(color: Color(0xFF1E293B)),
                         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
                       ),
-                      child: const Text('عربي', style: TextStyle(color: Color(0xFF0284C7))),
+                      child: const Text('العربية', style: TextStyle(color: Color(0xFF0284C7))),
                     ),
                   ],
                 ),
 
                 const SizedBox(height: 20),
 
-                // عنوان الشاشة
-                const Text(
-                  'Welcome back',
-                  style: TextStyle(fontSize: 26, fontWeight: FontWeight.bold, color: Colors.white),
+                Text(
+                  l10n.welcomeBack,
+                  style: const TextStyle(fontSize: 26, fontWeight: FontWeight.bold, color: Colors.white),
                 ),
                 const SizedBox(height: 4),
-                const Text(
-                  'Pick up where your learning left off.',
-                  style: TextStyle(fontSize: 13, color: Colors.grey),
+                Text(
+                  l10n.pickUpWhereLeftOff,
+                  style: const TextStyle(fontSize: 13, color: Colors.grey),
                 ),
 
                 const SizedBox(height: 20),
 
-                // تابات الاختيار بين Sign in و Create account
                 Container(
                   decoration: BoxDecoration(
                     color: const Color(0xFF1E293B).withValues(alpha: 0.5),
@@ -235,14 +234,14 @@ class _LoginScreenState extends State<LoginScreen> {
                             color: const Color(0xFF1E293B),
                             borderRadius: BorderRadius.circular(8),
                           ),
-                          child: const Center(
-                            child: Text('Sign in', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
+                          child: Center(
+                            child: Text(l10n.signInTab, style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
                           ),
                         ),
                       ),
                       Expanded(
                         child: Center(
-                          child: Text('Create account', style: TextStyle(color: Colors.grey[400])),
+                          child: Text(l10n.createAccountTab, style: TextStyle(color: Colors.grey[400])),
                         ),
                       ),
                     ],
@@ -251,7 +250,6 @@ class _LoginScreenState extends State<LoginScreen> {
 
                 const SizedBox(height: 24),
 
-                // كارت نموذج تسجيل الدخول
                 Container(
                   padding: const EdgeInsets.all(16),
                   decoration: BoxDecoration(
@@ -262,7 +260,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Text('Email address', style: TextStyle(fontSize: 12, color: Colors.grey)),
+                      Text(l10n.emailAddress, style: const TextStyle(fontSize: 12, color: Colors.grey)),
                       const SizedBox(height: 6),
                       TextFormField(
                         controller: _emailController,
@@ -270,7 +268,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         textInputAction: TextInputAction.next,
                         style: const TextStyle(color: Colors.white, fontSize: 14),
                         decoration: InputDecoration(
-                          hintText: 'sara.ahmed@example.com',
+                          hintText: l10n.emailHint,
                           hintStyle: TextStyle(color: Colors.grey[600], fontSize: 14),
                           filled: true,
                           fillColor: const Color(0xFF0F172A),
@@ -287,11 +285,11 @@ class _LoginScreenState extends State<LoginScreen> {
                           final email = value?.trim() ?? '';
 
                           if (email.isEmpty) {
-                            return 'Please enter your email.';
+                            return l10n.enterEmail;
                           }
 
                           if (!email.contains('@')) {
-                            return 'Please enter a valid email.';
+                            return l10n.enterValidEmail;
                           }
 
                           return null;
@@ -299,7 +297,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       ),
 
                       const SizedBox(height: 16),
-                      const Text('Password', style: TextStyle(fontSize: 12, color: Colors.grey)),
+                      Text(l10n.password, style: const TextStyle(fontSize: 12, color: Colors.grey)),
                       const SizedBox(height: 6),
                       TextFormField(
                         controller: _passwordController,
@@ -339,7 +337,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         ),
                         validator: (value) {
                           if (value == null || value.isEmpty) {
-                            return 'Please enter your password.';
+                            return l10n.enterPassword;
                           }
 
                           return null;
@@ -352,13 +350,12 @@ class _LoginScreenState extends State<LoginScreen> {
                         child: TextButton(
                           onPressed: () {},
                           style: TextButton.styleFrom(padding: EdgeInsets.zero),
-                          child: const Text('Forgot password?', style: TextStyle(fontSize: 12, color: Color(0xFF0284C7))),
+                          child: Text(l10n.forgotPassword, style: const TextStyle(fontSize: 12, color: Color(0xFF0284C7))),
                         ),
                       ),
 
                       const SizedBox(height: 12),
 
-                      // زرار تسجيل الدخول الحقيقي (FirebaseAuth)
                       SizedBox(
                         width: double.infinity,
                         height: 48,
@@ -379,12 +376,12 @@ class _LoginScreenState extends State<LoginScreen> {
                                     color: Colors.white,
                                   ),
                                 )
-                              : const Row(
+                              : Row(
                                   mainAxisAlignment: MainAxisAlignment.center,
                                   children: [
-                                    Icon(Icons.lock_outline, size: 16, color: Colors.white),
-                                    SizedBox(width: 8),
-                                    Text('Sign in securely', style: TextStyle(fontSize: 15, color: Colors.white, fontWeight: FontWeight.bold)),
+                                    const Icon(Icons.lock_outline, size: 16, color: Colors.white),
+                                    const SizedBox(width: 8),
+                                    Text(l10n.signInSecurely, style: const TextStyle(fontSize: 15, color: Colors.white, fontWeight: FontWeight.bold)),
                                   ],
                                 ),
                         ),
@@ -395,23 +392,21 @@ class _LoginScreenState extends State<LoginScreen> {
 
                 const SizedBox(height: 16),
 
-                // التشفير والأمان
-                const Center(
+                Center(
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       Icon(Icons.security, size: 14, color: Colors.green),
                       SizedBox(width: 6),
-                      Text('Encrypted connection. Your password stays private.', style: TextStyle(fontSize: 11, color: Colors.grey)),
+                      Text(l10n.encryptedConnection, style: TextStyle(fontSize: 11, color: Colors.grey)),
                     ],
                   ),
                 ),
 
                 const SizedBox(height: 20),
-                const Center(child: Text('OR KEEP EXPLORING', style: TextStyle(fontSize: 10, color: Colors.grey, letterSpacing: 1))),
+                Center(child: Text(l10n.orKeepExploring, style: const TextStyle(fontSize: 10, color: Colors.grey, letterSpacing: 1))),
                 const SizedBox(height: 12),
 
-                // زرار متابعة كزائر (مربوط بشاشة كتالوج الكورسات للزائر)
                 SizedBox(
                   width: double.infinity,
                   height: 48,
@@ -427,13 +422,12 @@ class _LoginScreenState extends State<LoginScreen> {
                       backgroundColor: const Color(0xFF1E293B).withValues(alpha: 0.5),
                       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
                     ),
-                    child: const Text('Continue as guest', style: TextStyle(fontSize: 15, color: Colors.white)),
+                    child: Text(l10n.continueAsGuest, style: const TextStyle(fontSize: 15, color: Colors.white)),
                   ),
                 ),
 
                 const SizedBox(height: 16),
 
-                // كارت المساعدة السفلي
                 Container(
                   padding: const EdgeInsets.all(12),
                   decoration: BoxDecoration(
@@ -445,13 +439,13 @@ class _LoginScreenState extends State<LoginScreen> {
                     children: [
                       const Icon(Icons.info_outline, color: Color(0xFF0284C7), size: 20),
                       const SizedBox(width: 12),
-                      const Expanded(
+                      Expanded(
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text('New to networking?', style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: Color(0xFF0284C7))),
-                            SizedBox(height: 2),
-                            Text('Create an account to save progress and unlock quizzes.', style: TextStyle(fontSize: 11, color: Colors.grey)),
+                            Text(l10n.newToNetworking, style: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: Color(0xFF0284C7))),
+                            const SizedBox(height: 2),
+                            Text(l10n.createAccountToSaveProgress, style: const TextStyle(fontSize: 11, color: Colors.grey)),
                           ],
                         ),
                       ),

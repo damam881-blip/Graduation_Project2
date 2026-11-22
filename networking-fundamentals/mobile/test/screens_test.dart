@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:networking_fundamentals/l10n/app_localizations.dart';
 import 'package:networking_fundamentals/features/auth/courses/ai_tutor_screen.dart';
 import 'package:networking_fundamentals/features/auth/courses/custom_bottom_nav_bar.dart';
 import 'package:networking_fundamentals/features/auth/courses/delete_account_screen.dart';
@@ -14,7 +15,10 @@ void main() {
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
 
-    await tester.pumpWidget(MaterialApp(home: child));
+    await tester.pumpWidget(MaterialApp(
+      localizationsDelegates: [AppLocalizations.delegate],
+      home: child,
+    ));
     await tester.pumpAndSettle();
   }
 

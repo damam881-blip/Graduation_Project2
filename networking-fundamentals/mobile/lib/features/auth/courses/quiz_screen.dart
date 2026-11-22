@@ -1,19 +1,21 @@
 import 'package:flutter/material.dart';
+import 'package:networking_fundamentals/l10n/app_localizations.dart';
+
 import 'ai_tutor_quiz_restriction_screen.dart';
 import 'quiz_submission_screen.dart';
+
 class QuizScreen extends StatefulWidget {
- 
   const QuizScreen({super.key});
- // دالة مساعدة لبناء عناصر الشريط السفلي
-  
+
   @override
   State<QuizScreen> createState() => _QuizScreenState();
 }
 
 class _QuizScreenState extends State<QuizScreen> {
-  int currentQuestionIndex = 6; // البدء من السؤال السابع (07 / 10) كما في ديزاين فيجما
-  int? selectedOptionIndex; // مؤشر الإجابة المختارة
-Widget _buildNavItem(IconData icon, String label, bool isSelected, [VoidCallback? onTap]) {
+  int currentQuestionIndex = 6;
+  int? selectedOptionIndex;
+
+  Widget _buildNavItem(IconData icon, String label, bool isSelected, [VoidCallback? onTap]) {
     final item = Column(
       mainAxisSize: MainAxisSize.min,
       children: [
@@ -40,7 +42,7 @@ Widget _buildNavItem(IconData icon, String label, bool isSelected, [VoidCallback
 
     return GestureDetector(onTap: onTap, child: item);
   }
-  // قائمة أسئلة تجريبية للاختبار
+
   final List questions = [
     {
       'question': 'Which subnet mask corresponds to a /24 prefix?',
@@ -96,9 +98,9 @@ Widget _buildNavItem(IconData icon, String label, bool isSelected, [VoidCallback
 
   @override
   Widget build(BuildContext context) {
-    // جلب بيانات السؤال الحالي بشكل آمن وصريح
-    final Map<String, dynamic> questionData = currentQuestionIndex < questions.length 
-        ? questions[currentQuestionIndex] 
+    final l10n = AppLocalizations.of(context)!;
+    final Map<String, dynamic> questionData = currentQuestionIndex < questions.length
+        ? questions[currentQuestionIndex]
         : questions[0];
 
     final List<String> optionsList = List<String>.from(questionData['options']);
@@ -108,7 +110,6 @@ Widget _buildNavItem(IconData icon, String label, bool isSelected, [VoidCallback
       body: SafeArea(
         child: Column(
           children: [
-            // 1. الشريط العلوي (Header)
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 12.0),
               child: Row(
@@ -125,9 +126,9 @@ Widget _buildNavItem(IconData icon, String label, bool isSelected, [VoidCallback
                       const SizedBox(width: 14),
                       Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
-                        children: const [
-                          Text('COURSE 03 • ALL 5 LESSONS COMPLETE', style: TextStyle(fontSize: 8, color: Colors.grey, letterSpacing: 0.5)),
-                          Text('IPv4 assessment', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Colors.white)),
+                        children: [
+                          Text(l10n.courseAllLessonsComplete, style: const TextStyle(fontSize: 8, color: Colors.grey, letterSpacing: 0.5)),
+                          Text(l10n.ipv4Assessment, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Colors.white)),
                         ],
                       ),
                     ],
@@ -139,20 +140,18 @@ Widget _buildNavItem(IconData icon, String label, bool isSelected, [VoidCallback
                       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
                       padding: const EdgeInsets.symmetric(horizontal: 10),
                     ),
-                    child: const Text('عربي', style: TextStyle(color: Color(0xFF0284C7), fontSize: 11)),
+                    child: const Text('العربية', style: TextStyle(color: Color(0xFF0284C7), fontSize: 11)),
                   ),
                 ],
               ),
             ),
 
-            // محتوى الكويز القابل للتمرير
             Expanded(
               child: SingleChildScrollView(
                 padding: const EdgeInsets.symmetric(horizontal: 20.0),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    // عداد الأسئلة والوقت
                     Container(
                       padding: const EdgeInsets.all(14),
                       decoration: BoxDecoration(
@@ -169,7 +168,7 @@ Widget _buildNavItem(IconData icon, String label, bool isSelected, [VoidCallback
                               Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  const Text('QUESTION', style: TextStyle(fontSize: 9, color: Colors.grey, letterSpacing: 0.5)),
+                                  Text(l10n.questionLabel, style: const TextStyle(fontSize: 9, color: Colors.grey, letterSpacing: 0.5)),
                                   const SizedBox(height: 2),
                                   Text('${(currentQuestionIndex + 1).toString().padLeft(2, '0')} / 10', style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Colors.white)),
                                 ],
@@ -185,7 +184,7 @@ Widget _buildNavItem(IconData icon, String label, bool isSelected, [VoidCallback
                                     ],
                                   ),
                                   const SizedBox(height: 2),
-                                  const Text('Server-synced • just now', style: TextStyle(fontSize: 9, color: Colors.grey)),
+                                  Text(l10n.serverSyncedJustNow, style: const TextStyle(fontSize: 9, color: Colors.grey)),
                                 ],
                               ),
                             ],
@@ -198,14 +197,13 @@ Widget _buildNavItem(IconData icon, String label, bool isSelected, [VoidCallback
                             minHeight: 4,
                           ),
                           const SizedBox(height: 6),
-                          const Text('Time limit: 15 minutes • Auto-submit at 00:00', style: TextStyle(fontSize: 10, color: Colors.grey)),
+                          Text(l10n.timeLimitAutoSubmit, style: const TextStyle(fontSize: 10, color: Colors.grey)),
                         ],
                       ),
                     ),
 
                     const SizedBox(height: 16),
 
-                    // نوع السؤال وحالته
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
@@ -215,7 +213,7 @@ Widget _buildNavItem(IconData icon, String label, bool isSelected, [VoidCallback
                             color: const Color(0xFF0284C7).withValues(alpha: 0.2),
                             borderRadius: BorderRadius.circular(4),
                           ),
-                          child: const Text('• MULTIPLE CHOICE', style: TextStyle(fontSize: 9, color: Color(0xFF0284C7), fontWeight: FontWeight.bold)),
+                          child: Text(l10n.multipleChoice, style: const TextStyle(fontSize: 9, color: Color(0xFF0284C7), fontWeight: FontWeight.bold)),
                         ),
                         Container(
                           padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
@@ -223,34 +221,32 @@ Widget _buildNavItem(IconData icon, String label, bool isSelected, [VoidCallback
                             color: Colors.amber.withValues(alpha: 0.15),
                             borderRadius: BorderRadius.circular(4),
                           ),
-                          child: const Text('• Not saved yet', style: TextStyle(fontSize: 9, color: Colors.amber, fontWeight: FontWeight.bold)),
+                          child: Text(l10n.notSavedYet, style: const TextStyle(fontSize: 9, color: Colors.amber, fontWeight: FontWeight.bold)),
                         ),
                       ],
                     ),
 
                     const SizedBox(height: 12),
 
-                    // نص السؤال
                     Text(
-                      questionData['question'] as String, 
+                      questionData['question'] as String,
                       style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Colors.white, height: 1.3),
                     ),
                     const SizedBox(height: 6),
-                    const Text('Select one answer • 1 point', style: TextStyle(fontSize: 11, color: Colors.grey)),
+                    Text(l10n.selectOneAnswer, style: const TextStyle(fontSize: 11, color: Colors.grey)),
 
                     const SizedBox(height: 16),
 
-                    // خيارات الإجابة التفاعلية (Options)
                     ...List.generate(optionsList.length, (index) {
                       final bool isSelected = selectedOptionIndex == index;
-                      final String optionLetter = String.fromCharCode(65 + index); // A, B, C, D
-                      
+                      final String optionLetter = String.fromCharCode(65 + index);
+
                       return Padding(
                         padding: const EdgeInsets.only(bottom: 10),
                         child: InkWell(
                           onTap: () {
                             setState(() {
-                              selectedOptionIndex = index; // تحديد الاختيار التفاعلي
+                              selectedOptionIndex = index;
                             });
                           },
                           borderRadius: BorderRadius.circular(10),
@@ -289,7 +285,6 @@ Widget _buildNavItem(IconData icon, String label, bool isSelected, [VoidCallback
 
                     const SizedBox(height: 10),
 
-                    // رسالة حفظ الإجابة
                     Container(
                       padding: const EdgeInsets.all(12),
                       decoration: BoxDecoration(
@@ -298,16 +293,16 @@ Widget _buildNavItem(IconData icon, String label, bool isSelected, [VoidCallback
                         border: Border.all(color: Colors.amber.withValues(alpha: 0.3)),
                       ),
                       child: Row(
-                        children: const [
-                          Icon(Icons.warning_amber_rounded, color: Colors.amber, size: 18),
-                          SizedBox(width: 10),
+                        children: [
+                          const Icon(Icons.warning_amber_rounded, color: Colors.amber, size: 18),
+                          const SizedBox(width: 10),
                           Expanded(
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                Text('Saving your latest answer...', style: TextStyle(fontSize: 11, fontWeight: FontWeight.bold, color: Colors.amber)),
-                                SizedBox(height: 2),
-                                Text('6 of 10 answers saved. Stay on this screen until sync completes.', style: TextStyle(fontSize: 10, color: Colors.grey)),
+                                Text(l10n.savingLatestAnswer, style: const TextStyle(fontSize: 11, fontWeight: FontWeight.bold, color: Colors.amber)),
+                                const SizedBox(height: 2),
+                                Text(l10n.answersSavedProgress(6, 10), style: const TextStyle(fontSize: 10, color: Colors.grey)),
                               ],
                             ),
                           ),
@@ -317,7 +312,6 @@ Widget _buildNavItem(IconData icon, String label, bool isSelected, [VoidCallback
 
                     const SizedBox(height: 16),
 
-                    // شريط رقمي للأسئلة السفلي (1 إلى 10)
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                       children: List.generate(10, (index) {
@@ -338,7 +332,7 @@ Widget _buildNavItem(IconData icon, String label, bool isSelected, [VoidCallback
                           onTap: () {
                             setState(() {
                               currentQuestionIndex = index;
-                              selectedOptionIndex = null; // إعادة تعيين الاختيار للسؤال الجديد
+                              selectedOptionIndex = null;
                             });
                           },
                           child: Container(
@@ -360,8 +354,8 @@ Widget _buildNavItem(IconData icon, String label, bool isSelected, [VoidCallback
                       }),
                     ),
                     const SizedBox(height: 6),
-                    const Center(
-                      child: Text('Green: saved • Blue: current • Outline: unanswered', style: TextStyle(fontSize: 9, color: Colors.grey)),
+                    Center(
+                      child: Text(l10n.legendSavedCurrentUnanswered, style: const TextStyle(fontSize: 9, color: Colors.grey)),
                     ),
                     const SizedBox(height: 20),
                   ],
@@ -369,8 +363,6 @@ Widget _buildNavItem(IconData icon, String label, bool isSelected, [VoidCallback
               ),
             ),
 
-            // 3. الأزرار السفلية للتنقل (Next / Previous)
-           // 3. الأزرار السفلية للتنقل (Next / Previous)
             Container(
               padding: const EdgeInsets.all(16),
               decoration: const BoxDecoration(
@@ -386,11 +378,9 @@ Widget _buildNavItem(IconData icon, String label, bool isSelected, [VoidCallback
                       onPressed: () {
                         setState(() {
                           if (currentQuestionIndex < 9) {
-                            // لو لسه موصلناش للسؤال العاشر، انتقل للسؤال التالي
                             currentQuestionIndex++;
                             selectedOptionIndex = null;
                           } else {
-                            // لو وصلنا للسؤال العاشر، افتح شاشة التسليم (QuizSubmissionScreen)
                             Navigator.push(
                               context,
                               MaterialPageRoute(builder: (context) => const QuizSubmissionScreen()),
@@ -399,11 +389,11 @@ Widget _buildNavItem(IconData icon, String label, bool isSelected, [VoidCallback
                         });
                       },
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: const Color(0xFF0284C7), // لون أزرق تقني مفعل
+                        backgroundColor: const Color(0xFF0284C7),
                         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
                       ),
                       child: Text(
-                        currentQuestionIndex == 9 ? 'Go to submission' : 'Next question',
+                        currentQuestionIndex == 9 ? l10n.goToSubmission : l10n.nextQuestion,
                         style: const TextStyle(fontSize: 13, color: Colors.white, fontWeight: FontWeight.bold),
                       ),
                     ),
@@ -423,18 +413,18 @@ Widget _buildNavItem(IconData icon, String label, bool isSelected, [VoidCallback
                         side: const BorderSide(color: Color(0xFF1E293B)),
                         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
                       ),
-                      child: const Text('Previous question', style: TextStyle(fontSize: 13, color: Colors.grey)),
+                      child: Text(l10n.previousQuestion, style: const TextStyle(fontSize: 13, color: Colors.grey)),
                     ),
                   ),
                   const SizedBox(height: 8),
-                  const Text('AI Tutor and learning tools are unavailable during this quiz.', style: TextStyle(fontSize: 9, color: Colors.grey)),
+                  Text(l10n.aiTutorUnavailableDuringQuiz, style: const TextStyle(fontSize: 9, color: Colors.grey)),
                 ],
               ),
             ),
           ],
         ),
       ),
-       bottomNavigationBar: Container(
+      bottomNavigationBar: Container(
         padding: const EdgeInsets.symmetric(vertical: 8),
         decoration: const BoxDecoration(
           color: Color(0xFF0F172A),
@@ -443,18 +433,15 @@ Widget _buildNavItem(IconData icon, String label, bool isSelected, [VoidCallback
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceAround,
           children: [
-            _buildNavItem(Icons.menu_book, 'Learn', true),
-            _buildNavItem(Icons.grid_view_outlined, 'Tools', false),
-            _buildNavItem(Icons.psychology_outlined, 'AI Tutor', false, () {
-              // الامتحان شغال: شاشة وضع التركيز (Focus mode) بدل المحادثة
+            _buildNavItem(Icons.menu_book, l10n.navLearn, true),
+            _buildNavItem(Icons.grid_view_outlined, l10n.navTools, false),
+            _buildNavItem(Icons.psychology_outlined, l10n.navAiTutor, false, () {
               Navigator.push(
                 context,
-                MaterialPageRoute(
-                  builder: (context) => const AiTutorQuizRestrictionScreen(),
-                ),
+                MaterialPageRoute(builder: (context) => const AiTutorQuizRestrictionScreen()),
               );
             }),
-            _buildNavItem(Icons.person_outline, 'Profile', false),
+            _buildNavItem(Icons.person_outline, l10n.navProfile, false),
           ],
         ),
       ),

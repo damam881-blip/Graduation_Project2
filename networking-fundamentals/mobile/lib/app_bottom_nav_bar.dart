@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-// (تقدري تربطي أزرار التنقل هنا بالشاشات الخاصة بك)
+import 'package:networking_fundamentals/l10n/app_localizations.dart';
 
 class AppBottomNavBar extends StatelessWidget {
   final int currentIndex;
@@ -7,29 +7,25 @@ class AppBottomNavBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return BottomNavigationBar(
       currentIndex: currentIndex,
       onTap: (index) {
-        // لو ضغطت على أي تبويب، ينقلك للصفحة الخاصة بيه
         if (index == 0) {
-          // التنقل لصفحة Learn / Learning Path
         } else if (index == 1) {
-          // التنقل لصفحة Tools (حاسبة الشبكات)
         } else if (index == 2) {
-          // التنقل لصفحة AI Tutor
         } else if (index == 3) {
-          // التنقل لصفحة Profile
         }
       },
       backgroundColor: const Color(0xFF0F172A),
       type: BottomNavigationBarType.fixed,
       selectedItemColor: const Color(0xFF0284C7),
       unselectedItemColor: Colors.grey,
-      items: const [
-        BottomNavigationBarItem(icon: Icon(Icons.menu_book), label: 'Learn'),
-        BottomNavigationBarItem(icon: Icon(Icons.build), label: 'Tools'),
-        BottomNavigationBarItem(icon: Icon(Icons.smart_toy), label: 'AI Tutor'),
-        BottomNavigationBarItem(icon: Icon(Icons.person), label: 'Profile'),
+      items: [
+        BottomNavigationBarItem(icon: const Icon(Icons.menu_book), label: l10n.navLearn),
+        BottomNavigationBarItem(icon: const Icon(Icons.build), label: l10n.navTools),
+        BottomNavigationBarItem(icon: const Icon(Icons.smart_toy), label: l10n.navAiTutor),
+        BottomNavigationBarItem(icon: const Icon(Icons.person), label: l10n.navProfile),
       ],
     );
   }

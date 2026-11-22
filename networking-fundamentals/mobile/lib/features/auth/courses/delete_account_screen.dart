@@ -1,5 +1,6 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import 'package:networking_fundamentals/l10n/app_localizations.dart';
 
 import '../../../core/api/account_api.dart';
 import '../../../core/api/api_client.dart';
@@ -36,24 +37,20 @@ class _DeleteAccountScreenState extends State<DeleteAccountScreen> {
     );
   }
 
-  /// Clears the local session and returns to the welcome screen after a
-  /// successful (or already-completed) deletion.
   Future<void> _finishDeletion({required bool alreadyDeleted}) async {
     try {
       await FirebaseAuth.instance.signOut();
-    } catch (_) {
-      // The Auth account may already be gone; the local session is
-      // cleared by navigation regardless.
-    }
+    } catch (_) {}
 
     if (!mounted) return;
 
+    final l10n = AppLocalizations.of(context)!;
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(
           alreadyDeleted
-              ? 'This account was already deleted.'
-              : 'Your account has been deleted.',
+              ? l10n.accountAlreadyDeleted
+              : l10n.accountDeleted,
         ),
         backgroundColor: Colors.green,
       ),
@@ -69,18 +66,20 @@ class _DeleteAccountScreenState extends State<DeleteAccountScreen> {
   Future<void> _deleteAccount() async {
     if (_isDeleting) return;
 
+    final l10n = AppLocalizations.of(context)!;
+
     if (passwordController.text.isEmpty) {
-      _showError('Enter your password to continue.');
+      _showError(l10n.enterPasswordToContinue);
       return;
     }
 
     if (deleteController.text.trim() != 'DELETE') {
-      _showError('Type DELETE to confirm.');
+      _showError(l10n.typeDeleteToConfirmError);
       return;
     }
 
     if (!isConfirmedChecked) {
-      _showError('Please confirm that you understand this is permanent.');
+      _showError(l10n.pleaseConfirmPermanent);
       return;
     }
 
@@ -92,12 +91,10 @@ class _DeleteAccountScreenState extends State<DeleteAccountScreen> {
       final user = FirebaseAuth.instance.currentUser;
 
       if (user == null || user.email == null) {
-        _showError('No signed-in account to delete.');
+        _showError(l10n.noSignedInAccount);
         return;
       }
 
-      // Re-authentication precondition for POST /deleteAccount
-      // (api-contract.md §5.6).
       final credential = EmailAuthProvider.credential(
         email: user.email!,
         password: passwordController.text,
@@ -112,12 +109,10 @@ class _DeleteAccountScreenState extends State<DeleteAccountScreen> {
 
       if (result is ApiFailure) {
         if (result.status == 401 || result.status == 403) {
-          // The account is already gone: clear the local session.
           await _finishDeletion(alreadyDeleted: true);
         } else if (result.isRetryable) {
           _showError(
-            'Deletion is temporarily unavailable. ${result.message} '
-            'Please try again.',
+            l10n.deletionTemporarilyUnavailable(result.message),
           );
         } else {
           _showError(result.message);
@@ -133,27 +128,27 @@ class _DeleteAccountScreenState extends State<DeleteAccountScreen> {
         case 'wrong-password':
         case 'invalid-credential':
         case 'invalid-login-credentials':
-          message = 'The password is incorrect.';
+          message = l10n.passwordIncorrect;
           break;
         case 'user-mismatch':
-          message = 'This account no longer matches the signed-in user.';
+          message = l10n.accountNoLongerMatches;
           break;
         case 'requires-recent-login':
-          message = 'Please sign in again before deleting your account.';
+          message = l10n.signInAgainBeforeDelete;
           break;
         case 'too-many-requests':
-          message = 'Too many attempts. Please try again later.';
+          message = l10n.tooManyAttempts;
           break;
         case 'network-request-failed':
-          message = 'Cannot connect to the Firebase Emulator.';
+          message = l10n.cannotConnectEmulator;
           break;
         default:
-          message = e.message ?? 'Re-authentication failed.';
+          message = e.message ?? l10n.reauthenticationFailed;
       }
 
       _showError(message);
     } catch (e) {
-      _showError('Unexpected error: $e');
+      _showError(l10n.unexpectedError('$e'));
     } finally {
       if (mounted) {
         setState(() {
@@ -165,6 +160,7 @@ class _DeleteAccountScreenState extends State<DeleteAccountScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return Scaffold(
       backgroundColor: const Color(0xFF0F172A),
       body: SafeArea(
@@ -182,14 +178,13 @@ class _DeleteAccountScreenState extends State<DeleteAccountScreen> {
                     constraints: const BoxConstraints(),
                   ),
                   const SizedBox(width: 16),
-                  const Text('PERMANENT ACCOUNT SHUTDOWN', style: TextStyle(fontSize: 9, color: Colors.grey, letterSpacing: 0.5)),
+                  Text(l10n.permanentAccountShutdown, style: const TextStyle(fontSize: 9, color: Colors.grey, letterSpacing: 0.5)),
                 ],
               ),
               const SizedBox(height: 12),
-              const Text('Delete your account?', style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: Colors.white)),
+              Text(l10n.deleteYourAccount, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: Colors.white)),
               const SizedBox(height: 16),
 
-              // تحذير أحمر كبير
               Container(
                 padding: const EdgeInsets.all(12),
                 decoration: BoxDecoration(
@@ -199,13 +194,13 @@ class _DeleteAccountScreenState extends State<DeleteAccountScreen> {
                 ),
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
-                  children: const [
-                    Icon(Icons.error_outline, color: Colors.redAccent, size: 18),
-                    SizedBox(width: 10),
+                  children: [
+                    const Icon(Icons.error_outline, color: Colors.redAccent, size: 18),
+                    const SizedBox(width: 10),
                     Expanded(
                       child: Text(
-                        'This action cannot be undone.\nYour profile, course progress, quiz history, and all saved notes will be permanently deleted.',
-                        style: TextStyle(fontSize: 11, color: Colors.redAccent, height: 1.3),
+                        l10n.deletionWarning,
+                        style: const TextStyle(fontSize: 11, color: Colors.redAccent, height: 1.3),
                       ),
                     ),
                   ],
@@ -214,7 +209,6 @@ class _DeleteAccountScreenState extends State<DeleteAccountScreen> {
 
               const SizedBox(height: 16),
 
-              // معلومات الحساب المراد حذفه
               Container(
                 padding: const EdgeInsets.all(14),
                 decoration: BoxDecoration(
@@ -224,25 +218,25 @@ class _DeleteAccountScreenState extends State<DeleteAccountScreen> {
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
-                  children: const [
-                    Text('Account to be deleted', style: TextStyle(fontSize: 10, color: Colors.grey)),
-                    SizedBox(height: 4),
-                    Text('sara.ahmed@example.com', style: TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: Colors.white)),
-                    SizedBox(height: 8),
-                    Text('• 3 completed courses • 25 finished lessons\n• All offline packages will be wiped', style: TextStyle(fontSize: 11, color: Colors.grey, height: 1.4)),
+                  children: [
+                    Text(l10n.accountToBeDeleted, style: const TextStyle(fontSize: 10, color: Colors.grey)),
+                    const SizedBox(height: 4),
+                    const Text('sara.ahmed@example.com', style: TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: Colors.white)),
+                    const SizedBox(height: 8),
+                    Text(l10n.accountDeletionSummary(3, 25), style: const TextStyle(fontSize: 11, color: Colors.grey, height: 1.4)),
                   ],
                 ),
               ),
 
               const SizedBox(height: 16),
-              const Text('Confirm your password', style: TextStyle(fontSize: 11, color: Colors.grey)),
+              Text(l10n.confirmYourPassword, style: const TextStyle(fontSize: 11, color: Colors.grey)),
               const SizedBox(height: 4),
               TextField(
                 controller: passwordController,
                 obscureText: true,
                 style: const TextStyle(color: Colors.white, fontSize: 13),
                 decoration: InputDecoration(
-                  hintText: 'Enter your account password',
+                  hintText: l10n.enterAccountPassword,
                   hintStyle: const TextStyle(color: Colors.grey, fontSize: 12),
                   filled: true,
                   fillColor: const Color(0xFF1E293B),
@@ -252,13 +246,13 @@ class _DeleteAccountScreenState extends State<DeleteAccountScreen> {
               ),
 
               const SizedBox(height: 12),
-              const Text('Type DELETE to confirm', style: TextStyle(fontSize: 11, color: Colors.grey)),
+              Text(l10n.typeDeleteToConfirm, style: const TextStyle(fontSize: 11, color: Colors.grey)),
               const SizedBox(height: 4),
               TextField(
                 controller: deleteController,
                 style: const TextStyle(color: Colors.white, fontSize: 13),
                 decoration: InputDecoration(
-                  hintText: 'DELETE',
+                  hintText: l10n.typeDelete,
                   hintStyle: const TextStyle(color: Colors.grey, fontSize: 12),
                   filled: true,
                   fillColor: const Color(0xFF1E293B),
@@ -279,15 +273,14 @@ class _DeleteAccountScreenState extends State<DeleteAccountScreen> {
                     },
                     activeColor: Colors.redAccent,
                   ),
-                  const Expanded(
-                    child: Text('I understand that all my learning data will be permanently destroyed.', style: TextStyle(fontSize: 11, color: Colors.grey)),
+                  Expanded(
+                    child: Text(l10n.understandPermanent, style: const TextStyle(fontSize: 11, color: Colors.grey)),
                   ),
                 ],
               ),
 
               const SizedBox(height: 16),
 
-              // زر الحذف النهائي
               SizedBox(
                 width: double.infinity,
                 height: 46,
@@ -304,13 +297,12 @@ class _DeleteAccountScreenState extends State<DeleteAccountScreen> {
                         )
                       : const Icon(Icons.warning, size: 16, color: Colors.white),
                   label: Text(
-                    _isDeleting ? 'Deleting account…' : 'Permanently delete account',
+                    _isDeleting ? l10n.deletingAccount : l10n.permanentlyDeleteAccount,
                     style: const TextStyle(fontSize: 13, color: Colors.white, fontWeight: FontWeight.bold),
                   ),
                   style: ElevatedButton.styleFrom(
                     backgroundColor: Colors.redAccent.withValues(alpha: 0.8),
-                    disabledBackgroundColor:
-                        Colors.redAccent.withValues(alpha: 0.4),
+                    disabledBackgroundColor: Colors.redAccent.withValues(alpha: 0.4),
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                   ),
                 ),
@@ -325,7 +317,7 @@ class _DeleteAccountScreenState extends State<DeleteAccountScreen> {
                     side: const BorderSide(color: Color(0xFF1E293B)),
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                   ),
-                  child: const Text('Keep my account', style: TextStyle(fontSize: 13, color: Colors.white)),
+                  child: Text(l10n.keepMyAccount, style: const TextStyle(fontSize: 13, color: Colors.white)),
                 ),
               ),
               const SizedBox(height: 20),

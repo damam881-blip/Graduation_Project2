@@ -1,22 +1,25 @@
 import 'package:flutter/material.dart';
+import 'package:networking_fundamentals/l10n/app_localizations.dart';
+
 import 'subnet_calculator_screen.dart';
 import 'ai_tutor_screen.dart';
 import 'ai_tutor_quiz_restriction_screen.dart';
 import 'profile_screen.dart';
-import 'learning_path_screen.dart'; // صفحة الـ Learn (مسار التعلم)
+import 'learning_path_screen.dart';
 
 class CustomBottomNavBar extends StatelessWidget {
-  final int currentIndex; // لتحديد أي أيقونة تكون منورة (0 للـ Learn، 1 للـ Tools، 2 للـ AI، 3 للـ Profile)
-  final bool isAssessmentActive; // هل الامتحان شغال حالياً عشان نطبق حماية الكويز؟
+  final int currentIndex;
+  final bool isAssessmentActive;
 
   const CustomBottomNavBar({
     super.key,
     required this.currentIndex,
-    this.isAssessmentActive = false, // القيمة الافتراضية إن مفيش امتحان شغال
+    this.isAssessmentActive = false,
   });
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return Container(
       padding: const EdgeInsets.symmetric(vertical: 8),
       decoration: const BoxDecoration(
@@ -26,8 +29,7 @@ class CustomBottomNavBar extends StatelessWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceAround,
         children: [
-          // 1. زرار Learn (ينقل لصفحة المسار التعليمي)
-          _buildNavItem(context, Icons.menu_book, 'Learn', currentIndex == 0, () {
+          _buildNavItem(context, Icons.menu_book, l10n.navLearn, currentIndex == 0, () {
             if (currentIndex != 0) {
               Navigator.pushReplacement(
                 context,
@@ -36,8 +38,7 @@ class CustomBottomNavBar extends StatelessWidget {
             }
           }),
 
-          // 2. زرار Tools (ينقل لشاشة حاسبة الشبكات Subnetting)
-          _buildNavItem(context, Icons.grid_view_outlined, 'Tools', currentIndex == 1, () {
+          _buildNavItem(context, Icons.grid_view_outlined, l10n.navTools, currentIndex == 1, () {
             if (currentIndex != 1) {
               Navigator.pushReplacement(
                 context,
@@ -46,17 +47,14 @@ class CustomBottomNavBar extends StatelessWidget {
             }
           }),
 
-          // 3. زرار AI Tutor (مع هندلة حماية الكويز والمحادثة العامة)
-          _buildNavItem(context, Icons.psychology_outlined, 'AI Tutor', currentIndex == 2, () {
+          _buildNavItem(context, Icons.psychology_outlined, l10n.navAiTutor, currentIndex == 2, () {
             if (currentIndex != 2) {
               if (isAssessmentActive) {
-                // لو الامتحان شغال، افتح شاشة القفل والتقييد Focus Mode
                 Navigator.push(
                   context,
                   MaterialPageRoute(builder: (context) => const AiTutorQuizRestrictionScreen()),
                 );
               } else {
-                // لو مفيش امتحان، افتح شاشة الـ AI Tutor في وضع المحادثة العامة (General Chat)
                 Navigator.pushReplacement(
                   context,
                   MaterialPageRoute(builder: (context) => const AiTutorScreen()),
@@ -65,8 +63,7 @@ class CustomBottomNavBar extends StatelessWidget {
             }
           }),
 
-          // 4. زرار Profile (ينقل لشاشة البروفايل)
-          _buildNavItem(context, Icons.person_outline, 'Profile', currentIndex == 3, () {
+          _buildNavItem(context, Icons.person_outline, l10n.navProfile, currentIndex == 3, () {
             if (currentIndex != 3) {
               Navigator.pushReplacement(
                 context,

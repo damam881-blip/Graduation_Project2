@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:networking_fundamentals/l10n/app_localizations.dart';
 import 'package:networking_fundamentals/features/auth/courses/subnet_calculator_screen.dart';
 
 void main() {
@@ -9,7 +10,10 @@ void main() {
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
 
-    await tester.pumpWidget(const MaterialApp(home: SubnetCalculatorScreen()));
+    await tester.pumpWidget(const MaterialApp(
+      localizationsDelegates: [AppLocalizations.delegate],
+      home: SubnetCalculatorScreen(),
+    ));
     await tester.pumpAndSettle();
   }
 

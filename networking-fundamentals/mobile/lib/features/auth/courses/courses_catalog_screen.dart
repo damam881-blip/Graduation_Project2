@@ -1,15 +1,12 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import 'package:networking_fundamentals/l10n/app_localizations.dart';
 
 import '../../../main.dart';
 import '../../content/data/content_repository.dart';
 import '../../content/domain/content_models.dart';
 import 'course_detail_screen.dart';
 
-/// Catalog backed by the approved-content read path (N3-02/D-09).
-///
-/// Visual layout is unchanged from the design; only the data source, the
-/// lock evaluation and the loading/error states are new.
 class CoursesCatalogScreen extends StatefulWidget {
   const CoursesCatalogScreen({super.key});
 
@@ -48,11 +45,12 @@ class _CoursesCatalogScreenState extends State<CoursesCatalogScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     final languageCode = Localizations.localeOf(context).languageCode;
     final isArabic = languageCode == 'ar';
 
     return Scaffold(
-      backgroundColor: const Color(0xFF0F172A), // خلفية كحلي داكن
+      backgroundColor: const Color(0xFF0F172A),
       body: SafeArea(
         child: Padding(
           padding:
@@ -60,7 +58,6 @@ class _CoursesCatalogScreenState extends State<CoursesCatalogScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // 1. الـ Header العلوي
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
@@ -76,16 +73,16 @@ class _CoursesCatalogScreenState extends State<CoursesCatalogScreen> {
                             color: Color(0xFF0284C7), size: 18),
                       ),
                       const SizedBox(width: 10),
-                      const Column(
+                      Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text('GUEST MODE',
-                              style: TextStyle(
+                          Text(l10n.guestMode,
+                              style: const TextStyle(
                                   fontSize: 9,
                                   color: Colors.grey,
                                   letterSpacing: 0.5)),
-                          Text('Explore the foundations',
-                              style: TextStyle(
+                          Text(l10n.exploreTheFoundations,
+                              style: const TextStyle(
                                   fontSize: 20,
                                   fontWeight: FontWeight.bold,
                                   color: Colors.white)),
@@ -105,7 +102,7 @@ class _CoursesCatalogScreenState extends State<CoursesCatalogScreen> {
                           borderRadius: BorderRadius.circular(8)),
                       padding: const EdgeInsets.symmetric(horizontal: 12),
                     ),
-                    child: Text(isArabic ? 'EN' : 'عربي',
+                    child: Text(isArabic ? 'EN' : 'العربية',
                         style: const TextStyle(
                             color: Color(0xFF0284C7), fontSize: 12)),
                   ),
@@ -114,7 +111,6 @@ class _CoursesCatalogScreenState extends State<CoursesCatalogScreen> {
 
               const SizedBox(height: 16),
 
-              // 2. الكارت الترويجي العلوي (A preview today...)
               Container(
                 padding: const EdgeInsets.all(16),
                 decoration: BoxDecoration(
@@ -133,25 +129,25 @@ class _CoursesCatalogScreenState extends State<CoursesCatalogScreen> {
                         color: const Color(0xFF0284C7).withValues(alpha: 0.2),
                         borderRadius: BorderRadius.circular(4),
                       ),
-                      child: const Text('GUEST ACCESS',
-                          style: TextStyle(
+                      child: Text(l10n.guestAccess,
+                          style: const TextStyle(
                               fontSize: 9,
                               color: Color(0xFF0284C7),
                               fontWeight: FontWeight.bold)),
                     ),
                     const SizedBox(height: 10),
-                    const Text(
-                      'A preview today.\nA learning path for life.',
-                      style: TextStyle(
+                    Text(
+                      l10n.previewTodayLearningPathLife,
+                      style: const TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.bold,
                           color: Colors.white,
                           height: 1.2),
                     ),
                     const SizedBox(height: 6),
-                    const Text(
-                      'Upgrade to a free account for all 6 courses, saved progress, quizzes and your AI tutor.',
-                      style: TextStyle(fontSize: 11, color: Colors.grey),
+                    Text(
+                      l10n.upgradeToFreeAccount,
+                      style: const TextStyle(fontSize: 11, color: Colors.grey),
                     ),
                     const SizedBox(height: 14),
                     SizedBox(
@@ -164,8 +160,8 @@ class _CoursesCatalogScreenState extends State<CoursesCatalogScreen> {
                           shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(8)),
                         ),
-                        child: const Text('Create a free account',
-                            style: TextStyle(
+                        child: Text(l10n.createFreeAccount,
+                            style: const TextStyle(
                                 fontSize: 13,
                                 color: Colors.white,
                                 fontWeight: FontWeight.bold)),
@@ -176,14 +172,13 @@ class _CoursesCatalogScreenState extends State<CoursesCatalogScreen> {
               ),
 
               const SizedBox(height: 16),
-              const Text('Six steps to a stronger foundation',
-                  style: TextStyle(
+              Text(l10n.sixStepsStrongerFoundation,
+                  style: const TextStyle(
                       fontSize: 13,
                       fontWeight: FontWeight.bold,
                       color: Colors.grey)),
               const SizedBox(height: 8),
 
-              // 3. قائمة الكورسات من المحتوى المنشور
               Expanded(
                 child: FutureBuilder<_CatalogView>(
                   future: _catalog,
@@ -197,16 +192,16 @@ class _CoursesCatalogScreenState extends State<CoursesCatalogScreen> {
                     }
 
                     if (snapshot.hasError) {
-                      return _buildError(snapshot.error);
+                      return _buildError(context, snapshot.error);
                     }
 
                     final view = snapshot.data;
 
                     if (view == null || view.catalog.items.isEmpty) {
-                      return const Center(
+                      return Center(
                         child: Text(
-                          'No courses are published yet.',
-                          style: TextStyle(fontSize: 12, color: Colors.grey),
+                          l10n.noCoursesPublished,
+                          style: const TextStyle(fontSize: 12, color: Colors.grey),
                         ),
                       );
                     }
@@ -220,7 +215,6 @@ class _CoursesCatalogScreenState extends State<CoursesCatalogScreen> {
         ),
       ),
 
-      // 4. الـ Bottom Navigation Bar السفلي
       bottomNavigationBar: Container(
         padding: const EdgeInsets.symmetric(vertical: 8),
         decoration: const BoxDecoration(
@@ -230,10 +224,10 @@ class _CoursesCatalogScreenState extends State<CoursesCatalogScreen> {
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceAround,
           children: [
-            _buildNavItem(Icons.menu_book, 'Learn', true),
-            _buildNavItem(Icons.grid_view_outlined, 'Tools', false),
-            _buildNavItem(Icons.psychology_outlined, 'AI Tutor', false),
-            _buildNavItem(Icons.person_outline, 'Profile', false),
+            _buildNavItem(Icons.menu_book, l10n.navLearn, true),
+            _buildNavItem(Icons.grid_view_outlined, l10n.navTools, false),
+            _buildNavItem(Icons.psychology_outlined, l10n.navAiTutor, false),
+            _buildNavItem(Icons.person_outline, l10n.navProfile, false),
           ],
         ),
       ),
@@ -241,6 +235,7 @@ class _CoursesCatalogScreenState extends State<CoursesCatalogScreen> {
   }
 
   Widget _buildCourseList(BuildContext context, _CatalogView view) {
+    final l10n = AppLocalizations.of(context)!;
     final total = view.catalog.items.length;
     final languageCode = Localizations.localeOf(context).languageCode;
     final signedIn = FirebaseAuth.instance.currentUser != null;
@@ -252,14 +247,16 @@ class _CoursesCatalogScreenState extends State<CoursesCatalogScreen> {
         final isOpen = view.unlocked[course.courseId] ?? false;
         final number = '${course.order.toString().padLeft(2, '0')} / '
             '${total.toString().padLeft(2, '0')}';
-        final details = '${course.lessonCount} lessons • '
-            '${course.estimatedMinutes} min';
-        final badge = isOpen ? 'Open' : 'Locked';
+        final details = l10n.lessonsAndMinutes(
+          course.lessonCount,
+          course.estimatedMinutes,
+        );
+        final badge = isOpen ? l10n.openBadge : l10n.lockedBadge;
         final statusText = isOpen
-            ? 'Open now'
+            ? l10n.openNow
             : signedIn
-                ? 'Finish the previous course to unlock'
-                : 'Create an account to unlock';
+                ? l10n.finishPreviousToUnlock
+                : l10n.createAccountToUnlock;
 
         return Container(
           margin: const EdgeInsets.only(bottom: 10),
@@ -275,7 +272,6 @@ class _CoursesCatalogScreenState extends State<CoursesCatalogScreen> {
             ),
           ),
           child: InkWell(
-            // الكورس المفتوح يفتح قائمة دروسه الحقيقية
             onTap: isOpen
                 ? () {
                     Navigator.push(
@@ -390,7 +386,8 @@ class _CoursesCatalogScreenState extends State<CoursesCatalogScreen> {
     );
   }
 
-  Widget _buildError(Object? error) {
+  Widget _buildError(BuildContext context, Object? error) {
+    final l10n = AppLocalizations.of(context)!;
     final failure = error is ContentFailure ? error : null;
 
     return Center(
@@ -408,7 +405,7 @@ class _CoursesCatalogScreenState extends State<CoursesCatalogScreen> {
             ),
             const SizedBox(height: 10),
             Text(
-              failure?.message ?? 'Content could not be loaded.',
+              failure?.message ?? l10n.noCoursesPublished,
               textAlign: TextAlign.center,
               style: const TextStyle(fontSize: 12, color: Colors.grey),
             ),
@@ -420,9 +417,9 @@ class _CoursesCatalogScreenState extends State<CoursesCatalogScreen> {
                 shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(8)),
               ),
-              child: const Text(
-                'Retry',
-                style: TextStyle(fontSize: 12, color: Color(0xFF0284C7)),
+              child: Text(
+                l10n.retry,
+                style: const TextStyle(fontSize: 12, color: Color(0xFF0284C7)),
               ),
             ),
           ],
@@ -450,7 +447,6 @@ class _CoursesCatalogScreenState extends State<CoursesCatalogScreen> {
   }
 }
 
-/// Catalog plus the evaluated lock state of every course.
 class _CatalogView {
   const _CatalogView({required this.catalog, required this.unlocked});
 

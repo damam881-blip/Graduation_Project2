@@ -1,5 +1,6 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import 'package:networking_fundamentals/l10n/app_localizations.dart';
 
 import '../../core/api/api_client.dart';
 import '../../core/api/profile_api.dart';
@@ -41,6 +42,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
       return;
     }
 
+    final l10n = AppLocalizations.of(context)!;
+
     setState(() {
       _isLoading = true;
     });
@@ -68,19 +71,19 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
       switch (e.code) {
         case 'email-already-in-use':
-          message = 'This email is already registered.';
+          message = l10n.thisEmailAlreadyRegistered;
           break;
         case 'invalid-email':
-          message = 'Please enter a valid email address.';
+          message = l10n.pleaseEnterValidEmail;
           break;
         case 'weak-password':
-          message = 'Password is too weak.';
+          message = l10n.passwordTooWeak;
           break;
         case 'network-request-failed':
-          message = 'Cannot connect to the Firebase Emulator.';
+          message = l10n.cannotConnectEmulator;
           break;
         default:
-          message = e.message ?? 'Account creation failed.';
+          message = e.message ?? l10n.accountCreationFailed;
       }
 
       ScaffoldMessenger.of(context).showSnackBar(
@@ -94,7 +97,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text('Unexpected error: $e'),
+          content: Text(l10n.unexpectedError('$e')),
           backgroundColor: Colors.red,
         ),
       );
@@ -116,18 +119,19 @@ class _RegisterScreenState extends State<RegisterScreen> {
     final result = await ProfileApi.provision();
 
     if (!mounted) return;
+    final l10n = AppLocalizations.of(context)!;
 
     if (result is ApiFailure) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(
-            'Account created, but your profile was not synced. '
-            '${result.message}',
+            l10n.accountCreatedProfileNotSynced + result.message,
+
           ),
           backgroundColor: Colors.orange,
           duration: const Duration(seconds: 8),
           action: SnackBarAction(
-            label: 'Retry',
+            label: l10n.retry,
             textColor: Colors.white,
             onPressed: () {
               if (!_isLoading) {
@@ -141,8 +145,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
     }
 
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text('Account created successfully.'),
+      SnackBar(
+        content: Text(l10n.accountCreatedSuccessfully),
         backgroundColor: Colors.green,
       ),
     );
@@ -188,6 +192,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return Scaffold(
       backgroundColor: const Color(0xFF0F172A),
       body: SafeArea(
@@ -219,9 +224,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
                           constraints: const BoxConstraints(),
                         ),
                         const SizedBox(width: 16),
-                        const Text(
-                          'FREE ACCOUNT',
-                          style: TextStyle(
+                        Text(
+                          l10n.freeAccount,
+                          style: const TextStyle(
                             fontSize: 10,
                             color: Colors.grey,
                             letterSpacing: 0.5,
@@ -251,8 +256,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
                 const SizedBox(height: 16),
 
-                const Text(
-                  'Start your learning path',
+                Text(
+    l10n.startYourLearningPath,
                   style: TextStyle(
                     fontSize: 24,
                     fontWeight: FontWeight.bold,
@@ -277,7 +282,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                               vertical: 12,
                             ),
                             child: Text(
-                              'Sign in',
+                              l10n.signIn,
                               style: TextStyle(
                                 color: Colors.grey[400],
                               ),
@@ -294,10 +299,10 @@ class _RegisterScreenState extends State<RegisterScreen> {
                             color: const Color(0xFF1E293B),
                             borderRadius: BorderRadius.circular(8),
                           ),
-                          child: const Center(
+                          child: Center(
                             child: Text(
-                              'Create account',
-                              style: TextStyle(
+                              l10n.createAccount,
+                              style: const TextStyle(
                                 color: Colors.white,
                                 fontWeight: FontWeight.bold,
                               ),
@@ -312,9 +317,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 const SizedBox(height: 20),
 
                 // Full name
-                const Text(
-                  'Full name',
-                  style: TextStyle(
+                Text(
+                  l10n.fullName,
+                  style: const TextStyle(
                     fontSize: 12,
                     color: Colors.grey,
                   ),
@@ -329,7 +334,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   ),
                   validator: (value) {
                     if (value == null || value.trim().isEmpty) {
-                      return 'Please enter your full name.';
+                      return l10n.pleaseEnterFullName;
                     }
                     return null;
                   },
@@ -338,9 +343,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 const SizedBox(height: 14),
 
                 // Email
-                const Text(
-                  'Email address',
-                  style: TextStyle(
+                Text(
+                  l10n.emailAddress,
+                  style: const TextStyle(
                     fontSize: 12,
                     color: Colors.grey,
                   ),
@@ -358,11 +363,11 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     final email = value?.trim() ?? '';
 
                     if (email.isEmpty) {
-                      return 'Please enter your email.';
+                      return l10n.enterEmail;
                     }
 
                     if (!email.contains('@')) {
-                      return 'Please enter a valid email.';
+                      return l10n.pleaseEnterValidEmailShort;
                     }
 
                     return null;
@@ -372,9 +377,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 const SizedBox(height: 14),
 
                 // Phone
-                const Text(
-                  'Phone number',
-                  style: TextStyle(
+                Text(
+                  l10n.phoneNumber,
+                  style: const TextStyle(
                     fontSize: 12,
                     color: Colors.grey,
                   ),
@@ -386,7 +391,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   keyboardType: TextInputType.phone,
                   textInputAction: TextInputAction.next,
                   decoration: _inputDecoration(
-                    hintText: '+20 1012345678',
+                    hintText: l10n.phoneHint,
                     prefixIcon: const Icon(
                       Icons.phone_outlined,
                       color: Colors.grey,
@@ -398,9 +403,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 const SizedBox(height: 14),
 
                 // Location
-                const Text(
-                  'Location / Country',
-                  style: TextStyle(
+                Text(
+                  l10n.locationCountry,
+                  style: const TextStyle(
                     fontSize: 12,
                     color: Colors.grey,
                   ),
@@ -411,7 +416,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   controller: _locationController,
                   textInputAction: TextInputAction.next,
                   decoration: _inputDecoration(
-                    hintText: 'Cairo, Egypt',
+                    hintText: l10n.locationHint,
                     prefixIcon: const Icon(
                       Icons.location_on_outlined,
                       color: Colors.grey,
@@ -423,9 +428,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 const SizedBox(height: 14),
 
                 // Password
-                const Text(
-                  'Password',
-                  style: TextStyle(
+                Text(
+                  l10n.password,
+                  style: const TextStyle(
                     fontSize: 12,
                     color: Colors.grey,
                   ),
@@ -456,11 +461,11 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   ),
                   validator: (value) {
                     if (value == null || value.isEmpty) {
-                      return 'Please enter a password.';
+                      return l10n.pleaseEnterPassword;
                     }
 
                     if (value.length < 8) {
-                      return 'Password must be at least 8 characters.';
+                      return l10n.passwordMustBe8;
                     }
 
                     return null;
@@ -469,9 +474,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
                 const SizedBox(height: 6),
 
-                const Text(
-                  '12 characters • Strong password',
-                  style: TextStyle(
+                Text(
+                  l10n.strongPassword,
+                  style: const TextStyle(
                     fontSize: 11,
                     color: Colors.grey,
                   ),
@@ -525,9 +530,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
                 const SizedBox(height: 8),
 
-                const Text(
-                  'Use at least 8 characters, with uppercase and lowercase letters, a number and a symbol.',
-                  style: TextStyle(
+                Text(
+                  l10n.useAtLeast8Chars,
+                  style: const TextStyle(
                     fontSize: 10,
                     color: Colors.grey,
                   ),
@@ -536,9 +541,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 const SizedBox(height: 14),
 
                 // Confirm password
-                const Text(
-                  'Confirm password',
-                  style: TextStyle(
+                Text(
+                  l10n.confirmPassword,
+                  style: const TextStyle(
                     fontSize: 12,
                     color: Colors.grey,
                   ),
@@ -574,11 +579,11 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   ),
                   validator: (value) {
                     if (value == null || value.isEmpty) {
-                      return 'Please confirm your password.';
+                      return l10n.pleaseConfirmPassword;
                     }
 
                     if (value != _passwordController.text) {
-                      return 'Passwords do not match.';
+                      return l10n.passwordsDoNotMatch;
                     }
 
                     return null;
@@ -600,10 +605,10 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       ),
                     ),
                     const SizedBox(width: 8),
-                    const Expanded(
+                    Expanded(
                       child: Text(
-                        'I agree to the Terms of Service and Privacy Policy.',
-                        style: TextStyle(
+                        l10n.iAgreeTerms,
+                        style: const TextStyle(
                           fontSize: 11,
                           color: Colors.grey,
                         ),
@@ -637,8 +642,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
                               color: Colors.white,
                             ),
                           )
-                        : const Text(
-                            'Create my account',
+                        : Text(
+    l10n.createMyAccount,
                             style: TextStyle(
                               fontSize: 15,
                               color: Colors.white,
@@ -650,19 +655,19 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
                 const SizedBox(height: 16),
 
-                const Center(
+                Center(
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Icon(
+                      const Icon(
                         Icons.security,
                         size: 14,
                         color: Colors.green,
                       ),
-                      SizedBox(width: 6),
+                      const SizedBox(width: 6),
                       Text(
-                        'Encrypted connection. Your password stays private.',
-                        style: TextStyle(
+                        l10n.encryptedConnection,
+                        style: const TextStyle(
                           fontSize: 11,
                           color: Colors.grey,
                         ),

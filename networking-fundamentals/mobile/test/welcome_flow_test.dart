@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:networking_fundamentals/l10n/app_localizations.dart';
 import 'package:networking_fundamentals/features/auth/login_screen.dart';
 import 'package:networking_fundamentals/features/auth/register_screen.dart';
 import 'package:networking_fundamentals/main.dart';
@@ -58,7 +59,10 @@ void main() {
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
 
-    await tester.pumpWidget(const MaterialApp(home: RegisterScreen()));
+    await tester.pumpWidget(const MaterialApp(
+      localizationsDelegates: [AppLocalizations.delegate],
+      home: RegisterScreen(),
+    ));
     await tester.pumpAndSettle();
 
     await tester.tap(find.text('Create my account'));
@@ -76,7 +80,10 @@ void main() {
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
 
-    await tester.pumpWidget(const MaterialApp(home: RegisterScreen()));
+    await tester.pumpWidget(const MaterialApp(
+      localizationsDelegates: [AppLocalizations.delegate],
+      home: RegisterScreen(),
+    ));
     await tester.pumpAndSettle();
 
     await tester.enterText(find.byType(TextFormField).at(0), 'Sara Ahmed');
@@ -95,7 +102,10 @@ void main() {
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
 
-    await tester.pumpWidget(const MaterialApp(home: LoginScreen()));
+    await tester.pumpWidget(const MaterialApp(
+      localizationsDelegates: [AppLocalizations.delegate],
+      home: LoginScreen(),
+    ));
     await tester.pumpAndSettle();
 
     await tester.tap(find.text('Sign in securely'));

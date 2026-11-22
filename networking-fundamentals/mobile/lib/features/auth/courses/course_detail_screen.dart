@@ -1,14 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:networking_fundamentals/l10n/app_localizations.dart';
 
 import '../../content/data/content_repository.dart';
 import '../../content/domain/content_models.dart';
 import 'lesson_reader_screen.dart';
 
-/// Lists the lessons of one course from the active content version.
-///
-/// The course reaches this screen already unlocked; whether a lesson is
-/// readable is still enforced by the rules, so a denial surfaces as an error
-/// instead of silently opening a locked lesson.
 class CourseDetailScreen extends StatefulWidget {
   const CourseDetailScreen({super.key, required this.course});
 
@@ -37,6 +33,7 @@ class _CourseDetailScreenState extends State<CourseDetailScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     final languageCode = Localizations.localeOf(context).languageCode;
     final isArabic = languageCode == 'ar';
 
@@ -60,8 +57,7 @@ class _CourseDetailScreenState extends State<CourseDetailScreen> {
                     ),
                     const SizedBox(width: 16),
                     Text(
-                      'MODULE ${widget.course.order.toString().padLeft(2, '0')}'
-                      ' DETAILS',
+                      l10n.moduleDetails(widget.course.order.toString().padLeft(2, '0')),
                       style: const TextStyle(
                         fontSize: 10,
                         color: Colors.grey,
@@ -100,14 +96,16 @@ class _CourseDetailScreenState extends State<CourseDetailScreen> {
                       Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          const Text(
-                            'Course content',
-                            style: TextStyle(fontSize: 12, color: Colors.grey),
+                          Text(
+                            l10n.courseContent,
+                            style: const TextStyle(fontSize: 12, color: Colors.grey),
                           ),
                           const SizedBox(height: 4),
                           Text(
-                            '${widget.course.lessonCount} lessons • '
-                            '${widget.course.estimatedMinutes} min',
+                            l10n.lessonsAndMinutes(
+                              widget.course.lessonCount,
+                              widget.course.estimatedMinutes,
+                            ),
                             style: const TextStyle(
                               fontSize: 15,
                               fontWeight: FontWeight.bold,
@@ -125,9 +123,9 @@ class _CourseDetailScreenState extends State<CourseDetailScreen> {
                           color: const Color(0xFF0284C7).withValues(alpha: 0.2),
                           borderRadius: BorderRadius.circular(8),
                         ),
-                        child: const Text(
-                          'Open',
-                          style: TextStyle(
+                        child: Text(
+                          l10n.openBadge,
+                          style: const TextStyle(
                             fontSize: 12,
                             color: Color(0xFF0284C7),
                             fontWeight: FontWeight.bold,
@@ -138,9 +136,9 @@ class _CourseDetailScreenState extends State<CourseDetailScreen> {
                   ),
                 ),
                 const SizedBox(height: 24),
-                const Text(
-                  'Lessons in this Module',
-                  style: TextStyle(
+                Text(
+                  l10n.lessonsInThisModule,
+                  style: const TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.bold,
                     color: Colors.grey,
@@ -160,16 +158,16 @@ class _CourseDetailScreenState extends State<CourseDetailScreen> {
                       }
 
                       if (snapshot.hasError) {
-                        return _buildError(snapshot.error);
+                        return _buildError(context, snapshot.error);
                       }
 
                       final lessons = snapshot.data?.items ?? const [];
 
                       if (lessons.isEmpty) {
-                        return const Center(
+                        return Center(
                           child: Text(
-                            'This course has no published lessons yet.',
-                            style: TextStyle(fontSize: 12, color: Colors.grey),
+                            l10n.noPublishedLessons,
+                            style: const TextStyle(fontSize: 12, color: Colors.grey),
                           ),
                         );
                       }
@@ -200,6 +198,7 @@ class _CourseDetailScreenState extends State<CourseDetailScreen> {
     LessonSummary lesson,
     String languageCode,
   ) {
+    final l10n = AppLocalizations.of(context)!;
     return Container(
       margin: const EdgeInsets.only(bottom: 12),
       decoration: BoxDecoration(
@@ -252,7 +251,7 @@ class _CourseDetailScreenState extends State<CourseDetailScreen> {
                     ),
                     const SizedBox(height: 3),
                     Text(
-                      '${lesson.estimatedMinutes} min read',
+                      l10n.minRead(lesson.estimatedMinutes),
                       style: const TextStyle(fontSize: 11, color: Colors.grey),
                     ),
                   ],
@@ -270,7 +269,8 @@ class _CourseDetailScreenState extends State<CourseDetailScreen> {
     );
   }
 
-  Widget _buildError(Object? error) {
+  Widget _buildError(BuildContext context, Object? error) {
+    final l10n = AppLocalizations.of(context)!;
     final failure = error is ContentFailure ? error : null;
 
     return Center(
@@ -286,7 +286,7 @@ class _CourseDetailScreenState extends State<CourseDetailScreen> {
           ),
           const SizedBox(height: 10),
           Text(
-            failure?.message ?? 'The lessons could not be loaded.',
+            failure?.message ?? l10n.noPublishedLessons,
             textAlign: TextAlign.center,
             style: const TextStyle(fontSize: 12, color: Colors.grey),
           ),
@@ -299,9 +299,9 @@ class _CourseDetailScreenState extends State<CourseDetailScreen> {
                 borderRadius: BorderRadius.circular(8),
               ),
             ),
-            child: const Text(
-              'Retry',
-              style: TextStyle(fontSize: 12, color: Color(0xFF0284C7)),
+            child: Text(
+              l10n.retry,
+              style: const TextStyle(fontSize: 12, color: Color(0xFF0284C7)),
             ),
           ),
         ],

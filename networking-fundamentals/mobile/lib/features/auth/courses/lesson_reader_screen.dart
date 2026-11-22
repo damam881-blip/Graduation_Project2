@@ -1,5 +1,6 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import 'package:networking_fundamentals/l10n/app_localizations.dart';
 
 import '../../../main.dart';
 import '../../content/data/content_repository.dart';
@@ -55,6 +56,7 @@ class _LessonReaderScreenState extends State<LessonReaderScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     final languageCode = Localizations.localeOf(context).languageCode;
     final isArabic = languageCode == 'ar';
 
@@ -89,10 +91,12 @@ class _LessonReaderScreenState extends State<LessonReaderScreen> {
                             ),
                             const SizedBox(width: 16),
                             Text(
-                              'COURSE '
-                              '${widget.course.order.toString().padLeft(2, '0')}'
-                              ' • '
-                              '${widget.course.title.resolve(languageCode).toUpperCase()}',
+                              l10n.courseLabel(
+                                widget.course.order.toString().padLeft(2, '0'),
+                                widget.course.title
+                                    .resolve(languageCode)
+                                    .toUpperCase(),
+                              ),
                               style: const TextStyle(
                                 fontSize: 9,
                                 color: Colors.grey,
@@ -148,8 +152,10 @@ class _LessonReaderScreenState extends State<LessonReaderScreen> {
                             borderRadius: BorderRadius.circular(4),
                           ),
                           child: Text(
-                            'LESSON ${widget.lesson.order} OF '
-                            '${widget.course.lessonCount}',
+                            l10n.lessonOf(
+                              widget.lesson.order,
+                              widget.course.lessonCount,
+                            ),
                             style: const TextStyle(
                               fontSize: 9,
                               color: Color(0xFF0284C7),
@@ -158,7 +164,7 @@ class _LessonReaderScreenState extends State<LessonReaderScreen> {
                           ),
                         ),
                         Text(
-                          '${widget.lesson.estimatedMinutes} min read',
+                          l10n.minRead(widget.lesson.estimatedMinutes),
                           style: const TextStyle(
                             fontSize: 11,
                             color: Colors.grey,
@@ -194,16 +200,16 @@ class _LessonReaderScreenState extends State<LessonReaderScreen> {
                     }
 
                     if (snapshot.hasError) {
-                      return _buildError(snapshot.error);
+                      return _buildError(context, snapshot.error);
                     }
 
                     final content = snapshot.data;
 
                     if (content == null) {
-                      return const Center(
+                      return Center(
                         child: Text(
-                          'This lesson has no published content yet.',
-                          style: TextStyle(fontSize: 12, color: Colors.grey),
+                          l10n.noPublishedContent,
+                          style: const TextStyle(fontSize: 12, color: Colors.grey),
                         ),
                       );
                     }
@@ -225,9 +231,10 @@ class _LessonReaderScreenState extends State<LessonReaderScreen> {
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceAround,
             children: [
-              _buildNavItem(context, Icons.menu_book, 'Learn', true, () {}),
-              _buildNavItem(context, Icons.grid_view_outlined, 'Tools', false,
-                  () {
+              _buildNavItem(context, Icons.menu_book, l10n.navLearn, true,
+                  () {}),
+              _buildNavItem(
+                  context, Icons.grid_view_outlined, l10n.navTools, false, () {
                 Navigator.push(
                   context,
                   MaterialPageRoute(
@@ -235,14 +242,16 @@ class _LessonReaderScreenState extends State<LessonReaderScreen> {
                   ),
                 );
               }),
-              _buildNavItem(context, Icons.psychology_outlined, 'AI Tutor',
-                  false, () {
+              _buildNavItem(
+                  context, Icons.psychology_outlined, l10n.navAiTutor, false,
+                  () {
                 Navigator.push(
                   context,
                   MaterialPageRoute(builder: (context) => const AiTutorScreen()),
                 );
               }),
-              _buildNavItem(context, Icons.person_outline, 'Profile', false, () {
+              _buildNavItem(
+                  context, Icons.person_outline, l10n.navProfile, false, () {
                 Navigator.push(
                   context,
                   MaterialPageRoute(
@@ -279,7 +288,7 @@ class _LessonReaderScreenState extends State<LessonReaderScreen> {
             const SizedBox(height: 16),
           ],
           for (final section in content.sections) ...[
-            _buildSection(section, languageCode),
+            _buildSection(context, section, languageCode),
             const SizedBox(height: 16),
           ],
           _buildAiTutorButton(context, content, languageCode),
@@ -291,7 +300,12 @@ class _LessonReaderScreenState extends State<LessonReaderScreen> {
     );
   }
 
-  Widget _buildSection(LessonSection section, String languageCode) {
+  Widget _buildSection(
+    BuildContext context,
+    LessonSection section,
+    String languageCode,
+  ) {
+    final l10n = AppLocalizations.of(context)!;
     switch (section.type) {
       case LessonSectionType.text:
         if (section.text.isEmpty) {
@@ -395,17 +409,17 @@ class _LessonReaderScreenState extends State<LessonReaderScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Row(
+              Row(
                 children: [
-                  Icon(
+                  const Icon(
                     Icons.play_circle_outline,
                     color: Color(0xFF0284C7),
                     size: 18,
                   ),
-                  SizedBox(width: 8),
+                  const SizedBox(width: 8),
                   Text(
-                    'VIDEO LESSON',
-                    style: TextStyle(
+                    l10n.videoLesson,
+                    style: const TextStyle(
                       fontSize: 9,
                       color: Color(0xFF0284C7),
                       fontWeight: FontWeight.bold,
@@ -437,6 +451,7 @@ class _LessonReaderScreenState extends State<LessonReaderScreen> {
     LessonContent content,
     String languageCode,
   ) {
+    final l10n = AppLocalizations.of(context)!;
     return Container(
       width: double.infinity,
       decoration: BoxDecoration(
@@ -453,9 +468,11 @@ class _LessonReaderScreenState extends State<LessonReaderScreen> {
             MaterialPageRoute(
               builder: (context) => AiTutorScreen(
                 initialIsCourseContext: true,
-                lessonTitle: '${widget.course.title.resolve(languageCode)}\n'
-                    'Lesson ${content.order} · '
-                    '${content.title.resolve(languageCode)}',
+                lessonTitle: l10n.aiTutorLessonContext(
+                  widget.course.title.resolve(languageCode),
+                  content.order,
+                  content.title.resolve(languageCode),
+                ),
               ),
             ),
           );
@@ -465,9 +482,9 @@ class _LessonReaderScreenState extends State<LessonReaderScreen> {
           color: Color(0xFF0284C7),
           size: 18,
         ),
-        label: const Text(
-          'Ask AI Tutor about this lesson',
-          style: TextStyle(
+        label: Text(
+          l10n.askAiTutorAboutLesson,
+          style: const TextStyle(
             color: Color(0xFF0284C7),
             fontSize: 12,
             fontWeight: FontWeight.bold,
@@ -486,6 +503,7 @@ class _LessonReaderScreenState extends State<LessonReaderScreen> {
     String languageCode,
   ) {
     final checkpoint = content.checkpoint;
+    final l10n = AppLocalizations.of(context)!;
 
     if (checkpoint == null) {
       return const SizedBox.shrink();
@@ -503,18 +521,18 @@ class _LessonReaderScreenState extends State<LessonReaderScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Row(
+          Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                'REQUIRED CHECKPOINT',
-                style: TextStyle(
+                l10n.requiredCheckpoint,
+                style: const TextStyle(
                   fontSize: 9,
                   color: Color(0xFF0284C7),
                   fontWeight: FontWeight.bold,
                 ),
               ),
-              Icon(
+              const Icon(
                 Icons.help_outline,
                 color: Color(0xFF0284C7),
                 size: 16,
@@ -553,9 +571,9 @@ class _LessonReaderScreenState extends State<LessonReaderScreen> {
                   borderRadius: BorderRadius.circular(8),
                 ),
               ),
-              child: const Text(
-                'Check answer',
-                style: TextStyle(
+              child: Text(
+                l10n.checkAnswer,
+                style: const TextStyle(
                   fontSize: 13,
                   color: Colors.white,
                   fontWeight: FontWeight.bold,
@@ -564,10 +582,10 @@ class _LessonReaderScreenState extends State<LessonReaderScreen> {
             ),
           ),
           const SizedBox(height: 8),
-          const Center(
+          Center(
             child: Text(
-              'Answer correctly to complete this lesson. Unlimited attempts.',
-              style: TextStyle(fontSize: 10, color: Colors.grey),
+              l10n.answerCorrectlyToComplete,
+              style: const TextStyle(fontSize: 10, color: Colors.grey),
             ),
           ),
         ],
@@ -634,6 +652,7 @@ class _LessonReaderScreenState extends State<LessonReaderScreen> {
   }
 
   Widget _buildBottomBar(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: const BoxDecoration(
@@ -657,21 +676,21 @@ class _LessonReaderScreenState extends State<LessonReaderScreen> {
                 context: context,
                 builder: (context) => AlertDialog(
                   backgroundColor: const Color(0xFF1E293B),
-                  title: const Text(
-                    'Access Restricted',
-                    style: TextStyle(color: Colors.white, fontSize: 16),
+                  title: Text(
+                    l10n.accessRestricted,
+                    style: const TextStyle(color: Colors.white, fontSize: 16),
                   ),
-                  content: const Text(
-                    'Guests cannot take graded assessments or quizzes. '
-                    'Please log in or create a free account to access exams.',
-                    style: TextStyle(color: Colors.grey, fontSize: 13),
+                  content: Text(
+                    '${l10n.guestsCannotTakeAssessments} '
+                    '${l10n.pleaseLogInOrCreateAccount}',
+                    style: const TextStyle(color: Colors.grey, fontSize: 13),
                   ),
                   actions: [
                     TextButton(
                       onPressed: () => Navigator.pop(context),
-                      child: const Text(
-                        'Cancel',
-                        style: TextStyle(color: Colors.grey),
+                      child: Text(
+                        l10n.cancel,
+                        style: const TextStyle(color: Colors.grey),
                       ),
                     ),
                     ElevatedButton(
@@ -681,9 +700,9 @@ class _LessonReaderScreenState extends State<LessonReaderScreen> {
                       style: ElevatedButton.styleFrom(
                         backgroundColor: const Color(0xFF0284C7),
                       ),
-                      child: const Text(
-                        'Log In',
-                        style: TextStyle(color: Colors.white),
+                      child: Text(
+                        l10n.logIn,
+                        style: const TextStyle(color: Colors.white),
                       ),
                     ),
                   ],
@@ -697,9 +716,9 @@ class _LessonReaderScreenState extends State<LessonReaderScreen> {
               borderRadius: BorderRadius.circular(8),
             ),
           ),
-          child: const Text(
-            'Complete checkpoint to continue',
-            style: TextStyle(
+          child: Text(
+            l10n.completeCheckpointToContinue,
+            style: const TextStyle(
               fontSize: 14,
               color: Colors.white,
               fontWeight: FontWeight.bold,
@@ -710,7 +729,8 @@ class _LessonReaderScreenState extends State<LessonReaderScreen> {
     );
   }
 
-  Widget _buildError(Object? error) {
+  Widget _buildError(BuildContext context, Object? error) {
+    final l10n = AppLocalizations.of(context)!;
     final failure = error is ContentFailure ? error : null;
 
     return Center(
@@ -728,7 +748,7 @@ class _LessonReaderScreenState extends State<LessonReaderScreen> {
             ),
             const SizedBox(height: 10),
             Text(
-              failure?.message ?? 'This lesson could not be loaded.',
+              failure?.message ?? l10n.lessonCouldNotBeLoaded,
               textAlign: TextAlign.center,
               style: const TextStyle(fontSize: 12, color: Colors.grey),
             ),
@@ -741,9 +761,9 @@ class _LessonReaderScreenState extends State<LessonReaderScreen> {
                   borderRadius: BorderRadius.circular(8),
                 ),
               ),
-              child: const Text(
-                'Retry',
-                style: TextStyle(fontSize: 12, color: Color(0xFF0284C7)),
+              child: Text(
+                l10n.retry,
+                style: const TextStyle(fontSize: 12, color: Color(0xFF0284C7)),
               ),
             ),
           ],

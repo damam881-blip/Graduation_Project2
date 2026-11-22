@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
-import 'features/auth/courses/subnet_calculator_screen.dart'; // استيراد شاشة الأدوات (Tools)
+import 'package:networking_fundamentals/l10n/app_localizations.dart';
+
+import 'features/auth/courses/subnet_calculator_screen.dart';
 
 class MainNavigationScreen extends StatefulWidget {
   const MainNavigationScreen({super.key});
@@ -9,74 +11,69 @@ class MainNavigationScreen extends StatefulWidget {
 }
 
 class _MainNavigationScreenState extends State<MainNavigationScreen> {
-  int _currentIndex = 0; // المؤشر الحالي للتبويب المختار
+  int _currentIndex = 0;
 
-  // قائمة الشاشات الأساسية الأربعة في الشريط السفلي
-  final List<Widget> _pages = [
-    // 0. شاشة التعلم ومسار التعلم (Learn / Learning Path)
-    const Center(
+  List<Widget> _buildPages(AppLocalizations l10n) => [
+    Center(
       child: Text(
-        'Learning Path / Learn Screen',
-        style: TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold),
+        l10n.navPlaceholderLearn,
+        style: const TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold),
       ),
     ),
-    
-    // 1. شاشة الأدوات (Tools - Subnet Calculator)
+
     const SubnetCalculatorScreen(),
-    
-    // 2. شاشة المعلم الذكي (AI Tutor)
-    const Center(
+
+    Center(
       child: Text(
-        'AI Tutor Screen',
-        style: TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold),
+        l10n.navPlaceholderAiTutor,
+        style: const TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold),
       ),
     ),
-    
-    // 3. شاشة الملف الشخصي (Profile)
-    const Center(
+
+    Center(
       child: Text(
-        'Profile Screen',
-        style: TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold),
+        l10n.navPlaceholderProfile,
+        style: const TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold),
       ),
     ),
   ];
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final pages = _buildPages(l10n);
     return Scaffold(
       backgroundColor: const Color(0xFF0F172A),
-      
-      // عرض الصفحة الحالية بناءً على الأيقونة المتاحة في الشريط السفلي
-      body: _pages[_currentIndex],
-      
-      // شريط التنقل السفلي الثابت في كل الشاشات الرئيسية
+
+      body: pages[_currentIndex],
+
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: _currentIndex,
         onTap: (index) {
           setState(() {
-            _currentIndex = index; // تحديث التبويب عند الضغط عليه
+            _currentIndex = index;
           });
         },
         backgroundColor: const Color(0xFF0F172A),
         type: BottomNavigationBarType.fixed,
-        selectedItemColor: const Color(0xFF0284C7), // لون أزرق تقني للعنصر المختار
-        unselectedItemColor: Colors.grey,          // لون رمادي للعناصر غير المختارة
-        items: const [
+        selectedItemColor: const Color(0xFF0284C7),
+        unselectedItemColor: Colors.grey,
+        items: [
           BottomNavigationBarItem(
-            icon: Icon(Icons.menu_book),
-            label: 'Learn',
+            icon: const Icon(Icons.menu_book),
+            label: l10n.navLearn,
           ),
           BottomNavigationBarItem(
-            icon: Icon(Icons.build),
-            label: 'Tools',
+            icon: const Icon(Icons.build),
+            label: l10n.navTools,
           ),
           BottomNavigationBarItem(
-            icon: Icon(Icons.smart_toy),
-            label: 'AI Tutor',
+            icon: const Icon(Icons.smart_toy),
+            label: l10n.navAiTutor,
           ),
           BottomNavigationBarItem(
-            icon: Icon(Icons.person),
-            label: 'Profile',
+            icon: const Icon(Icons.person),
+            label: l10n.navProfile,
           ),
         ],
       ),

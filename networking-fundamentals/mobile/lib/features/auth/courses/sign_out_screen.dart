@@ -1,5 +1,6 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import 'package:networking_fundamentals/l10n/app_localizations.dart';
 
 import '../welcome_screen.dart';
 
@@ -13,7 +14,6 @@ class SignOutScreen extends StatefulWidget {
 class _SignOutScreenState extends State<SignOutScreen> {
   bool _isSigningOut = false;
 
-  /// Ends the Firebase Auth session and returns to the welcome screen.
   Future<void> _confirmSignOut() async {
     setState(() {
       _isSigningOut = true;
@@ -32,9 +32,10 @@ class _SignOutScreenState extends State<SignOutScreen> {
     } catch (e) {
       if (!mounted) return;
 
+      final l10n = AppLocalizations.of(context)!;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Sign out failed. Please try again.'),
+        SnackBar(
+          content: Text(l10n.signOutFailed),
           backgroundColor: Colors.red,
         ),
       );
@@ -49,6 +50,7 @@ class _SignOutScreenState extends State<SignOutScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return Scaffold(
       backgroundColor: const Color(0xFF0F172A),
       body: SafeArea(
@@ -66,14 +68,13 @@ class _SignOutScreenState extends State<SignOutScreen> {
                     constraints: const BoxConstraints(),
                   ),
                   const SizedBox(width: 16),
-                  const Text('SIGN OUT SESSION', style: TextStyle(fontSize: 9, color: Colors.grey, letterSpacing: 0.5)),
+                  Text(l10n.signOutSession, style: const TextStyle(fontSize: 9, color: Colors.grey, letterSpacing: 0.5)),
                 ],
               ),
               const SizedBox(height: 12),
-              const Text('Sign out securely', style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: Colors.white)),
+              Text(l10n.signOutSecurely, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: Colors.white)),
               const SizedBox(height: 20),
 
-              // أيقونة خروج مميزة
               Center(
                 child: Container(
                   padding: const EdgeInsets.all(16),
@@ -87,12 +88,11 @@ class _SignOutScreenState extends State<SignOutScreen> {
               ),
               const SizedBox(height: 20),
 
-              const Center(
-                child: Text('Leave this device safely?', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Colors.white)),
+              Center(
+                child: Text(l10n.leaveDeviceSafely, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Colors.white)),
               ),
               const SizedBox(height: 16),
 
-              // كارت التنبيه بالخروج
               Container(
                 padding: const EdgeInsets.all(16),
                 decoration: BoxDecoration(
@@ -102,14 +102,14 @@ class _SignOutScreenState extends State<SignOutScreen> {
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
-                  children: const [
-                    Text('You\'re signing out of Sara\'s account.', style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: Colors.white)),
-                    SizedBox(height: 4),
-                    Text('sara.ahmed@example.com', style: TextStyle(fontSize: 11, color: Color(0xFF0284C7))),
-                    SizedBox(height: 8),
+                  children: [
+                    Text(l10n.signingOutAccount('Sara'), style: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: Colors.white)),
+                    const SizedBox(height: 4),
+                    const Text('sara.ahmed@example.com', style: TextStyle(fontSize: 11, color: Color(0xFF0284C7))),
+                    const SizedBox(height: 8),
                     Text(
-                      'The session token and private cached chats will be removed from this device. Your record is kept safe in our cloud account.',
-                      style: TextStyle(fontSize: 11, color: Colors.grey, height: 1.4),
+                      l10n.sessionTokenRemoved,
+                      style: const TextStyle(fontSize: 11, color: Colors.grey, height: 1.4),
                     ),
                   ],
                 ),
@@ -117,7 +117,6 @@ class _SignOutScreenState extends State<SignOutScreen> {
 
               const SizedBox(height: 16),
 
-              // تأكيد الأمان
               Container(
                 padding: const EdgeInsets.all(12),
                 decoration: BoxDecoration(
@@ -126,11 +125,11 @@ class _SignOutScreenState extends State<SignOutScreen> {
                   border: Border.all(color: Colors.green.withValues(alpha: 0.3)),
                 ),
                 child: Row(
-                  children: const [
-                    Icon(Icons.verified_user_outlined, color: Colors.green, size: 18),
-                    SizedBox(width: 10),
+                  children: [
+                    const Icon(Icons.verified_user_outlined, color: Colors.green, size: 18),
+                    const SizedBox(width: 10),
                     Expanded(
-                      child: Text('Everything is secure.\nAll pending syncs will be safely processed on next login.', style: TextStyle(fontSize: 11, color: Colors.green, height: 1.3)),
+                      child: Text(l10n.everythingSecure, style: const TextStyle(fontSize: 11, color: Colors.green, height: 1.3)),
                     ),
                   ],
                 ),
@@ -138,7 +137,6 @@ class _SignOutScreenState extends State<SignOutScreen> {
 
               const Spacer(),
 
-              // أزرار التأكيد والإلغاء
               SizedBox(
                 width: double.infinity,
                 height: 46,
@@ -146,8 +144,7 @@ class _SignOutScreenState extends State<SignOutScreen> {
                   onPressed: _isSigningOut ? null : _confirmSignOut,
                   style: ElevatedButton.styleFrom(
                     backgroundColor: const Color(0xFF0284C7),
-                    disabledBackgroundColor:
-                        const Color(0xFF0284C7).withValues(alpha: 0.5),
+                    disabledBackgroundColor: const Color(0xFF0284C7).withValues(alpha: 0.5),
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                   ),
                   child: _isSigningOut
@@ -159,7 +156,7 @@ class _SignOutScreenState extends State<SignOutScreen> {
                             color: Colors.white,
                           ),
                         )
-                      : const Text('Confirm sign out', style: TextStyle(fontSize: 13, color: Colors.white, fontWeight: FontWeight.bold)),
+                      : Text(l10n.confirmSignOut, style: const TextStyle(fontSize: 13, color: Colors.white, fontWeight: FontWeight.bold)),
                 ),
               ),
               const SizedBox(height: 10),
@@ -172,7 +169,7 @@ class _SignOutScreenState extends State<SignOutScreen> {
                     side: const BorderSide(color: Color(0xFF1E293B)),
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                   ),
-                  child: const Text('Stay signed in', style: TextStyle(fontSize: 13, color: Colors.white)),
+                  child: Text(l10n.staySignedIn, style: const TextStyle(fontSize: 13, color: Colors.white)),
                 ),
               ),
               const SizedBox(height: 10),

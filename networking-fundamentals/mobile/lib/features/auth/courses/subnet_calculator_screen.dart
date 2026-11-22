@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:networking_fundamentals/l10n/app_localizations.dart';
+
 import 'custom_bottom_nav_bar.dart';
 
 class SubnetCalculatorScreen extends StatefulWidget {
@@ -12,12 +14,10 @@ class _SubnetCalculatorScreenState extends State<SubnetCalculatorScreen> {
   final TextEditingController ipController = TextEditingController(text: '192.168.10.42');
   final TextEditingController prefixController = TextEditingController(text: '26');
 
-  // متغيرات رسائل الخطأ والتنبيهات للـ Validation
   String? ipErrorText;
   String? prefixErrorText;
   bool hasError = false;
 
-  // متغيرات نتائج الألجوريزم
   String subnetMask = '255.255.255.192';
   String networkAddress = '192.168.10.0';
   String broadcastAddress = '192.168.10.63';
@@ -27,8 +27,8 @@ class _SubnetCalculatorScreenState extends State<SubnetCalculatorScreen> {
   String binaryIp = '11000000.10101000.00001010.00101010';
   String binaryMask = '11111111.11111111.11111111.11000000';
 
-  // دالة التحقق والحساب الشاملة (Validation & Subnet Algorithm)
   void calculateSubnet() {
+    final l10n = AppLocalizations.of(context)!;
     setState(() {
       ipErrorText = null;
       prefixErrorText = null;
@@ -39,10 +39,9 @@ class _SubnetCalculatorScreenState extends State<SubnetCalculatorScreen> {
       String ip = ipController.text.trim();
       List<String> ipParts = ip.split('.');
 
-      // 1. التحقق من صحة الـ IP (كل octet يجب أن يكون بين 0 و 255)
       if (ipParts.length != 4) {
         setState(() {
-          ipErrorText = 'Each octet must be a number from 0 to 255.';
+          ipErrorText = l10n.eachOctetMustBeNumber;
           hasError = true;
         });
         return;
@@ -52,25 +51,23 @@ class _SubnetCalculatorScreenState extends State<SubnetCalculatorScreen> {
         int? val = int.tryParse(part);
         if (val == null || val < 0 || val > 255) {
           setState(() {
-            ipErrorText = 'Each octet must be a number from 0 to 255.';
+            ipErrorText = l10n.eachOctetMustBeNumber;
             hasError = true;
           });
           return;
         }
       }
 
-      // 2. التحقق من صحة الـ Prefix (بين 0 و 32)
       String prefixStr = prefixController.text.replaceAll('/', '').trim();
       int? prefix = int.tryParse(prefixStr);
       if (prefix == null || prefix < 0 || prefix > 32) {
         setState(() {
-          prefixErrorText = 'Use a prefix between /0 and /32.';
+          prefixErrorText = l10n.usePrefixBetween;
           hasError = true;
         });
         return;
       }
 
-      // 3. الحسابات الأساسية للشبكة
       int maskInt = prefix == 0 ? 0 : (0xFFFFFFFF << (32 - prefix)) & 0xFFFFFFFF;
       String m1 = ((maskInt >> 24) & 0xFF).toString();
       String m2 = ((maskInt >> 16) & 0xFF).toString();
@@ -116,12 +113,12 @@ class _SubnetCalculatorScreenState extends State<SubnetCalculatorScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return Scaffold(
       backgroundColor: const Color(0xFF0F172A),
       body: SafeArea(
         child: Column(
           children: [
-            // 1. الشريط العلوي
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 12.0),
               child: Row(
@@ -129,10 +126,10 @@ class _SubnetCalculatorScreenState extends State<SubnetCalculatorScreen> {
                 children: [
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
-                    children: const [
-                      Text('YOUR OFFLINE NETWORK TOOLKIT', style: TextStyle(fontSize: 8, color: Colors.grey, letterSpacing: 0.5)),
-                      SizedBox(height: 2),
-                      Text('Subnet calculator', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Colors.white)),
+                    children: [
+                      Text(l10n.offlineNetworkToolkit, style: const TextStyle(fontSize: 8, color: Colors.grey, letterSpacing: 0.5)),
+                      const SizedBox(height: 2),
+                      Text(l10n.subnetCalculator, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Colors.white)),
                     ],
                   ),
                   OutlinedButton(
@@ -142,13 +139,12 @@ class _SubnetCalculatorScreenState extends State<SubnetCalculatorScreen> {
                       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
                       padding: const EdgeInsets.symmetric(horizontal: 10),
                     ),
-                    child: const Text('عربي', style: TextStyle(color: Color(0xFF0284C7), fontSize: 11)),
+                    child: const Text('العربية', style: TextStyle(color: Color(0xFF0284C7), fontSize: 11)),
                   ),
                 ],
               ),
             ),
 
-            // المحتوى التفاعلي القابل للتمرير
             Expanded(
               child: SingleChildScrollView(
                 padding: const EdgeInsets.symmetric(horizontal: 20.0),
@@ -162,21 +158,20 @@ class _SubnetCalculatorScreenState extends State<SubnetCalculatorScreen> {
                         borderRadius: BorderRadius.circular(6),
                         border: Border.all(color: Colors.green.withValues(alpha: 0.3)),
                       ),
-                      child: const Row(
+                      child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          Icon(Icons.offline_bolt, color: Colors.green, size: 14),
-                          SizedBox(width: 6),
-                          Text('100% OFFLINE • ON DEVICE', style: TextStyle(fontSize: 9, color: Colors.green, fontWeight: FontWeight.bold)),
+                          const Icon(Icons.offline_bolt, color: Colors.green, size: 14),
+                          const SizedBox(width: 6),
+                          Text(l10n.offlineOnDevice, style: const TextStyle(fontSize: 9, color: Colors.green, fontWeight: FontWeight.bold)),
                         ],
                       ),
                     ),
                     const SizedBox(height: 8),
-                    const Text('Calculate an IPv4 subnet, inspect binary values, and plan unequal networks with VLSM.', style: TextStyle(fontSize: 11, color: Colors.grey)),
-                    
+                    Text(l10n.calculateIpv4Subnet, style: const TextStyle(fontSize: 11, color: Colors.grey)),
+
                     const SizedBox(height: 16),
 
-                    // صندوق إدخال البيانات والـ Validation
                     Container(
                       padding: const EdgeInsets.all(16),
                       decoration: BoxDecoration(
@@ -187,12 +182,11 @@ class _SubnetCalculatorScreenState extends State<SubnetCalculatorScreen> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          const Text('IPv4 subnet', style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold, color: Colors.white)),
+                          Text(l10n.ipv4Subnet, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.bold, color: Colors.white)),
                           const SizedBox(height: 12),
-                          const Text('IPv4 address', style: TextStyle(fontSize: 11, color: Colors.grey)),
+                          Text(l10n.ipv4Address, style: const TextStyle(fontSize: 11, color: Colors.grey)),
                           const SizedBox(height: 4),
-                          
-                          // حقل الـ IP
+
                           TextField(
                             controller: ipController,
                             style: const TextStyle(color: Colors.white, fontSize: 13),
@@ -210,10 +204,9 @@ class _SubnetCalculatorScreenState extends State<SubnetCalculatorScreen> {
                           ],
 
                           const SizedBox(height: 12),
-                          const Text('Prefix length / CIDR', style: TextStyle(fontSize: 11, color: Colors.grey)),
+                          Text(l10n.prefixLengthCidr, style: const TextStyle(fontSize: 11, color: Colors.grey)),
                           const SizedBox(height: 4),
-                          
-                          // حقل الـ Prefix
+
                           TextField(
                             controller: prefixController,
                             style: const TextStyle(color: Colors.white, fontSize: 13),
@@ -241,14 +234,13 @@ class _SubnetCalculatorScreenState extends State<SubnetCalculatorScreen> {
                                 backgroundColor: const Color(0xFF0284C7),
                                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
                               ),
-                              child: const Text('Calculate subnet', style: TextStyle(fontSize: 13, color: Colors.white, fontWeight: FontWeight.bold)),
+                              child: Text(l10n.calculateSubnet, style: const TextStyle(fontSize: 13, color: Colors.white, fontWeight: FontWeight.bold)),
                             ),
                           ),
                         ],
                       ),
                     ),
 
-                    // لو فيه خطأ، بنعرض تنبيه عدم توليد النتائج زي ديزاين فيجما
                     if (hasError) ...[
                       const SizedBox(height: 12),
                       Container(
@@ -259,13 +251,13 @@ class _SubnetCalculatorScreenState extends State<SubnetCalculatorScreen> {
                           border: Border.all(color: Colors.redAccent.withValues(alpha: 0.4)),
                         ),
                         child: Row(
-                          children: const [
-                            Icon(Icons.error_outline, color: Colors.redAccent, size: 18),
-                            SizedBox(width: 8),
+                          children: [
+                            const Icon(Icons.error_outline, color: Colors.redAccent, size: 18),
+                            const SizedBox(width: 8),
                             Expanded(
                               child: Text(
-                                'No results generated. Correct the IP address and prefix. Previous results are hidden to avoid using invalid values.',
-                                style: TextStyle(fontSize: 11, color: Colors.redAccent),
+                                l10n.noResultsGenerated,
+                                style: const TextStyle(fontSize: 11, color: Colors.redAccent),
                               ),
                             ),
                           ],
@@ -275,13 +267,12 @@ class _SubnetCalculatorScreenState extends State<SubnetCalculatorScreen> {
 
                     const SizedBox(height: 16),
 
-                    // عرض النتائج في حال كانت البيانات صحيحة
                     if (!hasError) ...[
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: const [
-                          Text('Subnet results', style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold, color: Colors.white)),
-                          Text('Copy all', style: TextStyle(fontSize: 11, color: Color(0xFF0284C7))),
+                        children: [
+                          Text(l10n.subnetResults, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.bold, color: Colors.white)),
+                          Text(l10n.copyAll, style: const TextStyle(fontSize: 11, color: Color(0xFF0284C7))),
                         ],
                       ),
                       const SizedBox(height: 8),
@@ -295,23 +286,23 @@ class _SubnetCalculatorScreenState extends State<SubnetCalculatorScreen> {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            _buildResultRow('Network address', '$networkAddress/${prefixController.text.replaceAll('/', '').trim()}'),
-                            _buildResultRow('Subnet mask', subnetMask),
-                            _buildResultRow('Usable host range', hostRange),
-                            _buildResultRow('Broadcast address', broadcastAddress),
+                            _buildResultRow(l10n.networkAddress, '$networkAddress/${prefixController.text.replaceAll('/', '').trim()}'),
+                            _buildResultRow(l10n.subnetMaskLabel, subnetMask),
+                            _buildResultRow(l10n.usableHostRange, hostRange),
+                            _buildResultRow(l10n.broadcastAddress, broadcastAddress),
                             const SizedBox(height: 12),
                             Row(
                               children: [
                                 Container(
                                   padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                                   decoration: BoxDecoration(color: const Color(0xFF0284C7).withValues(alpha: 0.2), borderRadius: BorderRadius.circular(6)),
-                                  child: Text('• $totalAddresses addresses', style: const TextStyle(fontSize: 10, color: Color(0xFF0284C7), fontWeight: FontWeight.bold)),
+                                  child: Text(l10n.addressesCount(totalAddresses), style: const TextStyle(fontSize: 10, color: Color(0xFF0284C7), fontWeight: FontWeight.bold)),
                                 ),
                                 const SizedBox(width: 8),
                                 Container(
                                   padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                                   decoration: BoxDecoration(color: Colors.green.withValues(alpha: 0.2), borderRadius: BorderRadius.circular(6)),
-                                  child: Text('• $usableHosts usable hosts', style: const TextStyle(fontSize: 10, color: Colors.green, fontWeight: FontWeight.bold)),
+                                  child: Text(l10n.usableHostsCount(usableHosts), style: const TextStyle(fontSize: 10, color: Colors.green, fontWeight: FontWeight.bold)),
                                 ),
                               ],
                             ),
@@ -321,7 +312,6 @@ class _SubnetCalculatorScreenState extends State<SubnetCalculatorScreen> {
 
                       const SizedBox(height: 16),
 
-                      // قسم التحويل الثنائي
                       Container(
                         padding: const EdgeInsets.all(16),
                         decoration: BoxDecoration(
@@ -332,13 +322,13 @@ class _SubnetCalculatorScreenState extends State<SubnetCalculatorScreen> {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            const Text('Binary conversion', style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold, color: Colors.white)),
+                            Text(l10n.binaryConversion, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.bold, color: Colors.white)),
                             const SizedBox(height: 8),
-                            const Text('IP address • 4 × 8 bits', style: TextStyle(fontSize: 10, color: Colors.grey)),
+                            Text(l10n.ipAddress4x8bits, style: const TextStyle(fontSize: 10, color: Colors.grey)),
                             const SizedBox(height: 4),
                             Text(binaryIp, style: const TextStyle(fontSize: 11, color: Color(0xFF0284C7), fontFamily: 'monospace')),
                             const SizedBox(height: 8),
-                            const Text('Subnet mask • Network bits', style: TextStyle(fontSize: 10, color: Colors.grey)),
+                            Text(l10n.subnetMaskNetworkBits, style: const TextStyle(fontSize: 10, color: Colors.grey)),
                             const SizedBox(height: 4),
                             Text(binaryMask, style: const TextStyle(fontSize: 11, color: Color(0xFF0284C7), fontFamily: 'monospace')),
                           ],
@@ -354,30 +344,7 @@ class _SubnetCalculatorScreenState extends State<SubnetCalculatorScreen> {
           ],
         ),
       ),
-bottomNavigationBar: const CustomBottomNavBar(currentIndex: 1),
-      // // 
-      // bottomNavigationBar: Container(
-      //   padding: const EdgeInsets.symmetric(vertical: 8),
-      //   decoration: const BoxDecoration(
-      //     color: Color(0xFF0F172A),
-      //     border: Border(top: BorderSide(color: Color(0xFF1E293B))),
-      //   ),
-      //   child: Row(
-      //     mainAxisAlignment: MainAxisAlignment.spaceAround,
-      //     children: [
-      //       _buildNavItem(context, Icons.menu_book, 'Learn', false, () {
-      //         Navigator.pop(context);
-      //       }),
-      //       _buildNavItem(context, Icons.grid_view_outlined, 'Tools', true, () {}),
-      //       _buildNavItem(context, Icons.psychology_outlined, 'AI Tutor', false, () {
-      //         Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => const AiTutorScreen()));
-      //       }),
-      //       _buildNavItem(context, Icons.person_outline, 'Profile', false, () {
-      //         Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => const ProfileScreen()));
-      //       }),
-      //     ],
-      //   ),
-      // ),
+      bottomNavigationBar: const CustomBottomNavBar(currentIndex: 1),
     );
   }
 

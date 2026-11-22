@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:networking_fundamentals/l10n/app_localizations.dart';
+
 import 'custom_bottom_nav_bar.dart';
 
 class AiTutorScreen extends StatefulWidget {
@@ -6,7 +8,7 @@ class AiTutorScreen extends StatefulWidget {
   final String? lessonTitle;
 
   const AiTutorScreen({
-    super.key, 
+    super.key,
     this.initialIsCourseContext = false,
     this.lessonTitle,
   });
@@ -26,12 +28,12 @@ class _AiTutorScreenState extends State<AiTutorScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return Scaffold(
       backgroundColor: const Color(0xFF0F172A),
       body: SafeArea(
         child: Column(
           children: [
-            // 1. الشريط العلوي والعنوان
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 12.0),
               child: Row(
@@ -39,10 +41,10 @@ class _AiTutorScreenState extends State<AiTutorScreen> {
                 children: [
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
-                    children: const [
-                      Text('EXPLAIN IT. CONNECT IT. UNDERSTAND IT.', style: TextStyle(fontSize: 8, color: Colors.grey, letterSpacing: 0.5)),
-                      SizedBox(height: 2),
-                      Text('Your networking tutor', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Colors.white)),
+                    children: [
+                      Text(l10n.explainItConnectItUnderstandIt, style: const TextStyle(fontSize: 8, color: Colors.grey, letterSpacing: 0.5)),
+                      const SizedBox(height: 2),
+                      Text(l10n.yourNetworkingTutor, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Colors.white)),
                     ],
                   ),
                   OutlinedButton(
@@ -52,13 +54,12 @@ class _AiTutorScreenState extends State<AiTutorScreen> {
                       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
                       padding: const EdgeInsets.symmetric(horizontal: 10),
                     ),
-                    child: const Text('عربي', style: TextStyle(color: Color(0xFF0284C7), fontSize: 11)),
+                    child: const Text('العربية', style: TextStyle(color: Color(0xFF0284C7), fontSize: 11)),
                   ),
                 ],
               ),
             ),
 
-            // 2. أزرار التبديل بين This course و General chat (المطابقة لفيجما)
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 20.0),
               child: Container(
@@ -82,7 +83,7 @@ class _AiTutorScreenState extends State<AiTutorScreen> {
                           ),
                           alignment: Alignment.center,
                           child: Text(
-                            'This course',
+                            l10n.thisCourse,
                             style: TextStyle(
                               color: isCourseContextTab ? Colors.white : Colors.grey,
                               fontSize: 12,
@@ -104,7 +105,7 @@ class _AiTutorScreenState extends State<AiTutorScreen> {
                           ),
                           alignment: Alignment.center,
                           child: Text(
-                            'General chat',
+                            l10n.generalChat,
                             style: TextStyle(
                               color: !isCourseContextTab ? Colors.white : Colors.grey,
                               fontSize: 12,
@@ -121,14 +122,12 @@ class _AiTutorScreenState extends State<AiTutorScreen> {
 
             const SizedBox(height: 12),
 
-            // 3. المحتوى المتغير حسب التبويب (This course أو General chat)
             Expanded(
               child: SingleChildScrollView(
                 padding: const EdgeInsets.symmetric(horizontal: 20.0),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    // لو في تبويب This course، نعرض كارت سياق الدرس المرفق[cite: 9]
                     if (isCourseContextTab) ...[
                       Container(
                         padding: const EdgeInsets.all(12),
@@ -141,22 +140,21 @@ class _AiTutorScreenState extends State<AiTutorScreen> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Row(
-                              children: const [
-                                Icon(Icons.bolt, color: Color(0xFF0284C7), size: 14),
-                                SizedBox(width: 6),
-                                Text('COURSE CONTEXT ATTACHED', style: TextStyle(fontSize: 9, color: Color(0xFF0284C7), fontWeight: FontWeight.bold)),
+                              children: [
+                                const Icon(Icons.bolt, color: Color(0xFF0284C7), size: 14),
+                                const SizedBox(width: 6),
+                                Text(l10n.courseContextAttached, style: const TextStyle(fontSize: 9, color: Color(0xFF0284C7), fontWeight: FontWeight.bold)),
                               ],
                             ),
                             const SizedBox(height: 6),
                             Text(
-                              widget.lessonTitle ?? 'IPv4 & subnetting\nLesson 3 · Choosing a subnet mask',
+                              widget.lessonTitle ?? l10n.aiTutorDefaultLesson,
                               style: const TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: Colors.white),
                             ),
                           ],
                         ),
                       ),
                     ] else ...[
-                      // لو في تبويب General chat، نعرض كارت المحادثة العامة[cite: 10]
                       Container(
                         padding: const EdgeInsets.all(12),
                         decoration: BoxDecoration(
@@ -165,13 +163,13 @@ class _AiTutorScreenState extends State<AiTutorScreen> {
                           border: Border.all(color: const Color(0xFF1E293B)),
                         ),
                         child: Row(
-                          children: const [
-                            Icon(Icons.info_outline, color: Color(0xFF0284C7), size: 16),
-                            SizedBox(width: 8),
+                          children: [
+                            const Icon(Icons.info_outline, color: Color(0xFF0284C7), size: 16),
+                            const SizedBox(width: 8),
                             Expanded(
                               child: Text(
-                                'A fresh networking conversation. No lesson context attached. Ask about any networking concept.',
-                                style: TextStyle(fontSize: 11, color: Colors.grey),
+                                l10n.freshNetworkingConversation,
+                                style: const TextStyle(fontSize: 11, color: Colors.grey),
                               ),
                             ),
                           ],
@@ -180,10 +178,9 @@ class _AiTutorScreenState extends State<AiTutorScreen> {
                     ],
 
                     const SizedBox(height: 16),
-                    const Text('TODAY - 09:38', style: TextStyle(fontSize: 9, color: Colors.grey)),
+                    Text(l10n.todayTimestamp, style: const TextStyle(fontSize: 9, color: Colors.grey)),
                     const SizedBox(height: 8),
 
-                    // رسالة المستخدم
                     Container(
                       padding: const EdgeInsets.all(12),
                       decoration: BoxDecoration(
@@ -191,16 +188,15 @@ class _AiTutorScreenState extends State<AiTutorScreen> {
                         borderRadius: BorderRadius.circular(12),
                       ),
                       child: Text(
-  isCourseContextTab 
-    ? 'Why does a /26 network have 62 hosts, not 64?'
-    : 'What is the difference between a switch and a router?',
-  style: const TextStyle(color: Colors.white, fontSize: 13),
-),
+                        isCourseContextTab
+                            ? l10n.aiTutorSampleCourseQuestion
+                            : l10n.aiTutorSampleGeneralQuestion,
+                        style: const TextStyle(color: Colors.white, fontSize: 13),
+                      ),
                     ),
 
                     const SizedBox(height: 12),
 
-                    // رد الـ AI Tutor
                     Container(
                       padding: const EdgeInsets.all(16),
                       decoration: BoxDecoration(
@@ -212,19 +208,19 @@ class _AiTutorScreenState extends State<AiTutorScreen> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Row(
-                            children: const [
-                              Icon(Icons.psychology, color: Color(0xFF0284C7), size: 16),
-                              SizedBox(width: 6),
-                              Text('NETWORKING TUTOR', style: TextStyle(fontSize: 10, color: Color(0xFF0284C7), fontWeight: FontWeight.bold)),
+                            children: [
+                              const Icon(Icons.psychology, color: Color(0xFF0284C7), size: 16),
+                              const SizedBox(width: 6),
+                              Text(l10n.networkingTutor, style: const TextStyle(fontSize: 10, color: Color(0xFF0284C7), fontWeight: FontWeight.bold)),
                             ],
                           ),
                           const SizedBox(height: 8),
-                         Text(
-  isCourseContextTab
-      ? 'Great question. A /26 prefix leaves 6 host bits. That gives 64 total addresses, but two have special jobs:\n\n1. Network address identifies the subnet.\n2. Broadcast address reaches all hosts.'
-      : 'Think of a switch as connecting devices inside the same local network. A router connects different networks, such as your home LAN and the internet.',
-  style: const TextStyle(color: Colors.white, fontSize: 12, height: 1.4),
-),
+                          Text(
+                            isCourseContextTab
+                                ? l10n.aiTutorSampleCourseAnswer
+                                : l10n.aiTutorSampleGeneralAnswer,
+                            style: const TextStyle(color: Colors.white, fontSize: 12, height: 1.4),
+                          ),
                         ],
                       ),
                     ),
@@ -234,7 +230,6 @@ class _AiTutorScreenState extends State<AiTutorScreen> {
               ),
             ),
 
-            // صندوق كتابة الرسالة أسفل الشاشة
             Container(
               padding: const EdgeInsets.all(12),
               decoration: BoxDecoration(
@@ -244,7 +239,7 @@ class _AiTutorScreenState extends State<AiTutorScreen> {
               child: TextField(
                 style: const TextStyle(color: Colors.white, fontSize: 13),
                 decoration: InputDecoration(
-                  hintText: 'Ask a networking question...',
+                  hintText: l10n.askNetworkingQuestion,
                   hintStyle: const TextStyle(color: Colors.grey, fontSize: 12),
                   filled: true,
                   fillColor: const Color(0xFF1E293B),
@@ -261,30 +256,7 @@ class _AiTutorScreenState extends State<AiTutorScreen> {
         ),
       ),
 
- bottomNavigationBar: const CustomBottomNavBar(currentIndex: 2, isAssessmentActive: true),
-      // bottomNavigationBar: Container(
-      //   padding: const EdgeInsets.symmetric(vertical: 8),
-      //   decoration: const BoxDecoration(
-      //     color: Color(0xFF0F172A),
-      //     border: Border(top: BorderSide(color: Color(0xFF1E293B))),
-      //   ),
-      //   child: Row(
-      //     mainAxisAlignment: MainAxisAlignment.spaceAround,
-      //     children: [
-      //       _buildNavItem(context, Icons.menu_book, 'Learn', false, () {
-      //         Navigator.pop(context);
-      //       }),
-      //       _buildNavItem(context, Icons.grid_view_outlined, 'Tools', false, () {
-      //         Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => const SubnetCalculatorScreen()));
-      //       }),
-      //       _buildNavItem(context, Icons.psychology_outlined, 'AI Tutor', true, () {}),
-      //       _buildNavItem(context, Icons.person_outline, 'Profile', false, () {
-      //         Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => const ProfileScreen()));
-      //       }),
-      //     ],
-      //   ),
-      // ),
+      bottomNavigationBar: const CustomBottomNavBar(currentIndex: 2, isAssessmentActive: true),
     );
   }
-
 }

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:networking_fundamentals/l10n/app_localizations.dart';
 import 'features/auth/welcome_screen.dart';
 import 'core/firebase/firebase_bootstrap.dart';
 
@@ -50,6 +51,7 @@ class MyAppState extends State<MyApp> {
       ],
 
       localizationsDelegates: const [
+        AppLocalizations.delegate,
         GlobalMaterialLocalizations.delegate,
         GlobalWidgetsLocalizations.delegate,
         GlobalCupertinoLocalizations.delegate,
