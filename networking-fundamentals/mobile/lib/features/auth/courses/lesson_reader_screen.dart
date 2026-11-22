@@ -415,7 +415,7 @@ class _LessonReaderScreenState extends State<LessonReaderScreen> {
               ),
               const SizedBox(height: 8),
               Text(
-                section.videoFallback ??
+                section.videoFallback?.resolve(languageCode) ??
                     section.text.resolve(languageCode),
                 style: const TextStyle(
                   fontSize: 12,

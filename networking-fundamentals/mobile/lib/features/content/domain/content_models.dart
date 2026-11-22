@@ -1,4 +1,4 @@
-/// Bilingual content models for the N3-02 read contract
+﻿/// Bilingual content models for the N3-02 read contract
 /// (`backend/docs/content-read-n3.md`).
 ///
 /// Every document carries `contentVersion`; the repository discards items whose
@@ -142,7 +142,9 @@ class LessonSection {
           : LocalizedText.fromValue(data['caption']),
       videoProvider: data['provider'] as String?,
       videoId: data['videoId'] as String?,
-      videoFallback: data['fallback'] as String?,
+      videoFallback: data['fallback'] == null
+          ? null
+          : LocalizedText.fromValue(data['fallback']),
     );
   }
 
@@ -168,7 +170,7 @@ class LessonSection {
   final LocalizedText? caption;
   final String? videoProvider;
   final String? videoId;
-  final String? videoFallback;
+  final LocalizedText? videoFallback;
 }
 
 /// A checkpoint question. The answer key never reaches the client.
@@ -275,7 +277,7 @@ class LessonContent {
   final String contentVersion;
 }
 
-/// A read result anchored to the active content version (contract §4).
+/// A read result anchored to the active content version (contract Â§4).
 class VersionedContent<T> {
   const VersionedContent({
     required this.contentVersion,

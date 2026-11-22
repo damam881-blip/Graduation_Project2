@@ -1,12 +1,12 @@
-import 'package:flutter_test/flutter_test.dart';
+﻿import 'package:flutter_test/flutter_test.dart';
 import 'package:networking_fundamentals/features/content/domain/content_models.dart';
 
 void main() {
   group('LocalizedText', () {
     test('resolves Arabic when requested and present', () {
-      const text = LocalizedText(en: 'Network', ar: 'شبكة');
+      const text = LocalizedText(en: 'Network', ar: 'Ø´Ø¨ÙƒØ©');
 
-      expect(text.resolve('ar'), 'شبكة');
+      expect(text.resolve('ar'), 'Ø´Ø¨ÙƒØ©');
       expect(text.resolve('en'), 'Network');
       expect(text.isEmpty, isFalse);
     });
@@ -18,23 +18,23 @@ void main() {
     });
 
     test('falls back to Arabic when English is missing', () {
-      const text = LocalizedText(en: '   ', ar: 'شبكة');
+      const text = LocalizedText(en: '   ', ar: 'Ø´Ø¨ÙƒØ©');
 
-      expect(text.resolve('en'), 'شبكة');
+      expect(text.resolve('en'), 'Ø´Ø¨ÙƒØ©');
       expect(text.isEmpty, isFalse);
     });
 
     test('parses a plain string and an empty value', () {
       expect(LocalizedText.fromValue('Network').en, 'Network');
       expect(LocalizedText.fromValue(null).isEmpty, isTrue);
-      expect(LocalizedText.fromValue(<String, dynamic>{'en': 'A', 'ar': 'ب'}).ar, 'ب');
+      expect(LocalizedText.fromValue(<String, dynamic>{'en': 'A', 'ar': 'Ø¨'}).ar, 'Ø¨');
     });
   });
 
   group('CourseSummary', () {
     test('uses the document id as a fallback and converts numbers', () {
       final course = CourseSummary.fromDocument('course-07', <String, dynamic>{
-        'title': {'en': 'Network security', 'ar': 'أمن الشبكات'},
+        'title': {'en': 'Network security', 'ar': 'Ø£Ù…Ù† Ø§Ù„Ø´Ø¨ÙƒØ§Øª'},
         'description': {'en': 'Keep networks safe', 'ar': ''},
         'order': 7,
         'estimatedMinutes': 40,
@@ -46,7 +46,7 @@ void main() {
       expect(course.order, 7);
       expect(course.estimatedMinutes, 40);
       expect(course.lessonCount, 5);
-      expect(course.title.resolve('ar'), 'أمن الشبكات');
+      expect(course.title.resolve('ar'), 'Ø£Ù…Ù† Ø§Ù„Ø´Ø¨ÙƒØ§Øª');
       expect(course.description.resolve('ar'), 'Keep networks safe');
       expect(course.finalQuizId, isNull);
       expect(course.contentVersion, 'v001');
@@ -56,7 +56,7 @@ void main() {
   group('LessonSummary', () {
     test('uses the document id as a fallback', () {
       final lesson = LessonSummary.fromDocument('lesson-03', <String, dynamic>{
-        'title': {'en': 'Subnet masks', 'ar': 'أقنعة الشبكات'},
+        'title': {'en': 'Subnet masks', 'ar': 'Ø£Ù‚Ù†Ø¹Ø© Ø§Ù„Ø´Ø¨ÙƒØ§Øª'},
         'summary': 'Choose the right mask',
         'order': 3,
         'estimatedMinutes': 12,
@@ -76,7 +76,7 @@ void main() {
         'sectionId': 's1',
         'order': 1,
         'type': 'text',
-        'text': {'en': 'Hello', 'ar': 'مرحبا'},
+        'text': {'en': 'Hello', 'ar': 'Ù…Ø±Ø­Ø¨Ø§'},
       });
       final image = LessonSection.fromMap(<String, dynamic>{
         'sectionId': 's2',
@@ -92,7 +92,7 @@ void main() {
         'type': 'video',
         'provider': 'local',
         'videoId': 'v1',
-        'fallback': 'Watch the lesson video',
+        'fallback': {'en': 'Watch the lesson video', 'ar': 'Watch the lesson video'},
       });
       final unknown = LessonSection.fromMap(<String, dynamic>{
         'sectionId': 's4',
@@ -104,7 +104,7 @@ void main() {
       expect(image.type, LessonSectionType.image);
       expect(image.alt?.resolve('ar'), 'Diagram');
       expect(video.type, LessonSectionType.video);
-      expect(video.videoFallback, 'Watch the lesson video');
+      expect(video.videoFallback?.resolve('en'), 'Watch the lesson video');
       expect(unknown.type, LessonSectionType.unknown);
     });
   });
@@ -114,11 +114,11 @@ void main() {
       final checkpoint = LessonCheckpoint.fromMap(<String, dynamic>{
         'checkpointId': 'cp1',
         'afterSectionId': 's2',
-        'question': {'en': 'Pick one', 'ar': 'اختر'},
+        'question': {'en': 'Pick one', 'ar': 'Ø§Ø®ØªØ±'},
         'options': <dynamic>[
-          <String, dynamic>{'optionId': 'a', 'text': {'en': 'A', 'ar': 'أ'}},
+          <String, dynamic>{'optionId': 'a', 'text': {'en': 'A', 'ar': 'Ø£'}},
           'broken',
-          <String, dynamic>{'optionId': 'b', 'text': {'en': 'B', 'ar': 'ب'}},
+          <String, dynamic>{'optionId': 'b', 'text': {'en': 'B', 'ar': 'Ø¨'}},
         ],
       });
 
@@ -126,7 +126,7 @@ void main() {
       expect(checkpoint.afterSectionId, 's2');
       expect(checkpoint.options, hasLength(2));
       expect(checkpoint.options.first.optionId, 'a');
-      expect(checkpoint.options.last.text.resolve('ar'), 'ب');
+      expect(checkpoint.options.last.text.resolve('ar'), 'Ø¨');
     });
   });
 
@@ -135,7 +135,7 @@ void main() {
       final lesson = LessonContent.fromDocument('lesson-03', <String, dynamic>{
         'courseId': 'course-01',
         'order': 3,
-        'title': {'en': 'Subnet masks', 'ar': 'أقنعة الشبكات'},
+        'title': {'en': 'Subnet masks', 'ar': 'Ø£Ù‚Ù†Ø¹Ø© Ø§Ù„Ø´Ø¨ÙƒØ§Øª'},
         'summary': {'en': 'Choose the right mask', 'ar': ''},
         'estimatedMinutes': 12,
         'contentVersion': 'v001',
