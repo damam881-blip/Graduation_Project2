@@ -1,4 +1,4 @@
-{
+﻿{
   "functions": [
     {
       "source": "functions",
@@ -32,7 +32,7 @@
       "port": 8080
     },
     "ui": {
-      "enabled": false
+      "enabled": true
     },
     "singleProjectMode": true
   },
