@@ -1,12 +1,250 @@
 # HANDOFF.md
 
 **Project:** Networking Fundamentals Learning Mobile Application - graduation MVP
-**Handoff date:** 2026-11-18 (Revision 15)
-**Revision:** 16 - N3-07 complete: course-01 (Networking Fundamentals) content reviewed and improved (lesson-01-01 and lesson-01-02 expanded with bilingual teaching-quality sections, LAN/WAN, topology comparison, key terms), staged as v004, published, verified on RKGYC042G6T lesson reader, and AI export run (24 sections). `flutter analyze` 0 issues, `flutter test` 44/44, backend regression 273/273 + fixtures:verify 17/17. N3 step complete.
-**Last completed task:** N3-07 - content review and first-course end-to-end teaching quality (course-01 content improved, staged/published as v004, verified on device, AI export 24 sections)
-**Current phase:** Step 5 = **N3 Approved content and catalog** - COMPLETE (N3-01..N3-07 done)
+**Handoff date:** 2026-12-15 (Revision 22 - N0–N3 closure continuation)
+**Revision:** 23 records the SQLite/filesystem public-content cache, approved v004 lesson/media and bilingual A17 verification. Flutter analyze clean, Flutter **56/56**, backend build/lint pass, backend **303/303**. Account-isolation, owner advisory disposition, and clean-checkout gates remain open; N4 has not started. No commit/push.
+**Last completed task:** persistent versioned public-content cache implementation and A17 v004 lesson/media/offline/RTL verification.
+**Current phase:** N0–N3 closure in progress; see section 0.11 for the latest evidence and remaining gates.
 
 ---
+
+## 0. AUDIT SNAPSHOT - 2026-12-15 (Revision 17)
+
+**Baseline Git:** branch `main`, HEAD `c20dc0c57c590df6f2990ba2579128ad839fa4be`, `origin/main` the same commit (`git fetch`; ahead/behind 0/0). Work identified as the user's pre-existing docs (`Networking_Fundamentals_MVP_Complete_Handoff.docx`, untracked `.md`, `~$...docx`) was preserved untouched. **No commit or push was performed.**
+
+### 0.1 Phase status (audited, not taken from old handoff)
+
+| Phase | Status | Evidence / notes |
+|---|---|---|
+| N0 Foundation | VERIFIED for local MVP | Monorepo `backend`/`mobile`/`ai_service` builds and runs on Windows; emulator-only config; Flutter debug + release APK built; FastAPI health stub runs on 8090. No production deployment. `RUN_LOCAL.md` added because no root onboarding runbook existed. |
+| N1 API contracts | VERIFIED | 6 documented REST endpoints (`health`, `me`, `studentAccess`, `adminAccess`, `profile`, `deleteAccount`); envelope/error catalog tests and HTTP tests pass (api-contract 7+5, auth 6, health 5, authorization 16, profile 8, delete-account 9+3 = 59). OpenAPI matches 6 paths. |
+| N2 Data model/rules/indexes/lifecycle | VERIFIED | Rules suite 91+4, index suite 20, lifecycle suite 23, fixtures test 19, fixtures verify 17/17; rules/indexes/fixtures docs consistent. Known accepted security risks remain (token revocation window, 503 branch untested, no rate limiting, emulator does not enforce composite indexes). |
+| N3 Content/catalog/importer/AI export/Flutter reader | VERIFIED with fixes + known UI gaps | Catalog 11/11, content 19/19, content-read 34/34, importer 14/14, AI export 9/9; isolated CLI lifecycle validate/stage/publish/export/rollback verified in `demo-networking-cliaudit`; `demo-networking-p1` temporarily published `v004` for device checks then rolled back to `v001` and reseeded. Flutter reader renders all section kinds (`text`, `example`, `image`, `video` fallback), guest gate/login works, CTAs wired. Mock `LearningPathScreen`, `ProfileScreen`/`SignOutScreen`, `QuizScreen`, AI tutor remain documented gaps. |
+
+### 0.2 Fixes made during this audit (uncommitted)
+
+1. `mobile/lib/features/content/domain/content_models.dart`: added `LessonSectionType.example`, parser for `'example'`, and `videoUrl` field/parse.
+2. `mobile/lib/features/auth/courses/lesson_reader_screen.dart`: renders `example` sections as bilingual styled blocks; optional injected `ContentRepository` for tests; shared `_openQuiz()` guest gate so both checkpoint Check Answer and bottom-bar quiz entry show the login dialog with a working **Log In -> LoginScreen** navigation (previously checkpoint bypassed the gate and dialog Log In was a no-op).
+3. `mobile/lib/features/auth/welcome_screen.dart`: wired **Explore as guest** to `CoursesCatalogScreen`.
+4. `mobile/lib/features/auth/courses/courses_catalog_screen.dart`: wired **Create a free account** promo button to `RegisterScreen`.
+5. `mobile/android/app/src/main/AndroidManifest.xml`: added `android.permission.INTERNET` (release manifest previously lacked it; debug variant had its own manifest). `usesCleartextTraffic="true"` remains intentional for local HTTP only.
+6. `mobile/test/content_models_test.dart`: added `example` + `videoUrl` parsing assertions; new `mobile/test/lesson_reader_test.dart` widget test verifies intro/example/video-fallback rendering.
+7. Docs: created `networking-fundamentals/RUN_LOCAL.md` (beginner PowerShell runbook); reconciled `backend/docs/emulator-local.md` (current IPs, Functions list, REST profile/delete wiring, asset server, seed timing) and `backend/docs/content-read-n3.md` section 9 (SQLite public-content cache and filesystem media cache).
+
+### 0.3 Verification results (2026-12-15)
+
+- Backend from `backend/functions`: `npm run build` PASS; `npm run lint` PASS. Per-suite node:test results (18 files): ai-export 9, api-contract.http 5, auth.http 6, content-import 14, content-read 34, content 19, delete-account.http 9, firestore.rules.n2 91, firestore.rules 4, health.http 5, indexes.n2 20, lifecycle.n2 23, profile.http 8, functions/api-contract 7, functions/authorization.http 16, functions/catalog 11, functions/delete-account 3, functions/fixtures 19. Full run: **tests 303, pass 303, fail 0, exit 0**.
+- Fixtures in `demo-networking-p1`: seed 424 documents; `fixtures:verify` **checks 17, pass 17, fail 0** (must run immediately after seed because active attempt deadline is seed +5 min; a later verify failed 2 deadline-related checks until reseeded).
+- Isolated CLI lifecycle (`demo-networking-cliaudit`): validate `v004` 391 documents / 6 courses / 12 lessons / 18 quizzes / 324 questions / 12 checkpoint keys / 2 assets; stage uploaded 2 SVG assets (`CONTENT_ASSET_BASE_URL=http://192.168.1.5:8081`); publish `v001 -> v004` exit 0; AI export validate/export/preview (24 sections, 1 batch) exit 0; rollback restored `v001` exit 0.
+- `demo-networking-p1` device-content pass: staged/published `v004` with asset base URL `192.168.1.5:8081` while local asset server ran; after device checks rolled back `v004 -> v001`, ran `fixtures:seed` and `fixtures:verify` 17/17.
+- Flutter: `flutter analyze` **No issues found!**; `flutter test` **45/45 passed** (8 test files). Debug APK built with `--dart-define=FIREBASE_EMULATOR_HOST=192.168.1.5`; release APK built and `aapt2 dump permissions` showed `android.permission.INTERNET`.
+- AI service: uvicorn on `127.0.0.1:8090`; `GET /health/live` -> 200 `{"status":"ok","service":"networking-ai"}`; `python -m pip check` clean.
+- Historical baseline audit: `backend` 0 vulnerabilities; `backend/functions`
+  initially reported 9 transitive advisories (2 critical, 7 moderate). The
+  current controlled remediation is recorded below; final
+  `npm audit --omit=dev` is 0 vulnerabilities.
+
+### 0.4 Physical device results (`RKGYC042G6T`, Android 16/API 36)
+
+APK installed with `adb install -r`; phone TCP reachability to laptop `192.168.1.5:9099/8080/5001` confirmed OPEN. UI verified via `uiautomator dump` + screenshots (automation is ADB-driven; manual-only caveats below):
+
+- Fresh state after `pm clear`: Welcome screen rendered; **عربي** switch showed Arabic localizations and RTL mirrored layout; switch back to English worked. **Create a free account** opened the register form; **Explore as guest** opened the real Firestore catalog (visible cards 01 Open, 02-06 Locked with "Create an account to unlock", all six confirmed by scrolling).
+- Course detail and lesson reader loaded published `v004` content: lesson-02-02 rendered the styled `example` section text ("A home router gives a laptop...") visible as an inset block; lesson-01-02 rendered the video fallback text; lesson-01-01 showed the image section alt/caption (asset server on 8081 running). No Flutter exceptions in logcat scan.
+- Guest checkpoint/quiz entry opened **Access Restricted** dialog; **Log In** navigated to `LoginScreen` (fix verified).
+- Signed in as `fixture-student-01@example.test` / `FixturePass123!`; landed on learning path; emulator log showed `profile` function executed. Profile screen opened (static mock `Sara Ahmed` identity); Sign out securely -> confirmation -> Confirm sign out returned to Welcome.
+- Known mock surfaces confirmed on device (not fixed by design): `LearningPathScreen` static roadmap/"Sara", `ProfileScreen`/`SignOutScreen` static identity/stats, `QuizScreen` static 10 questions, AI tutor mock. Manual-only interactions (physical typing of credentials/language taps) were executed via adb input and recorded in temp UI dumps; there is no Flutter integration test harness for these full flows.
+
+### 0.5 N4 readiness assessment (assessment only - NO N4 code written)
+
+**Foundations ready:** emulator/local runbook, REST API transport, Auth/Firestore SDK bootstrap, least-privilege rules with V-20 tombstone guard in `ensureProfile`, 11 composite indexes, fixture topology, Admin SDK importer/lifecycle patterns, backend/Flutter test harnesses, approved content read path (D-09), and physical device test loop.
+
+**Not ready for blind N4 feature implementation; first N4 task must be a backend contract + mutation foundation task:**
+1. No Functions endpoints yet for quiz attempt start/submit/answer, timer/cooldown enforcement, progress/unlock writes, or profile reads for UI; `api-contract.md` section 8 explicitly defers domain mutations to N4+. Extend `api-contract.md`/`openapi.yaml` and server tests before Flutter wiring.
+2. Every new user-data mutation endpoint must enforce the V-20 tombstone guard inside its transaction; define attempt/quizState/idempotency transaction boundaries and error codes first.
+3. Flutter `QuizScreen` is hardcoded static demo data (no attempt API integration); `LearningPathScreen`/`ProfileScreen` use static Sara data; `ProfileApi` only provisions, no profile fetch/update UI. These screens need real state/API wiring in N4 after contract exists.
+4. AI service is only `/health/live`; the AI tutor UI is mock. Retrieval/inference and endpoint wiring remain N5/N6.
+5. Content stays local-only: no deployed rules/indexes/Storage, asset URLs use LAN HTTP + cleartext traffic, and the app cache is local SQLite/filesystem only. Keep local-MVP scope until a deployment task.
+6. Before production, retain the controlled dependency-remediation evidence
+   and obtain owner disposition for the remaining operational risks: token
+   revocation/disabled-user window (F-01), untested deletion 503 branch (F-03),
+   no rate limiting (F-05), and `usesCleartextTraffic=true` production risk.
+   Do not widen rules to fix client issues.
+
+### 0.6 N3 final remediation and acceptance evidence (2026-12-15)
+
+- **Locked-course interaction root cause:** `CoursesCatalogScreen._buildCourseList` used `InkWell(onTap: null)` for every locked course. Flutter disabled hit testing, so the visible Locked label had no corresponding user feedback. The earlier audit verified the label but did not tap a locked card. Fixed by making locked cards tappable only to a localized `Access Restricted` dialog. Guests see `Create an account to unlock` and can open Register; signed-in users see `Finish the previous course to unlock`. No locked path navigates to `CourseDetailScreen`. New `mobile/test/courses_catalog_test.dart` taps open/locked cards and asserts dialog, registration navigation, and no unauthorized detail navigation (3/3).
+- **Registration verified (working implementation preserved):** On `RKGYC042G6T`, created unique disposable emulator account `n3.acceptance.20261215.1710@example.test` via the actual Flutter Register screen. Auth Emulator returned UID `WP7HRYeZOU256N9AhKxB6OosNLcg`, displayName `N3_Acceptance_User`; Functions emulator logged a `profile` invocation. Admin SDK read `users/{uid}` and confirmed matching UID/email/displayName, `role: student`, `status: active`, preferredLanguage `en`. Then signed out and logged in through the actual Flutter Login screen with the new credentials; app navigated to the learning-path screen. Create Account status: **VERIFIED**. No registration logic was rewritten. This account is disposable and remains only in current in-memory local emulator state.
+- **Content/version finding (important acceptance caveat):** At final verification, `system/publishedContentVersion` in `demo-networking-p1` was `v001` with `fixture-checksum-v001`. The active lesson `lesson-01-01` had `Fixture summary for What is a Network?`, generated “Introduction...” text, `Fixture image`, and `https://example.test/fixtures/network.svg`. These are **test fixtures, not approved learning material**. The importer source `backend/content` manifest is `v003`; source includes all 6 courses / 12 ordered bilingual lessons, examples, 2 real local SVGs (`network-diagram.svg`, `ipv4-octets.svg`), a placeholder unavailable YouTube ID with bilingual fallback, and protected quiz answer data in separate server-only CSVs. Existing importer targets output version `v004`; `validate` reports 391 documents, 324 question-bank entries, 12 checkpoint keys, 2 assets. Importer tests (14/14) and earlier CLI validate/stage/publish/AI-export/rollback checks passed. No approved publication was left active for this pass: `demo-networking-p1` remains fixture v001. Do not label fixture v001 as final course content or silently publish a new version.
+- **Physical device check:** rebuilt and reinstalled debug APK on `RKGYC042G6T`. Verified registration, account/profile creation, subsequent login, sign-out, guest catalog, and locked-course tap dialog; device displayed `Access Restricted` / `Create an account to unlock`. Earlier audit had verified Arabic RTL, reader example/video/image rendering against temporarily published v004, and guest quiz login navigation. Manual acceptance remains pending with the project owner.
+- **Final verification after locked-card fix:** Flutter analyze 0 issues; Flutter test **48/48** (45 previous tests + 3 catalog interaction tests); debug APK build PASS; release APK build PASS, INTERNET permission confirmed. Backend full 18-file run remains **303/303**; build/lint PASS; fixture verify 17/17. This predates the controlled dependency remediation documented in section 0.12.
+- **Scope classification:** Learning Path/quiz/profile static values, AI tutor mock, and authoritative quiz/checkpoint grading, randomized question generation, attempt limits/cooldowns, completion/progress persistence, and course unlocking are not implemented here; they remain N4+ integration boundaries or later offline/AI work. Public lesson/catalog/media persistence is implemented locally, while user mutations remain backend-authoritative. Sign-out calls Firebase Auth `signOut()` and clears account-scoped local unlock decisions before sign-out. No N4 mutation behavior was implemented.
+
+---
+
+---
+
+## 0.9 N0–N3 closure continuation (2026-12-15, revision 21)
+
+**This continuation supersedes the earlier “N0–N3 verified/closed” language above. N0–N3 are NOT closed yet. N4 remains unstarted.** No commit or push was made. The existing modified DOCX and all other pre-existing/untracked user files were left in place.
+
+### Original finding → current disposition
+
+| Finding / requirement | Disposition | Evidence / remaining work |
+|---|---|---|
+| Static `Sara Ahmed`, invented profile statistics/progress, and nonfunctional tabs | **FIX NOW — implemented** | Profile and Learning Path now use actual account/catalog data; no fabricated completion percentages. Tests cover identity/edit and tabs. N4 grading/progress remains an explicit unavailable state. |
+| Quiz/checkpoint and AI mock behavior | **REMOVE OR REPLACE — implemented** | Replaced fake grading/questions and simulated AI response with honest unavailable states. No external AI integration added. |
+| Offline content persistence | **IMPLEMENTED — device lesson/media pass** | SQLite stores versioned public catalog/lesson JSON; app-private filesystem stores SHA/byte-validated SVGs via atomic rename. UID-scoped unlock entries remain separate; protected quiz/user mutations are not cached. A17 restart/offline navigation reached the cached lesson and rendered the cached SVG. |
+| IPv4 calculator correctness | **FIX NOW — implemented** | Pure subnet math supports `/0`–`/32`, RFC 3021 `/31`, `/32` host route, malformed input and VLSM fit/overflow; expanded widget/unit tests. |
+| Approved content replaces fixture placeholders | **IMPLEMENT NOW — published locally** | `backend/content` manifest `v003` validated/imported as `v004` (391 documents: 6 courses, 12 lessons, 18 quizzes, 324 questions, 12 checkpoint keys, 2 assets). `demo-networking-p1` pointer is currently `v004`, `published`; do not run `fixtures:seed` unless deliberately restoring fixture `v001`. |
+| A17 live Firestore/content read | **PASS for approved v004 reader/media path** | USB reverse mappings plus automatic host mapping disabled. A17 displayed course-01, both lessons, approved English content, SVG, video fallback, and v004. |
+| Backend dependency advisories | **REMEDIATED** | `firebase-admin` was safely updated from pinned 14.5.0 to pinned 14.6.0; normal lockfile resolution and full backend regression passed. Final `npm audit --omit=dev`: 0 vulnerabilities. |
+| Full automated checks | **PASS (latest run)** | Flutter `flutter analyze` clean; `flutter test` **56/56**; backend build/lint and prior complete suite **303/303**. |
+| Asset URL portability | **PASS on A17** | `CONTENT_ASSET_BASE_URL=http://127.0.0.1:8081` with USB reverse preserved the approved versioned path; SVG bytes were validated against v004 manifest SHA/length before local persistence. |
+| Runbook/security/read-path docs | **UPDATED, review remaining** | USB physical-device build instructions now disable FlutterFire automatic host mapping. A17 read failure after that fix and the distinction between LAN/USB and Android emulator are recorded. |
+| GitHub comparison / accidental artifacts | **PARTIALLY VERIFIED** | `git fetch origin` succeeded; `main` remains aligned with `origin/main` at `c20dc0c`; all current work is local/uncommitted. `git -c core.whitespace=cr-at-eol diff --check` passes; default Git reports line-ending warnings for CRLF checkout files. Build outputs are ignored. |
+
+### Latest verification details
+
+- Current Flutter `dart format`, `flutter analyze`, and `flutter test`: **55 passed, 0 failed**.
+- Android debug and release APK build commands completed; debug APK installed/launched on Samsung Galaxy A17 (`RKGYC042G6T`, Android 16/API 36). Release APK permission check: manifest includes `android.permission.INTERNET`. Kotlin Gradle Plugin deprecation warning remains informational.
+- Backend `npm run build`, `npm run lint`, and complete explicit 18-file `node --test` run: **303 passed, 0 failed**. The attempted generic `node --test tests/` command was invalid because there is no `tests` directory under `backend/functions`; use the documented discovered-file command.
+- Importer validation: `v004`, checksum `d996be32bf241a8e23f3ce8fe46920810589cb3581065c80343a876364189b51`, 391 documents, 2 SVG assets. A staging pass had accidentally produced `127.0.0.1` image URLs; this was caught before closure. Rolled back `v004 -> v001`, restaged with current laptop IP `192.168.1.4`, previewed, and republished `v004`. Both staged SVG URLs now use `http://192.168.1.4:8081/v004/...`. Asset server restarted detached; laptop HTTP request returned 200. Physical SVG read remains unverified because the Firestore catalog read is still failing.
+- Device screenshot shows welcome screen without a fatal crash; Explore as guest navigates, but its catalog panel ends in offline/no-cache. LAN IPs at this run were laptop `192.168.1.4`, phone `192.168.1.3`, not the historical `192.168.1.5` / `192.168.1.2`. `RUN_LOCAL.md` now instructs discovering current addresses.
+- Network connectivity of the app's Firestore SDK is not established by a successful raw TCP connection. The first USB-reverse build logged `Mapping Firestore Emulator host "127.0.0.1" to "10.0.2.2"`; that Android-emulator alias is not the physical A17. After adding the mapping opt-out and reinstalling/relaunching, the catalog still showed unavailable. Investigate Android gRPC routing and capture emulator request logs; do not loosen Firestore rules as a workaround.
+- Full backend suite run exercises lifecycle tests that leave the shared `demo-networking-p1` pointer at fixture `v001`; after the run this was detected and approved `v004` was restaged/re-published (391 documents; checksum unchanged; SVG URLs use the current host `192.168.1.4:8081`). Final local content state is `v004` published. Do not rerun fixture seeding; verify pointer before owner demo.
+
+### Owner acceptance checklist (ordered; do not infer pass from automation)
+
+1. Start the documented emulators and asset server; verify the active pointer is approved `v004` (never fixture `v001`) and both SVG URLs return 200 from the phone's network.
+2. Rebuild/install the physical A17 debug APK with either the current LAN IP or all USB reverse mappings plus `FIREBASE_EMULATOR_AUTOMATIC_HOST_MAPPING=false`; confirm live catalog and lesson reads, then inspect both SVGs in the reader.
+3. Switch English/Arabic both directions; verify RTL and approved lesson strings; verify locked courses remain inaccessible to guests and unauthorized students.
+4. Sign in to account A and account B in turn; confirm each sees only its own profile/unlock state. Sign out and confirm account-scoped Firestore cache is cleared.
+5. Open an approved lesson online, force-stop/relaunch offline, and confirm the cached lesson remains readable; reconnect and verify the active version is revalidated. Treat image bytes as network-only.
+6. Run the clean-checkout setup and the Flutter/backend gates; review current `npm audit --omit=dev` output with the owner and approve any dependency remediation before changing the lockfile.
+7. Review remaining N0–N3 blockers and authorize closure only after the above device checks and advisory decision are recorded. N4 stays out of scope.
+
+### Remaining closure gates (must complete before N0–N3 closure)
+
+1. Resolve and reproduce the A17 client Firestore read against the active public pointer and course-01; verify Auth, catalog, lesson, SVG, Arabic/English, locked course, profile, logout, two-account cache separation, offline restart and reconnect on-device. Rebuild/reinstall final debug APK after changes.
+2. Add platform-backed SQLite/filesystem cache tests (the current offline widget test uses `MemoryContentCacheStore`; the A17 lifecycle has been manually verified); run restart/invalidation/reconnect, storage-error, account switch/logout isolation tests. Confirm cache invalidation and lock behavior against emulator rules.
+3. Obtain owner decision on a tested dependency remediation plan; do not call the known critical findings mitigated by documentation alone.
+4. Keep formatter/analyzer/test/build gates green and rerun `git -c core.whitespace=cr-at-eol diff --check` after final edits.
+5. Reconcile the original-vs-final defect matrix with actual evidence; update this handoff and the runbook with final device results, content publication state, advisory owner decision, and local-vs-remote review. Do not commit/push without approval.
+
+**No phase closure claim is made here. No N4 work has started.**
+
+---
+
+## 0.10 A17 live catalog root cause and verification (2026-12-15, revision 22)
+
+**The catalog transport is verified working; N0–N3 remain open. N4 remains unstarted.** No commit/push; pre-existing DOCX and all other working-tree content preserved.
+
+### Reproduction, actual runtime, and trace
+
+- Installed physical device: Samsung Galaxy A17 (`RKGYC042G6T`, Android 16/API 36). Installed `base.apk` SHA-256 matched the just-built local debug APK; install time was 2026-12-15 19:12:45. The build command was:
+  `flutter build apk --debug --dart-define=FIREBASE_EMULATOR_HOST=127.0.0.1 --dart-define=FIREBASE_EMULATOR_AUTOMATIC_HOST_MAPPING=false --dart-define=CONTENT_ASSET_BASE_URL=http://127.0.0.1:8081`.
+- Credential-free runtime config log confirmed: project `demo-networking-p1`; Auth `127.0.0.1:9099`; Firestore `127.0.0.1:8080`; Functions `http://127.0.0.1:5001/demo-networking-p1/us-central1`; assets `127.0.0.1:8081`; `automaticHostMapping=false`.
+- Catalog UI call chain: `LearningPathScreen._load()` / `CoursesCatalogScreen._load()` → `ContentRepository.fetchCatalog()` → `FirestoreContentSource.readPointer()` (`system/publishedContentVersion`) → `readVersion()` (`contentVersions/v004`) → `readCourses()` (ordered `contentVersions/v004/courses`). This flow uses direct Firestore SDK/gRPC; no HTTP Functions/API call, Auth request, or asset fetch is needed for catalog rendering.
+- USB maps present during repro: `tcp:8080→tcp:8080`, `tcp:9099→tcp:9099`, `tcp:5001→tcp:5001`. Firestore is the only one required by guest catalog; Auth/Functions are configured for other app flows. Port 8081 is only needed later when rendering remotely served SVGs and was not mapped in this catalog-only test.
+- Sanitized A17 log sequence: `[content-read] success operation="get system/publishedContentVersion"`; success for `get contentVersions/v004`; success for `list contentVersions/v004/courses orderBy order`; `[content-catalog] received documents=6`; then before the fix `serialization-error type=JsonUnsupportedObjectError message=Converting object to an encodable object failed: Instance of 'Timestamp'`.
+- Root cause was **not connectivity, host mapping, or Guest Mode authorization**. Firestore returns `createdAt`/`updatedAt` as Dart `cloud_firestore.Timestamp`. `ContentRepository.fetchCatalog()` immediately JSON-encoded raw docs for its persistent offline cache; `jsonEncode` did not support `Timestamp`, so the repository future failed and UI displayed a generic unavailable state even though the six records had already arrived.
+- `backend/firestore.rules` grants public reads for `/system/publishedContentVersion`, the active published version, and active course metadata; course lessons remain gated by unlock state. No rules were weakened. The actual unauthenticated A17 catalog read succeeded after correction, independently demonstrating guest authorization on this path.
+- Windows Firestore emulator process was Java emulator v1.22.0, project `demo-networking-p1`, bound `0.0.0.0:8080` (websocket 9150); Auth and Functions emulator processes listened on `0.0.0.0:9099` and `0.0.0.0:5001`; asset server listened on `0.0.0.0:8081`. During device reads, Windows showed ADB's local forwarding socket connected to the Firestore Java listener, and the Flutter SDK received successful results. Firebase CLI's standalone debug log was empty; the app-side successful SDK results plus the live ADB↔Firestore established socket provide the request/response evidence.
+
+### Fix and result
+
+- `mobile/lib/features/content/data/content_repository.dart` now serializes Firestore timestamps with an explicit type marker containing seconds/nanoseconds and restores them while decoding cached documents. Public payload remains versioned; data is not dropped or altered.
+- Added `mobile/test/content_cache_serialization_test.dart`: six course documents containing Firestore `Timestamp` fields fetch online, persist successfully, then reload from a fresh repository while offline.
+- Rebuilt and reinstalled the A17 debug APK with the same USB host/mapping defines. Local and pulled installed `base.apk` SHA-256 matched: `DBDA5338EAAED2967477796AE996A3D6E301148152BA8161B3463F82F0060DE0`. Runtime log showed the pointer, version, and ordered six-course reads all succeed, followed by persistent cache write and model/version validation completion. ADB UI hierarchy and screenshot `C:\Users\HP\AppData\Local\Temp\opencode\a17-v004-catalog-after.png` show “Six steps to a stronger foundation”, open “Networking Fundamentals”, and locked v004 courses. **Physical A17 live guest catalog: PASS.** No `PERMISSION_DENIED`, `UNAVAILABLE`, or serialization error in this run.
+
+### Shared fixture pointer protection
+
+- Investigation identified `backend/functions/tests/fixtures.test.cjs` as the suite side effect: it called `seedFixtures()` unconditionally, and `backend/functions/scripts/fixtures.cjs` hard-coded `demo-networking-p1`/`v001`.
+- Test execution now sets `FIXTURES_PROJECT_ID=demo-networking-fixtures`; the seed script accepts that override while the deliberate `fixtures:seed` CLI still defaults to `demo-networking-p1`. Isolated fixture test passed **19/19**, and the complete backend suite passed **303/303** without moving the app pointer.
+- After all backend tests, Admin SDK verified the shared app emulator pointer is `v004`, status `published`; pointer and version checksum both equal `d996be32bf241a8e23f3ce8fe46920810589cb3581065c80343a876364189b51`; ordered catalog query returned six IDs `course-01`…`course-06`, with bilingual course-01 title `Networking Fundamentals` / `أساسيات الشبكات`.
+
+### Remaining acceptance gates
+
+1. Verify course-01 detail and lesson reads on the A17, including both SVGs (map USB port 8081 when using USB reverse), Arabic/English, and locked-course interactions.
+2. Verify account A/B isolation, logout cache cleanup, offline lesson after app termination/restart, reconnect/version refresh, and SharedPreferences-backed failure/storage behavior on-device.
+3. Review the controlled dependency remediation and obtain owner disposition
+   for the remaining operational risks; the final production-tree audit is
+   zero vulnerabilities.
+4. Complete clean-checkout/second-developer acceptance and final audit review. N0–N3 remain open until all applicable gates are accepted; do not start N4.
+
+### 0.7 Final reader/media verification (2026-12-15)
+
+- Captured a byte-preserving ADB screenshot from `RKGYC042G6T` while approved-source-derived `v005` was temporarily active. The local `network-diagram.svg` visibly rendered, confirming `flutter_svg` handles the approved SVG asset. Network fetch had also returned HTTP 200 with `image/svg+xml`.
+- The same screenshot showed literal inline Markdown (`**bold**`, `*italic*`, backticks) in lesson text. Replaced the discontinued `flutter_markdown` dependency with maintained `flutter_markdown_plus`; lesson `text` and `example` sections now render Markdown with the existing readable typography. Added a widget regression assertion. Targeted reader test passed; full Flutter suite is **48/48**, analyzer clean, and debug/release builds pass.
+- Cleanup/state: rolled `demo-networking-p1` from `v005` back to `v001`, ran `fixtures:seed` (424 docs) and immediately `fixtures:verify` (**17/17**). Final importer preview confirms active `v001` / `fixture-checksum-v001`. Stopped the local asset server on 8081.
+- Final backend regression rerun: TypeScript build and ESLint pass; full suite **303/303** across 18 files. Expected Firestore permission-denied diagnostic log lines occur in negative authorization tests; test run exits 0.
+- The earlier section 0.6 dependency reference to `flutter_svg` remains correct; `flutter_markdown_plus` is an additional Markdown renderer dependency. Physical registration/profile/login and locked-card interaction evidence remains as recorded there. No commit or push; N4 remains out of scope.
+
+---
+
+## 0.11 Approved v004 reader, media, and persistent-cache verification (2026-12-15, revision 23)
+
+- `SqliteContentCacheStore` now replaces the production `SharedPreferences` JSON store. SQLite holds versioned public catalog/lesson JSON and cache metadata; app-private `content-assets/<version>/<sha256>` holds media bytes. Asset downloads require manifest SHA-256 and byte-count matches, write to a flushed temporary file, then rename before the metadata row is committed. No profile, progress, quiz answers, or user mutations are stored in this cache.
+- A17 USB setup used `tcp:8080`, `9099`, `5001`, and `8081` reverse mappings and `FIREBASE_EMULATOR_AUTOMATIC_HOST_MAPPING=false`. The approved shared pointer remains `v004`, `published`, checksum `d996be32bf241a8e23f3ce8fe46920810589cb3581065c80343a876364189b51`; the ordered catalog remains `course-01` through `course-06`.
+- A17 live reader evidence: course-01 opened with both approved lessons; lesson-01-01 showed approved English text, v004 label, example/image caption, and the locally persisted network diagram; the unavailable video path showed its approved fallback in the automated reader test. After force-stop and removing all reverse mappings, the app restarted, entered guest mode, reopened the cached course and lesson, and displayed the same v004 lesson content. The persisted SVG was present at `files/content-assets/v004/<sha256>` with 1,198 bytes and the expected SHA-256.
+- A17 bilingual evidence: the same lesson switched to Arabic after restart/offline navigation; UI hierarchy showed `ما هي الشبكة؟`, `الدرس 1 من 2`, Arabic section text, mirrored header/control positions, and `إصدار المحتوى v004`. Switching language did not change the lesson or content version.
+- Automated gates after the cache-prune correction: Flutter analyze clean and Flutter **56/56**. Backend remains build/lint clean and **303/303** from the isolated full run. The previously reported nine `backend/functions` production-tree advisories were remediated through the pinned Firebase Admin update; final audit is zero.
+- Not yet accepted: two-account physical isolation/logout cleanup, reconnect/version-refresh lifecycle, clean-checkout/second-developer run, and owner disposition of advisories. N0–N3 closure is not claimed; N4 remains unstarted.
+
+## 0.12 Final remediation run (2026-12-15, revision 24)
+
+- Fresh `npm audit --omit=dev` initially reproduced the nine findings (2
+  critical, 7 moderate). A controlled compatible update pinned
+  `backend/functions` `firebase-admin` from `14.5.0` to `14.6.0`; normal npm
+  lockfile resolution updated the Firestore/Google dependency graph and
+  `websocket-driver` to `0.8.3`. No force fix, override, or manual lockfile
+  edit was used. Final production audit: **0 vulnerabilities**.
+- Post-remediation backend evidence: `npm install`, `npm run build`, `npm run
+  lint`, `npm run content:import:validate`, and the explicit complete backend
+  suite all passed; backend suite result **303/303**. The shared `demo-networking-p1`
+  pointer was not seeded or changed by this run and must be rechecked before
+  owner demo.
+- Exact current working-tree validation copy was created at
+  `C:\Users\HP\AppData\Local\Temp\opencode\working-tree-validation` with
+  source/config/docs/untracked files and generated/runtime data excluded.
+  In that copy: Flutter `pub get`, analyze, full tests **56/56**, and debug APK
+  build passed. Its release build reached packaging but failed only after the
+  temporary copy exhausted the system drive; this is an environment-capacity
+  failure, not a source failure. The original checkout then produced a
+  successful release APK (`56.9 MB`). The temporary copy and dependency
+  sandboxes were removed afterward; the original checkout was not cleaned.
+- Portability review found no developer-specific IP in application code.
+  Published asset origins remain runtime-configurable; historical IPs occur
+  only in documentation/tests or approved teaching examples. `RUN_LOCAL.md`
+  now includes second-developer LAN/USB steps and the required automatic-host
+  mapping setting.
+- Final status remains: implementation and automation are strong, approved
+  v004/device reader evidence is present, but two-account physical
+  isolation/logout/reconnect acceptance and a second developer's real-device
+  test are not available in this session. Therefore N0–N3 are **not closed**
+  and N4 remains unstarted.
+
+### Final gate matrix
+
+| Gate | Implementation | Automated evidence | Physical-device evidence | Owner acceptance | Final status |
+|---|---|---|---|---|---|
+| Catalog and approved v004 | Pointer-anchored SDK read | Content/importer suites; v004 validation | A17 six-course catalog | Pending sign-off | PASS |
+| Lesson details/reader | Versioned lesson model and sections | Reader widget tests | A17 course-01 lessons | Pending sign-off | PASS |
+| Image/SVG rendering | Filesystem cache + `flutter_svg` | Reader/media tests | A17 SVG rendered; asset server 200 | Pending sign-off | PASS |
+| Arabic/English/RTL | Bilingual model and locale UI | Localization/model tests | A17 Arabic/RTL and English return | Pending sign-off | PASS |
+| SQLite content cache | Versioned SQLite metadata | Timestamp/cache tests | A17 app-private DB observed | Pending sign-off | PASS |
+| Offline restart reading | Cached pointer/content fallback | Offline repository tests | A17 force-stop/restart navigation | Pending sign-off | PASS |
+| Offline media | SHA/byte validation and atomic file rename | Media path covered by reader tests | A17 file SHA/1198-byte match | Pending sign-off | PASS |
+| Reconnect/version refresh | Pointer revalidation and pruning | Backend lifecycle/version tests | Not fully exercised after reconnect | Required | OPEN |
+| Two-account isolation | UID-scoped unlock records and backend rules | Rules/account tests | Not physically tested with A/B | Required | OPEN |
+| Logout cleanup | UID unlock deletion + Firestore persistence clear | Code/analyzer/tests | Sign-out return observed; cleanup not inspected A/B | Required | OPEN |
+| Security advisories | Firebase Admin parent update | Audit: 0 production findings; 303/303 | N/A | Review evidence | PASS |
+| Clean working-tree copy | Portable source/runbook | Analyze, 56/56, debug passed; isolated release blocked by disk; original release 56.9 MB passed | N/A | Review evidence | PARTIAL |
+| Second-developer portability | LAN/USB runbook and runtime overrides | Copy setup documented | Developer B device not tested | Required | OPEN |
+| Flutter/backend regression | Existing test/build gates | Flutter 56/56; backend 303/303; build/lint | N/A | Review evidence | PASS |
+| Final pointer/checksum | v004 published | Admin SDK exact checksum and six IDs | A17 v004 label | Pending sign-off | PASS |
+| Final Git status | Uncommitted preservation | Status/diff reviewed | N/A | No staging/commit requested | PASS |
+| Remaining risks/decisions | N4 boundaries retained | Docs updated | Owner actions listed above | Required | OPEN |
 
 ## 1. PROJECT & GOAL
 
@@ -339,6 +577,17 @@ cd .. && node --test <six files>  -> tests 43, pass 43, fail 0
 
 ## 5. CURRENT STATE
 
+### 5.0 Current audit state (Revision 17 - 2026-12-15)
+
+Use section 0 above as the authoritative current snapshot. Summary:
+- **Baseline:** `main` = `origin/main` = `c20dc0c`; no commits/pushes during audit.
+- **N0/N1/N2/N3:** verified for local MVP scope with fixes listed in section 0.2; backend 303/303 across 18 files; fixtures verify 17/17; Flutter analyze 0 issues and tests 45/45; AI health 200; device flows on `RKGYC042G6T` verified (see 0.4).
+- **Current working tree intentionally uncommitted** (code/test/doc changes + pre-existing user handoff docx/md/lock); awaiting user review/approval before any commit/push. Exact diff shown in the final audit report.
+- **N4:** not started; readiness assessment and blockers are in section 0.5.
+- **Stale notes below (5.1-5.3):** preserved as Revision 16 historical reference only; where they conflict with section 0 (for example old test counts 273/44, old "guest buttons are no-ops", old "no profile provisioned", old stale docs), section 0 supersedes them.
+
+### 5.1 Historical verified state (Revision 16 - 2026-11-18; kept for history)
+
 **VERIFIED**
 - Build + lint clean in `backend\functions`.
 - **43/43** legacy regression tests (16 authorization + 6 auth + 5 health + 4 rules smoke + 7 API unit + 5 API HTTP).
@@ -355,11 +604,15 @@ cd .. && node --test <six files>  -> tests 43, pass 43, fail 0
 - **Flutter: `flutter analyze` 0 issues, `flutter test` 44/44** (7 suites: api_client 7, content_models 11, quiz_flow 7, screens 8, subnet_calculator 5, welcome_flow 5, widget_test 1). New tests cover login validation, Learn-nav navigation, the 3-step delete validation, quiz/submission focus mode, and result-screen tutor reopen.
 - **Physical device `RKGYC042G6T`:** all five gaps verified end to end (sign-in, sign-out, delete with backend evidence, Learn nav, quiz focus mode), logcat clean.
 
+### 5.2 Historical pending/not done (Revision 16; superseded by 5.0 where noted)
+
 **PENDING / NOT DONE**
 - **Step 5 (N3) is complete.** N3-01..N3-07 done. Remaining courses (02-06) still carry the original thin content; populate them using the course-01 template without changing core architecture (out of N3 scope, deferred to N4/N7 or a content pass).
 - Lesson bodies and media are imported by N3-04 into `v004` (validated, stage/publish/rollback verified); the reseeded `v001` fixtures still seed placeholder sections for the demo. Publishing `v004` is an explicit CLI action, not automatic on fixture seed.
 - The local asset store serves SVGs over `http://<laptop-ip>:8081`; a deployed environment must supply `CONTENT_ASSET_BASE_URL` pointing to HTTPS Storage.
 - Rules and indexes are not deployed; deployment is out of MVP scope.
+
+### 5.3 Historical open issues (Revision 16; superseded by 5.0 where noted)
 
 **OPEN ISSUES (accepted/documented)**
 - **V-20 tombstone guard is enforced in `ensureProfile`** since the deletion addendum (2026-11-18). Every remaining user-data mutation endpoint (N4/N5) must add the same guard inside its transaction before it is claimed enforced.
@@ -382,6 +635,10 @@ cd .. && node --test <six files>  -> tests 43, pass 43, fail 0
 ---
 
 ## 6. NEXT STEPS (in order)
+
+**Current (Revision 17, 2026-12-15):** N3 is complete and the N0-N3 audit passed; **do not start N4 without explicit user approval**. Use `networking-fundamentals\RUN_LOCAL.md` for copy-paste startup/verification/device/shutdown commands. Before N4 implementation, create the N4 contract/mutation-foundation task described in section 0.5 (endpoints, error codes, transaction boundaries, V-20 tombstone guard, tests). **No commit/push of audit changes has been performed** - review exact `git diff`/status with the user first.
+
+The historical N3 resume gate below is kept for traceability (test counts may now be higher; run the full discovered 18-file command or follow `RUN_LOCAL.md`).
 
 **Step 0 - resume gate (do first).** Start emulators, build, lint, seed fixtures, then run the full 273-test command.
 
@@ -438,3 +695,103 @@ Expected: build/lint clean, 19/19 fixtures, 11/11 catalog, 19/19 content, 9/9 ai
 > Your first action must be Step 0 of "Next Steps": start the emulators if needed (Auth 9099 / Firestore 8080 / Functions 5001, project `demo-networking-p1`), build, lint, run `fixtures:test`, `catalog:test`, `content:test`, and `ai:export:test`, reseed, then run the 16-file 273-test command.
 >
 > Then continue **Step 5 (N3)** with N3-07 (content review and first-course end-to-end teaching quality). Confirmed queue: N3-05 AI exporter (done) -> N3-07 content review. Do not reopen N2. Retention/purge automation, TTL, and deployment remain out of N3. Work one task at a time, show before/after, run build/lint/tests and paste real output, then give me exact PowerShell to reproduce. Never mark anything complete without evidence.
+
+---
+
+## 0.13 Final N0–N3 evidence addendum (2026-12-15)
+
+This dated addendum supplements — and for the items below supersedes — the
+"Not yet accepted" rows in sections 0.11/0.12 and the final gate matrix.
+Historical entries above are preserved unchanged. No commit/push has been
+made; N4 remains unstarted.
+
+- **Physical A17 offline/reconnect acceptance: PASS.** After force-stopping
+  the app and removing all USB reverse mappings, the app restarted and the
+  previously cached course-01 lesson reopened offline, rendering
+  `Content version v004` and the approved lesson text. Mappings were then
+  restored; the app re-checked the published pointer (`v004`, format 1,
+  checksum `d996be32bf241a8e23f3ce8fe46920810589cb3581065c80343a876364189b51`),
+  received and validated 6 catalog documents, and Guest Mode catalog access
+  worked again. Read-only SQLite snapshots before reconnect, after online
+  revalidation, and after a forced failed synchronization were logically
+  identical (4 cache rows, 1 asset row; no duplication/corruption/
+  unnecessary replacement), and the failed sync (`UNAVAILABLE`/
+  `ECONNREFUSED`) preserved the last valid offline copy.
+- **Account A/B isolation and logout cleanup: PASS (both accounts).**
+  Account A signed out; Account B (`OgDXrfwXxxzvKLR3UO1NLm0DCfVZ`) signed in,
+  read its own courseProgress documents successfully, and — via a temporary
+  debug-only diagnostic using the authenticated client (removed afterwards,
+  clean APK reinstalled) — received `PERMISSION_DENIED` for both
+  `users/<A>` and `users/<A>/courseProgress/course-01` server reads. B's
+  cache contained only B-scoped unlock rows. After the owner signed B out,
+  FirebaseAuth logged the sign-out, the app returned to Welcome, zero
+  B `unlock.<uid>` rows and zero occurrences of B's UID remained in the
+  content-cache DB, and shared v004 content stayed intact (pointer, 6-course
+  catalog, course-01 lessons, cached `lesson-01-01` payload, SVG asset record
+  and 1,198-byte local file, SHA-256 `e4101bfd…d91454`). No passwords/tokens
+  were exposed or used by the reviewer.
+- **Clean isolated working-tree validation: PASS.** A separate copy of the
+  current working tree (modified + untracked files; excluding `.git`, build
+  outputs, `.dart_tool`, `node_modules`, `functions/lib`, emulator data,
+  `.local`, `local.properties`, APKs and SQLite extracts) was validated at
+  `C:\Users\HP\AppData\Local\Temp\opencode\clean-validation-20261215`
+  (removed afterwards; original checkout untouched, git status identical
+  before/after). Dependency installation was performed in the copy only,
+  including the backend-root install that `RUN_LOCAL.md` §2 previously
+  omitted (first full-suite attempt failed 7 suites on missing
+  `@firebase/rules-unit-testing`; after the backend-root install it passed).
+- **Backend: 303/303** (18 test files, exit 0), TypeScript build and ESLint
+  clean. `content:import:validate` reported target `v004`, 391 documents
+  (source tree `backend/content` remains `v003` by design: source version vs
+  importer target version), checksum unchanged, and the shared
+  `demo-networking-p1` pointer was byte-identical after the suite.
+- **Flutter: analyze clean, tests 56/56.** Debug APK built
+  (168,940,371 bytes, SHA-256 `211B1022…03B7AC9D`) and Release APK built
+  (59,675,742 bytes, SHA-256 `ABCBB296…6AB73C`, `INTERNET` permission
+  verified) in the isolated copy with the USB emulator defines.
+- **Dependency audit:** `npm audit --omit=dev` in `backend/functions` reports
+  **0 vulnerabilities** after the pinned `firebase-admin` 14.6.0 update
+  (see `backend/docs/dependency-risk-2026-12-15.md`). Note: `RUN_LOCAL.md`
+  `RUN_LOCAL.md` §7.5 has been corrected to report that verified production
+  audit (0 vulnerabilities; development dependencies excluded).
+- **Still NOT VERIFIED:** a fresh GitHub clone (changes are uncommitted;
+  baseline `c20dc0c` does not contain them) and Developer B's physical-device
+  run (guide: `DEVELOPER_B_SETUP.md`; canonical runbook: `RUN_LOCAL.md`).
+- **Change-count reconciliation:** 64 = status entries before
+  `DEVELOPER_B_SETUP.md` existed (41 M + 7 D + 16 collapsed `??` entries);
+  65 = after adding it (41 + 7 + 17 entries, directories collapsed);
+  **66 = exact file count** with `git status --short --untracked-files=all`
+  (41 M + 7 D + 18 untracked files; `features/profile/` expands to 2 files).
+  The 7 deletions are exactly the previously reviewed files: 5 quiz-related
+  (`ai_tutor_quiz_restriction_screen.dart`, `quiz_screen.dart`,
+  `quiz_result_screen.dart`, `quiz_submission_screen.dart`,
+  `test/quiz_flow_test.dart`) and 2 duplicate navigation files
+  (`app_bottom_nav_bar.dart`, `main_navigation_screen.dart`); no other
+  deletions exist. By explicit owner decision (2026-12-15), the modified
+  DOCX (`Networking_Fundamentals_MVP_Complete_Handoff.docx`) and the new
+  Markdown handoff file (`Networking_Fundamentals_MVP_Complete_Handoff.md`)
+  are **explicitly excluded by owner** from the current commit: preserved
+  exactly as they exist in the working tree, removed from the proposed
+  commit manifest, and not to be re-decided. Actual changed files remain
+  66; the proposed commit count after excluding these 2 files is **64**.
+- **Owner decision (2026-12-15): the 5 quiz-related deletions are explicitly
+  owner-approved.** Approved deletions (do not restore):
+  `networking-fundamentals/mobile/lib/features/auth/courses/ai_tutor_quiz_restriction_screen.dart`,
+  `networking-fundamentals/mobile/lib/features/auth/courses/quiz_screen.dart`,
+  `networking-fundamentals/mobile/lib/features/auth/courses/quiz_result_screen.dart`,
+  `networking-fundamentals/mobile/lib/features/auth/courses/quiz_submission_screen.dart`,
+  and `networking-fundamentals/mobile/test/quiz_flow_test.dart`.
+  This approval covers only those five mobile UI/test files. It does **NOT**
+  authorize deleting or changing protected quiz banks, the 324 quiz
+  questions, checkpoint keys, or any existing backend assessment data;
+  all such backend/protected assessment data is preserved untouched.
+- **Owner-approved N4 quiz scope (recorded only; N4 not started):** build a
+  new official quiz experience comprising a quiz introduction/instructions
+  screen, a question-and-answer interface, navigation between questions, a
+  remaining-time display, a submission confirmation, a results screen with
+  score and pass/fail status, and retry/cooldown states, with
+  backend-authoritative grading, timing, attempts, and progress updates.
+  Planned APIs: `startQuiz`, `saveQuizAnswer`, `finishQuiz`, `getQuizStatus`.
+  Previously documented assessment rules are preserved: 10 or 20 questions,
+  15 or 30 minutes, 70% passing score, and a 30-minute cooldown after three
+  failed attempts.

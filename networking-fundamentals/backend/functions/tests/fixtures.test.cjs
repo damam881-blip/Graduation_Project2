@@ -1,6 +1,11 @@
 const {test} = require("node:test");
 const assert = require("node:assert/strict");
 
+// Keep destructive fixture seeding in a separate emulator namespace. The
+// explicit `fixtures:seed` CLI remains available for deliberate local resets.
+process.env.FIXTURES_PROJECT_ID =
+  process.env.FIXTURES_PROJECT_ID || "demo-networking-fixtures";
+
 const {seedFixtures, verifyFixtures} = require("../scripts/fixtures.cjs");
 
 test("N2-03 fixture set satisfies the schema invariants", async (t) => {

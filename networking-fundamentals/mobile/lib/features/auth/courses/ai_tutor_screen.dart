@@ -1,262 +1,237 @@
 import 'package:flutter/material.dart';
 import 'package:networking_fundamentals/l10n/app_localizations.dart';
 
+import '../../../main.dart';
 import 'custom_bottom_nav_bar.dart';
 
-class AiTutorScreen extends StatefulWidget {
-  final bool initialIsCourseContext;
-  final String? lessonTitle;
-
+/// Honest preview of the planned AI tutor.
+///
+/// The original product plan ships a local, self-hosted tutor in a later phase.
+/// This release has no AI service at all, so the screen explains that instead
+/// of rendering simulated questions and answers as if they were real replies.
+class AiTutorScreen extends StatelessWidget {
   const AiTutorScreen({
     super.key,
     this.initialIsCourseContext = false,
     this.lessonTitle,
   });
 
-  @override
-  State<AiTutorScreen> createState() => _AiTutorScreenState();
-}
-
-class _AiTutorScreenState extends State<AiTutorScreen> {
-  late bool isCourseContextTab;
-
-  @override
-  void initState() {
-    super.initState();
-    isCourseContextTab = widget.initialIsCourseContext;
-  }
+  final bool initialIsCourseContext;
+  final String? lessonTitle;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+    final isArabic = Localizations.localeOf(context).languageCode == 'ar';
+    final hasContext =
+        initialIsCourseContext && (lessonTitle?.trim().isNotEmpty ?? false);
+
     return Scaffold(
       backgroundColor: const Color(0xFF0F172A),
       body: SafeArea(
-        child: Column(
-          children: [
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 12.0),
-              child: Row(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(20.0),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(l10n.explainItConnectItUnderstandIt, style: const TextStyle(fontSize: 8, color: Colors.grey, letterSpacing: 0.5)),
+                      Text(
+                        l10n.explainItConnectItUnderstandIt,
+                        style: const TextStyle(
+                          fontSize: 8,
+                          color: Colors.grey,
+                          letterSpacing: 0.5,
+                        ),
+                      ),
                       const SizedBox(height: 2),
-                      Text(l10n.yourNetworkingTutor, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Colors.white)),
+                      Text(
+                        l10n.yourNetworkingTutor,
+                        style: const TextStyle(
+                          fontSize: 18,
+                          fontWeight: FontWeight.bold,
+                          color: Colors.white,
+                        ),
+                      ),
                     ],
                   ),
                   OutlinedButton(
-                    onPressed: () {},
+                    onPressed: () => MyApp.maybeOf(context)?.changeLanguage(
+                      isArabic ? const Locale('en') : const Locale('ar'),
+                    ),
                     style: OutlinedButton.styleFrom(
                       side: const BorderSide(color: Color(0xFF1E293B)),
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(8),
+                      ),
                       padding: const EdgeInsets.symmetric(horizontal: 10),
                     ),
-                    child: const Text('العربية', style: TextStyle(color: Color(0xFF0284C7), fontSize: 11)),
+                    child: Text(
+                      isArabic ? 'EN' : 'العربية',
+                      style: const TextStyle(
+                        color: Color(0xFF0284C7),
+                        fontSize: 11,
+                      ),
+                    ),
                   ),
                 ],
               ),
-            ),
 
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 20.0),
-              child: Container(
-                padding: const EdgeInsets.all(4),
-                decoration: BoxDecoration(
-                  color: const Color(0xFF1E293B).withValues(alpha: 0.5),
-                  borderRadius: BorderRadius.circular(12),
-                  border: Border.all(color: const Color(0xFF1E293B)),
-                ),
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: GestureDetector(
-                        onTap: () => setState(() => isCourseContextTab = true),
-                        child: Container(
-                          padding: const EdgeInsets.symmetric(vertical: 10),
-                          decoration: BoxDecoration(
-                            color: isCourseContextTab ? const Color(0xFF0F172A) : Colors.transparent,
-                            borderRadius: BorderRadius.circular(8),
-                            border: isCourseContextTab ? Border.all(color: const Color(0xFF1E293B)) : null,
+              const SizedBox(height: 20),
+
+              if (hasContext) ...[
+                Container(
+                  padding: const EdgeInsets.all(12),
+                  decoration: BoxDecoration(
+                    color: const Color(0xFF1E293B).withValues(alpha: 0.4),
+                    borderRadius: BorderRadius.circular(12),
+                    border: Border.all(
+                      color: const Color(0xFF0284C7).withValues(alpha: 0.4),
+                    ),
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        children: [
+                          const Icon(
+                            Icons.bolt,
+                            color: Color(0xFF0284C7),
+                            size: 14,
                           ),
-                          alignment: Alignment.center,
-                          child: Text(
-                            l10n.thisCourse,
-                            style: TextStyle(
-                              color: isCourseContextTab ? Colors.white : Colors.grey,
-                              fontSize: 12,
+                          const SizedBox(width: 6),
+                          Text(
+                            l10n.lessonContextLabel,
+                            style: const TextStyle(
+                              fontSize: 9,
+                              color: Color(0xFF0284C7),
                               fontWeight: FontWeight.bold,
                             ),
                           ),
-                        ),
+                        ],
                       ),
-                    ),
-                    Expanded(
-                      child: GestureDetector(
-                        onTap: () => setState(() => isCourseContextTab = false),
-                        child: Container(
-                          padding: const EdgeInsets.symmetric(vertical: 10),
-                          decoration: BoxDecoration(
-                            color: !isCourseContextTab ? const Color(0xFF0F172A) : Colors.transparent,
-                            borderRadius: BorderRadius.circular(8),
-                            border: !isCourseContextTab ? Border.all(color: const Color(0xFF1E293B)) : null,
-                          ),
-                          alignment: Alignment.center,
-                          child: Text(
-                            l10n.generalChat,
-                            style: TextStyle(
-                              color: !isCourseContextTab ? Colors.white : Colors.grey,
-                              fontSize: 12,
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-
-            const SizedBox(height: 12),
-
-            Expanded(
-              child: SingleChildScrollView(
-                padding: const EdgeInsets.symmetric(horizontal: 20.0),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    if (isCourseContextTab) ...[
-                      Container(
-                        padding: const EdgeInsets.all(12),
-                        decoration: BoxDecoration(
-                          color: const Color(0xFF1E293B).withValues(alpha: 0.4),
-                          borderRadius: BorderRadius.circular(12),
-                          border: Border.all(color: const Color(0xFF0284C7).withValues(alpha: 0.4)),
-                        ),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Row(
-                              children: [
-                                const Icon(Icons.bolt, color: Color(0xFF0284C7), size: 14),
-                                const SizedBox(width: 6),
-                                Text(l10n.courseContextAttached, style: const TextStyle(fontSize: 9, color: Color(0xFF0284C7), fontWeight: FontWeight.bold)),
-                              ],
-                            ),
-                            const SizedBox(height: 6),
-                            Text(
-                              widget.lessonTitle ?? l10n.aiTutorDefaultLesson,
-                              style: const TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: Colors.white),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ] else ...[
-                      Container(
-                        padding: const EdgeInsets.all(12),
-                        decoration: BoxDecoration(
-                          color: const Color(0xFF1E293B).withValues(alpha: 0.4),
-                          borderRadius: BorderRadius.circular(12),
-                          border: Border.all(color: const Color(0xFF1E293B)),
-                        ),
-                        child: Row(
-                          children: [
-                            const Icon(Icons.info_outline, color: Color(0xFF0284C7), size: 16),
-                            const SizedBox(width: 8),
-                            Expanded(
-                              child: Text(
-                                l10n.freshNetworkingConversation,
-                                style: const TextStyle(fontSize: 11, color: Colors.grey),
-                              ),
-                            ),
-                          ],
+                      const SizedBox(height: 6),
+                      Text(
+                        lessonTitle!,
+                        style: const TextStyle(
+                          fontSize: 13,
+                          fontWeight: FontWeight.bold,
+                          color: Colors.white,
                         ),
                       ),
                     ],
+                  ),
+                ),
+                const SizedBox(height: 16),
+              ],
 
-                    const SizedBox(height: 16),
-                    Text(l10n.todayTimestamp, style: const TextStyle(fontSize: 9, color: Colors.grey)),
-                    const SizedBox(height: 8),
-
-                    Container(
-                      padding: const EdgeInsets.all(12),
-                      decoration: BoxDecoration(
-                        color: const Color(0xFF0284C7),
-                        borderRadius: BorderRadius.circular(12),
-                      ),
-                      child: Text(
-                        isCourseContextTab
-                            ? l10n.aiTutorSampleCourseQuestion
-                            : l10n.aiTutorSampleGeneralQuestion,
-                        style: const TextStyle(color: Colors.white, fontSize: 13),
-                      ),
-                    ),
-
-                    const SizedBox(height: 12),
-
+              Container(
+                width: double.infinity,
+                padding: const EdgeInsets.all(18),
+                decoration: BoxDecoration(
+                  color: const Color(0xFF1E293B).withValues(alpha: 0.4),
+                  borderRadius: BorderRadius.circular(16),
+                  border: Border.all(color: const Color(0xFF1E293B)),
+                ),
+                child: Column(
+                  children: [
                     Container(
                       padding: const EdgeInsets.all(16),
                       decoration: BoxDecoration(
-                        color: const Color(0xFF1E293B).withValues(alpha: 0.3),
+                        color: const Color(0xFF0284C7).withValues(alpha: 0.15),
                         borderRadius: BorderRadius.circular(16),
-                        border: Border.all(color: const Color(0xFF1E293B)),
                       ),
-                      child: Column(
+                      child: const Icon(
+                        Icons.psychology_outlined,
+                        color: Color(0xFF0284C7),
+                        size: 32,
+                      ),
+                    ),
+                    const SizedBox(height: 16),
+                    Text(
+                      l10n.aiTutorUnavailableTitle,
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.bold,
+                        color: Colors.white,
+                      ),
+                    ),
+                    const SizedBox(height: 10),
+                    Text(
+                      l10n.aiTutorUnavailableBody,
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(
+                        fontSize: 12,
+                        color: Colors.grey,
+                        height: 1.5,
+                      ),
+                    ),
+                    const SizedBox(height: 16),
+                    Container(
+                      padding: const EdgeInsets.all(12),
+                      decoration: BoxDecoration(
+                        color: Colors.green.withValues(alpha: 0.1),
+                        borderRadius: BorderRadius.circular(12),
+                        border: Border.all(
+                          color: Colors.green.withValues(alpha: 0.3),
+                        ),
+                      ),
+                      child: Row(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Row(
-                            children: [
-                              const Icon(Icons.psychology, color: Color(0xFF0284C7), size: 16),
-                              const SizedBox(width: 6),
-                              Text(l10n.networkingTutor, style: const TextStyle(fontSize: 10, color: Color(0xFF0284C7), fontWeight: FontWeight.bold)),
-                            ],
+                          const Icon(
+                            Icons.shield_outlined,
+                            color: Colors.green,
+                            size: 16,
                           ),
-                          const SizedBox(height: 8),
-                          Text(
-                            isCourseContextTab
-                                ? l10n.aiTutorSampleCourseAnswer
-                                : l10n.aiTutorSampleGeneralAnswer,
-                            style: const TextStyle(color: Colors.white, fontSize: 12, height: 1.4),
+                          const SizedBox(width: 8),
+                          Expanded(
+                            child: Text(
+                              l10n.aiTutorPrivacyNote,
+                              style: const TextStyle(
+                                fontSize: 10,
+                                color: Colors.green,
+                                height: 1.4,
+                              ),
+                            ),
                           ),
                         ],
                       ),
                     ),
-                    const SizedBox(height: 30),
                   ],
                 ),
               ),
-            ),
 
-            Container(
-              padding: const EdgeInsets.all(12),
-              decoration: BoxDecoration(
-                color: const Color(0xFF0F172A),
-                border: Border(top: BorderSide(color: Color(0xFF1E293B))),
-              ),
-              child: TextField(
-                style: const TextStyle(color: Colors.white, fontSize: 13),
-                decoration: InputDecoration(
-                  hintText: l10n.askNetworkingQuestion,
-                  hintStyle: const TextStyle(color: Colors.grey, fontSize: 12),
-                  filled: true,
-                  fillColor: const Color(0xFF1E293B),
-                  border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide.none),
-                  contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-                  suffixIcon: IconButton(
-                    icon: const Icon(Icons.send, color: Color(0xFF0284C7), size: 18),
-                    onPressed: () {},
-                  ),
+              const SizedBox(height: 16),
+
+              Text(
+                l10n.stillAvailableTitle,
+                style: const TextStyle(
+                  fontSize: 12,
+                  fontWeight: FontWeight.bold,
+                  color: Colors.white,
                 ),
               ),
-            ),
-          ],
+              const SizedBox(height: 6),
+              Text(
+                l10n.stillAvailableBody,
+                style: const TextStyle(
+                  fontSize: 11,
+                  color: Colors.grey,
+                  height: 1.45,
+                ),
+              ),
+              const SizedBox(height: 20),
+            ],
+          ),
         ),
       ),
-
-      bottomNavigationBar: const CustomBottomNavBar(currentIndex: 2, isAssessmentActive: true),
+      bottomNavigationBar: const CustomBottomNavBar(currentIndex: 2),
     );
   }
 }

@@ -16,14 +16,14 @@ class AppLocalizationsAr extends AppLocalizations {
   String get networkingFundamentals => 'أساسيات الشبكات';
 
   @override
-  String get learnPracticeConnect => 'تعلم · تدرّب · تواصل';
+  String get learnPracticeConnect => 'تعلّم · تدرّب · تواصل';
 
   @override
   String get understandNetworkBuildFuture => 'افهم الشبكة.\nابنِ مستقبلك.';
 
   @override
   String get sixConnectedCourses =>
-      'ست دورات متصلة. أدوات عملية. مدرّب ذكي يساعد المفاهيم على التماسك.';
+      'ست دورات متصلة. أدوات عملية. مسار تعلم يمكنك الاستمرار فيه.';
 
   @override
   String get lanToWan => 'من LAN إلى WAN';
@@ -38,10 +38,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get router => 'موجّه';
 
   @override
-  String get ipRange => '192.168.10.0/24 → 192.168.20.0/24';
+  String get ipRange => '192.168.10.0/24 ← 192.168.20.0/24';
 
   @override
-  String get routerForwardsPackets => 'الموجّه يُوجّه الحزم بين الشبكات.';
+  String get routerForwardsPackets => 'الموجّه يمرّر الحزم بين الشبكات.';
 
   @override
   String get signInToContinue => 'سجّل الدخول للمتابعة';
@@ -74,7 +74,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get emailAddress => 'عنوان البريد الإلكتروني';
 
   @override
-  String get emailHint => 'sara.ahmed@example.com';
+  String get emailHint => 'you@example.com';
 
   @override
   String get password => 'كلمة المرور';
@@ -99,7 +99,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get createAccountToSaveProgress =>
-      'أنشئ حساباً لحفظ التقدم وفتح الاختبارات.';
+      'أنشئ حساباً ليُحفظ ملفك ويتزامن بين أجهزتك.';
 
   @override
   String get enterEmail => 'الرجاء إدخال بريدك الإلكتروني.';
@@ -145,7 +145,57 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get unexpectedErrorMessage => 'خطأ غير متوقع.';
+
+  @override
   String get retry => 'إعادة المحاولة';
+
+  @override
+  String get save => 'حفظ';
+
+  @override
+  String get saved => 'تم الحفظ.';
+
+  @override
+  String saveFailed(String message) {
+    return 'تعذّر الحفظ. $message';
+  }
+
+  @override
+  String get cancel => 'إلغاء';
+
+  @override
+  String get learnerLabel => 'متعلّم';
+
+  @override
+  String get noEmailAvailable => 'لا يوجد بريد إلكتروني لهذا الحساب.';
+
+  @override
+  String get languageEnglish => 'English';
+
+  @override
+  String get languageArabic => 'العربية';
+
+  @override
+  String get appearanceDark => 'داكن · أكثر غمراً';
+
+  @override
+  String get appearanceLight => 'فاتح · أكثر إشراقاً';
+
+  @override
+  String get roleStudent => 'طالب';
+
+  @override
+  String get roleAdmin => 'مشرف';
+
+  @override
+  String get statusActive => 'نشط';
+
+  @override
+  String get statusDisabled => 'معطّل';
+
+  @override
+  String get statusDeleted => 'محذوف';
 
   @override
   String get signOutSession => 'إنهاء الجلسة';
@@ -158,16 +208,16 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String signingOutAccount(String name) {
-    return 'أنت تسجل خروج حساب $name.';
+    return 'أنت تسجّل خروج حساب $name.';
   }
 
   @override
   String get sessionTokenRemoved =>
-      'سيتم إزالة رمز الجلسة والمحادثات المخزنة مؤقتاً من هذا الجهاز. سجلك محفوظ في حسابك السحابي.';
+      'سيتم إزالة رمز الجلسة وبيانات الحساب المخزنة مؤقتاً من هذا الجهاز. سجلك محفوظ في حسابك السحابي.';
 
   @override
   String get everythingSecure =>
-      'كل شيء آمن.\nستتم معالجة جميع المزامنات المعلقة بأمان عند تسجيل الدخول التالي.';
+      'كل شيء آمن.\nالأجهزة الأخرى المسجّلة لا تتأثر.';
 
   @override
   String get confirmSignOut => 'تأكيد تسجيل الخروج';
@@ -186,10 +236,17 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get deletionIrreversible =>
-      'لا يمكن التراجع عن هذا الإجراء.\nسيتم حذف ملفك، تقدمك، سجل الاختبارات، وجميع الملاحظات المحفوظة نهائياً.';
+      'لا يمكن التراجع عن هذا الإجراء.\nسيتم حذف ملفك وبيانات حسابك وسجل تعلمك المتزامن نهائياً.';
 
   @override
   String get accountToBeDeleted => 'الحساب المراد حذفه';
+
+  @override
+  String get deletionScopeSummary =>
+      'سيتم حذف ملفك وسجلات حسابك. الدروس العامة المحفوظة على هذا الجهاز تبقى متاحة دون اتصال ولا تحتوي على بيانات شخصية.';
+
+  @override
+  String get deletionWarning => 'سيُحذف ملفك وسجل تعلمك نهائياً.';
 
   @override
   String get confirmYourPassword => 'تأكيد كلمة المرور';
@@ -235,6 +292,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get accountDeleted => 'تم حذف حسابك.';
 
   @override
+  String get accountDeletedLocalCleanupFailed =>
+      'تم حذف حسابك، لكن تعذّر على هذا الجهاز مسح الجلسة القديمة. افتح التطبيق مجدداً وسجّل الدخول إذا طُلب منك.';
+
+  @override
   String deletionTemporarilyUnavailable(String message) {
     return 'الحذف غير متاح مؤقتاً. $message حاول مرة أخرى.';
   }
@@ -260,17 +321,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get yourLearningIdentityTitle => 'هويتك التعليمية';
 
   @override
-  String get verifiedAccount => 'حساب موثّق';
-
-  @override
-  String completedCourses(int completed, int total) {
-    return '$completed / $total مكتملة';
-  }
-
-  @override
-  String lessonsFinished(int count) {
-    return '$count دروس منتهية';
-  }
+  String get progressTrackingUnavailable =>
+      'تتبّع التقدم غير متاح في هذا الإصدار بعد. سجل قراءتك لا يُقيَّم ولا يُزامَن.';
 
   @override
   String get learningPreferences => 'تفضيلات التعلم';
@@ -282,10 +334,11 @@ class AppLocalizationsAr extends AppLocalizations {
   String get appearance => 'المظهر';
 
   @override
-  String get learningCurriculum => 'المنهج';
+  String get offlineDirectories => 'المحتوى دون اتصال';
 
   @override
-  String get offlineDirectories => 'الدلائل غير المتصلة';
+  String get offlineContentInfo =>
+      'تُحفظ الدروس المعتمدة على هذا الجهاز بعد فتحها.';
 
   @override
   String get accountAndSecurity => 'الحساب والأمان';
@@ -294,20 +347,32 @@ class AppLocalizationsAr extends AppLocalizations {
   String get changePassword => 'تغيير كلمة المرور';
 
   @override
+  String get changePasswordInfo =>
+      'استخدم «نسيت كلمة المرور؟» في شاشة الدخول لإعادة تعيينها.';
+
+  @override
   String get privacyAndData => 'الخصوصية والبيانات';
 
   @override
-  String lastUpdated(int months) {
-    return 'آخر تحديث قبل $months أشهر';
-  }
-
-  @override
-  String progressSecured(String time) {
-    return 'تقدمك آمن.\nآخر مزامنة: اليوم في $time.';
-  }
+  String get privacyInfo =>
+      'ملفك محفوظ في مستند حسابك الخاص ولا يُشارك مع أحد.';
 
   @override
   String get deleteAccount => 'حذف الحساب';
+
+  @override
+  String get editDisplayName => 'تعديل الاسم الظاهر';
+
+  @override
+  String get displayName => 'الاسم الظاهر';
+
+  @override
+  String get profileNameInvalid =>
+      'يجب أن يكون الاسم الظاهر بين حرف واحد و80 حرفاً.';
+
+  @override
+  String get profileOfflineNotice =>
+      'يُعرض اسم الحساب المخزّن على هذا الجهاز. أعد الاتصال لتحميل ملفك المحفوظ.';
 
   @override
   String get guestMode => 'وضع الضيف';
@@ -324,7 +389,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get upgradeToFreeAccount =>
-      'رقّ حسابك مجاناً للحصول على جميع الدورات الست، التقدم المحفوظ، الاختبارات، ومدرّبك الذكي.';
+      'أنشئ حساباً مجانياً لملفك الخاص والوصول إلى كل دورة مفتوحة.';
 
   @override
   String get sixStepsStrongerFoundation => 'ست خطوات لأساس أقوى';
@@ -348,7 +413,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get lockedBadge => 'مقفل';
 
   @override
-  String get welcomeBackSara => 'مرحباً بعودتك، سارة';
+  String welcomeBackName(String name) {
+    return 'مرحباً بعودتك، $name';
+  }
 
   @override
   String get yourLearningPath => 'مسار تعلمك';
@@ -357,10 +424,15 @@ class AppLocalizationsAr extends AppLocalizations {
   String get continueLearning => 'متابعة التعلم';
 
   @override
-  String get resumeLesson => 'استئناف الدرس';
+  String continueWithCourse(String course) {
+    return 'تابع مع $course';
+  }
 
   @override
-  String get navLearn => 'تعلم';
+  String get openCourse => 'افتح الدورة';
+
+  @override
+  String get navLearn => 'تعلّم';
 
   @override
   String get navTools => 'أدوات';
@@ -378,63 +450,41 @@ class AppLocalizationsAr extends AppLocalizations {
   String get yourNetworkingTutor => 'مدرّبك في الشبكات';
 
   @override
-  String get thisCourse => 'هذه الدورة';
+  String get lessonContextLabel => 'سياق الدرس';
 
   @override
-  String get generalChat => 'محادثة عامة';
+  String get aiTutorUnavailableTitle => 'المدرّب الذكي غير متاح بعد';
 
   @override
-  String get courseContextAttached => 'سياق الدورة مُرفق';
+  String get aiTutorUnavailableBody =>
+      'هذا الإصدار لا يحتوي على خدمة ذكاء اصطناعي. عند إضافة المدرّب سيعمل محلياً على جهازك ويجيب عن أسئلة الدرس الذي تقرأه.';
 
   @override
-  String get freshNetworkingConversation =>
-      'محادثة شبكات جديدة. لا يوجد سياق درس مُرفق. اسأل عن أي مفهوم شبكات.';
+  String get aiTutorPrivacyNote =>
+      'لا يُرسل أي سؤال إلى مزوّد ذكاء اصطناعي خارجي في هذا الإصدار، ولا تُعرض إجابة محاكاة على أنها حقيقية.';
 
   @override
-  String get networkingTutor => 'مدرّب الشبكات';
+  String get stillAvailableTitle => 'ما يزال يعمل';
 
   @override
-  String get askNetworkingQuestion => 'اسأل سؤالاً عن الشبكات...';
+  String get stillAvailableBody =>
+      'فهرس الدورات، وكل درس معتمد، والقراءة دون اتصال، وملفك، وحاسبة الشبكات الفرعية دون اتصال تعمل جميعها بشكل طبيعي.';
 
   @override
-  String get focusModeIsOn => 'وضع التركيز مفعّل';
-
-  @override
-  String get assessmentActiveChatsPaused =>
-      'اختبارك نشط. تم إيقاف المحادثات العامة والخاصة بالدورة للحفاظ على عدالة كل محاولة.';
-
-  @override
-  String get tutorUnavailableDuringQuizzes =>
-      'المدرّب غير متاح أثناء الاختبارات النشطة';
-
-  @override
-  String get canChatAfterQuizSubmitted =>
-      'يمكنك المحادثة مرة أخرى بعد تسليم اختبارك أو انتهاء المؤقت. تبديل اللغة لن يرفع هذا القيد.';
-
-  @override
-  String get ipv4AssessmentActive => 'اختبار IPv4 نشط';
-
-  @override
-  String get returnToMyQuiz => 'العودة إلى اختباري';
-
-  @override
-  String get tutorPausedDuringQuiz => 'المدرّب متوقف أثناء اختبارك';
-
-  @override
-  String get offlineNetworkToolkit => 'مجموعة أدوات الشبكة غير المتصلة';
+  String get offlineNetworkToolkit => 'مجموعة أدوات الشبكة دون اتصال';
 
   @override
   String get subnetCalculator => 'حاسبة الشبكات الفرعية';
 
   @override
-  String get offlineOnDevice => '100% غير متصل • على الجهاز';
+  String get offlineOnDevice => '100% دون اتصال · على الجهاز';
 
   @override
   String get calculateIpv4Subnet =>
       'احسب شبكة IPv4 فرعية، افحص القيم الثنائية، وخطط شبكات غير متساوية باستخدام VLSM.';
 
   @override
-  String get ipv4Subnet => 'Subnet IPv4';
+  String get ipv4Subnet => 'شبكة IPv4 فرعية';
 
   @override
   String get ipv4Address => 'عنوان IPv4';
@@ -443,10 +493,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get prefixLengthCidr => 'طول البادئة / CIDR';
 
   @override
-  String get calculateSubnet => 'احسب Subnet';
+  String get calculateSubnet => 'احسب الشبكة الفرعية';
 
   @override
-  String get eachOctetMustBeNumber => 'يجب أن يكون كل بايت رقماً من 0 إلى 255.';
+  String get eachOctetMustBeNumber => 'يجب أن يكون كل جزء رقماً من 0 إلى 255.';
 
   @override
   String get usePrefixBetween => 'استخدم بادئة بين /0 و /32.';
@@ -456,16 +506,25 @@ class AppLocalizationsAr extends AppLocalizations {
       'لم يتم إنشاء نتائج. صحح عنوان IP والبادئة. النتائج السابقة مخفية لتجنب استخدام قيم غير صالحة.';
 
   @override
-  String get subnetResults => 'نتائج Subnet';
+  String get subnetResults => 'نتائج الشبكة الفرعية';
 
   @override
   String get copyAll => 'نسخ الكل';
 
   @override
+  String get copiedResults => 'تم نسخ النتائج إلى الحافظة.';
+
+  @override
+  String get copyFailed => 'الحافظة غير متاحة على هذا الجهاز.';
+
+  @override
   String get networkAddress => 'عنوان الشبكة';
 
   @override
-  String get subnetMaskLabel => 'قناع Subnet';
+  String get subnetMaskLabel => 'قناع الشبكة الفرعية';
+
+  @override
+  String get wildcardMask => 'القناع العكسي';
 
   @override
   String get usableHostRange => 'نطاق المضيفين الصالحين';
@@ -474,23 +533,81 @@ class AppLocalizationsAr extends AppLocalizations {
   String get broadcastAddress => 'عنوان البث';
 
   @override
+  String get notAvailableLabel => 'لا ينطبق';
+
+  @override
   String addressesCount(int count) {
-    return '• $count عنوان';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count عنواناً',
+      one: 'عنوان واحد',
+    );
+    return '$_temp0';
   }
 
   @override
   String usableHostsCount(int count) {
-    return '• $count مضيف صالح';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count مضيفاً صالحاً',
+      one: 'مضيف صالح واحد',
+    );
+    return '$_temp0';
   }
 
   @override
-  String get binaryConversion => 'تحويل binary';
+  String get pointToPointNotice =>
+      'رابط نقطة إلى نقطة /31: كلا العنوانين صالحان (RFC 3021).';
 
   @override
-  String get ipAddress4x8bits => 'عنوان IP · 4 × 8 bits';
+  String get hostRouteNotice =>
+      'مسار مضيف /32: عنوان واحد، بلا عنوان شبكة أو بث منفصل.';
 
   @override
-  String get subnetMaskNetworkBits => 'قناع Subnet · bits الشبكة';
+  String get binaryConversion => 'التحويل الثنائي';
+
+  @override
+  String get ipAddress4x8bits => 'عنوان IP · 4 × 8 بتات';
+
+  @override
+  String get subnetMaskNetworkBits => 'قناع الشبكة الفرعية · بتات الشبكة';
+
+  @override
+  String get vlsmPlanner => 'مخطط VLSM';
+
+  @override
+  String vlsmDescription(String cidr) {
+    return 'قسّم $cidr إلى شبكات غير متساوية. أدخل عدد المضيفين الصالحين لكل شبكة مفصولاً بفواصل.';
+  }
+
+  @override
+  String get vlsmHostsHint => 'مثال: 100، 50، 20، 2';
+
+  @override
+  String get planSubnets => 'خطط الشبكات';
+
+  @override
+  String get vlsmHostCountInvalid => 'أدخل أعداداً صحيحة أكبر من 0.';
+
+  @override
+  String get vlsmNoSubnets => 'أدخل متطلب مضيفين واحداً على الأقل.';
+
+  @override
+  String vlsmDoesNotFit(int hosts, String cidr) {
+    return '$hosts مضيفاً لا تتسع داخل $cidr.';
+  }
+
+  @override
+  String vlsmSubnetLabel(int index) {
+    return 'الشبكة $index';
+  }
+
+  @override
+  String vlsmRequiredHosts(int count) {
+    return '$count مضيفاً مطلوباً';
+  }
 
   @override
   String get freeAccount => 'حساب مجاني';
@@ -499,10 +616,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get fullName => 'الاسم الكامل';
 
   @override
-  String get phoneNumber => 'رقم الهاتف';
-
-  @override
-  String get locationCountry => 'الموقع / الدولة';
+  String get fullNameHint => 'اسمك الكامل';
 
   @override
   String get confirmPassword => 'تأكيد كلمة المرور';
@@ -515,6 +629,10 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get iAgreeTerms => 'أوافق على شروط الخدمة وسياسة الخصوصية.';
+
+  @override
+  String get termsRequired =>
+      'الرجاء الموافقة على الشروط وسياسة الخصوصية لإنشاء حساب.';
 
   @override
   String get accountCreatedSuccessfully => 'تم إنشاء الحساب بنجاح.';
@@ -545,6 +663,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get pleaseEnterValidEmail => 'الرجاء إدخال عنوان بريد إلكتروني صالح.';
 
   @override
+  String get pleaseEnterValidEmailShort => 'الرجاء إدخال بريد إلكتروني صالح.';
+
+  @override
   String get thisEmailAlreadyRegistered => 'هذا البريد الإلكتروني مسجل بالفعل.';
 
   @override
@@ -555,132 +676,20 @@ class AppLocalizationsAr extends AppLocalizations {
   String get strongPassword => '12 حرفاً · كلمة مرور قوية';
 
   @override
-  String get phoneHint => '+20 1012345678';
-
-  @override
-  String get locationHint => 'القاهرة، مصر';
-
-  @override
-  String get passwordHint => '••••••••••••';
-
-  @override
   String get pleaseEnterFullName => 'الرجاء إدخال اسمك الكامل.';
 
   @override
-  String get courseAllLessonsComplete => 'الدورة 03 · جميع الدروس الـ 5 مكتملة';
+  String get passwordResetNeedsEmail =>
+      'أدخل بريدك الإلكتروني أولاً، ثم اضغط «نسيت كلمة المرور؟» مجدداً.';
 
   @override
-  String get ipv4Assessment => 'تقييم IPv4';
-
-  @override
-  String get questionLabel => 'سؤال';
-
-  @override
-  String get serverSyncedJustNow => 'مزامن مع الخادم · الآن';
-
-  @override
-  String get timeLimitAutoSubmit =>
-      'الحد الزمني: 15 دقيقة · إرسال تلقائي عند 00:00';
-
-  @override
-  String get multipleChoice => 'اختيار متعدد';
-
-  @override
-  String get notSavedYet => 'لم يُحفظ بعد';
-
-  @override
-  String get selectOneAnswer => 'اختر إجابة واحدة · نقطة واحدة';
-
-  @override
-  String get savingLatestAnswer => 'جارٍ حفظ إجابتك الأخيرة...';
-
-  @override
-  String answersSavedProgress(int saved, int total) {
-    return '$saved من $total إجابات محفوظة. ابقَ في هذه الشاشة حتى تكتمل المزامنة.';
+  String passwordResetSent(String email) {
+    return 'إذا كان هناك حساب مرتبط بـ $email، فرابط إعادة تعيين كلمة المرور في طريقه إليك.';
   }
 
   @override
-  String get legendSavedCurrentUnanswered =>
-      'أخضر: محفوظ · أزرق: الحالي · الحدود: غير مُجابة';
-
-  @override
-  String get nextQuestion => 'السؤال التالي';
-
-  @override
-  String get goToSubmission => 'الانتقال إلى التسليم';
-
-  @override
-  String get previousQuestion => 'السؤال السابق';
-
-  @override
-  String get aiTutorUnavailableDuringQuiz =>
-      'المدرّب والأدوات التعليمية غير متاحة أثناء هذا الاختبار.';
-
-  @override
-  String get ipv4AssessmentEvaluation => 'تقييم IPv4 · التقييم';
-
-  @override
-  String correctUnlocked(int correct, int percent) {
-    return '$correct صحيحة • فُتح $percent%';
-  }
-
-  @override
-  String incorrectUnansweredCompleted(
-    int incorrect,
-    int unanswered,
-    int completed,
-    int total,
-  ) {
-    return '$incorrect خاطئة • $unanswered غير مُجابة • $completed من $total مكتملة';
-  }
-
-  @override
-  String get unlockedRoutingEssentials => 'لقد فتحت Routing essentials!';
-
-  @override
-  String get metPassingThreshold =>
-      'لقد حققت الحد الأدنى للنجاح 70% للانتقال إلى الدورة التالية.';
-
-  @override
-  String get startRoutingEssentials => 'بدء Routing essentials';
-
-  @override
-  String get reviewEveryAnswer => 'مراجعة كل إجابة';
-
-  @override
-  String get tenQuestions => '10 أسئلة';
-
-  @override
-  String get breakdownOfAnswers =>
-      'هذا تفصيل لجميع الإجابات الـ 10. انتبه جيداً لأي إجابات خاطئة.';
-
-  @override
-  String get returnToLearningPath => 'العودة إلى مسار التعلم';
-
-  @override
-  String get yourAnswer => 'إجابتك:';
-
-  @override
-  String get correctAnswer => 'الإجابة الصحيحة:';
-
-  @override
-  String get allAnswersSaved => 'تم حفظ جميع الإجابات الـ 10';
-
-  @override
-  String get continueReviewing => 'متابعة المراجعة';
-
-  @override
-  String get lastSyncedSafe => 'آخر مزامنة في 09:41:12. يمكنك التسليم بأمان.';
-
-  @override
-  String get readyToSubmitAnswers => 'جاهز لتسليم 10 إجابات؟';
-
-  @override
-  String get submitQuiz => 'تسليم الاختبار';
-
-  @override
-  String get attemptFinalScoreUnlocks =>
-      'ستكون محاولتك نهائية. نتيجة 70% أو أعلى تفتح Routing essentials.';
+  String get passwordResetFailed =>
+      'تعذّر إرسال بريد إعادة تعيين كلمة المرور. حاول مرة أخرى.';
 
   @override
   String moduleDetails(String order) {
@@ -702,23 +711,20 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get accessRestricted => 'وصول مقيد';
+  String get accessRestricted => 'وصول مقيّد';
 
   @override
-  String get answerCorrectlyToComplete =>
-      'أجب بشكل صحيح لإكمال هذا الدرس. محاولات غير محدودة.';
+  String get checkpointPreview => 'معاينة نقطة التحقق';
+
+  @override
+  String get checkpointPreviewNotice =>
+      'التحقق من الإجابات غير مفعّل في هذا الإصدار، لذلك لا تُسجّل أي درجة.';
+
+  @override
+  String get viewAssessmentStatus => 'تحقق من التوفر';
 
   @override
   String get askAiTutorAboutLesson => 'اسأل المدرّب الذكي عن هذا الدرس';
-
-  @override
-  String get cancel => 'إلغاء';
-
-  @override
-  String get checkAnswer => 'تحقق من الإجابة';
-
-  @override
-  String get completeCheckpointToContinue => 'أكمل نقطة التحقق للمتابعة';
 
   @override
   String get guestsCannotTakeAssessments =>
@@ -745,7 +751,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String courseLabel(String order, String title) {
-    return 'الدورة $order • $title';
+    return 'الدورة $order · $title';
   }
 
   @override
@@ -754,9 +760,37 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String contentVersionLabel(String version) {
+    return 'إصدار المحتوى $version';
+  }
+
+  @override
+  String offlineCopyNotice(String version) {
+    return 'نسخة دون اتصال من إصدار المحتوى $version.';
+  }
+
+  @override
+  String get offlineNoContent =>
+      'أنت دون اتصال ولم يُحفظ شيء على هذا الجهاز بعد. أعد الاتصال لتحميل الدروس.';
+
+  @override
+  String get contentUnavailable =>
+      'هذا المحتوى غير متاح الآن. اسحب للتحديث أو حاول مرة أخرى.';
+
+  @override
   String aiTutorLessonContext(String course, int order, String lesson) {
     return '$course\nالدرس $order · $lesson';
   }
+
+  @override
+  String get assessmentUnavailableTitle => 'نقاط التحقق المصحّحة غير متاحة بعد';
+
+  @override
+  String get assessmentUnavailableBody =>
+      'يتيح هذا الإصدار قراءة كل درس معتمد، لكنه لا يصحّح إجابات نقاط التحقق ولا يسجّل نتائج اختبارات.';
+
+  @override
+  String get backToLesson => 'العودة إلى الدرس';
 
   @override
   String get signIn => 'تسجيل الدخول';
@@ -765,122 +799,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get createAccount => 'إنشاء حساب';
 
   @override
-  String get pleaseEnterValidEmailShort => 'الرجاء إدخال بريد إلكتروني صالح.';
-
-  @override
-  String get todayTimestamp => 'اليوم · 09:38';
-
-  @override
-  String get aiTutorDefaultLesson =>
-      'IPv4 والشبكات الفرعية\nالدرس 3 — اختيار قناع الشبكة الفرعية';
-
-  @override
-  String get aiTutorSampleCourseQuestion =>
-      'لماذا تحتوي شبكة /26 على 62 مضيفاً وليس 64؟';
-
-  @override
-  String get aiTutorSampleGeneralQuestion =>
-      'ما الفرق بين المبدّل (switch) والموجّه (router)؟';
-
-  @override
-  String get aiTutorSampleCourseAnswer =>
-      'سؤال رائع. البادئة /26 تترك 6 بتات للمضيف. هذا يعطي 64 عنواناً إجمالياً، لكن اثنين لهما وظائف خاصة:\n\n1. عنوان الشبكة يحدد الشبكة الفرعية.\n2. عنوان البث يصل إلى جميع المضيفين.';
-
-  @override
-  String get aiTutorSampleGeneralAnswer =>
-      'تخيل المبدّل كجهاز يربط الأجهزة داخل نفس الشبكة المحلية. أما الموجّه فيربط شبكات مختلفة، مثل شبكتك المحلية والإنترنت.';
-
-  @override
-  String get deletionWarning =>
-      'لا يمكن التراجع عن هذا الإجراء.\nسيتم حذف ملفك، تقدمك، سجل الاختبارات، وجميع الملاحظات المحفوظة نهائياً.';
-
-  @override
-  String accountDeletionSummary(int courses, int lessons) {
-    return '• $courses دورات مكتملة • $lessons درساً منتهياً\n• سيتم محو جميع الحزم غير المتصلة';
-  }
-
-  @override
-  String get lpCourse1Title => 'أساسيات الشبكات';
-
-  @override
-  String get lpCourse2Title => 'نماذج OSI و TCP/IP';
-
-  @override
-  String get lpCourse3Title => 'IPv4 والشبكات الفرعية';
-
-  @override
-  String get lpCourse4Title => 'أساسيات التوجيه';
-
-  @override
-  String get lpCourse5Title => 'التبديل وشبكات VLAN';
-
-  @override
-  String get lpCourse6Title => 'أمان الشبكات';
-
-  @override
-  String lpDetails(int lessons, int minutes) {
-    return '$lessons درساً · $minutes دقيقة';
-  }
-
-  @override
-  String lpStatusComplete(int percent, int quiz) {
-    return 'مكتمل بنسبة $percent% · الاختبار: $quiz%';
-  }
-
-  @override
-  String lpStatusInProgress(int done, int total, int percent) {
-    return '$done من $total دروس · مكتمل بنسبة $percent%';
-  }
-
-  @override
-  String lpStatusLocked(String course) {
-    return 'اجتز الدورة $course بنسبة >70% لفتحها';
-  }
-
-  @override
-  String get badgeCompleted => 'مكتمل';
-
-  @override
-  String get badgeInProgress => 'قيد التقدم';
-
-  @override
-  String get badgeLocked => 'مغلق';
-
-  @override
-  String get lpNextLesson => 'التالي: الدرس 3 - اختيار قناع الشبكة الفرعية';
-
-  @override
-  String get strongerFoundation => 'أساس أقوى';
-
-  @override
   String lessonsAndMinutes(int lessons, int minutes) {
-    return '$lessons درساً · $minutes دقيقة';
+    return '$lessons دروساً · $minutes دقيقة';
   }
-
-  @override
-  String get navPlaceholderLearn => 'مسار التعلم / شاشة التعلم';
-
-  @override
-  String get navPlaceholderAiTutor => 'شاشة المدرب الذكي';
-
-  @override
-  String get navPlaceholderProfile => 'شاشة الملف الشخصي';
-
-  @override
-  String get settingValueLanguage => 'الإنجليزية · إن-يو-إس (US)';
-
-  @override
-  String get settingValueAppearance => 'داكن · أكثر غمراً';
-
-  @override
-  String get settingValueCurriculum => 'مفعّل · الوضع الافتراضي 1920';
-
-  @override
-  String get settingValueOffline => 'آمن EN · 1754 ميغابايت';
-
-  @override
-  String get settingValuePasswordUpdated => 'آخر تحديث قبل 5 أشهر';
-
-  @override
-  String get settingValueEncryption => 'TLS 1.3 · AES-256 آمن';
 }

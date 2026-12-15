@@ -22,11 +22,7 @@ class ProfileApi {
     final user = FirebaseAuth.instance.currentUser;
 
     if (user == null) {
-      return const ApiFailure(
-        'UNAUTHENTICATED',
-        'No signed-in user.',
-        401,
-      );
+      return const ApiFailure('UNAUTHENTICATED', 'No signed-in user.', 401);
     }
 
     final token = await user.getIdToken(true);

@@ -5,23 +5,28 @@ import 'package:networking_fundamentals/l10n/app_localizations.dart';
 import '../../../main.dart';
 import '../../content/data/content_repository.dart';
 import '../../content/domain/content_models.dart';
+import '../register_screen.dart';
 import 'course_detail_screen.dart';
 
 class CoursesCatalogScreen extends StatefulWidget {
-  const CoursesCatalogScreen({super.key});
+  const CoursesCatalogScreen({super.key, this.repository, this.signedIn});
+
+  final ContentRepository? repository;
+  final bool? signedIn;
 
   @override
   State<CoursesCatalogScreen> createState() => _CoursesCatalogScreenState();
 }
 
 class _CoursesCatalogScreenState extends State<CoursesCatalogScreen> {
-  final ContentRepository _repository = ContentRepository();
+  late final ContentRepository _repository;
 
   late Future<_CatalogView> _catalog;
 
   @override
   void initState() {
     super.initState();
+    _repository = widget.repository ?? ContentRepository();
     _catalog = _load();
   }
 
@@ -30,8 +35,9 @@ class _CoursesCatalogScreenState extends State<CoursesCatalogScreen> {
     final unlocked = <String, bool>{};
 
     for (final course in catalog.items) {
-      unlocked[course.courseId] =
-          await _repository.isCourseUnlocked(course.courseId);
+      unlocked[course.courseId] = await _repository.isCourseUnlocked(
+        course.courseId,
+      );
     }
 
     return _CatalogView(catalog: catalog, unlocked: unlocked);
@@ -53,8 +59,7 @@ class _CoursesCatalogScreenState extends State<CoursesCatalogScreen> {
       backgroundColor: const Color(0xFF0F172A),
       body: SafeArea(
         child: Padding(
-          padding:
-              const EdgeInsets.symmetric(horizontal: 20.0, vertical: 12.0),
+          padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 12.0),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -69,42 +74,54 @@ class _CoursesCatalogScreenState extends State<CoursesCatalogScreen> {
                           color: const Color(0xFF0284C7).withValues(alpha: 0.2),
                           borderRadius: BorderRadius.circular(6),
                         ),
-                        child: const Icon(Icons.account_tree_outlined,
-                            color: Color(0xFF0284C7), size: 18),
+                        child: const Icon(
+                          Icons.account_tree_outlined,
+                          color: Color(0xFF0284C7),
+                          size: 18,
+                        ),
                       ),
                       const SizedBox(width: 10),
                       Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(l10n.guestMode,
-                              style: const TextStyle(
-                                  fontSize: 9,
-                                  color: Colors.grey,
-                                  letterSpacing: 0.5)),
-                          Text(l10n.exploreTheFoundations,
-                              style: const TextStyle(
-                                  fontSize: 20,
-                                  fontWeight: FontWeight.bold,
-                                  color: Colors.white)),
+                          Text(
+                            l10n.guestMode,
+                            style: const TextStyle(
+                              fontSize: 9,
+                              color: Colors.grey,
+                              letterSpacing: 0.5,
+                            ),
+                          ),
+                          Text(
+                            l10n.exploreTheFoundations,
+                            style: const TextStyle(
+                              fontSize: 20,
+                              fontWeight: FontWeight.bold,
+                              color: Colors.white,
+                            ),
+                          ),
                         ],
                       ),
                     ],
                   ),
                   OutlinedButton(
                     onPressed: () => MyApp.of(context).changeLanguage(
-                      isArabic
-                          ? const Locale('en', 'US')
-                          : const Locale('ar', 'AE'),
+                      isArabic ? const Locale('en') : const Locale('ar'),
                     ),
                     style: OutlinedButton.styleFrom(
                       side: const BorderSide(color: Color(0xFF1E293B)),
                       shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(8)),
+                        borderRadius: BorderRadius.circular(8),
+                      ),
                       padding: const EdgeInsets.symmetric(horizontal: 12),
                     ),
-                    child: Text(isArabic ? 'EN' : 'العربية',
-                        style: const TextStyle(
-                            color: Color(0xFF0284C7), fontSize: 12)),
+                    child: Text(
+                      isArabic ? 'EN' : 'العربية',
+                      style: const TextStyle(
+                        color: Color(0xFF0284C7),
+                        fontSize: 12,
+                      ),
+                    ),
                   ),
                 ],
               ),
@@ -117,32 +134,39 @@ class _CoursesCatalogScreenState extends State<CoursesCatalogScreen> {
                   color: const Color(0xFF1E293B).withValues(alpha: 0.6),
                   borderRadius: BorderRadius.circular(16),
                   border: Border.all(
-                      color: const Color(0xFF0284C7).withValues(alpha: 0.3)),
+                    color: const Color(0xFF0284C7).withValues(alpha: 0.3),
+                  ),
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Container(
                       padding: const EdgeInsets.symmetric(
-                          horizontal: 8, vertical: 3),
+                        horizontal: 8,
+                        vertical: 3,
+                      ),
                       decoration: BoxDecoration(
                         color: const Color(0xFF0284C7).withValues(alpha: 0.2),
                         borderRadius: BorderRadius.circular(4),
                       ),
-                      child: Text(l10n.guestAccess,
-                          style: const TextStyle(
-                              fontSize: 9,
-                              color: Color(0xFF0284C7),
-                              fontWeight: FontWeight.bold)),
+                      child: Text(
+                        l10n.guestAccess,
+                        style: const TextStyle(
+                          fontSize: 9,
+                          color: Color(0xFF0284C7),
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
                     ),
                     const SizedBox(height: 10),
                     Text(
                       l10n.previewTodayLearningPathLife,
                       style: const TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.bold,
-                          color: Colors.white,
-                          height: 1.2),
+                        fontSize: 16,
+                        fontWeight: FontWeight.bold,
+                        color: Colors.white,
+                        height: 1.2,
+                      ),
                     ),
                     const SizedBox(height: 6),
                     Text(
@@ -154,17 +178,28 @@ class _CoursesCatalogScreenState extends State<CoursesCatalogScreen> {
                       width: double.infinity,
                       height: 40,
                       child: ElevatedButton(
-                        onPressed: () {},
+                        onPressed: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => const RegisterScreen(),
+                            ),
+                          );
+                        },
                         style: ElevatedButton.styleFrom(
                           backgroundColor: const Color(0xFF0284C7),
                           shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(8)),
+                            borderRadius: BorderRadius.circular(8),
+                          ),
                         ),
-                        child: Text(l10n.createFreeAccount,
-                            style: const TextStyle(
-                                fontSize: 13,
-                                color: Colors.white,
-                                fontWeight: FontWeight.bold)),
+                        child: Text(
+                          l10n.createFreeAccount,
+                          style: const TextStyle(
+                            fontSize: 13,
+                            color: Colors.white,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
                       ),
                     ),
                   ],
@@ -172,11 +207,14 @@ class _CoursesCatalogScreenState extends State<CoursesCatalogScreen> {
               ),
 
               const SizedBox(height: 16),
-              Text(l10n.sixStepsStrongerFoundation,
-                  style: const TextStyle(
-                      fontSize: 13,
-                      fontWeight: FontWeight.bold,
-                      color: Colors.grey)),
+              Text(
+                l10n.sixStepsStrongerFoundation,
+                style: const TextStyle(
+                  fontSize: 13,
+                  fontWeight: FontWeight.bold,
+                  color: Colors.grey,
+                ),
+              ),
               const SizedBox(height: 8),
 
               Expanded(
@@ -201,7 +239,10 @@ class _CoursesCatalogScreenState extends State<CoursesCatalogScreen> {
                       return Center(
                         child: Text(
                           l10n.noCoursesPublished,
-                          style: const TextStyle(fontSize: 12, color: Colors.grey),
+                          style: const TextStyle(
+                            fontSize: 12,
+                            color: Colors.grey,
+                          ),
                         ),
                       );
                     }
@@ -238,14 +279,16 @@ class _CoursesCatalogScreenState extends State<CoursesCatalogScreen> {
     final l10n = AppLocalizations.of(context)!;
     final total = view.catalog.items.length;
     final languageCode = Localizations.localeOf(context).languageCode;
-    final signedIn = FirebaseAuth.instance.currentUser != null;
+    final signedIn =
+        widget.signedIn ?? FirebaseAuth.instance.currentUser != null;
 
     return ListView.builder(
       itemCount: total,
       itemBuilder: (context, index) {
         final course = view.catalog.items[index];
         final isOpen = view.unlocked[course.courseId] ?? false;
-        final number = '${course.order.toString().padLeft(2, '0')} / '
+        final number =
+            '${course.order.toString().padLeft(2, '0')} / '
             '${total.toString().padLeft(2, '0')}';
         final details = l10n.lessonsAndMinutes(
           course.lessonCount,
@@ -255,15 +298,14 @@ class _CoursesCatalogScreenState extends State<CoursesCatalogScreen> {
         final statusText = isOpen
             ? l10n.openNow
             : signedIn
-                ? l10n.finishPreviousToUnlock
-                : l10n.createAccountToUnlock;
+            ? l10n.finishPreviousToUnlock
+            : l10n.createAccountToUnlock;
 
         return Container(
           margin: const EdgeInsets.only(bottom: 10),
           decoration: BoxDecoration(
-            color: const Color(0xFF1E293B).withValues(
-              alpha: isOpen ? 0.5 : 0.25,
-            ),
+            color: const Color(0xFF1E293B)
+                .withValues(alpha: isOpen ? 0.5 : 0.25),
             borderRadius: BorderRadius.circular(12),
             border: Border.all(
               color: isOpen
@@ -272,17 +314,20 @@ class _CoursesCatalogScreenState extends State<CoursesCatalogScreen> {
             ),
           ),
           child: InkWell(
+            key: ValueKey('course-card-${course.courseId}'),
             onTap: isOpen
                 ? () {
                     Navigator.push(
                       context,
                       MaterialPageRoute(
-                        builder: (context) =>
-                            CourseDetailScreen(course: course),
+                        builder: (context) => CourseDetailScreen(
+                          course: course,
+                          repository: _repository,
+                        ),
                       ),
                     );
                   }
-                : null,
+                : () => _showLockedCourseMessage(context, isGuest: !signedIn),
             borderRadius: BorderRadius.circular(12),
             child: Padding(
               padding: const EdgeInsets.all(14),
@@ -307,19 +352,21 @@ class _CoursesCatalogScreenState extends State<CoursesCatalogScreen> {
                           Text(
                             number,
                             style: const TextStyle(
-                                fontSize: 11,
-                                color: Colors.grey,
-                                fontWeight: FontWeight.bold),
+                              fontSize: 11,
+                              color: Colors.grey,
+                              fontWeight: FontWeight.bold,
+                            ),
                           ),
                         ],
                       ),
                       Container(
                         padding: const EdgeInsets.symmetric(
-                            horizontal: 8, vertical: 2),
+                          horizontal: 8,
+                          vertical: 2,
+                        ),
                         decoration: BoxDecoration(
                           color: isOpen
-                              ? const Color(0xFF0284C7)
-                                  .withValues(alpha: 0.2)
+                              ? const Color(0xFF0284C7).withValues(alpha: 0.2)
                               : Colors.grey.withValues(alpha: 0.1),
                           borderRadius: BorderRadius.circular(4),
                         ),
@@ -348,20 +395,15 @@ class _CoursesCatalogScreenState extends State<CoursesCatalogScreen> {
                   const SizedBox(height: 2),
                   Text(
                     details,
-                    style: const TextStyle(
-                        fontSize: 11, color: Colors.grey),
+                    style: const TextStyle(fontSize: 11, color: Colors.grey),
                   ),
                   const SizedBox(height: 8),
                   Row(
                     children: [
                       Icon(
-                        isOpen
-                            ? Icons.play_circle_outline
-                            : Icons.lock_outline,
+                        isOpen ? Icons.play_circle_outline : Icons.lock_outline,
                         size: 13,
-                        color: isOpen
-                            ? const Color(0xFF0284C7)
-                            : Colors.grey,
+                        color: isOpen ? const Color(0xFF0284C7) : Colors.grey,
                       ),
                       const SizedBox(width: 4),
                       Expanded(
@@ -386,6 +428,44 @@ class _CoursesCatalogScreenState extends State<CoursesCatalogScreen> {
     );
   }
 
+  void _showLockedCourseMessage(BuildContext context, {required bool isGuest}) {
+    final l10n = AppLocalizations.of(context)!;
+
+    showDialog<void>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        backgroundColor: const Color(0xFF1E293B),
+        title: Text(
+          l10n.accessRestricted,
+          style: const TextStyle(color: Colors.white),
+        ),
+        content: Text(
+          isGuest ? l10n.createAccountToUnlock : l10n.finishPreviousToUnlock,
+          style: const TextStyle(color: Colors.grey),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext),
+            child: Text(l10n.cancel),
+          ),
+          if (isGuest)
+            ElevatedButton(
+              onPressed: () {
+                Navigator.pop(dialogContext);
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => const RegisterScreen(),
+                  ),
+                );
+              },
+              child: Text(l10n.createFreeAccount),
+            ),
+        ],
+      ),
+    );
+  }
+
   Widget _buildError(BuildContext context, Object? error) {
     final l10n = AppLocalizations.of(context)!;
     final failure = error is ContentFailure ? error : null;
@@ -405,7 +485,9 @@ class _CoursesCatalogScreenState extends State<CoursesCatalogScreen> {
             ),
             const SizedBox(height: 10),
             Text(
-              failure?.message ?? l10n.noCoursesPublished,
+              (failure?.isOffline ?? false)
+                  ? l10n.offlineNoContent
+                  : l10n.contentUnavailable,
               textAlign: TextAlign.center,
               style: const TextStyle(fontSize: 12, color: Colors.grey),
             ),
@@ -415,7 +497,8 @@ class _CoursesCatalogScreenState extends State<CoursesCatalogScreen> {
               style: OutlinedButton.styleFrom(
                 side: const BorderSide(color: Color(0xFF0284C7)),
                 shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(8)),
+                  borderRadius: BorderRadius.circular(8),
+                ),
               ),
               child: Text(
                 l10n.retry,
@@ -432,15 +515,18 @@ class _CoursesCatalogScreenState extends State<CoursesCatalogScreen> {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Icon(icon,
-            color: isSelected ? const Color(0xFF0284C7) : Colors.grey,
-            size: 20),
+        Icon(
+          icon,
+          color: isSelected ? const Color(0xFF0284C7) : Colors.grey,
+          size: 20,
+        ),
         const SizedBox(height: 2),
         Text(
           label,
           style: TextStyle(
-              fontSize: 10,
-              color: isSelected ? const Color(0xFF0284C7) : Colors.grey),
+            fontSize: 10,
+            color: isSelected ? const Color(0xFF0284C7) : Colors.grey,
+          ),
         ),
       ],
     );

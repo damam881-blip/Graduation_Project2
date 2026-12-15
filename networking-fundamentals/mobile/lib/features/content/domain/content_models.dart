@@ -1,4 +1,4 @@
-﻿/// Bilingual content models for the N3-02 read contract
+/// Bilingual content models for the N3-02 read contract
 /// (`backend/docs/content-read-n3.md`).
 ///
 /// Every document carries `contentVersion`; the repository discards items whose
@@ -111,8 +111,9 @@ class LessonSummary {
   final String contentVersion;
 }
 
-/// Section kinds allowed by the content schema.
-enum LessonSectionType { text, image, video, unknown }
+/// Section kinds allowed by the content schema
+/// (`backend/docs/data-model.md`).
+enum LessonSectionType { text, example, image, video, unknown }
 
 /// One renderable block of a lesson.
 class LessonSection {
@@ -126,22 +127,31 @@ class LessonSection {
     this.caption,
     this.videoProvider,
     this.videoId,
+    this.videoUrl,
     this.videoFallback,
   });
 
-  factory LessonSection.fromMap(Map<String, dynamic> data) {
+  factory LessonSection.fromMap(
+    Map<String, dynamic> data, {
+    String Function(String)? imageUrlResolver,
+  }) {
+    final storedImageUrl = data['imageUrl'] as String?;
+
     return LessonSection(
       sectionId: data['sectionId'] as String? ?? '',
       order: (data['order'] as num?)?.toInt() ?? 0,
       type: _typeOf(data['type'] as String?),
       text: LocalizedText.fromValue(data['text']),
-      imageUrl: data['imageUrl'] as String?,
+      imageUrl: storedImageUrl == null
+          ? null
+          : imageUrlResolver?.call(storedImageUrl) ?? storedImageUrl,
       alt: data['alt'] == null ? null : LocalizedText.fromValue(data['alt']),
       caption: data['caption'] == null
           ? null
           : LocalizedText.fromValue(data['caption']),
       videoProvider: data['provider'] as String?,
       videoId: data['videoId'] as String?,
+      videoUrl: data['videoUrl'] as String?,
       videoFallback: data['fallback'] == null
           ? null
           : LocalizedText.fromValue(data['fallback']),
@@ -152,6 +162,8 @@ class LessonSection {
     switch (raw) {
       case 'text':
         return LessonSectionType.text;
+      case 'example':
+        return LessonSectionType.example;
       case 'image':
         return LessonSectionType.image;
       case 'video':
@@ -170,6 +182,7 @@ class LessonSection {
   final LocalizedText? caption;
   final String? videoProvider;
   final String? videoId;
+  final String? videoUrl;
   final LocalizedText? videoFallback;
 }
 
@@ -191,9 +204,9 @@ class LessonCheckpoint {
       question: LocalizedText.fromValue(data['question']),
       options: rawOptions is List
           ? rawOptions
-              .whereType<Map>()
-              .map((option) => CheckpointOption.fromMap(option))
-              .toList(growable: false)
+                .whereType<Map>()
+                .map((option) => CheckpointOption.fromMap(option))
+                .toList(growable: false)
           : const [],
     );
   }
@@ -231,22 +244,28 @@ class LessonContent {
     required this.sections,
     required this.checkpoint,
     required this.contentVersion,
+    this.fromCache = false,
   });
 
   factory LessonContent.fromDocument(
     String documentId,
-    Map<String, dynamic> data,
-  ) {
+    Map<String, dynamic> data, {
+    bool fromCache = false,
+    String Function(String)? imageUrlResolver,
+  }) {
     final rawSections = data['sections'];
     final rawCheckpoint = data['checkpoint'];
 
     final sections = rawSections is List
         ? rawSections
-            .whereType<Map>()
-            .map((section) => LessonSection.fromMap(
+              .whereType<Map>()
+              .map(
+                (section) => LessonSection.fromMap(
                   Map<String, dynamic>.from(section),
-                ))
-            .toList()
+                  imageUrlResolver: imageUrlResolver,
+                ),
+              )
+              .toList()
         : <LessonSection>[];
 
     sections.sort((a, b) => a.order.compareTo(b.order));
@@ -263,6 +282,7 @@ class LessonContent {
           ? LessonCheckpoint.fromMap(Map<String, dynamic>.from(rawCheckpoint))
           : null,
       contentVersion: data['contentVersion'] as String? ?? '',
+      fromCache: fromCache,
     );
   }
 
@@ -275,6 +295,10 @@ class LessonContent {
   final List<LessonSection> sections;
   final LessonCheckpoint? checkpoint;
   final String contentVersion;
+
+  /// True when this lesson was served from the on-device approved-content
+  /// cache instead of a live Firestore read.
+  final bool fromCache;
 }
 
 /// A read result anchored to the active content version (contract Â§4).
@@ -283,9 +307,13 @@ class VersionedContent<T> {
     required this.contentVersion,
     required this.formatVersion,
     required this.items,
+    this.fromCache = false,
   });
 
   final String contentVersion;
   final int formatVersion;
   final List<T> items;
+
+  /// True when the result came from the on-device approved-content cache.
+  final bool fromCache;
 }

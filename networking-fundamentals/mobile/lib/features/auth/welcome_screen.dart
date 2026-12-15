@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:networking_fundamentals/l10n/app_localizations.dart';
+
 import 'login_screen.dart';
 import 'register_screen.dart';
+import 'courses/courses_catalog_screen.dart';
 import '../../main.dart';
 
 class WelcomeScreen extends StatelessWidget {
@@ -29,7 +31,11 @@ class WelcomeScreen extends StatelessWidget {
                           color: const Color(0xFF1E293B),
                           borderRadius: BorderRadius.circular(8),
                         ),
-                        child: const Icon(Icons.hub_outlined, color: Color(0xFF0284C7), size: 24),
+                        child: const Icon(
+                          Icons.hub_outlined,
+                          color: Color(0xFF0284C7),
+                          size: 24,
+                        ),
                       ),
                       const SizedBox(width: 12),
                       Column(
@@ -37,11 +43,19 @@ class WelcomeScreen extends StatelessWidget {
                         children: [
                           Text(
                             l10n.yourNetworkingLearningSpace,
-                            style: const TextStyle(fontSize: 10, color: Colors.grey, letterSpacing: 0.5),
+                            style: const TextStyle(
+                              fontSize: 10,
+                              color: Colors.grey,
+                              letterSpacing: 0.5,
+                            ),
                           ),
                           Text(
                             l10n.networkingFundamentals,
-                            style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Colors.white),
+                            style: const TextStyle(
+                              fontSize: 16,
+                              fontWeight: FontWeight.bold,
+                              color: Colors.white,
+                            ),
                           ),
                         ],
                       ),
@@ -51,7 +65,11 @@ class WelcomeScreen extends StatelessWidget {
                   Row(
                     children: [
                       IconButton(
-                        icon: const Icon(Icons.brightness_6, color: Color(0xFF0284C7), size: 22),
+                        icon: const Icon(
+                          Icons.brightness_6,
+                          color: Color(0xFF0284C7),
+                          size: 22,
+                        ),
                         onPressed: () {
                           MyApp.of(context).toggleTheme();
                         },
@@ -60,18 +78,24 @@ class WelcomeScreen extends StatelessWidget {
 
                       OutlinedButton(
                         onPressed: () {
-                          bool isEnglish = Localizations.localeOf(context).languageCode == 'en';
+                          bool isEnglish =
+                              Localizations.localeOf(context).languageCode ==
+                              'en';
                           MyApp.of(context).changeLanguage(
-                            isEnglish ? const Locale('ar', 'AE') : const Locale('en', 'US'),
+                            isEnglish ? const Locale('ar') : const Locale('en'),
                           );
                         },
                         style: OutlinedButton.styleFrom(
                           side: const BorderSide(color: Color(0xFF1E293B)),
-                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(8),
+                          ),
                           padding: const EdgeInsets.symmetric(horizontal: 12),
                         ),
                         child: Text(
-                          Localizations.localeOf(context).languageCode == 'en' ? 'عربي' : 'English',
+                          Localizations.localeOf(context).languageCode == 'en'
+                              ? 'عربي'
+                              : 'English',
                           style: const TextStyle(color: Color(0xFF0284C7)),
                         ),
                       ),
@@ -83,20 +107,32 @@ class WelcomeScreen extends StatelessWidget {
               const SizedBox(height: 30),
 
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 10,
+                  vertical: 4,
+                ),
                 decoration: BoxDecoration(
                   color: const Color(0xFF1E293B),
                   borderRadius: BorderRadius.circular(4),
                 ),
                 child: Text(
                   l10n.learnPracticeConnect,
-                  style: const TextStyle(fontSize: 10, color: Color(0xFF0284C7), fontWeight: FontWeight.bold),
+                  style: const TextStyle(
+                    fontSize: 10,
+                    color: Color(0xFF0284C7),
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
               ),
               const SizedBox(height: 12),
               Text(
                 l10n.understandNetworkBuildFuture,
-                style: const TextStyle(fontSize: 28, fontWeight: FontWeight.bold, color: Colors.white, height: 1.2),
+                style: const TextStyle(
+                  fontSize: 28,
+                  fontWeight: FontWeight.bold,
+                  color: Colors.white,
+                  height: 1.2,
+                ),
               ),
               const SizedBox(height: 8),
               Text(
@@ -119,31 +155,90 @@ class WelcomeScreen extends StatelessWidget {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 8,
+                            vertical: 4,
+                          ),
                           decoration: BoxDecoration(
-                            color: const Color(0xFF0284C7).withValues(alpha: 0.2),
+                            color: const Color(0xFF0284C7)
+                                .withValues(alpha: 0.2),
                             borderRadius: BorderRadius.circular(4),
                           ),
-                          child: Text(l10n.lanToWan, style: const TextStyle(fontSize: 10, color: Color(0xFF0284C7))),
+                          child: Text(
+                            l10n.lanToWan,
+                            style: const TextStyle(
+                              fontSize: 10,
+                              color: Color(0xFF0284C7),
+                            ),
+                          ),
                         ),
-                        const Icon(Icons.schema, color: Color(0xFF0284C7), size: 18),
+                        const Icon(
+                          Icons.schema,
+                          color: Color(0xFF0284C7),
+                          size: 18,
+                        ),
                       ],
                     ),
                     const SizedBox(height: 16),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceAround,
                       children: [
-                        Column(children: [const Icon(Icons.laptop, color: Color(0xFF0284C7)), const SizedBox(height: 4), Text(l10n.laptop, style: const TextStyle(fontSize: 11, color: Colors.grey))]),
+                        Column(
+                          children: [
+                            const Icon(Icons.laptop, color: Color(0xFF0284C7)),
+                            const SizedBox(height: 4),
+                            Text(
+                              l10n.laptop,
+                              style: const TextStyle(
+                                fontSize: 11,
+                                color: Colors.grey,
+                              ),
+                            ),
+                          ],
+                        ),
                         const Icon(Icons.remove, color: Colors.grey),
-                        Column(children: [const Icon(Icons.hub, color: Color(0xFF0284C7)), const SizedBox(height: 4), Text(l10n.switchLabel, style: const TextStyle(fontSize: 11, color: Colors.grey))]),
+                        Column(
+                          children: [
+                            const Icon(Icons.hub, color: Color(0xFF0284C7)),
+                            const SizedBox(height: 4),
+                            Text(
+                              l10n.switchLabel,
+                              style: const TextStyle(
+                                fontSize: 11,
+                                color: Colors.grey,
+                              ),
+                            ),
+                          ],
+                        ),
                         const Icon(Icons.remove, color: Colors.grey),
-                        Column(children: [const Icon(Icons.router, color: Color(0xFF0284C7)), const SizedBox(height: 4), Text(l10n.router, style: const TextStyle(fontSize: 11, color: Colors.grey))]),
+                        Column(
+                          children: [
+                            const Icon(Icons.router, color: Color(0xFF0284C7)),
+                            const SizedBox(height: 4),
+                            Text(
+                              l10n.router,
+                              style: const TextStyle(
+                                fontSize: 11,
+                                color: Colors.grey,
+                              ),
+                            ),
+                          ],
+                        ),
                       ],
                     ),
                     const SizedBox(height: 12),
-                    Text(l10n.ipRange, style: const TextStyle(fontSize: 11, color: Color(0xFF0284C7))),
+                    Text(
+                      l10n.ipRange,
+                      style: const TextStyle(
+                        fontSize: 11,
+                        color: Color(0xFF0284C7),
+                      ),
+                    ),
                     const SizedBox(height: 4),
-                    Text(l10n.routerForwardsPackets, style: const TextStyle(fontSize: 10, color: Colors.grey)),
+                    Text(
+                      l10n.routerForwardsPackets,
+                      style: const TextStyle(fontSize: 10, color: Colors.grey),
+                    ),
                   ],
                 ),
               ),
@@ -157,19 +252,34 @@ class WelcomeScreen extends StatelessWidget {
                   onPressed: () {
                     Navigator.push(
                       context,
-                      MaterialPageRoute(builder: (context) => const LoginScreen()),
+                      MaterialPageRoute(
+                        builder: (context) => const LoginScreen(),
+                      ),
                     );
                   },
                   style: ElevatedButton.styleFrom(
                     backgroundColor: const Color(0xFF0284C7),
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(8),
+                    ),
                   ),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Text(l10n.signInToContinue, style: const TextStyle(fontSize: 15, color: Colors.white, fontWeight: FontWeight.bold)),
+                      Text(
+                        l10n.signInToContinue,
+                        style: const TextStyle(
+                          fontSize: 15,
+                          color: Colors.white,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
                       const SizedBox(width: 8),
-                      const Icon(Icons.arrow_forward, size: 18, color: Colors.white),
+                      const Icon(
+                        Icons.arrow_forward,
+                        size: 18,
+                        color: Colors.white,
+                      ),
                     ],
                   ),
                 ),
@@ -182,22 +292,44 @@ class WelcomeScreen extends StatelessWidget {
                   onPressed: () {
                     Navigator.push(
                       context,
-                      MaterialPageRoute(builder: (context) => const RegisterScreen()),
+                      MaterialPageRoute(
+                        builder: (context) => const RegisterScreen(),
+                      ),
                     );
                   },
                   style: OutlinedButton.styleFrom(
                     side: const BorderSide(color: Color(0xFF1E293B)),
-                    backgroundColor: const Color(0xFF1E293B).withValues(alpha: 0.5),
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+                    backgroundColor: const Color(0xFF1E293B)
+                        .withValues(alpha: 0.5),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(8),
+                    ),
                   ),
-                  child: Text(l10n.createFreeAccount, style: const TextStyle(fontSize: 15, color: Colors.white)),
+                  child: Text(
+                    l10n.createFreeAccount,
+                    style: const TextStyle(fontSize: 15, color: Colors.white),
+                  ),
                 ),
               ),
               const SizedBox(height: 16),
               Center(
                 child: TextButton(
-                  onPressed: () {},
-                  child: Text(l10n.exploreAsGuest, style: const TextStyle(fontSize: 14, color: Color(0xFF0284C7), fontWeight: FontWeight.bold)),
+                  onPressed: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => const CoursesCatalogScreen(),
+                      ),
+                    );
+                  },
+                  child: Text(
+                    l10n.exploreAsGuest,
+                    style: const TextStyle(
+                      fontSize: 14,
+                      color: Color(0xFF0284C7),
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
                 ),
               ),
               const SizedBox(height: 8),

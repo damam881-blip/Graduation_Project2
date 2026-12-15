@@ -14,7 +14,9 @@ const {getApps, initializeApp} = require("firebase-admin/app");
 const {getFirestore, Timestamp} = require("firebase-admin/firestore");
 const {getAuth} = require("firebase-admin/auth");
 
-const PROJECT_ID = "demo-networking-p1";
+// Fixture verification tests override this to an isolated demo project so a
+// test run cannot move the app's shared published-content pointer back to v001.
+const PROJECT_ID = process.env.FIXTURES_PROJECT_ID || "demo-networking-p1";
 const CONTENT_VERSION = "v001";
 const STAGING_VERSION = "v002";
 const POINTER_PATH = "system/publishedContentVersion";
@@ -1851,4 +1853,3 @@ module.exports = {
   STAGING_VERSION,
   POINTER_PATH,
 };
-

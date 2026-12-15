@@ -6,22 +6,24 @@ import '../../content/domain/content_models.dart';
 import 'lesson_reader_screen.dart';
 
 class CourseDetailScreen extends StatefulWidget {
-  const CourseDetailScreen({super.key, required this.course});
+  const CourseDetailScreen({super.key, required this.course, this.repository});
 
   final CourseSummary course;
+  final ContentRepository? repository;
 
   @override
   State<CourseDetailScreen> createState() => _CourseDetailScreenState();
 }
 
 class _CourseDetailScreenState extends State<CourseDetailScreen> {
-  final ContentRepository _repository = ContentRepository();
+  late final ContentRepository _repository;
 
   late Future<VersionedContent<LessonSummary>> _lessons;
 
   @override
   void initState() {
     super.initState();
+    _repository = widget.repository ?? ContentRepository();
     _lessons = _repository.fetchLessons(widget.course.courseId);
   }
 
@@ -57,7 +59,9 @@ class _CourseDetailScreenState extends State<CourseDetailScreen> {
                     ),
                     const SizedBox(width: 16),
                     Text(
-                      l10n.moduleDetails(widget.course.order.toString().padLeft(2, '0')),
+                      l10n.moduleDetails(
+                        widget.course.order.toString().padLeft(2, '0'),
+                      ),
                       style: const TextStyle(
                         fontSize: 10,
                         color: Colors.grey,
@@ -98,7 +102,10 @@ class _CourseDetailScreenState extends State<CourseDetailScreen> {
                         children: [
                           Text(
                             l10n.courseContent,
-                            style: const TextStyle(fontSize: 12, color: Colors.grey),
+                            style: const TextStyle(
+                              fontSize: 12,
+                              color: Colors.grey,
+                            ),
                           ),
                           const SizedBox(height: 4),
                           Text(
@@ -167,7 +174,10 @@ class _CourseDetailScreenState extends State<CourseDetailScreen> {
                         return Center(
                           child: Text(
                             l10n.noPublishedLessons,
-                            style: const TextStyle(fontSize: 12, color: Colors.grey),
+                            style: const TextStyle(
+                              fontSize: 12,
+                              color: Colors.grey,
+                            ),
                           ),
                         );
                       }
@@ -212,10 +222,8 @@ class _CourseDetailScreenState extends State<CourseDetailScreen> {
           Navigator.push(
             context,
             MaterialPageRoute(
-              builder: (context) => LessonReaderScreen(
-                course: widget.course,
-                lesson: lesson,
-              ),
+              builder: (context) =>
+                  LessonReaderScreen(course: widget.course, lesson: lesson),
             ),
           );
         },
@@ -257,11 +265,7 @@ class _CourseDetailScreenState extends State<CourseDetailScreen> {
                   ],
                 ),
               ),
-              const Icon(
-                Icons.arrow_forward_ios,
-                color: Colors.grey,
-                size: 12,
-              ),
+              const Icon(Icons.arrow_forward_ios, color: Colors.grey, size: 12),
             ],
           ),
         ),

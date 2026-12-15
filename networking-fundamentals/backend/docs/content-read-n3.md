@@ -157,10 +157,12 @@ Fixture isolation: the suite uses `demo-networking-contentread` and never seeds 
 
 ---
 
-## 9. Not done / remaining risks
+## 9. Implementation and remaining risks
 
-- **Flutter implementation is N3-06.** This task defines and proves the backend read contract; no Dart code exists yet.
-- **Local cache and offline read are N3-06.** This document only defines invalidation (`contentVersion` mismatch).
+- **Flutter N3-06 implementation:** `mobile/lib/features/content/data/content_repository.dart` and the catalog/course-detail/lesson-reader screens implement the read path (including version validation and guest/locked handling). Lesson text, catalog, and lesson lists are persisted in versioned SQLite rows and are available after app restart when the active version pointer is known. Approved SVG/image bytes are stored separately under app-private filesystem paths after manifest SHA-256 and byte-count validation, with atomic temporary-file rename. Cache contents contain public approved lesson data only; per-account unlock decisions are keyed by UID. Logout clears Firestore persistence and in-memory account state; protected quiz answers, progress, profiles, and mutations are not cached.
+- Offline fallback is deliberately limited to transport failures. Permission denials and malformed/missing version data fail closed. Reconnect re-resolves the pointer before using cached data. The A17 verified restart/offline navigation through guest catalog, course detail, lesson content, and the persisted SVG; account switch/logout and reconnect/version-refresh remain owner acceptance gates.
+- **Guest/locked UI must use the backend lock status.** Screens call `isCourseUnlocked` against the signed-in user's `courseProgress`; never infer unlocks locally.
 - No Functions read endpoints by D-09; adding one later is a contract change requiring a new decision.
 - The emulator does not enforce composite indexes; I-01 shape is proven live, index existence rests on the N2-06 static plan.
+- **Physical device verification (2026-12-15):** the Samsung A17 successfully read the active `v004` pointer, version metadata, and six-course catalog over USB reverse with FlutterFire automatic host mapping disabled. The prior unavailable UI was caused by cache serialization of Firestore `Timestamp` values after successful network reads; the repository now tags/restores timestamps. The A17 app-private SQLite database and `content-assets/v004` filesystem directory contain the public lesson/media cache. After force-stop/restart and removal of reverse mappings, offline guest navigation reopened the cached lesson and Arabic/RTL switching preserved the lesson/version. Two-account isolation/logout and reconnect/version-refresh remain to be verified on-device.
 - No deployed project; deployed rules/index verification is out of MVP scope.

@@ -98,263 +98,359 @@ abstract class AppLocalizations {
     Locale('en'),
   ];
 
-  /// Welcome screen eyebrow label
+  /// No description provided for @yourNetworkingLearningSpace.
   ///
   /// In en, this message translates to:
   /// **'YOUR NETWORKING LEARNING SPACE'**
   String get yourNetworkingLearningSpace;
 
-  /// App/course title
+  /// No description provided for @networkingFundamentals.
   ///
   /// In en, this message translates to:
   /// **'Networking Fundamentals'**
   String get networkingFundamentals;
 
-  /// Welcome screen tagline
+  /// No description provided for @learnPracticeConnect.
   ///
   /// In en, this message translates to:
-  /// **'LEARN Â· PRACTICE Â· CONNECT'**
+  /// **'LEARN · PRACTICE · CONNECT'**
   String get learnPracticeConnect;
 
-  /// Welcome hero headline
+  /// No description provided for @understandNetworkBuildFuture.
   ///
   /// In en, this message translates to:
   /// **'Understand the network.\nBuild your future.'**
   String get understandNetworkBuildFuture;
 
-  /// Welcome hero subtitle
+  /// No description provided for @sixConnectedCourses.
   ///
   /// In en, this message translates to:
-  /// **'Six connected courses. Hands-on tools. An AI tutor that helps the concepts click.'**
+  /// **'Six connected courses. Hands-on tools. A learning path you can keep.'**
   String get sixConnectedCourses;
 
-  /// Diagram badge
+  /// No description provided for @lanToWan.
   ///
   /// In en, this message translates to:
   /// **'LAN TO WAN'**
   String get lanToWan;
 
-  /// Diagram node label
+  /// No description provided for @laptop.
   ///
   /// In en, this message translates to:
   /// **'Laptop'**
   String get laptop;
 
-  /// Diagram node label
+  /// No description provided for @switchLabel.
   ///
   /// In en, this message translates to:
   /// **'Switch'**
   String get switchLabel;
 
-  /// Diagram node label
+  /// No description provided for @router.
   ///
   /// In en, this message translates to:
   /// **'Router'**
   String get router;
 
-  /// Diagram IP range
+  /// No description provided for @ipRange.
   ///
   /// In en, this message translates to:
-  /// **'192.168.10.0/24 â†’ 192.168.20.0/24'**
+  /// **'192.168.10.0/24 → 192.168.20.0/24'**
   String get ipRange;
 
-  /// Diagram caption
+  /// No description provided for @routerForwardsPackets.
   ///
   /// In en, this message translates to:
   /// **'A router forwards packets between networks.'**
   String get routerForwardsPackets;
 
-  /// Welcome primary CTA
+  /// No description provided for @signInToContinue.
   ///
   /// In en, this message translates to:
   /// **'Sign in to continue'**
   String get signInToContinue;
 
-  /// Welcome secondary CTA
+  /// No description provided for @createFreeAccount.
   ///
   /// In en, this message translates to:
   /// **'Create a free account'**
   String get createFreeAccount;
 
-  /// Welcome tertiary CTA
+  /// No description provided for @exploreAsGuest.
   ///
   /// In en, this message translates to:
   /// **'Explore as a guest'**
   String get exploreAsGuest;
 
-  /// Welcome footer
+  /// No description provided for @termsPrivacy.
   ///
   /// In en, this message translates to:
   /// **'By continuing, you agree to our Terms and Privacy Policy.'**
   String get termsPrivacy;
 
-  /// Login screen header
+  /// No description provided for @networkingFundamentalsUpper.
   ///
   /// In en, this message translates to:
   /// **'NETWORKING FUNDAMENTALS'**
   String get networkingFundamentalsUpper;
 
-  /// Login headline
+  /// No description provided for @welcomeBack.
   ///
   /// In en, this message translates to:
   /// **'Welcome back'**
   String get welcomeBack;
 
-  /// Login subtitle
+  /// No description provided for @pickUpWhereLeftOff.
   ///
   /// In en, this message translates to:
   /// **'Pick up where your learning left off.'**
   String get pickUpWhereLeftOff;
 
-  /// Login tab label
+  /// No description provided for @signInTab.
   ///
   /// In en, this message translates to:
   /// **'Sign in'**
   String get signInTab;
 
-  /// Login tab label
+  /// No description provided for @createAccountTab.
   ///
   /// In en, this message translates to:
   /// **'Create account'**
   String get createAccountTab;
 
-  /// Email field label
+  /// No description provided for @emailAddress.
   ///
   /// In en, this message translates to:
   /// **'Email address'**
   String get emailAddress;
 
-  /// Email field hint
+  /// No description provided for @emailHint.
   ///
   /// In en, this message translates to:
-  /// **'sara.ahmed@example.com'**
+  /// **'you@example.com'**
   String get emailHint;
 
-  /// Password field label
+  /// No description provided for @password.
   ///
   /// In en, this message translates to:
   /// **'Password'**
   String get password;
 
-  /// Forgot password link
+  /// No description provided for @forgotPassword.
   ///
   /// In en, this message translates to:
   /// **'Forgot password?'**
   String get forgotPassword;
 
-  /// Login submit button
+  /// No description provided for @signInSecurely.
   ///
   /// In en, this message translates to:
   /// **'Sign in securely'**
   String get signInSecurely;
 
-  /// Login security note
+  /// No description provided for @encryptedConnection.
   ///
   /// In en, this message translates to:
   /// **'Encrypted connection. Your password stays private.'**
   String get encryptedConnection;
 
-  /// Login divider label
+  /// No description provided for @orKeepExploring.
   ///
   /// In en, this message translates to:
   /// **'OR KEEP EXPLORING'**
   String get orKeepExploring;
 
-  /// Login guest button
+  /// No description provided for @continueAsGuest.
   ///
   /// In en, this message translates to:
   /// **'Continue as guest'**
   String get continueAsGuest;
 
-  /// Login info card title
+  /// No description provided for @newToNetworking.
   ///
   /// In en, this message translates to:
   /// **'New to networking?'**
   String get newToNetworking;
 
-  /// Login info card body
+  /// No description provided for @createAccountToSaveProgress.
   ///
   /// In en, this message translates to:
-  /// **'Create an account to save progress and unlock quizzes.'**
+  /// **'Create an account to keep your profile in sync across devices.'**
   String get createAccountToSaveProgress;
 
-  /// Validation: empty email
+  /// No description provided for @enterEmail.
   ///
   /// In en, this message translates to:
   /// **'Please enter your email.'**
   String get enterEmail;
 
-  /// Validation: invalid email
+  /// No description provided for @enterValidEmail.
   ///
   /// In en, this message translates to:
   /// **'Please enter a valid email.'**
   String get enterValidEmail;
 
-  /// Validation: empty password
+  /// No description provided for @enterPassword.
   ///
   /// In en, this message translates to:
   /// **'Please enter your password.'**
   String get enterPassword;
 
-  /// Auth error: bad credentials
+  /// No description provided for @incorrectEmailOrPassword.
   ///
   /// In en, this message translates to:
   /// **'Incorrect email or password.'**
   String get incorrectEmailOrPassword;
 
-  /// Auth error: invalid email
+  /// No description provided for @validEmailRequired.
   ///
   /// In en, this message translates to:
   /// **'Please enter a valid email address.'**
   String get validEmailRequired;
 
-  /// Auth error: disabled
+  /// No description provided for @accountDisabled.
   ///
   /// In en, this message translates to:
   /// **'This account has been disabled.'**
   String get accountDisabled;
 
-  /// Auth error: rate limited
+  /// No description provided for @tooManyAttempts.
   ///
   /// In en, this message translates to:
   /// **'Too many attempts. Please try again later.'**
   String get tooManyAttempts;
 
-  /// Auth error: network
+  /// No description provided for @cannotConnectEmulator.
   ///
   /// In en, this message translates to:
   /// **'Cannot connect to the Firebase Emulator.'**
   String get cannotConnectEmulator;
 
-  /// Auth error: generic
+  /// No description provided for @signInFailed.
   ///
   /// In en, this message translates to:
   /// **'Sign-in failed.'**
   String get signInFailed;
 
-  /// Profile provisioning warning
+  /// No description provided for @profileSyncWarning.
   ///
   /// In en, this message translates to:
   /// **'Signed in, but your profile was not synced. {message}'**
   String profileSyncWarning(String message);
 
-  /// Profile provisioning retry warning
+  /// No description provided for @profileSyncStillFailing.
   ///
   /// In en, this message translates to:
   /// **'Profile sync still failing. {message}'**
   String profileSyncStillFailing(String message);
 
-  /// Generic error
+  /// No description provided for @unexpectedError.
   ///
   /// In en, this message translates to:
   /// **'Unexpected error: {error}'**
   String unexpectedError(String error);
 
-  /// Retry button label
+  /// No description provided for @unexpectedErrorMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Unexpected error.'**
+  String get unexpectedErrorMessage;
+
+  /// No description provided for @retry.
   ///
   /// In en, this message translates to:
   /// **'Retry'**
   String get retry;
+
+  /// No description provided for @save.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get save;
+
+  /// No description provided for @saved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved.'**
+  String get saved;
+
+  /// No description provided for @saveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save. {message}'**
+  String saveFailed(String message);
+
+  /// No description provided for @cancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancel;
+
+  /// No description provided for @learnerLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Learner'**
+  String get learnerLabel;
+
+  /// No description provided for @noEmailAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'No email on this account.'**
+  String get noEmailAvailable;
+
+  /// No description provided for @languageEnglish.
+  ///
+  /// In en, this message translates to:
+  /// **'English'**
+  String get languageEnglish;
+
+  /// No description provided for @languageArabic.
+  ///
+  /// In en, this message translates to:
+  /// **'العربية'**
+  String get languageArabic;
+
+  /// No description provided for @appearanceDark.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark · More immersive'**
+  String get appearanceDark;
+
+  /// No description provided for @appearanceLight.
+  ///
+  /// In en, this message translates to:
+  /// **'Light · Brighter'**
+  String get appearanceLight;
+
+  /// No description provided for @roleStudent.
+  ///
+  /// In en, this message translates to:
+  /// **'Student'**
+  String get roleStudent;
+
+  /// No description provided for @roleAdmin.
+  ///
+  /// In en, this message translates to:
+  /// **'Admin'**
+  String get roleAdmin;
+
+  /// No description provided for @statusActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get statusActive;
+
+  /// No description provided for @statusDisabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Disabled'**
+  String get statusDisabled;
+
+  /// No description provided for @statusDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleted'**
+  String get statusDeleted;
 
   /// No description provided for @signOutSession.
   ///
@@ -383,13 +479,13 @@ abstract class AppLocalizations {
   /// No description provided for @sessionTokenRemoved.
   ///
   /// In en, this message translates to:
-  /// **'The session token and private cached chats will be removed from this device. Your record is kept safe in our cloud account.'**
+  /// **'The session token and private cached account data will be removed from this device. Your record is kept safe in our cloud account.'**
   String get sessionTokenRemoved;
 
   /// No description provided for @everythingSecure.
   ///
   /// In en, this message translates to:
-  /// **'Everything is secure.\nAll pending syncs will be safely processed on next login.'**
+  /// **'Everything is secure.\nAny other signed-in devices stay unaffected.'**
   String get everythingSecure;
 
   /// No description provided for @confirmSignOut.
@@ -425,7 +521,7 @@ abstract class AppLocalizations {
   /// No description provided for @deletionIrreversible.
   ///
   /// In en, this message translates to:
-  /// **'This action cannot be undone.\nYour profile, course progress, quiz history, and all saved notes will be permanently deleted.'**
+  /// **'This action cannot be undone.\nYour profile, account data and synced learning record will be permanently deleted.'**
   String get deletionIrreversible;
 
   /// No description provided for @accountToBeDeleted.
@@ -433,6 +529,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Account to be deleted'**
   String get accountToBeDeleted;
+
+  /// No description provided for @deletionScopeSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Your profile and account records will be removed. Public lessons already saved on this device stay readable offline and contain no personal data.'**
+  String get deletionScopeSummary;
+
+  /// No description provided for @deletionWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'This permanently deletes your profile and learning record.'**
+  String get deletionWarning;
 
   /// No description provided for @confirmYourPassword.
   ///
@@ -518,6 +626,12 @@ abstract class AppLocalizations {
   /// **'Your account has been deleted.'**
   String get accountDeleted;
 
+  /// No description provided for @accountDeletedLocalCleanupFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account was deleted, but this device could not clear the old session. Open the app again and sign in if asked.'**
+  String get accountDeletedLocalCleanupFailed;
+
   /// No description provided for @deletionTemporarilyUnavailable.
   ///
   /// In en, this message translates to:
@@ -560,23 +674,11 @@ abstract class AppLocalizations {
   /// **'Your learning identity'**
   String get yourLearningIdentityTitle;
 
-  /// No description provided for @verifiedAccount.
+  /// No description provided for @progressTrackingUnavailable.
   ///
   /// In en, this message translates to:
-  /// **'Verified account'**
-  String get verifiedAccount;
-
-  /// No description provided for @completedCourses.
-  ///
-  /// In en, this message translates to:
-  /// **'{completed} / {total} completed'**
-  String completedCourses(int completed, int total);
-
-  /// No description provided for @lessonsFinished.
-  ///
-  /// In en, this message translates to:
-  /// **'{count} lessons finished'**
-  String lessonsFinished(int count);
+  /// **'Progress tracking is not available in this version yet. Your reading history is not scored or synced.'**
+  String get progressTrackingUnavailable;
 
   /// No description provided for @learningPreferences.
   ///
@@ -596,17 +698,17 @@ abstract class AppLocalizations {
   /// **'Appearance'**
   String get appearance;
 
-  /// No description provided for @learningCurriculum.
-  ///
-  /// In en, this message translates to:
-  /// **'Learning curriculum'**
-  String get learningCurriculum;
-
   /// No description provided for @offlineDirectories.
   ///
   /// In en, this message translates to:
-  /// **'Offline directories'**
+  /// **'Offline content'**
   String get offlineDirectories;
+
+  /// No description provided for @offlineContentInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Approved lessons are saved on this device after you open them.'**
+  String get offlineContentInfo;
 
   /// No description provided for @accountAndSecurity.
   ///
@@ -620,29 +722,53 @@ abstract class AppLocalizations {
   /// **'Change password'**
   String get changePassword;
 
+  /// No description provided for @changePasswordInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Use “Forgot password?” on the sign-in screen to reset it.'**
+  String get changePasswordInfo;
+
   /// No description provided for @privacyAndData.
   ///
   /// In en, this message translates to:
   /// **'Privacy & data'**
   String get privacyAndData;
 
-  /// No description provided for @lastUpdated.
+  /// No description provided for @privacyInfo.
   ///
   /// In en, this message translates to:
-  /// **'Last updated {months} months ago'**
-  String lastUpdated(int months);
-
-  /// No description provided for @progressSecured.
-  ///
-  /// In en, this message translates to:
-  /// **'Your progress is secured.\nLast synced: Today at {time}.'**
-  String progressSecured(String time);
+  /// **'Your profile lives in your own account document and is not shared.'**
+  String get privacyInfo;
 
   /// No description provided for @deleteAccount.
   ///
   /// In en, this message translates to:
   /// **'Delete account'**
   String get deleteAccount;
+
+  /// No description provided for @editDisplayName.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit display name'**
+  String get editDisplayName;
+
+  /// No description provided for @displayName.
+  ///
+  /// In en, this message translates to:
+  /// **'Display name'**
+  String get displayName;
+
+  /// No description provided for @profileNameInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Display name must be between 1 and 80 characters.'**
+  String get profileNameInvalid;
+
+  /// No description provided for @profileOfflineNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Showing the account identity stored on this device. Reconnect to load your saved profile.'**
+  String get profileOfflineNotice;
 
   /// No description provided for @guestMode.
   ///
@@ -671,7 +797,7 @@ abstract class AppLocalizations {
   /// No description provided for @upgradeToFreeAccount.
   ///
   /// In en, this message translates to:
-  /// **'Upgrade to a free account for all 6 courses, saved progress, quizzes and your AI tutor.'**
+  /// **'Create a free account for your own profile and access to every unlocked course.'**
   String get upgradeToFreeAccount;
 
   /// No description provided for @sixStepsStrongerFoundation.
@@ -716,11 +842,11 @@ abstract class AppLocalizations {
   /// **'Locked'**
   String get lockedBadge;
 
-  /// No description provided for @welcomeBackSara.
+  /// No description provided for @welcomeBackName.
   ///
   /// In en, this message translates to:
-  /// **'WELCOME BACK, SARA'**
-  String get welcomeBackSara;
+  /// **'WELCOME BACK, {name}'**
+  String welcomeBackName(String name);
 
   /// No description provided for @yourLearningPath.
   ///
@@ -734,11 +860,17 @@ abstract class AppLocalizations {
   /// **'CONTINUE LEARNING'**
   String get continueLearning;
 
-  /// No description provided for @resumeLesson.
+  /// No description provided for @continueWithCourse.
   ///
   /// In en, this message translates to:
-  /// **'Resume lesson'**
-  String get resumeLesson;
+  /// **'Continue with {course}'**
+  String continueWithCourse(String course);
+
+  /// No description provided for @openCourse.
+  ///
+  /// In en, this message translates to:
+  /// **'Open course'**
+  String get openCourse;
 
   /// No description provided for @navLearn.
   ///
@@ -776,83 +908,41 @@ abstract class AppLocalizations {
   /// **'Your networking tutor'**
   String get yourNetworkingTutor;
 
-  /// No description provided for @thisCourse.
+  /// No description provided for @lessonContextLabel.
   ///
   /// In en, this message translates to:
-  /// **'This course'**
-  String get thisCourse;
+  /// **'LESSON CONTEXT'**
+  String get lessonContextLabel;
 
-  /// No description provided for @generalChat.
+  /// No description provided for @aiTutorUnavailableTitle.
   ///
   /// In en, this message translates to:
-  /// **'General chat'**
-  String get generalChat;
+  /// **'The AI tutor isn\'t available yet'**
+  String get aiTutorUnavailableTitle;
 
-  /// No description provided for @courseContextAttached.
+  /// No description provided for @aiTutorUnavailableBody.
   ///
   /// In en, this message translates to:
-  /// **'COURSE CONTEXT ATTACHED'**
-  String get courseContextAttached;
+  /// **'This version has no AI service. When the tutor is added it will run locally on your device and answer questions about the lesson you are reading.'**
+  String get aiTutorUnavailableBody;
 
-  /// No description provided for @freshNetworkingConversation.
+  /// No description provided for @aiTutorPrivacyNote.
   ///
   /// In en, this message translates to:
-  /// **'A fresh networking conversation. No lesson context attached. Ask about any networking concept.'**
-  String get freshNetworkingConversation;
+  /// **'No question is sent to an external AI provider in this version, and nothing is simulated as a real answer.'**
+  String get aiTutorPrivacyNote;
 
-  /// No description provided for @networkingTutor.
+  /// No description provided for @stillAvailableTitle.
   ///
   /// In en, this message translates to:
-  /// **'NETWORKING TUTOR'**
-  String get networkingTutor;
+  /// **'What still works'**
+  String get stillAvailableTitle;
 
-  /// No description provided for @askNetworkingQuestion.
+  /// No description provided for @stillAvailableBody.
   ///
   /// In en, this message translates to:
-  /// **'Ask a networking question...'**
-  String get askNetworkingQuestion;
-
-  /// No description provided for @focusModeIsOn.
-  ///
-  /// In en, this message translates to:
-  /// **'Focus mode is on'**
-  String get focusModeIsOn;
-
-  /// No description provided for @assessmentActiveChatsPaused.
-  ///
-  /// In en, this message translates to:
-  /// **'Your assessment is active. General and course chats are paused to keep every attempt fair.'**
-  String get assessmentActiveChatsPaused;
-
-  /// No description provided for @tutorUnavailableDuringQuizzes.
-  ///
-  /// In en, this message translates to:
-  /// **'Tutor unavailable during active quizzes'**
-  String get tutorUnavailableDuringQuizzes;
-
-  /// No description provided for @canChatAfterQuizSubmitted.
-  ///
-  /// In en, this message translates to:
-  /// **'You can chat again after your quiz is submitted or the timer expires. Switching languages will not remove this restriction.'**
-  String get canChatAfterQuizSubmitted;
-
-  /// No description provided for @ipv4AssessmentActive.
-  ///
-  /// In en, this message translates to:
-  /// **'IPv4 assessment active'**
-  String get ipv4AssessmentActive;
-
-  /// No description provided for @returnToMyQuiz.
-  ///
-  /// In en, this message translates to:
-  /// **'Return to my quiz'**
-  String get returnToMyQuiz;
-
-  /// No description provided for @tutorPausedDuringQuiz.
-  ///
-  /// In en, this message translates to:
-  /// **'Tutor paused during your quiz'**
-  String get tutorPausedDuringQuiz;
+  /// **'The course catalog, every approved lesson, offline reading, your profile and the offline subnet calculator all work as normal.'**
+  String get stillAvailableBody;
 
   /// No description provided for @offlineNetworkToolkit.
   ///
@@ -869,7 +959,7 @@ abstract class AppLocalizations {
   /// No description provided for @offlineOnDevice.
   ///
   /// In en, this message translates to:
-  /// **'100% OFFLINE • ON DEVICE'**
+  /// **'100% OFFLINE · ON DEVICE'**
   String get offlineOnDevice;
 
   /// No description provided for @calculateIpv4Subnet.
@@ -932,6 +1022,18 @@ abstract class AppLocalizations {
   /// **'Copy all'**
   String get copyAll;
 
+  /// No description provided for @copiedResults.
+  ///
+  /// In en, this message translates to:
+  /// **'Results copied to the clipboard.'**
+  String get copiedResults;
+
+  /// No description provided for @copyFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The clipboard is not available on this device.'**
+  String get copyFailed;
+
   /// No description provided for @networkAddress.
   ///
   /// In en, this message translates to:
@@ -943,6 +1045,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Subnet mask'**
   String get subnetMaskLabel;
+
+  /// No description provided for @wildcardMask.
+  ///
+  /// In en, this message translates to:
+  /// **'Wildcard mask'**
+  String get wildcardMask;
 
   /// No description provided for @usableHostRange.
   ///
@@ -956,17 +1064,35 @@ abstract class AppLocalizations {
   /// **'Broadcast address'**
   String get broadcastAddress;
 
+  /// No description provided for @notAvailableLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Not applicable'**
+  String get notAvailableLabel;
+
   /// No description provided for @addressesCount.
   ///
   /// In en, this message translates to:
-  /// **'• {count} addresses'**
+  /// **'{count, plural, =1{1 address} other{{count} addresses}}'**
   String addressesCount(int count);
 
   /// No description provided for @usableHostsCount.
   ///
   /// In en, this message translates to:
-  /// **'• {count} usable hosts'**
+  /// **'{count, plural, =1{1 usable host} other{{count} usable hosts}}'**
   String usableHostsCount(int count);
+
+  /// No description provided for @pointToPointNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'/31 point-to-point link: both addresses are usable (RFC 3021).'**
+  String get pointToPointNotice;
+
+  /// No description provided for @hostRouteNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'/32 host route: one address, no separate network or broadcast.'**
+  String get hostRouteNotice;
 
   /// No description provided for @binaryConversion.
   ///
@@ -983,8 +1109,62 @@ abstract class AppLocalizations {
   /// No description provided for @subnetMaskNetworkBits.
   ///
   /// In en, this message translates to:
-  /// **'Subnet mask · Network bits'**
+  /// **'Subnet mask · network bits'**
   String get subnetMaskNetworkBits;
+
+  /// No description provided for @vlsmPlanner.
+  ///
+  /// In en, this message translates to:
+  /// **'VLSM planner'**
+  String get vlsmPlanner;
+
+  /// No description provided for @vlsmDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Split {cidr} into unequal subnets. Enter the usable hosts each subnet needs, separated by commas.'**
+  String vlsmDescription(String cidr);
+
+  /// No description provided for @vlsmHostsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. 100, 50, 20, 2'**
+  String get vlsmHostsHint;
+
+  /// No description provided for @planSubnets.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan subnets'**
+  String get planSubnets;
+
+  /// No description provided for @vlsmHostCountInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter whole numbers greater than 0.'**
+  String get vlsmHostCountInvalid;
+
+  /// No description provided for @vlsmNoSubnets.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter at least one host requirement.'**
+  String get vlsmNoSubnets;
+
+  /// No description provided for @vlsmDoesNotFit.
+  ///
+  /// In en, this message translates to:
+  /// **'{hosts} hosts do not fit inside {cidr}.'**
+  String vlsmDoesNotFit(int hosts, String cidr);
+
+  /// No description provided for @vlsmSubnetLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Subnet {index}'**
+  String vlsmSubnetLabel(int index);
+
+  /// No description provided for @vlsmRequiredHosts.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} requested hosts'**
+  String vlsmRequiredHosts(int count);
 
   /// No description provided for @freeAccount.
   ///
@@ -998,17 +1178,11 @@ abstract class AppLocalizations {
   /// **'Full name'**
   String get fullName;
 
-  /// No description provided for @phoneNumber.
+  /// No description provided for @fullNameHint.
   ///
   /// In en, this message translates to:
-  /// **'Phone number'**
-  String get phoneNumber;
-
-  /// No description provided for @locationCountry.
-  ///
-  /// In en, this message translates to:
-  /// **'Location / Country'**
-  String get locationCountry;
+  /// **'Your full name'**
+  String get fullNameHint;
 
   /// No description provided for @confirmPassword.
   ///
@@ -1033,6 +1207,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'I agree to the Terms of Service and Privacy Policy.'**
   String get iAgreeTerms;
+
+  /// No description provided for @termsRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Please accept the Terms and Privacy Policy to create an account.'**
+  String get termsRequired;
 
   /// No description provided for @accountCreatedSuccessfully.
   ///
@@ -1088,6 +1268,12 @@ abstract class AppLocalizations {
   /// **'Please enter a valid email address.'**
   String get pleaseEnterValidEmail;
 
+  /// No description provided for @pleaseEnterValidEmailShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter a valid email.'**
+  String get pleaseEnterValidEmailShort;
+
   /// No description provided for @thisEmailAlreadyRegistered.
   ///
   /// In en, this message translates to:
@@ -1106,232 +1292,29 @@ abstract class AppLocalizations {
   /// **'12 characters · Strong password'**
   String get strongPassword;
 
-  /// No description provided for @phoneHint.
-  ///
-  /// In en, this message translates to:
-  /// **'+20 1012345678'**
-  String get phoneHint;
-
-  /// No description provided for @locationHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Cairo, Egypt'**
-  String get locationHint;
-
-  /// No description provided for @passwordHint.
-  ///
-  /// In en, this message translates to:
-  /// **'••••••••••••'**
-  String get passwordHint;
-
   /// No description provided for @pleaseEnterFullName.
   ///
   /// In en, this message translates to:
   /// **'Please enter your full name.'**
   String get pleaseEnterFullName;
 
-  /// No description provided for @courseAllLessonsComplete.
+  /// No description provided for @passwordResetNeedsEmail.
   ///
   /// In en, this message translates to:
-  /// **'COURSE 03 · ALL 5 LESSONS COMPLETE'**
-  String get courseAllLessonsComplete;
+  /// **'Enter your email address first, then tap “Forgot password?” again.'**
+  String get passwordResetNeedsEmail;
 
-  /// No description provided for @ipv4Assessment.
+  /// No description provided for @passwordResetSent.
   ///
   /// In en, this message translates to:
-  /// **'IPv4 assessment'**
-  String get ipv4Assessment;
+  /// **'If an account exists for {email}, a password reset link is on its way.'**
+  String passwordResetSent(String email);
 
-  /// No description provided for @questionLabel.
+  /// No description provided for @passwordResetFailed.
   ///
   /// In en, this message translates to:
-  /// **'QUESTION'**
-  String get questionLabel;
-
-  /// No description provided for @serverSyncedJustNow.
-  ///
-  /// In en, this message translates to:
-  /// **'Server-synced · just now'**
-  String get serverSyncedJustNow;
-
-  /// No description provided for @timeLimitAutoSubmit.
-  ///
-  /// In en, this message translates to:
-  /// **'Time limit: 15 minutes · Auto-submit at 00:00'**
-  String get timeLimitAutoSubmit;
-
-  /// No description provided for @multipleChoice.
-  ///
-  /// In en, this message translates to:
-  /// **'MULTIPLE CHOICE'**
-  String get multipleChoice;
-
-  /// No description provided for @notSavedYet.
-  ///
-  /// In en, this message translates to:
-  /// **'Not saved yet'**
-  String get notSavedYet;
-
-  /// No description provided for @selectOneAnswer.
-  ///
-  /// In en, this message translates to:
-  /// **'Select one answer · 1 point'**
-  String get selectOneAnswer;
-
-  /// No description provided for @savingLatestAnswer.
-  ///
-  /// In en, this message translates to:
-  /// **'Saving your latest answer...'**
-  String get savingLatestAnswer;
-
-  /// No description provided for @answersSavedProgress.
-  ///
-  /// In en, this message translates to:
-  /// **'{saved} of {total} answers saved. Stay on this screen until sync completes.'**
-  String answersSavedProgress(int saved, int total);
-
-  /// No description provided for @legendSavedCurrentUnanswered.
-  ///
-  /// In en, this message translates to:
-  /// **'Green: saved · Blue: current · Outline: unanswered'**
-  String get legendSavedCurrentUnanswered;
-
-  /// No description provided for @nextQuestion.
-  ///
-  /// In en, this message translates to:
-  /// **'Next question'**
-  String get nextQuestion;
-
-  /// No description provided for @goToSubmission.
-  ///
-  /// In en, this message translates to:
-  /// **'Go to submission'**
-  String get goToSubmission;
-
-  /// No description provided for @previousQuestion.
-  ///
-  /// In en, this message translates to:
-  /// **'Previous question'**
-  String get previousQuestion;
-
-  /// No description provided for @aiTutorUnavailableDuringQuiz.
-  ///
-  /// In en, this message translates to:
-  /// **'AI Tutor and learning tools are unavailable during this quiz.'**
-  String get aiTutorUnavailableDuringQuiz;
-
-  /// No description provided for @ipv4AssessmentEvaluation.
-  ///
-  /// In en, this message translates to:
-  /// **'IPv4 assessment · Evaluation'**
-  String get ipv4AssessmentEvaluation;
-
-  /// No description provided for @correctUnlocked.
-  ///
-  /// In en, this message translates to:
-  /// **'{correct} correct • Unlocked {percent}%'**
-  String correctUnlocked(int correct, int percent);
-
-  /// No description provided for @incorrectUnansweredCompleted.
-  ///
-  /// In en, this message translates to:
-  /// **'{incorrect} incorrect • Unanswered {unanswered} • Completed {completed} of {total}'**
-  String incorrectUnansweredCompleted(
-    int incorrect,
-    int unanswered,
-    int completed,
-    int total,
-  );
-
-  /// No description provided for @unlockedRoutingEssentials.
-  ///
-  /// In en, this message translates to:
-  /// **'You\'ve unlocked Routing essentials!'**
-  String get unlockedRoutingEssentials;
-
-  /// No description provided for @metPassingThreshold.
-  ///
-  /// In en, this message translates to:
-  /// **'You\'ve met the 70% minimum passing threshold required to move to the next course.'**
-  String get metPassingThreshold;
-
-  /// No description provided for @startRoutingEssentials.
-  ///
-  /// In en, this message translates to:
-  /// **'Start Routing essentials'**
-  String get startRoutingEssentials;
-
-  /// No description provided for @reviewEveryAnswer.
-  ///
-  /// In en, this message translates to:
-  /// **'Review every answer'**
-  String get reviewEveryAnswer;
-
-  /// No description provided for @tenQuestions.
-  ///
-  /// In en, this message translates to:
-  /// **'10 questions'**
-  String get tenQuestions;
-
-  /// No description provided for @breakdownOfAnswers.
-  ///
-  /// In en, this message translates to:
-  /// **'This is a breakdown of all 10 answers. Pay close attention to any incorrect answers.'**
-  String get breakdownOfAnswers;
-
-  /// No description provided for @returnToLearningPath.
-  ///
-  /// In en, this message translates to:
-  /// **'Return to learning path'**
-  String get returnToLearningPath;
-
-  /// No description provided for @yourAnswer.
-  ///
-  /// In en, this message translates to:
-  /// **'Your answer:'**
-  String get yourAnswer;
-
-  /// No description provided for @correctAnswer.
-  ///
-  /// In en, this message translates to:
-  /// **'Correct answer:'**
-  String get correctAnswer;
-
-  /// No description provided for @allAnswersSaved.
-  ///
-  /// In en, this message translates to:
-  /// **'All 10 answers are saved'**
-  String get allAnswersSaved;
-
-  /// No description provided for @continueReviewing.
-  ///
-  /// In en, this message translates to:
-  /// **'Continue reviewing'**
-  String get continueReviewing;
-
-  /// No description provided for @lastSyncedSafe.
-  ///
-  /// In en, this message translates to:
-  /// **'Last synced at 09:41:12. You can submit safely.'**
-  String get lastSyncedSafe;
-
-  /// No description provided for @readyToSubmitAnswers.
-  ///
-  /// In en, this message translates to:
-  /// **'Ready to submit 10 answers?'**
-  String get readyToSubmitAnswers;
-
-  /// No description provided for @submitQuiz.
-  ///
-  /// In en, this message translates to:
-  /// **'Submit quiz'**
-  String get submitQuiz;
-
-  /// No description provided for @attemptFinalScoreUnlocks.
-  ///
-  /// In en, this message translates to:
-  /// **'Your attempt will be final. A score of 70% or higher unlocks Routing essentials.'**
-  String get attemptFinalScoreUnlocks;
+  /// **'The password reset email could not be sent. Please try again.'**
+  String get passwordResetFailed;
 
   /// No description provided for @moduleDetails.
   ///
@@ -1369,35 +1352,29 @@ abstract class AppLocalizations {
   /// **'Access Restricted'**
   String get accessRestricted;
 
-  /// No description provided for @answerCorrectlyToComplete.
+  /// No description provided for @checkpointPreview.
   ///
   /// In en, this message translates to:
-  /// **'Answer correctly to complete this lesson. Unlimited attempts.'**
-  String get answerCorrectlyToComplete;
+  /// **'CHECKPOINT PREVIEW'**
+  String get checkpointPreview;
+
+  /// No description provided for @checkpointPreviewNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Answer checking is not enabled in this version, so no score is recorded.'**
+  String get checkpointPreviewNotice;
+
+  /// No description provided for @viewAssessmentStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Check availability'**
+  String get viewAssessmentStatus;
 
   /// No description provided for @askAiTutorAboutLesson.
   ///
   /// In en, this message translates to:
   /// **'Ask AI Tutor about this lesson'**
   String get askAiTutorAboutLesson;
-
-  /// No description provided for @cancel.
-  ///
-  /// In en, this message translates to:
-  /// **'Cancel'**
-  String get cancel;
-
-  /// No description provided for @checkAnswer.
-  ///
-  /// In en, this message translates to:
-  /// **'Check answer'**
-  String get checkAnswer;
-
-  /// No description provided for @completeCheckpointToContinue.
-  ///
-  /// In en, this message translates to:
-  /// **'Complete checkpoint to continue'**
-  String get completeCheckpointToContinue;
 
   /// No description provided for @guestsCannotTakeAssessments.
   ///
@@ -1444,7 +1421,7 @@ abstract class AppLocalizations {
   /// No description provided for @courseLabel.
   ///
   /// In en, this message translates to:
-  /// **'COURSE {order} • {title}'**
+  /// **'COURSE {order} · {title}'**
   String courseLabel(String order, String title);
 
   /// No description provided for @lessonOf.
@@ -1453,11 +1430,53 @@ abstract class AppLocalizations {
   /// **'LESSON {order} OF {total}'**
   String lessonOf(int order, int total);
 
+  /// No description provided for @contentVersionLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Content version {version}'**
+  String contentVersionLabel(String version);
+
+  /// No description provided for @offlineCopyNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline copy of content version {version}.'**
+  String offlineCopyNotice(String version);
+
+  /// No description provided for @offlineNoContent.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re offline and nothing is saved on this device yet. Reconnect to load the lessons.'**
+  String get offlineNoContent;
+
+  /// No description provided for @contentUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'This content isn\'t available right now. Pull to refresh or try again.'**
+  String get contentUnavailable;
+
   /// No description provided for @aiTutorLessonContext.
   ///
   /// In en, this message translates to:
   /// **'{course}\nLesson {order} · {lesson}'**
   String aiTutorLessonContext(String course, int order, String lesson);
+
+  /// No description provided for @assessmentUnavailableTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Graded checkpoints aren\'t available yet'**
+  String get assessmentUnavailableTitle;
+
+  /// No description provided for @assessmentUnavailableBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This version lets you read every approved lesson, but it cannot grade checkpoint answers or record quiz results.'**
+  String get assessmentUnavailableBody;
+
+  /// No description provided for @backToLesson.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to lesson'**
+  String get backToLesson;
 
   /// No description provided for @signIn.
   ///
@@ -1471,209 +1490,11 @@ abstract class AppLocalizations {
   /// **'Create account'**
   String get createAccount;
 
-  /// No description provided for @pleaseEnterValidEmailShort.
-  ///
-  /// In en, this message translates to:
-  /// **'Please enter a valid email.'**
-  String get pleaseEnterValidEmailShort;
-
-  /// No description provided for @todayTimestamp.
-  ///
-  /// In en, this message translates to:
-  /// **'TODAY · 09:38'**
-  String get todayTimestamp;
-
-  /// No description provided for @aiTutorDefaultLesson.
-  ///
-  /// In en, this message translates to:
-  /// **'IPv4 & subnetting\nLesson 3 — Choosing a subnet mask'**
-  String get aiTutorDefaultLesson;
-
-  /// No description provided for @aiTutorSampleCourseQuestion.
-  ///
-  /// In en, this message translates to:
-  /// **'Why does a /26 network have 62 hosts, not 64?'**
-  String get aiTutorSampleCourseQuestion;
-
-  /// No description provided for @aiTutorSampleGeneralQuestion.
-  ///
-  /// In en, this message translates to:
-  /// **'What is the difference between a switch and a router?'**
-  String get aiTutorSampleGeneralQuestion;
-
-  /// No description provided for @aiTutorSampleCourseAnswer.
-  ///
-  /// In en, this message translates to:
-  /// **'Great question. A /26 prefix leaves 6 host bits. That gives 64 total addresses, but two have special jobs:\n\n1. Network address identifies the subnet.\n2. Broadcast address reaches all hosts.'**
-  String get aiTutorSampleCourseAnswer;
-
-  /// No description provided for @aiTutorSampleGeneralAnswer.
-  ///
-  /// In en, this message translates to:
-  /// **'Think of a switch as connecting devices inside the same local network. A router connects different networks, such as your home LAN and the internet.'**
-  String get aiTutorSampleGeneralAnswer;
-
-  /// No description provided for @deletionWarning.
-  ///
-  /// In en, this message translates to:
-  /// **'This action cannot be undone.\nYour profile, course progress, quiz history, and all saved notes will be permanently deleted.'**
-  String get deletionWarning;
-
-  /// No description provided for @accountDeletionSummary.
-  ///
-  /// In en, this message translates to:
-  /// **'• {courses} completed courses • {lessons} finished lessons\n• All offline packages will be wiped'**
-  String accountDeletionSummary(int courses, int lessons);
-
-  /// No description provided for @lpCourse1Title.
-  ///
-  /// In en, this message translates to:
-  /// **'Network foundations'**
-  String get lpCourse1Title;
-
-  /// No description provided for @lpCourse2Title.
-  ///
-  /// In en, this message translates to:
-  /// **'OSI & TCP/IP models'**
-  String get lpCourse2Title;
-
-  /// No description provided for @lpCourse3Title.
-  ///
-  /// In en, this message translates to:
-  /// **'IPv4 & subnetting'**
-  String get lpCourse3Title;
-
-  /// No description provided for @lpCourse4Title.
-  ///
-  /// In en, this message translates to:
-  /// **'Routing essentials'**
-  String get lpCourse4Title;
-
-  /// No description provided for @lpCourse5Title.
-  ///
-  /// In en, this message translates to:
-  /// **'Switching & VLANs'**
-  String get lpCourse5Title;
-
-  /// No description provided for @lpCourse6Title.
-  ///
-  /// In en, this message translates to:
-  /// **'Network security'**
-  String get lpCourse6Title;
-
-  /// No description provided for @lpDetails.
-  ///
-  /// In en, this message translates to:
-  /// **'{lessons} lessons · {minutes} min'**
-  String lpDetails(int lessons, int minutes);
-
-  /// No description provided for @lpStatusComplete.
-  ///
-  /// In en, this message translates to:
-  /// **'{percent}% complete · Quiz: {quiz}%'**
-  String lpStatusComplete(int percent, int quiz);
-
-  /// No description provided for @lpStatusInProgress.
-  ///
-  /// In en, this message translates to:
-  /// **'{done} of {total} lessons · {percent}% complete'**
-  String lpStatusInProgress(int done, int total, int percent);
-
-  /// No description provided for @lpStatusLocked.
-  ///
-  /// In en, this message translates to:
-  /// **'Pass course {course} with >70% to unlock'**
-  String lpStatusLocked(String course);
-
-  /// No description provided for @badgeCompleted.
-  ///
-  /// In en, this message translates to:
-  /// **'Completed'**
-  String get badgeCompleted;
-
-  /// No description provided for @badgeInProgress.
-  ///
-  /// In en, this message translates to:
-  /// **'In progress'**
-  String get badgeInProgress;
-
-  /// No description provided for @badgeLocked.
-  ///
-  /// In en, this message translates to:
-  /// **'Locked'**
-  String get badgeLocked;
-
-  /// No description provided for @lpNextLesson.
-  ///
-  /// In en, this message translates to:
-  /// **'Next: Lesson 3 - Choosing a subnet mask'**
-  String get lpNextLesson;
-
-  /// No description provided for @strongerFoundation.
-  ///
-  /// In en, this message translates to:
-  /// **'A stronger foundation'**
-  String get strongerFoundation;
-
   /// No description provided for @lessonsAndMinutes.
   ///
   /// In en, this message translates to:
   /// **'{lessons} lessons · {minutes} min'**
   String lessonsAndMinutes(int lessons, int minutes);
-
-  /// No description provided for @navPlaceholderLearn.
-  ///
-  /// In en, this message translates to:
-  /// **'Learning Path / Learn Screen'**
-  String get navPlaceholderLearn;
-
-  /// No description provided for @navPlaceholderAiTutor.
-  ///
-  /// In en, this message translates to:
-  /// **'AI Tutor Screen'**
-  String get navPlaceholderAiTutor;
-
-  /// No description provided for @navPlaceholderProfile.
-  ///
-  /// In en, this message translates to:
-  /// **'Profile Screen'**
-  String get navPlaceholderProfile;
-
-  /// No description provided for @settingValueLanguage.
-  ///
-  /// In en, this message translates to:
-  /// **'English · En-us (US)'**
-  String get settingValueLanguage;
-
-  /// No description provided for @settingValueAppearance.
-  ///
-  /// In en, this message translates to:
-  /// **'Dark · More immersive'**
-  String get settingValueAppearance;
-
-  /// No description provided for @settingValueCurriculum.
-  ///
-  /// In en, this message translates to:
-  /// **'On · Default 1920'**
-  String get settingValueCurriculum;
-
-  /// No description provided for @settingValueOffline.
-  ///
-  /// In en, this message translates to:
-  /// **'Secure EN · 1754 MB'**
-  String get settingValueOffline;
-
-  /// No description provided for @settingValuePasswordUpdated.
-  ///
-  /// In en, this message translates to:
-  /// **'Last updated 5 months ago'**
-  String get settingValuePasswordUpdated;
-
-  /// No description provided for @settingValueEncryption.
-  ///
-  /// In en, this message translates to:
-  /// **'TLS 1.3 · AES-256 secure'**
-  String get settingValueEncryption;
 }
 
 class _AppLocalizationsDelegate

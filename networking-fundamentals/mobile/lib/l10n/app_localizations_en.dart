@@ -16,7 +16,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get networkingFundamentals => 'Networking Fundamentals';
 
   @override
-  String get learnPracticeConnect => 'LEARN Â· PRACTICE Â· CONNECT';
+  String get learnPracticeConnect => 'LEARN · PRACTICE · CONNECT';
 
   @override
   String get understandNetworkBuildFuture =>
@@ -24,7 +24,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sixConnectedCourses =>
-      'Six connected courses. Hands-on tools. An AI tutor that helps the concepts click.';
+      'Six connected courses. Hands-on tools. A learning path you can keep.';
 
   @override
   String get lanToWan => 'LAN TO WAN';
@@ -39,7 +39,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get router => 'Router';
 
   @override
-  String get ipRange => '192.168.10.0/24 â†’ 192.168.20.0/24';
+  String get ipRange => '192.168.10.0/24 → 192.168.20.0/24';
 
   @override
   String get routerForwardsPackets =>
@@ -77,7 +77,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get emailAddress => 'Email address';
 
   @override
-  String get emailHint => 'sara.ahmed@example.com';
+  String get emailHint => 'you@example.com';
 
   @override
   String get password => 'Password';
@@ -103,7 +103,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get createAccountToSaveProgress =>
-      'Create an account to save progress and unlock quizzes.';
+      'Create an account to keep your profile in sync across devices.';
 
   @override
   String get enterEmail => 'Please enter your email.';
@@ -149,7 +149,57 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get unexpectedErrorMessage => 'Unexpected error.';
+
+  @override
   String get retry => 'Retry';
+
+  @override
+  String get save => 'Save';
+
+  @override
+  String get saved => 'Saved.';
+
+  @override
+  String saveFailed(String message) {
+    return 'Could not save. $message';
+  }
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get learnerLabel => 'Learner';
+
+  @override
+  String get noEmailAvailable => 'No email on this account.';
+
+  @override
+  String get languageEnglish => 'English';
+
+  @override
+  String get languageArabic => 'العربية';
+
+  @override
+  String get appearanceDark => 'Dark · More immersive';
+
+  @override
+  String get appearanceLight => 'Light · Brighter';
+
+  @override
+  String get roleStudent => 'Student';
+
+  @override
+  String get roleAdmin => 'Admin';
+
+  @override
+  String get statusActive => 'Active';
+
+  @override
+  String get statusDisabled => 'Disabled';
+
+  @override
+  String get statusDeleted => 'Deleted';
 
   @override
   String get signOutSession => 'SIGN OUT SESSION';
@@ -167,11 +217,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sessionTokenRemoved =>
-      'The session token and private cached chats will be removed from this device. Your record is kept safe in our cloud account.';
+      'The session token and private cached account data will be removed from this device. Your record is kept safe in our cloud account.';
 
   @override
   String get everythingSecure =>
-      'Everything is secure.\nAll pending syncs will be safely processed on next login.';
+      'Everything is secure.\nAny other signed-in devices stay unaffected.';
 
   @override
   String get confirmSignOut => 'Confirm sign out';
@@ -190,10 +240,18 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get deletionIrreversible =>
-      'This action cannot be undone.\nYour profile, course progress, quiz history, and all saved notes will be permanently deleted.';
+      'This action cannot be undone.\nYour profile, account data and synced learning record will be permanently deleted.';
 
   @override
   String get accountToBeDeleted => 'Account to be deleted';
+
+  @override
+  String get deletionScopeSummary =>
+      'Your profile and account records will be removed. Public lessons already saved on this device stay readable offline and contain no personal data.';
+
+  @override
+  String get deletionWarning =>
+      'This permanently deletes your profile and learning record.';
 
   @override
   String get confirmYourPassword => 'Confirm your password';
@@ -240,6 +298,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get accountDeleted => 'Your account has been deleted.';
 
   @override
+  String get accountDeletedLocalCleanupFailed =>
+      'Your account was deleted, but this device could not clear the old session. Open the app again and sign in if asked.';
+
+  @override
   String deletionTemporarilyUnavailable(String message) {
     return 'Deletion is temporarily unavailable. $message Please try again.';
   }
@@ -265,17 +327,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get yourLearningIdentityTitle => 'Your learning identity';
 
   @override
-  String get verifiedAccount => 'Verified account';
-
-  @override
-  String completedCourses(int completed, int total) {
-    return '$completed / $total completed';
-  }
-
-  @override
-  String lessonsFinished(int count) {
-    return '$count lessons finished';
-  }
+  String get progressTrackingUnavailable =>
+      'Progress tracking is not available in this version yet. Your reading history is not scored or synced.';
 
   @override
   String get learningPreferences => 'Learning preferences';
@@ -287,10 +340,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appearance => 'Appearance';
 
   @override
-  String get learningCurriculum => 'Learning curriculum';
+  String get offlineDirectories => 'Offline content';
 
   @override
-  String get offlineDirectories => 'Offline directories';
+  String get offlineContentInfo =>
+      'Approved lessons are saved on this device after you open them.';
 
   @override
   String get accountAndSecurity => 'Account & security';
@@ -299,20 +353,32 @@ class AppLocalizationsEn extends AppLocalizations {
   String get changePassword => 'Change password';
 
   @override
+  String get changePasswordInfo =>
+      'Use “Forgot password?” on the sign-in screen to reset it.';
+
+  @override
   String get privacyAndData => 'Privacy & data';
 
   @override
-  String lastUpdated(int months) {
-    return 'Last updated $months months ago';
-  }
-
-  @override
-  String progressSecured(String time) {
-    return 'Your progress is secured.\nLast synced: Today at $time.';
-  }
+  String get privacyInfo =>
+      'Your profile lives in your own account document and is not shared.';
 
   @override
   String get deleteAccount => 'Delete account';
+
+  @override
+  String get editDisplayName => 'Edit display name';
+
+  @override
+  String get displayName => 'Display name';
+
+  @override
+  String get profileNameInvalid =>
+      'Display name must be between 1 and 80 characters.';
+
+  @override
+  String get profileOfflineNotice =>
+      'Showing the account identity stored on this device. Reconnect to load your saved profile.';
 
   @override
   String get guestMode => 'GUEST MODE';
@@ -329,7 +395,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get upgradeToFreeAccount =>
-      'Upgrade to a free account for all 6 courses, saved progress, quizzes and your AI tutor.';
+      'Create a free account for your own profile and access to every unlocked course.';
 
   @override
   String get sixStepsStrongerFoundation => 'Six steps to a stronger foundation';
@@ -353,7 +419,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get lockedBadge => 'Locked';
 
   @override
-  String get welcomeBackSara => 'WELCOME BACK, SARA';
+  String welcomeBackName(String name) {
+    return 'WELCOME BACK, $name';
+  }
 
   @override
   String get yourLearningPath => 'Your learning path';
@@ -362,7 +430,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get continueLearning => 'CONTINUE LEARNING';
 
   @override
-  String get resumeLesson => 'Resume lesson';
+  String continueWithCourse(String course) {
+    return 'Continue with $course';
+  }
+
+  @override
+  String get openCourse => 'Open course';
 
   @override
   String get navLearn => 'Learn';
@@ -384,47 +457,25 @@ class AppLocalizationsEn extends AppLocalizations {
   String get yourNetworkingTutor => 'Your networking tutor';
 
   @override
-  String get thisCourse => 'This course';
+  String get lessonContextLabel => 'LESSON CONTEXT';
 
   @override
-  String get generalChat => 'General chat';
+  String get aiTutorUnavailableTitle => 'The AI tutor isn\'t available yet';
 
   @override
-  String get courseContextAttached => 'COURSE CONTEXT ATTACHED';
+  String get aiTutorUnavailableBody =>
+      'This version has no AI service. When the tutor is added it will run locally on your device and answer questions about the lesson you are reading.';
 
   @override
-  String get freshNetworkingConversation =>
-      'A fresh networking conversation. No lesson context attached. Ask about any networking concept.';
+  String get aiTutorPrivacyNote =>
+      'No question is sent to an external AI provider in this version, and nothing is simulated as a real answer.';
 
   @override
-  String get networkingTutor => 'NETWORKING TUTOR';
+  String get stillAvailableTitle => 'What still works';
 
   @override
-  String get askNetworkingQuestion => 'Ask a networking question...';
-
-  @override
-  String get focusModeIsOn => 'Focus mode is on';
-
-  @override
-  String get assessmentActiveChatsPaused =>
-      'Your assessment is active. General and course chats are paused to keep every attempt fair.';
-
-  @override
-  String get tutorUnavailableDuringQuizzes =>
-      'Tutor unavailable during active quizzes';
-
-  @override
-  String get canChatAfterQuizSubmitted =>
-      'You can chat again after your quiz is submitted or the timer expires. Switching languages will not remove this restriction.';
-
-  @override
-  String get ipv4AssessmentActive => 'IPv4 assessment active';
-
-  @override
-  String get returnToMyQuiz => 'Return to my quiz';
-
-  @override
-  String get tutorPausedDuringQuiz => 'Tutor paused during your quiz';
+  String get stillAvailableBody =>
+      'The course catalog, every approved lesson, offline reading, your profile and the offline subnet calculator all work as normal.';
 
   @override
   String get offlineNetworkToolkit => 'YOUR OFFLINE NETWORK TOOLKIT';
@@ -433,7 +484,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get subnetCalculator => 'Subnet calculator';
 
   @override
-  String get offlineOnDevice => '100% OFFLINE • ON DEVICE';
+  String get offlineOnDevice => '100% OFFLINE · ON DEVICE';
 
   @override
   String get calculateIpv4Subnet =>
@@ -469,10 +520,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get copyAll => 'Copy all';
 
   @override
+  String get copiedResults => 'Results copied to the clipboard.';
+
+  @override
+  String get copyFailed => 'The clipboard is not available on this device.';
+
+  @override
   String get networkAddress => 'Network address';
 
   @override
   String get subnetMaskLabel => 'Subnet mask';
+
+  @override
+  String get wildcardMask => 'Wildcard mask';
 
   @override
   String get usableHostRange => 'Usable host range';
@@ -481,14 +541,37 @@ class AppLocalizationsEn extends AppLocalizations {
   String get broadcastAddress => 'Broadcast address';
 
   @override
+  String get notAvailableLabel => 'Not applicable';
+
+  @override
   String addressesCount(int count) {
-    return '• $count addresses';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count addresses',
+      one: '1 address',
+    );
+    return '$_temp0';
   }
 
   @override
   String usableHostsCount(int count) {
-    return '• $count usable hosts';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count usable hosts',
+      one: '1 usable host',
+    );
+    return '$_temp0';
   }
+
+  @override
+  String get pointToPointNotice =>
+      '/31 point-to-point link: both addresses are usable (RFC 3021).';
+
+  @override
+  String get hostRouteNotice =>
+      '/32 host route: one address, no separate network or broadcast.';
 
   @override
   String get binaryConversion => 'Binary conversion';
@@ -497,7 +580,42 @@ class AppLocalizationsEn extends AppLocalizations {
   String get ipAddress4x8bits => 'IP address · 4 × 8 bits';
 
   @override
-  String get subnetMaskNetworkBits => 'Subnet mask · Network bits';
+  String get subnetMaskNetworkBits => 'Subnet mask · network bits';
+
+  @override
+  String get vlsmPlanner => 'VLSM planner';
+
+  @override
+  String vlsmDescription(String cidr) {
+    return 'Split $cidr into unequal subnets. Enter the usable hosts each subnet needs, separated by commas.';
+  }
+
+  @override
+  String get vlsmHostsHint => 'e.g. 100, 50, 20, 2';
+
+  @override
+  String get planSubnets => 'Plan subnets';
+
+  @override
+  String get vlsmHostCountInvalid => 'Enter whole numbers greater than 0.';
+
+  @override
+  String get vlsmNoSubnets => 'Enter at least one host requirement.';
+
+  @override
+  String vlsmDoesNotFit(int hosts, String cidr) {
+    return '$hosts hosts do not fit inside $cidr.';
+  }
+
+  @override
+  String vlsmSubnetLabel(int index) {
+    return 'Subnet $index';
+  }
+
+  @override
+  String vlsmRequiredHosts(int count) {
+    return '$count requested hosts';
+  }
 
   @override
   String get freeAccount => 'FREE ACCOUNT';
@@ -506,10 +624,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get fullName => 'Full name';
 
   @override
-  String get phoneNumber => 'Phone number';
-
-  @override
-  String get locationCountry => 'Location / Country';
+  String get fullNameHint => 'Your full name';
 
   @override
   String get confirmPassword => 'Confirm password';
@@ -523,6 +638,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get iAgreeTerms =>
       'I agree to the Terms of Service and Privacy Policy.';
+
+  @override
+  String get termsRequired =>
+      'Please accept the Terms and Privacy Policy to create an account.';
 
   @override
   String get accountCreatedSuccessfully => 'Account created successfully.';
@@ -553,6 +672,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get pleaseEnterValidEmail => 'Please enter a valid email address.';
 
   @override
+  String get pleaseEnterValidEmailShort => 'Please enter a valid email.';
+
+  @override
   String get thisEmailAlreadyRegistered => 'This email is already registered.';
 
   @override
@@ -563,134 +685,20 @@ class AppLocalizationsEn extends AppLocalizations {
   String get strongPassword => '12 characters · Strong password';
 
   @override
-  String get phoneHint => '+20 1012345678';
-
-  @override
-  String get locationHint => 'Cairo, Egypt';
-
-  @override
-  String get passwordHint => '••••••••••••';
-
-  @override
   String get pleaseEnterFullName => 'Please enter your full name.';
 
   @override
-  String get courseAllLessonsComplete => 'COURSE 03 · ALL 5 LESSONS COMPLETE';
+  String get passwordResetNeedsEmail =>
+      'Enter your email address first, then tap “Forgot password?” again.';
 
   @override
-  String get ipv4Assessment => 'IPv4 assessment';
-
-  @override
-  String get questionLabel => 'QUESTION';
-
-  @override
-  String get serverSyncedJustNow => 'Server-synced · just now';
-
-  @override
-  String get timeLimitAutoSubmit =>
-      'Time limit: 15 minutes · Auto-submit at 00:00';
-
-  @override
-  String get multipleChoice => 'MULTIPLE CHOICE';
-
-  @override
-  String get notSavedYet => 'Not saved yet';
-
-  @override
-  String get selectOneAnswer => 'Select one answer · 1 point';
-
-  @override
-  String get savingLatestAnswer => 'Saving your latest answer...';
-
-  @override
-  String answersSavedProgress(int saved, int total) {
-    return '$saved of $total answers saved. Stay on this screen until sync completes.';
+  String passwordResetSent(String email) {
+    return 'If an account exists for $email, a password reset link is on its way.';
   }
 
   @override
-  String get legendSavedCurrentUnanswered =>
-      'Green: saved · Blue: current · Outline: unanswered';
-
-  @override
-  String get nextQuestion => 'Next question';
-
-  @override
-  String get goToSubmission => 'Go to submission';
-
-  @override
-  String get previousQuestion => 'Previous question';
-
-  @override
-  String get aiTutorUnavailableDuringQuiz =>
-      'AI Tutor and learning tools are unavailable during this quiz.';
-
-  @override
-  String get ipv4AssessmentEvaluation => 'IPv4 assessment · Evaluation';
-
-  @override
-  String correctUnlocked(int correct, int percent) {
-    return '$correct correct • Unlocked $percent%';
-  }
-
-  @override
-  String incorrectUnansweredCompleted(
-    int incorrect,
-    int unanswered,
-    int completed,
-    int total,
-  ) {
-    return '$incorrect incorrect • Unanswered $unanswered • Completed $completed of $total';
-  }
-
-  @override
-  String get unlockedRoutingEssentials =>
-      'You\'ve unlocked Routing essentials!';
-
-  @override
-  String get metPassingThreshold =>
-      'You\'ve met the 70% minimum passing threshold required to move to the next course.';
-
-  @override
-  String get startRoutingEssentials => 'Start Routing essentials';
-
-  @override
-  String get reviewEveryAnswer => 'Review every answer';
-
-  @override
-  String get tenQuestions => '10 questions';
-
-  @override
-  String get breakdownOfAnswers =>
-      'This is a breakdown of all 10 answers. Pay close attention to any incorrect answers.';
-
-  @override
-  String get returnToLearningPath => 'Return to learning path';
-
-  @override
-  String get yourAnswer => 'Your answer:';
-
-  @override
-  String get correctAnswer => 'Correct answer:';
-
-  @override
-  String get allAnswersSaved => 'All 10 answers are saved';
-
-  @override
-  String get continueReviewing => 'Continue reviewing';
-
-  @override
-  String get lastSyncedSafe =>
-      'Last synced at 09:41:12. You can submit safely.';
-
-  @override
-  String get readyToSubmitAnswers => 'Ready to submit 10 answers?';
-
-  @override
-  String get submitQuiz => 'Submit quiz';
-
-  @override
-  String get attemptFinalScoreUnlocks =>
-      'Your attempt will be final. A score of 70% or higher unlocks Routing essentials.';
+  String get passwordResetFailed =>
+      'The password reset email could not be sent. Please try again.';
 
   @override
   String moduleDetails(String order) {
@@ -715,20 +723,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String get accessRestricted => 'Access Restricted';
 
   @override
-  String get answerCorrectlyToComplete =>
-      'Answer correctly to complete this lesson. Unlimited attempts.';
+  String get checkpointPreview => 'CHECKPOINT PREVIEW';
+
+  @override
+  String get checkpointPreviewNotice =>
+      'Answer checking is not enabled in this version, so no score is recorded.';
+
+  @override
+  String get viewAssessmentStatus => 'Check availability';
 
   @override
   String get askAiTutorAboutLesson => 'Ask AI Tutor about this lesson';
-
-  @override
-  String get cancel => 'Cancel';
-
-  @override
-  String get checkAnswer => 'Check answer';
-
-  @override
-  String get completeCheckpointToContinue => 'Complete checkpoint to continue';
 
   @override
   String get guestsCannotTakeAssessments =>
@@ -755,7 +760,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String courseLabel(String order, String title) {
-    return 'COURSE $order • $title';
+    return 'COURSE $order · $title';
   }
 
   @override
@@ -764,9 +769,38 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String contentVersionLabel(String version) {
+    return 'Content version $version';
+  }
+
+  @override
+  String offlineCopyNotice(String version) {
+    return 'Offline copy of content version $version.';
+  }
+
+  @override
+  String get offlineNoContent =>
+      'You\'re offline and nothing is saved on this device yet. Reconnect to load the lessons.';
+
+  @override
+  String get contentUnavailable =>
+      'This content isn\'t available right now. Pull to refresh or try again.';
+
+  @override
   String aiTutorLessonContext(String course, int order, String lesson) {
     return '$course\nLesson $order · $lesson';
   }
+
+  @override
+  String get assessmentUnavailableTitle =>
+      'Graded checkpoints aren\'t available yet';
+
+  @override
+  String get assessmentUnavailableBody =>
+      'This version lets you read every approved lesson, but it cannot grade checkpoint answers or record quiz results.';
+
+  @override
+  String get backToLesson => 'Back to lesson';
 
   @override
   String get signIn => 'Sign in';
@@ -775,122 +809,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get createAccount => 'Create account';
 
   @override
-  String get pleaseEnterValidEmailShort => 'Please enter a valid email.';
-
-  @override
-  String get todayTimestamp => 'TODAY · 09:38';
-
-  @override
-  String get aiTutorDefaultLesson =>
-      'IPv4 & subnetting\nLesson 3 — Choosing a subnet mask';
-
-  @override
-  String get aiTutorSampleCourseQuestion =>
-      'Why does a /26 network have 62 hosts, not 64?';
-
-  @override
-  String get aiTutorSampleGeneralQuestion =>
-      'What is the difference between a switch and a router?';
-
-  @override
-  String get aiTutorSampleCourseAnswer =>
-      'Great question. A /26 prefix leaves 6 host bits. That gives 64 total addresses, but two have special jobs:\n\n1. Network address identifies the subnet.\n2. Broadcast address reaches all hosts.';
-
-  @override
-  String get aiTutorSampleGeneralAnswer =>
-      'Think of a switch as connecting devices inside the same local network. A router connects different networks, such as your home LAN and the internet.';
-
-  @override
-  String get deletionWarning =>
-      'This action cannot be undone.\nYour profile, course progress, quiz history, and all saved notes will be permanently deleted.';
-
-  @override
-  String accountDeletionSummary(int courses, int lessons) {
-    return '• $courses completed courses • $lessons finished lessons\n• All offline packages will be wiped';
-  }
-
-  @override
-  String get lpCourse1Title => 'Network foundations';
-
-  @override
-  String get lpCourse2Title => 'OSI & TCP/IP models';
-
-  @override
-  String get lpCourse3Title => 'IPv4 & subnetting';
-
-  @override
-  String get lpCourse4Title => 'Routing essentials';
-
-  @override
-  String get lpCourse5Title => 'Switching & VLANs';
-
-  @override
-  String get lpCourse6Title => 'Network security';
-
-  @override
-  String lpDetails(int lessons, int minutes) {
-    return '$lessons lessons · $minutes min';
-  }
-
-  @override
-  String lpStatusComplete(int percent, int quiz) {
-    return '$percent% complete · Quiz: $quiz%';
-  }
-
-  @override
-  String lpStatusInProgress(int done, int total, int percent) {
-    return '$done of $total lessons · $percent% complete';
-  }
-
-  @override
-  String lpStatusLocked(String course) {
-    return 'Pass course $course with >70% to unlock';
-  }
-
-  @override
-  String get badgeCompleted => 'Completed';
-
-  @override
-  String get badgeInProgress => 'In progress';
-
-  @override
-  String get badgeLocked => 'Locked';
-
-  @override
-  String get lpNextLesson => 'Next: Lesson 3 - Choosing a subnet mask';
-
-  @override
-  String get strongerFoundation => 'A stronger foundation';
-
-  @override
   String lessonsAndMinutes(int lessons, int minutes) {
     return '$lessons lessons · $minutes min';
   }
-
-  @override
-  String get navPlaceholderLearn => 'Learning Path / Learn Screen';
-
-  @override
-  String get navPlaceholderAiTutor => 'AI Tutor Screen';
-
-  @override
-  String get navPlaceholderProfile => 'Profile Screen';
-
-  @override
-  String get settingValueLanguage => 'English · En-us (US)';
-
-  @override
-  String get settingValueAppearance => 'Dark · More immersive';
-
-  @override
-  String get settingValueCurriculum => 'On · Default 1920';
-
-  @override
-  String get settingValueOffline => 'Secure EN · 1754 MB';
-
-  @override
-  String get settingValuePasswordUpdated => 'Last updated 5 months ago';
-
-  @override
-  String get settingValueEncryption => 'TLS 1.3 · AES-256 secure';
 }

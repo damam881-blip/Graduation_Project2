@@ -1,37 +1,48 @@
 import 'package:firebase_auth/firebase_auth.dart';
+
+import 'dart:io';
+
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:flutter_markdown_plus/flutter_markdown_plus.dart';
 import 'package:networking_fundamentals/l10n/app_localizations.dart';
 
 import '../../../main.dart';
 import '../../content/data/content_repository.dart';
 import '../../content/domain/content_models.dart';
+import '../login_screen.dart';
 import 'ai_tutor_screen.dart';
+import 'assessment_unavailable_screen.dart';
+import 'learning_path_screen.dart';
 import 'profile_screen.dart';
-import 'quiz_screen.dart';
 import 'subnet_calculator_screen.dart';
 
 /// Reads one lesson of the active content version and renders its sections.
 ///
-/// Section kinds follow the content schema: `text`, `image` and `video`. A
-/// video section renders its documented fallback text because the MVP ships no
-/// video player; the answer key of the checkpoint never reaches the client, so
-/// "Check answer" hands over to the graded quiz screen.
+/// Section kinds follow the content schema: `text`, `example`, `image` and
+/// `video`. A video section renders its documented fallback text because the
+/// MVP ships no video player. Checkpoint answer keys never reach the client, so
+/// the checkpoint is an honest preview and graded checking is not simulated.
+/// Approved lessons are also persisted locally by [ContentRepository], which
+/// lets an opened lesson survive an app restart or a lost connection.
 class LessonReaderScreen extends StatefulWidget {
   const LessonReaderScreen({
     super.key,
     required this.course,
     required this.lesson,
+    this.repository,
   });
 
   final CourseSummary course;
   final LessonSummary lesson;
+  final ContentRepository? repository;
 
   @override
   State<LessonReaderScreen> createState() => _LessonReaderScreenState();
 }
 
 class _LessonReaderScreenState extends State<LessonReaderScreen> {
-  final ContentRepository _repository = ContentRepository();
+  late final ContentRepository _repository;
 
   late Future<LessonContent> _content;
   String? _selectedOptionId;
@@ -39,6 +50,7 @@ class _LessonReaderScreenState extends State<LessonReaderScreen> {
   @override
   void initState() {
     super.initState();
+    _repository = widget.repository ?? ContentRepository();
     _content = _repository.fetchLesson(
       widget.course.courseId,
       widget.lesson.lessonId,
@@ -107,9 +119,7 @@ class _LessonReaderScreenState extends State<LessonReaderScreen> {
                         ),
                         OutlinedButton(
                           onPressed: () => MyApp.of(context).changeLanguage(
-                            isArabic
-                                ? const Locale('en', 'US')
-                                : const Locale('ar', 'AE'),
+                            isArabic ? const Locale('en') : const Locale('ar'),
                           ),
                           style: OutlinedButton.styleFrom(
                             side: const BorderSide(color: Color(0xFF1E293B)),
@@ -177,7 +187,7 @@ class _LessonReaderScreenState extends State<LessonReaderScreen> {
                       value: widget.course.lessonCount == 0
                           ? 0
                           : (widget.lesson.order / widget.course.lessonCount)
-                              .clamp(0.0, 1.0),
+                                .clamp(0.0, 1.0),
                       backgroundColor: const Color(0xFF1E293B),
                       valueColor: const AlwaysStoppedAnimation<Color>(
                         Color(0xFF0284C7),
@@ -209,7 +219,10 @@ class _LessonReaderScreenState extends State<LessonReaderScreen> {
                       return Center(
                         child: Text(
                           l10n.noPublishedContent,
-                          style: const TextStyle(fontSize: 12, color: Colors.grey),
+                          style: const TextStyle(
+                            fontSize: 12,
+                            color: Colors.grey,
+                          ),
                         ),
                       );
                     }
@@ -231,34 +244,56 @@ class _LessonReaderScreenState extends State<LessonReaderScreen> {
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceAround,
             children: [
-              _buildNavItem(context, Icons.menu_book, l10n.navLearn, true,
-                  () {}),
-              _buildNavItem(
-                  context, Icons.grid_view_outlined, l10n.navTools, false, () {
-                Navigator.push(
+              _buildNavItem(context, Icons.menu_book, l10n.navLearn, true, () {
+                Navigator.pushReplacement(
                   context,
                   MaterialPageRoute(
-                    builder: (context) => const SubnetCalculatorScreen(),
+                    builder: (context) => const LearningPathScreen(),
                   ),
                 );
               }),
               _buildNavItem(
-                  context, Icons.psychology_outlined, l10n.navAiTutor, false,
-                  () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(builder: (context) => const AiTutorScreen()),
-                );
-              }),
+                context,
+                Icons.grid_view_outlined,
+                l10n.navTools,
+                false,
+                () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => const SubnetCalculatorScreen(),
+                    ),
+                  );
+                },
+              ),
               _buildNavItem(
-                  context, Icons.person_outline, l10n.navProfile, false, () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (context) => const ProfileScreen(),
-                  ),
-                );
-              }),
+                context,
+                Icons.psychology_outlined,
+                l10n.navAiTutor,
+                false,
+                () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => const AiTutorScreen(),
+                    ),
+                  );
+                },
+              ),
+              _buildNavItem(
+                context,
+                Icons.person_outline,
+                l10n.navProfile,
+                false,
+                () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => const ProfileScreen(),
+                    ),
+                  );
+                },
+              ),
             ],
           ),
         ),
@@ -271,11 +306,57 @@ class _LessonReaderScreenState extends State<LessonReaderScreen> {
     LessonContent content,
     String languageCode,
   ) {
+    final l10n = AppLocalizations.of(context)!;
     return SingleChildScrollView(
       padding: const EdgeInsets.symmetric(horizontal: 20.0),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          if (content.fromCache)
+            Container(
+              width: double.infinity,
+              margin: const EdgeInsets.only(bottom: 10),
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+              decoration: BoxDecoration(
+                color: Colors.orange.withValues(alpha: 0.12),
+                borderRadius: BorderRadius.circular(8),
+                border: Border.all(color: Colors.orange.withValues(alpha: 0.4)),
+              ),
+              child: Row(
+                children: [
+                  const Icon(
+                    Icons.cloud_off_outlined,
+                    color: Colors.orange,
+                    size: 14,
+                  ),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Text(
+                      l10n.offlineCopyNotice(content.contentVersion),
+                      style: const TextStyle(
+                        fontSize: 10,
+                        color: Colors.orange,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          Row(
+            children: [
+              const Icon(
+                Icons.verified_outlined,
+                color: Color(0xFF0284C7),
+                size: 12,
+              ),
+              const SizedBox(width: 4),
+              Text(
+                l10n.contentVersionLabel(content.contentVersion),
+                style: const TextStyle(fontSize: 9, color: Colors.grey),
+              ),
+            ],
+          ),
+          const SizedBox(height: 10),
           if (!content.summary.isEmpty) ...[
             Text(
               content.summary.resolve(languageCode),
@@ -312,17 +393,50 @@ class _LessonReaderScreenState extends State<LessonReaderScreen> {
           return const SizedBox.shrink();
         }
 
-        return Text(
-          section.text.resolve(languageCode),
-          style: const TextStyle(
-            fontSize: 12,
-            color: Colors.grey,
-            height: 1.5,
+        return MarkdownBody(
+          data: section.text.resolve(languageCode),
+          styleSheet: MarkdownStyleSheet(
+            p: const TextStyle(fontSize: 12, color: Colors.grey, height: 1.5),
+            em: const TextStyle(fontStyle: FontStyle.italic),
+            strong: const TextStyle(fontWeight: FontWeight.bold),
+            code: const TextStyle(color: Color(0xFF7DD3FC)),
+          ),
+        );
+
+      case LessonSectionType.example:
+        if (section.text.isEmpty) {
+          return const SizedBox.shrink();
+        }
+
+        return Container(
+          width: double.infinity,
+          padding: const EdgeInsets.all(12),
+          decoration: BoxDecoration(
+            color: const Color(0xFF1E293B).withValues(alpha: 0.5),
+            borderRadius: BorderRadius.circular(12),
+            border: Border.all(
+              color: const Color(0xFF0284C7).withValues(alpha: 0.3),
+            ),
+          ),
+          child: MarkdownBody(
+            data: section.text.resolve(languageCode),
+            styleSheet: MarkdownStyleSheet(
+              p: const TextStyle(fontSize: 12, color: Colors.grey, height: 1.5),
+              em: const TextStyle(fontStyle: FontStyle.italic),
+              strong: const TextStyle(fontWeight: FontWeight.bold),
+              code: const TextStyle(color: Color(0xFF7DD3FC)),
+            ),
           ),
         );
 
       case LessonSectionType.image:
         final alt = section.alt?.resolve(languageCode) ?? '';
+        final imageUrl = section.imageUrl ?? '';
+        final isSvg =
+            Uri.tryParse(imageUrl)?.path.toLowerCase().endsWith('.svg') ??
+            false;
+        final imageUri = Uri.tryParse(imageUrl);
+        final isLocalFile = imageUri?.scheme == 'file';
 
         return Container(
           width: double.infinity,
@@ -335,57 +449,66 @@ class _LessonReaderScreenState extends State<LessonReaderScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               ClipRRect(
-                borderRadius:
-                    const BorderRadius.vertical(top: Radius.circular(14)),
+                borderRadius: const BorderRadius.vertical(
+                  top: Radius.circular(14),
+                ),
                 child: SizedBox(
                   height: 160,
                   width: double.infinity,
-                  child: Image.network(
-                    section.imageUrl ?? '',
-                    fit: BoxFit.cover,
-                    loadingBuilder: (context, child, progress) {
-                      if (progress == null) {
-                        return child;
-                      }
-
-                      return const Center(
-                        child: CircularProgressIndicator(
-                          color: Color(0xFF0284C7),
-                          strokeWidth: 2,
-                        ),
-                      );
-                    },
-                    errorBuilder: (context, error, stackTrace) {
-                      return Center(
-                        child: Padding(
-                          padding: const EdgeInsets.all(12),
-                          child: Column(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              const Icon(
-                                Icons.image_not_supported_outlined,
-                                color: Colors.grey,
-                                size: 24,
-                              ),
-                              const SizedBox(height: 6),
-                              Text(
-                                alt,
-                                textAlign: TextAlign.center,
-                                style: const TextStyle(
-                                  fontSize: 10,
-                                  color: Colors.grey,
+                  child: isSvg
+                      ? isLocalFile
+                            ? SvgPicture.file(
+                                File.fromUri(imageUri!),
+                                fit: BoxFit.contain,
+                                placeholderBuilder: (context) => const Center(
+                                  child: CircularProgressIndicator(
+                                    color: Color(0xFF0284C7),
+                                    strokeWidth: 2,
+                                  ),
                                 ),
+                                errorBuilder: (context, error, stackTrace) =>
+                                    _buildImageFallback(alt),
+                              )
+                            : SvgPicture.network(
+                                imageUrl,
+                                fit: BoxFit.contain,
+                                placeholderBuilder: (context) => const Center(
+                                  child: CircularProgressIndicator(
+                                    color: Color(0xFF0284C7),
+                                    strokeWidth: 2,
+                                  ),
+                                ),
+                                errorBuilder: (context, error, stackTrace) =>
+                                    _buildImageFallback(alt),
+                              )
+                      : isLocalFile
+                      ? Image.file(
+                          File.fromUri(imageUri!),
+                          fit: BoxFit.cover,
+                          errorBuilder: (context, error, stackTrace) =>
+                              _buildImageFallback(alt),
+                        )
+                      : Image.network(
+                          imageUrl,
+                          fit: BoxFit.cover,
+                          loadingBuilder: (context, child, progress) {
+                            if (progress == null) {
+                              return child;
+                            }
+
+                            return const Center(
+                              child: CircularProgressIndicator(
+                                color: Color(0xFF0284C7),
+                                strokeWidth: 2,
                               ),
-                            ],
-                          ),
+                            );
+                          },
+                          errorBuilder: (context, error, stackTrace) =>
+                              _buildImageFallback(alt),
                         ),
-                      );
-                    },
-                  ),
                 ),
               ),
-              if (section.caption != null &&
-                  !section.caption!.isEmpty)
+              if (section.caption != null && !section.caption!.isEmpty)
                 Padding(
                   padding: const EdgeInsets.all(10),
                   child: Text(
@@ -446,6 +569,30 @@ class _LessonReaderScreenState extends State<LessonReaderScreen> {
     }
   }
 
+  Widget _buildImageFallback(String alt) {
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.all(12),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            const Icon(
+              Icons.image_not_supported_outlined,
+              color: Colors.grey,
+              size: 24,
+            ),
+            const SizedBox(height: 6),
+            Text(
+              alt,
+              textAlign: TextAlign.center,
+              style: const TextStyle(fontSize: 10, color: Colors.grey),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
   Widget _buildAiTutorButton(
     BuildContext context,
     LessonContent content,
@@ -477,11 +624,7 @@ class _LessonReaderScreenState extends State<LessonReaderScreen> {
             ),
           );
         },
-        icon: const Icon(
-          Icons.psychology,
-          color: Color(0xFF0284C7),
-          size: 18,
-        ),
+        icon: const Icon(Icons.psychology, color: Color(0xFF0284C7), size: 18),
         label: Text(
           l10n.askAiTutorAboutLesson,
           style: const TextStyle(
@@ -525,7 +668,7 @@ class _LessonReaderScreenState extends State<LessonReaderScreen> {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                l10n.requiredCheckpoint,
+                l10n.checkpointPreview,
                 style: const TextStyle(
                   fontSize: 9,
                   color: Color(0xFF0284C7),
@@ -559,12 +702,7 @@ class _LessonReaderScreenState extends State<LessonReaderScreen> {
             width: double.infinity,
             height: 40,
             child: ElevatedButton(
-              onPressed: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(builder: (context) => const QuizScreen()),
-                );
-              },
+              onPressed: _openAssessment,
               style: ElevatedButton.styleFrom(
                 backgroundColor: const Color(0xFF0284C7),
                 shape: RoundedRectangleBorder(
@@ -572,7 +710,7 @@ class _LessonReaderScreenState extends State<LessonReaderScreen> {
                 ),
               ),
               child: Text(
-                l10n.checkAnswer,
+                l10n.viewAssessmentStatus,
                 style: const TextStyle(
                   fontSize: 13,
                   color: Colors.white,
@@ -584,7 +722,8 @@ class _LessonReaderScreenState extends State<LessonReaderScreen> {
           const SizedBox(height: 8),
           Center(
             child: Text(
-              l10n.answerCorrectlyToComplete,
+              l10n.checkpointPreviewNotice,
+              textAlign: TextAlign.center,
               style: const TextStyle(fontSize: 10, color: Colors.grey),
             ),
           ),
@@ -663,53 +802,7 @@ class _LessonReaderScreenState extends State<LessonReaderScreen> {
         width: double.infinity,
         height: 48,
         child: ElevatedButton(
-          onPressed: () {
-            final signedIn = FirebaseAuth.instance.currentUser != null;
-
-            if (signedIn) {
-              Navigator.push(
-                context,
-                MaterialPageRoute(builder: (context) => const QuizScreen()),
-              );
-            } else {
-              showDialog(
-                context: context,
-                builder: (context) => AlertDialog(
-                  backgroundColor: const Color(0xFF1E293B),
-                  title: Text(
-                    l10n.accessRestricted,
-                    style: const TextStyle(color: Colors.white, fontSize: 16),
-                  ),
-                  content: Text(
-                    '${l10n.guestsCannotTakeAssessments} '
-                    '${l10n.pleaseLogInOrCreateAccount}',
-                    style: const TextStyle(color: Colors.grey, fontSize: 13),
-                  ),
-                  actions: [
-                    TextButton(
-                      onPressed: () => Navigator.pop(context),
-                      child: Text(
-                        l10n.cancel,
-                        style: const TextStyle(color: Colors.grey),
-                      ),
-                    ),
-                    ElevatedButton(
-                      onPressed: () {
-                        Navigator.pop(context);
-                      },
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: const Color(0xFF0284C7),
-                      ),
-                      child: Text(
-                        l10n.logIn,
-                        style: const TextStyle(color: Colors.white),
-                      ),
-                    ),
-                  ],
-                ),
-              );
-            }
-          },
+          onPressed: _openAssessment,
           style: ElevatedButton.styleFrom(
             backgroundColor: const Color(0xFF0284C7),
             shape: RoundedRectangleBorder(
@@ -717,7 +810,7 @@ class _LessonReaderScreenState extends State<LessonReaderScreen> {
             ),
           ),
           child: Text(
-            l10n.completeCheckpointToContinue,
+            l10n.viewAssessmentStatus,
             style: const TextStyle(
               fontSize: 14,
               color: Colors.white,
@@ -725,6 +818,74 @@ class _LessonReaderScreenState extends State<LessonReaderScreen> {
             ),
           ),
         ),
+      ),
+    );
+  }
+
+  /// Signed-in learners see the honest assessment status; guests are asked to
+  /// sign in first, so the existing guest gate stays intact.
+  void _openAssessment() {
+    bool signedIn;
+
+    try {
+      signedIn = FirebaseAuth.instance.currentUser != null;
+    } catch (_) {
+      signedIn = false;
+    }
+
+    if (signedIn) {
+      Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (context) => AssessmentUnavailableScreen(
+            courseTitle: widget.course.title.resolve(
+              Localizations.localeOf(context).languageCode,
+            ),
+          ),
+        ),
+      );
+      return;
+    }
+
+    final l10n = AppLocalizations.of(context)!;
+    showDialog<void>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        backgroundColor: const Color(0xFF1E293B),
+        title: Text(
+          l10n.accessRestricted,
+          style: const TextStyle(color: Colors.white, fontSize: 16),
+        ),
+        content: Text(
+          '${l10n.guestsCannotTakeAssessments} '
+          '${l10n.pleaseLogInOrCreateAccount}',
+          style: const TextStyle(color: Colors.grey, fontSize: 13),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext),
+            child: Text(
+              l10n.cancel,
+              style: const TextStyle(color: Colors.grey),
+            ),
+          ),
+          ElevatedButton(
+            onPressed: () {
+              Navigator.pop(dialogContext);
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => const LoginScreen()),
+              );
+            },
+            style: ElevatedButton.styleFrom(
+              backgroundColor: const Color(0xFF0284C7),
+            ),
+            child: Text(
+              l10n.logIn,
+              style: const TextStyle(color: Colors.white),
+            ),
+          ),
+        ],
       ),
     );
   }
@@ -748,7 +909,9 @@ class _LessonReaderScreenState extends State<LessonReaderScreen> {
             ),
             const SizedBox(height: 10),
             Text(
-              failure?.message ?? l10n.lessonCouldNotBeLoaded,
+              (failure?.isOffline ?? false)
+                  ? l10n.offlineNoContent
+                  : l10n.lessonCouldNotBeLoaded,
               textAlign: TextAlign.center,
               style: const TextStyle(fontSize: 12, color: Colors.grey),
             ),

@@ -1,7 +1,17 @@
-﻿import 'package:flutter_test/flutter_test.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:networking_fundamentals/core/network/local_asset_config.dart';
 import 'package:networking_fundamentals/features/content/domain/content_models.dart';
 
 void main() {
+  test('local asset origin is replaceable without changing approved path', () {
+    expect(
+      LocalAssetConfig.resolve(
+        'http://192.168.1.4:8081/v004/media/network-diagram.svg',
+      ),
+      'http://192.168.1.4:8081/v004/media/network-diagram.svg',
+    );
+  });
+
   group('LocalizedText', () {
     test('resolves Arabic when requested and present', () {
       const text = LocalizedText(en: 'Network', ar: 'Ø´Ø¨ÙƒØ©');
@@ -27,7 +37,10 @@ void main() {
     test('parses a plain string and an empty value', () {
       expect(LocalizedText.fromValue('Network').en, 'Network');
       expect(LocalizedText.fromValue(null).isEmpty, isTrue);
-      expect(LocalizedText.fromValue(<String, dynamic>{'en': 'A', 'ar': 'Ø¨'}).ar, 'Ø¨');
+      expect(
+        LocalizedText.fromValue(<String, dynamic>{'en': 'A', 'ar': 'Ø¨'}).ar,
+        'Ø¨',
+      );
     });
   });
 
@@ -86,24 +99,37 @@ void main() {
         'alt': {'en': 'Diagram', 'ar': ''},
         'caption': {'en': 'Two routers', 'ar': ''},
       });
-      final video = LessonSection.fromMap(<String, dynamic>{
+      final example = LessonSection.fromMap(<String, dynamic>{
         'sectionId': 's3',
         'order': 3,
+        'type': 'example',
+        'text': {'en': 'Example text', 'ar': 'نص المثال'},
+      });
+      final video = LessonSection.fromMap(<String, dynamic>{
+        'sectionId': 's4',
+        'order': 4,
         'type': 'video',
         'provider': 'local',
         'videoId': 'v1',
-        'fallback': {'en': 'Watch the lesson video', 'ar': 'Watch the lesson video'},
+        'videoUrl': 'https://www.youtube.com/watch?v=v1',
+        'fallback': {
+          'en': 'Watch the lesson video',
+          'ar': 'Watch the lesson video',
+        },
       });
       final unknown = LessonSection.fromMap(<String, dynamic>{
-        'sectionId': 's4',
-        'order': 4,
+        'sectionId': 's5',
+        'order': 5,
         'type': 'quiz',
       });
 
       expect(text.type, LessonSectionType.text);
+      expect(example.type, LessonSectionType.example);
+      expect(example.text.resolve('ar'), 'نص المثال');
       expect(image.type, LessonSectionType.image);
       expect(image.alt?.resolve('ar'), 'Diagram');
       expect(video.type, LessonSectionType.video);
+      expect(video.videoUrl, 'https://www.youtube.com/watch?v=v1');
       expect(video.videoFallback?.resolve('en'), 'Watch the lesson video');
       expect(unknown.type, LessonSectionType.unknown);
     });
@@ -116,9 +142,15 @@ void main() {
         'afterSectionId': 's2',
         'question': {'en': 'Pick one', 'ar': 'Ø§Ø®ØªØ±'},
         'options': <dynamic>[
-          <String, dynamic>{'optionId': 'a', 'text': {'en': 'A', 'ar': 'Ø£'}},
+          <String, dynamic>{
+            'optionId': 'a',
+            'text': {'en': 'A', 'ar': 'Ø£'},
+          },
           'broken',
-          <String, dynamic>{'optionId': 'b', 'text': {'en': 'B', 'ar': 'Ø¨'}},
+          <String, dynamic>{
+            'optionId': 'b',
+            'text': {'en': 'B', 'ar': 'Ø¨'},
+          },
         ],
       });
 

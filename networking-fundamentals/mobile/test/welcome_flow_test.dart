@@ -53,59 +53,75 @@ void main() {
     expect(find.text('Create my account'), findsOneWidget);
   });
 
-  testWidgets('registration validates the required fields before calling Auth', (tester) async {
+  testWidgets(
+    'registration validates the required fields before calling Auth',
+    (tester) async {
+      tester.view.physicalSize = const Size(800, 1800);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+
+      await tester.pumpWidget(
+        const MaterialApp(
+          localizationsDelegates: [AppLocalizations.delegate],
+          home: RegisterScreen(),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.text('Create my account'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Please enter your full name.'), findsOneWidget);
+      expect(find.text('Please enter your email.'), findsOneWidget);
+      expect(find.text('Please enter a password.'), findsOneWidget);
+      expect(find.text('Please confirm your password.'), findsOneWidget);
+    },
+  );
+
+  testWidgets('registration rejects a mismatched confirmation password', (
+    tester,
+  ) async {
     tester.view.physicalSize = const Size(800, 1800);
     tester.view.devicePixelRatio = 1.0;
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
 
-    await tester.pumpWidget(const MaterialApp(
-      localizationsDelegates: [AppLocalizations.delegate],
-      home: RegisterScreen(),
-    ));
+    await tester.pumpWidget(
+      const MaterialApp(
+        localizationsDelegates: [AppLocalizations.delegate],
+        home: RegisterScreen(),
+      ),
+    );
     await tester.pumpAndSettle();
 
-    await tester.tap(find.text('Create my account'));
-    await tester.pumpAndSettle();
-
-    expect(find.text('Please enter your full name.'), findsOneWidget);
-    expect(find.text('Please enter your email.'), findsOneWidget);
-    expect(find.text('Please enter a password.'), findsOneWidget);
-    expect(find.text('Please confirm your password.'), findsOneWidget);
-  });
-
-  testWidgets('registration rejects a mismatched confirmation password', (tester) async {
-    tester.view.physicalSize = const Size(800, 1800);
-    tester.view.devicePixelRatio = 1.0;
-    addTearDown(tester.view.resetPhysicalSize);
-    addTearDown(tester.view.resetDevicePixelRatio);
-
-    await tester.pumpWidget(const MaterialApp(
-      localizationsDelegates: [AppLocalizations.delegate],
-      home: RegisterScreen(),
-    ));
-    await tester.pumpAndSettle();
-
-    await tester.enterText(find.byType(TextFormField).at(0), 'Sara Ahmed');
-    await tester.enterText(find.byType(TextFormField).at(1), 'sara@example.test');
-    await tester.enterText(find.byType(TextFormField).at(4), 'Password1!');
-    await tester.enterText(find.byType(TextFormField).at(5), 'Password2!');
+    await tester.enterText(find.byType(TextFormField).at(0), 'Test Learner');
+    await tester.enterText(
+      find.byType(TextFormField).at(1),
+      'learner@example.test',
+    );
+    await tester.enterText(find.byType(TextFormField).at(2), 'Password1!');
+    await tester.enterText(find.byType(TextFormField).at(3), 'Password2!');
     await tester.tap(find.text('Create my account'));
     await tester.pumpAndSettle();
 
     expect(find.text('Passwords do not match.'), findsOneWidget);
   });
 
-  testWidgets('login validates the required fields before calling Auth', (tester) async {
+  testWidgets('login validates the required fields before calling Auth', (
+    tester,
+  ) async {
     tester.view.physicalSize = const Size(800, 1800);
     tester.view.devicePixelRatio = 1.0;
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
 
-    await tester.pumpWidget(const MaterialApp(
-      localizationsDelegates: [AppLocalizations.delegate],
-      home: LoginScreen(),
-    ));
+    await tester.pumpWidget(
+      const MaterialApp(
+        localizationsDelegates: [AppLocalizations.delegate],
+        home: LoginScreen(),
+      ),
+    );
     await tester.pumpAndSettle();
 
     await tester.tap(find.text('Sign in securely'));

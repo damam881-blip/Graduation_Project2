@@ -18,11 +18,7 @@ class AccountApi {
     final user = FirebaseAuth.instance.currentUser;
 
     if (user == null) {
-      return const ApiFailure(
-        'UNAUTHENTICATED',
-        'No signed-in user.',
-        401,
-      );
+      return const ApiFailure('UNAUTHENTICATED', 'No signed-in user.', 401);
     }
 
     final token = await user.getIdToken(true);
@@ -42,10 +38,7 @@ class AccountApi {
         final refreshed = await user.getIdToken(true);
 
         if (refreshed != null) {
-          result = await _client.postJson(
-            'deleteAccount',
-            idToken: refreshed,
-          );
+          result = await _client.postJson('deleteAccount', idToken: refreshed);
         }
       } catch (_) {
         // The Auth account is already gone; keep the original 401 so the

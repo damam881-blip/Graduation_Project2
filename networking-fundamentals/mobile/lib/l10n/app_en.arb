@@ -1,212 +1,104 @@
 {
   "@@locale": "en",
   "yourNetworkingLearningSpace": "YOUR NETWORKING LEARNING SPACE",
-  "@yourNetworkingLearningSpace": {
-    "description": "Welcome screen eyebrow label"
-  },
   "networkingFundamentals": "Networking Fundamentals",
-  "@networkingFundamentals": {
-    "description": "App/course title"
-  },
-  "learnPracticeConnect": "LEARN Â· PRACTICE Â· CONNECT",
-  "@learnPracticeConnect": {
-    "description": "Welcome screen tagline"
-  },
+  "learnPracticeConnect": "LEARN · PRACTICE · CONNECT",
   "understandNetworkBuildFuture": "Understand the network.\nBuild your future.",
-  "@understandNetworkBuildFuture": {
-    "description": "Welcome hero headline"
-  },
-  "sixConnectedCourses": "Six connected courses. Hands-on tools. An AI tutor that helps the concepts click.",
-  "@sixConnectedCourses": {
-    "description": "Welcome hero subtitle"
-  },
+  "sixConnectedCourses": "Six connected courses. Hands-on tools. A learning path you can keep.",
   "lanToWan": "LAN TO WAN",
-  "@lanToWan": {
-    "description": "Diagram badge"
-  },
   "laptop": "Laptop",
-  "@laptop": {
-    "description": "Diagram node label"
-  },
   "switchLabel": "Switch",
-  "@switchLabel": {
-    "description": "Diagram node label"
-  },
   "router": "Router",
-  "@router": {
-    "description": "Diagram node label"
-  },
-  "ipRange": "192.168.10.0/24 â†’ 192.168.20.0/24",
-  "@ipRange": {
-    "description": "Diagram IP range"
-  },
+  "ipRange": "192.168.10.0/24 → 192.168.20.0/24",
   "routerForwardsPackets": "A router forwards packets between networks.",
-  "@routerForwardsPackets": {
-    "description": "Diagram caption"
-  },
   "signInToContinue": "Sign in to continue",
-  "@signInToContinue": {
-    "description": "Welcome primary CTA"
-  },
   "createFreeAccount": "Create a free account",
-  "@createFreeAccount": {
-    "description": "Welcome secondary CTA"
-  },
   "exploreAsGuest": "Explore as a guest",
-  "@exploreAsGuest": {
-    "description": "Welcome tertiary CTA"
-  },
   "termsPrivacy": "By continuing, you agree to our Terms and Privacy Policy.",
-  "@termsPrivacy": {
-    "description": "Welcome footer"
-  },
   "networkingFundamentalsUpper": "NETWORKING FUNDAMENTALS",
-  "@networkingFundamentalsUpper": {
-    "description": "Login screen header"
-  },
   "welcomeBack": "Welcome back",
-  "@welcomeBack": {
-    "description": "Login headline"
-  },
   "pickUpWhereLeftOff": "Pick up where your learning left off.",
-  "@pickUpWhereLeftOff": {
-    "description": "Login subtitle"
-  },
   "signInTab": "Sign in",
-  "@signInTab": {
-    "description": "Login tab label"
-  },
   "createAccountTab": "Create account",
-  "@createAccountTab": {
-    "description": "Login tab label"
-  },
   "emailAddress": "Email address",
-  "@emailAddress": {
-    "description": "Email field label"
-  },
-  "emailHint": "sara.ahmed@example.com",
-  "@emailHint": {
-    "description": "Email field hint"
-  },
+  "emailHint": "you@example.com",
   "password": "Password",
-  "@password": {
-    "description": "Password field label"
-  },
   "forgotPassword": "Forgot password?",
-  "@forgotPassword": {
-    "description": "Forgot password link"
-  },
   "signInSecurely": "Sign in securely",
-  "@signInSecurely": {
-    "description": "Login submit button"
-  },
   "encryptedConnection": "Encrypted connection. Your password stays private.",
-  "@encryptedConnection": {
-    "description": "Login security note"
-  },
   "orKeepExploring": "OR KEEP EXPLORING",
-  "@orKeepExploring": {
-    "description": "Login divider label"
-  },
   "continueAsGuest": "Continue as guest",
-  "@continueAsGuest": {
-    "description": "Login guest button"
-  },
   "newToNetworking": "New to networking?",
-  "@newToNetworking": {
-    "description": "Login info card title"
-  },
-  "createAccountToSaveProgress": "Create an account to save progress and unlock quizzes.",
-  "@createAccountToSaveProgress": {
-    "description": "Login info card body"
-  },
+  "createAccountToSaveProgress": "Create an account to keep your profile in sync across devices.",
   "enterEmail": "Please enter your email.",
-  "@enterEmail": {
-    "description": "Validation: empty email"
-  },
   "enterValidEmail": "Please enter a valid email.",
-  "@enterValidEmail": {
-    "description": "Validation: invalid email"
-  },
   "enterPassword": "Please enter your password.",
-  "@enterPassword": {
-    "description": "Validation: empty password"
-  },
   "incorrectEmailOrPassword": "Incorrect email or password.",
-  "@incorrectEmailOrPassword": {
-    "description": "Auth error: bad credentials"
-  },
   "validEmailRequired": "Please enter a valid email address.",
-  "@validEmailRequired": {
-    "description": "Auth error: invalid email"
-  },
   "accountDisabled": "This account has been disabled.",
-  "@accountDisabled": {
-    "description": "Auth error: disabled"
-  },
   "tooManyAttempts": "Too many attempts. Please try again later.",
-  "@tooManyAttempts": {
-    "description": "Auth error: rate limited"
-  },
   "cannotConnectEmulator": "Cannot connect to the Firebase Emulator.",
-  "@cannotConnectEmulator": {
-    "description": "Auth error: network"
-  },
   "signInFailed": "Sign-in failed.",
-  "@signInFailed": {
-    "description": "Auth error: generic"
-  },
   "profileSyncWarning": "Signed in, but your profile was not synced. {message}",
   "@profileSyncWarning": {
-    "description": "Profile provisioning warning",
     "placeholders": {
-      "message": {
-        "type": "String"
-      }
+      "message": {"type": "String"}
     }
   },
   "profileSyncStillFailing": "Profile sync still failing. {message}",
   "@profileSyncStillFailing": {
-    "description": "Profile provisioning retry warning",
     "placeholders": {
-      "message": {
-        "type": "String"
-      }
+      "message": {"type": "String"}
     }
   },
   "unexpectedError": "Unexpected error: {error}",
   "@unexpectedError": {
-    "description": "Generic error",
     "placeholders": {
-      "error": {
-        "type": "String"
-      }
+      "error": {"type": "String"}
     }
   },
+  "unexpectedErrorMessage": "Unexpected error.",
   "retry": "Retry",
-  "@retry": {
-    "description": "Retry button label"
+  "save": "Save",
+  "saved": "Saved.",
+  "saveFailed": "Could not save. {message}",
+  "@saveFailed": {
+    "placeholders": {
+      "message": {"type": "String"}
+    }
   },
+  "cancel": "Cancel",
+  "learnerLabel": "Learner",
+  "noEmailAvailable": "No email on this account.",
+  "languageEnglish": "English",
+  "languageArabic": "العربية",
+  "appearanceDark": "Dark · More immersive",
+  "appearanceLight": "Light · Brighter",
+  "roleStudent": "Student",
+  "roleAdmin": "Admin",
+  "statusActive": "Active",
+  "statusDisabled": "Disabled",
+  "statusDeleted": "Deleted",
   "signOutSession": "SIGN OUT SESSION",
   "signOutSecurely": "Sign out securely",
   "leaveDeviceSafely": "Leave this device safely?",
   "signingOutAccount": "You're signing out of {name}'s account.",
   "@signingOutAccount": {
     "placeholders": {
-      "name": {
-        "type": "String"
-      }
+      "name": {"type": "String"}
     }
   },
-  "sessionTokenRemoved": "The session token and private cached chats will be removed from this device. Your record is kept safe in our cloud account.",
-  "everythingSecure": "Everything is secure.\nAll pending syncs will be safely processed on next login.",
+  "sessionTokenRemoved": "The session token and private cached account data will be removed from this device. Your record is kept safe in our cloud account.",
+  "everythingSecure": "Everything is secure.\nAny other signed-in devices stay unaffected.",
   "confirmSignOut": "Confirm sign out",
   "staySignedIn": "Stay signed in",
   "signOutFailed": "Sign out failed. Please try again.",
   "permanentAccountShutdown": "PERMANENT ACCOUNT SHUTDOWN",
   "deleteYourAccount": "Delete your account?",
-  "deletionIrreversible": "This action cannot be undone.\nYour profile, course progress, quiz history, and all saved notes will be permanently deleted.",
+  "deletionIrreversible": "This action cannot be undone.\nYour profile, account data and synced learning record will be permanently deleted.",
   "accountToBeDeleted": "Account to be deleted",
+  "deletionScopeSummary": "Your profile and account records will be removed. Public lessons already saved on this device stay readable offline and contain no personal data.",
+  "deletionWarning": "This permanently deletes your profile and learning record.",
   "confirmYourPassword": "Confirm your password",
   "enterAccountPassword": "Enter your account password",
   "typeDeleteToConfirm": "Type DELETE to confirm",
@@ -221,12 +113,11 @@
   "noSignedInAccount": "No signed-in account to delete.",
   "accountAlreadyDeleted": "This account was already deleted.",
   "accountDeleted": "Your account has been deleted.",
+  "accountDeletedLocalCleanupFailed": "Your account was deleted, but this device could not clear the old session. Open the app again and sign in if asked.",
   "deletionTemporarilyUnavailable": "Deletion is temporarily unavailable. {message} Please try again.",
   "@deletionTemporarilyUnavailable": {
     "placeholders": {
-      "message": {
-        "type": "String"
-      }
+      "message": {"type": "String"}
     }
   },
   "passwordIncorrect": "The password is incorrect.",
@@ -235,56 +126,27 @@
   "reauthenticationFailed": "Re-authentication failed.",
   "yourLearningIdentity": "YOUR LEARNING IDENTITY",
   "yourLearningIdentityTitle": "Your learning identity",
-  "verifiedAccount": "Verified account",
-  "completedCourses": "{completed} / {total} completed",
-  "@completedCourses": {
-    "placeholders": {
-      "completed": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      }
-    }
-  },
-  "lessonsFinished": "{count} lessons finished",
-  "@lessonsFinished": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
+  "progressTrackingUnavailable": "Progress tracking is not available in this version yet. Your reading history is not scored or synced.",
   "learningPreferences": "Learning preferences",
   "appLanguage": "App language",
   "appearance": "Appearance",
-  "learningCurriculum": "Learning curriculum",
-  "offlineDirectories": "Offline directories",
+  "offlineDirectories": "Offline content",
+  "offlineContentInfo": "Approved lessons are saved on this device after you open them.",
   "accountAndSecurity": "Account & security",
   "changePassword": "Change password",
+  "changePasswordInfo": "Use “Forgot password?” on the sign-in screen to reset it.",
   "privacyAndData": "Privacy & data",
-  "lastUpdated": "Last updated {months} months ago",
-  "@lastUpdated": {
-    "placeholders": {
-      "months": {
-        "type": "int"
-      }
-    }
-  },
-  "progressSecured": "Your progress is secured.\nLast synced: Today at {time}.",
-  "@progressSecured": {
-    "placeholders": {
-      "time": {
-        "type": "String"
-      }
-    }
-  },
+  "privacyInfo": "Your profile lives in your own account document and is not shared.",
   "deleteAccount": "Delete account",
+  "editDisplayName": "Edit display name",
+  "displayName": "Display name",
+  "profileNameInvalid": "Display name must be between 1 and 80 characters.",
+  "profileOfflineNotice": "Showing the account identity stored on this device. Reconnect to load your saved profile.",
   "guestMode": "GUEST MODE",
   "exploreTheFoundations": "Explore the foundations",
   "guestAccess": "GUEST ACCESS",
   "previewTodayLearningPathLife": "A preview today.\nA learning path for life.",
-  "upgradeToFreeAccount": "Upgrade to a free account for all 6 courses, saved progress, quizzes and your AI tutor.",
+  "upgradeToFreeAccount": "Create a free account for your own profile and access to every unlocked course.",
   "sixStepsStrongerFoundation": "Six steps to a stronger foundation",
   "noCoursesPublished": "No courses are published yet.",
   "openNow": "Open now",
@@ -292,32 +154,36 @@
   "createAccountToUnlock": "Create an account to unlock",
   "openBadge": "Open",
   "lockedBadge": "Locked",
-  "welcomeBackSara": "WELCOME BACK, SARA",
+  "welcomeBackName": "WELCOME BACK, {name}",
+  "@welcomeBackName": {
+    "placeholders": {
+      "name": {"type": "String"}
+    }
+  },
   "yourLearningPath": "Your learning path",
   "continueLearning": "CONTINUE LEARNING",
-  "resumeLesson": "Resume lesson",
+  "continueWithCourse": "Continue with {course}",
+  "@continueWithCourse": {
+    "placeholders": {
+      "course": {"type": "String"}
+    }
+  },
+  "openCourse": "Open course",
   "navLearn": "Learn",
   "navTools": "Tools",
   "navAiTutor": "AI Tutor",
   "navProfile": "Profile",
   "explainItConnectItUnderstandIt": "EXPLAIN IT. CONNECT IT. UNDERSTAND IT.",
   "yourNetworkingTutor": "Your networking tutor",
-  "thisCourse": "This course",
-  "generalChat": "General chat",
-  "courseContextAttached": "COURSE CONTEXT ATTACHED",
-  "freshNetworkingConversation": "A fresh networking conversation. No lesson context attached. Ask about any networking concept.",
-  "networkingTutor": "NETWORKING TUTOR",
-  "askNetworkingQuestion": "Ask a networking question...",
-  "focusModeIsOn": "Focus mode is on",
-  "assessmentActiveChatsPaused": "Your assessment is active. General and course chats are paused to keep every attempt fair.",
-  "tutorUnavailableDuringQuizzes": "Tutor unavailable during active quizzes",
-  "canChatAfterQuizSubmitted": "You can chat again after your quiz is submitted or the timer expires. Switching languages will not remove this restriction.",
-  "ipv4AssessmentActive": "IPv4 assessment active",
-  "returnToMyQuiz": "Return to my quiz",
-  "tutorPausedDuringQuiz": "Tutor paused during your quiz",
+  "lessonContextLabel": "LESSON CONTEXT",
+  "aiTutorUnavailableTitle": "The AI tutor isn't available yet",
+  "aiTutorUnavailableBody": "This version has no AI service. When the tutor is added it will run locally on your device and answer questions about the lesson you are reading.",
+  "aiTutorPrivacyNote": "No question is sent to an external AI provider in this version, and nothing is simulated as a real answer.",
+  "stillAvailableTitle": "What still works",
+  "stillAvailableBody": "The course catalog, every approved lesson, offline reading, your profile and the offline subnet calculator all work as normal.",
   "offlineNetworkToolkit": "YOUR OFFLINE NETWORK TOOLKIT",
   "subnetCalculator": "Subnet calculator",
-  "offlineOnDevice": "100% OFFLINE • ON DEVICE",
+  "offlineOnDevice": "100% OFFLINE · ON DEVICE",
   "calculateIpv4Subnet": "Calculate an IPv4 subnet, inspect binary values, and plan unequal networks with VLSM.",
   "ipv4Subnet": "IPv4 subnet",
   "ipv4Address": "IPv4 address",
@@ -328,37 +194,69 @@
   "noResultsGenerated": "No results generated. Correct the IP address and prefix. Previous results are hidden to avoid using invalid values.",
   "subnetResults": "Subnet results",
   "copyAll": "Copy all",
+  "copiedResults": "Results copied to the clipboard.",
+  "copyFailed": "The clipboard is not available on this device.",
   "networkAddress": "Network address",
   "subnetMaskLabel": "Subnet mask",
+  "wildcardMask": "Wildcard mask",
   "usableHostRange": "Usable host range",
   "broadcastAddress": "Broadcast address",
-  "addressesCount": "• {count} addresses",
+  "notAvailableLabel": "Not applicable",
+  "addressesCount": "{count, plural, =1{1 address} other{{count} addresses}}",
   "@addressesCount": {
     "placeholders": {
-      "count": {
-        "type": "int"
-      }
+      "count": {"type": "int"}
     }
   },
-  "usableHostsCount": "• {count} usable hosts",
+  "usableHostsCount": "{count, plural, =1{1 usable host} other{{count} usable hosts}}",
   "@usableHostsCount": {
     "placeholders": {
-      "count": {
-        "type": "int"
-      }
+      "count": {"type": "int"}
     }
   },
+  "pointToPointNotice": "/31 point-to-point link: both addresses are usable (RFC 3021).",
+  "hostRouteNotice": "/32 host route: one address, no separate network or broadcast.",
   "binaryConversion": "Binary conversion",
   "ipAddress4x8bits": "IP address · 4 × 8 bits",
-  "subnetMaskNetworkBits": "Subnet mask · Network bits",
+  "subnetMaskNetworkBits": "Subnet mask · network bits",
+  "vlsmPlanner": "VLSM planner",
+  "vlsmDescription": "Split {cidr} into unequal subnets. Enter the usable hosts each subnet needs, separated by commas.",
+  "@vlsmDescription": {
+    "placeholders": {
+      "cidr": {"type": "String"}
+    }
+  },
+  "vlsmHostsHint": "e.g. 100, 50, 20, 2",
+  "planSubnets": "Plan subnets",
+  "vlsmHostCountInvalid": "Enter whole numbers greater than 0.",
+  "vlsmNoSubnets": "Enter at least one host requirement.",
+  "vlsmDoesNotFit": "{hosts} hosts do not fit inside {cidr}.",
+  "@vlsmDoesNotFit": {
+    "placeholders": {
+      "hosts": {"type": "int"},
+      "cidr": {"type": "String"}
+    }
+  },
+  "vlsmSubnetLabel": "Subnet {index}",
+  "@vlsmSubnetLabel": {
+    "placeholders": {
+      "index": {"type": "int"}
+    }
+  },
+  "vlsmRequiredHosts": "{count} requested hosts",
+  "@vlsmRequiredHosts": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
   "freeAccount": "FREE ACCOUNT",
   "fullName": "Full name",
-  "phoneNumber": "Phone number",
-  "locationCountry": "Location / Country",
+  "fullNameHint": "Your full name",
   "confirmPassword": "Confirm password",
   "createMyAccount": "Create my account",
   "startYourLearningPath": "Start your learning path",
   "iAgreeTerms": "I agree to the Terms of Service and Privacy Policy.",
+  "termsRequired": "Please accept the Terms and Privacy Policy to create an account.",
   "accountCreatedSuccessfully": "Account created successfully.",
   "accountCreatedProfileNotSynced": "Account created, but your profile was not synced. ",
   "accountCreationFailed": "Account creation failed.",
@@ -368,88 +266,23 @@
   "pleaseConfirmPassword": "Please confirm your password.",
   "pleaseEnterPassword": "Please enter a password.",
   "pleaseEnterValidEmail": "Please enter a valid email address.",
+  "pleaseEnterValidEmailShort": "Please enter a valid email.",
   "thisEmailAlreadyRegistered": "This email is already registered.",
   "useAtLeast8Chars": "Use at least 8 characters, with uppercase and lowercase letters, a number and a symbol.",
   "strongPassword": "12 characters · Strong password",
-  "phoneHint": "+20 1012345678",
-  "locationHint": "Cairo, Egypt",
-  "passwordHint": "••••••••••••",
   "pleaseEnterFullName": "Please enter your full name.",
-  "courseAllLessonsComplete": "COURSE 03 · ALL 5 LESSONS COMPLETE",
-  "ipv4Assessment": "IPv4 assessment",
-  "questionLabel": "QUESTION",
-  "serverSyncedJustNow": "Server-synced · just now",
-  "timeLimitAutoSubmit": "Time limit: 15 minutes · Auto-submit at 00:00",
-  "multipleChoice": "MULTIPLE CHOICE",
-  "notSavedYet": "Not saved yet",
-  "selectOneAnswer": "Select one answer · 1 point",
-  "savingLatestAnswer": "Saving your latest answer...",
-  "answersSavedProgress": "{saved} of {total} answers saved. Stay on this screen until sync completes.",
-  "@answersSavedProgress": {
+  "passwordResetNeedsEmail": "Enter your email address first, then tap “Forgot password?” again.",
+  "passwordResetSent": "If an account exists for {email}, a password reset link is on its way.",
+  "@passwordResetSent": {
     "placeholders": {
-      "saved": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      }
+      "email": {"type": "String"}
     }
   },
-  "legendSavedCurrentUnanswered": "Green: saved · Blue: current · Outline: unanswered",
-  "nextQuestion": "Next question",
-  "goToSubmission": "Go to submission",
-  "previousQuestion": "Previous question",
-  "aiTutorUnavailableDuringQuiz": "AI Tutor and learning tools are unavailable during this quiz.",
-  "ipv4AssessmentEvaluation": "IPv4 assessment · Evaluation",
-  "correctUnlocked": "{correct} correct • Unlocked {percent}%",
-  "@correctUnlocked": {
-    "placeholders": {
-      "correct": {
-        "type": "int"
-      },
-      "percent": {
-        "type": "int"
-      }
-    }
-  },
-  "incorrectUnansweredCompleted": "{incorrect} incorrect • Unanswered {unanswered} • Completed {completed} of {total}",
-  "@incorrectUnansweredCompleted": {
-    "placeholders": {
-      "incorrect": {
-        "type": "int"
-      },
-      "unanswered": {
-        "type": "int"
-      },
-      "completed": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      }
-    }
-  },
-  "unlockedRoutingEssentials": "You've unlocked Routing essentials!",
-  "metPassingThreshold": "You've met the 70% minimum passing threshold required to move to the next course.",
-  "startRoutingEssentials": "Start Routing essentials",
-  "reviewEveryAnswer": "Review every answer",
-  "tenQuestions": "10 questions",
-  "breakdownOfAnswers": "This is a breakdown of all 10 answers. Pay close attention to any incorrect answers.",
-  "returnToLearningPath": "Return to learning path",
-  "yourAnswer": "Your answer:",
-  "correctAnswer": "Correct answer:",
-  "allAnswersSaved": "All 10 answers are saved",
-  "continueReviewing": "Continue reviewing",
-  "lastSyncedSafe": "Last synced at 09:41:12. You can submit safely.",
-  "readyToSubmitAnswers": "Ready to submit 10 answers?",
-  "submitQuiz": "Submit quiz",
-  "attemptFinalScoreUnlocks": "Your attempt will be final. A score of 70% or higher unlocks Routing essentials.",
+  "passwordResetFailed": "The password reset email could not be sent. Please try again.",
   "moduleDetails": "MODULE {order} DETAILS",
   "@moduleDetails": {
     "placeholders": {
-      "order": {
-        "type": "String"
-      }
+      "order": {"type": "String"}
     }
   },
   "courseContent": "Course content",
@@ -458,17 +291,14 @@
   "minRead": "{minutes} min read",
   "@minRead": {
     "placeholders": {
-      "minutes": {
-        "type": "int"
-      }
+      "minutes": {"type": "int"}
     }
   },
   "accessRestricted": "Access Restricted",
-  "answerCorrectlyToComplete": "Answer correctly to complete this lesson. Unlimited attempts.",
+  "checkpointPreview": "CHECKPOINT PREVIEW",
+  "checkpointPreviewNotice": "Answer checking is not enabled in this version, so no score is recorded.",
+  "viewAssessmentStatus": "Check availability",
   "askAiTutorAboutLesson": "Ask AI Tutor about this lesson",
-  "cancel": "Cancel",
-  "checkAnswer": "Check answer",
-  "completeCheckpointToContinue": "Complete checkpoint to continue",
   "guestsCannotTakeAssessments": "Guests cannot take graded assessments or quizzes.",
   "logIn": "Log In",
   "pleaseLogInOrCreateAccount": "Please log in or create a free account to access exams.",
@@ -476,136 +306,52 @@
   "lessonCouldNotBeLoaded": "This lesson could not be loaded.",
   "noPublishedContent": "This lesson has no published content yet.",
   "videoLesson": "VIDEO LESSON",
-  "courseLabel": "COURSE {order} • {title}",
+  "courseLabel": "COURSE {order} · {title}",
   "@courseLabel": {
     "placeholders": {
-      "order": {
-        "type": "String"
-      },
-      "title": {
-        "type": "String"
-      }
+      "order": {"type": "String"},
+      "title": {"type": "String"}
     }
   },
   "lessonOf": "LESSON {order} OF {total}",
   "@lessonOf": {
     "placeholders": {
-      "order": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      }
+      "order": {"type": "int"},
+      "total": {"type": "int"}
     }
   },
+  "contentVersionLabel": "Content version {version}",
+  "@contentVersionLabel": {
+    "placeholders": {
+      "version": {"type": "String"}
+    }
+  },
+  "offlineCopyNotice": "Offline copy of content version {version}.",
+  "@offlineCopyNotice": {
+    "placeholders": {
+      "version": {"type": "String"}
+    }
+  },
+  "offlineNoContent": "You're offline and nothing is saved on this device yet. Reconnect to load the lessons.",
+  "contentUnavailable": "This content isn't available right now. Pull to refresh or try again.",
   "aiTutorLessonContext": "{course}\nLesson {order} · {lesson}",
   "@aiTutorLessonContext": {
     "placeholders": {
-      "course": {
-        "type": "String"
-      },
-      "order": {
-        "type": "int"
-      },
-      "lesson": {
-        "type": "String"
-      }
+      "course": {"type": "String"},
+      "order": {"type": "int"},
+      "lesson": {"type": "String"}
     }
   },
+  "assessmentUnavailableTitle": "Graded checkpoints aren't available yet",
+  "assessmentUnavailableBody": "This version lets you read every approved lesson, but it cannot grade checkpoint answers or record quiz results.",
+  "backToLesson": "Back to lesson",
   "signIn": "Sign in",
   "createAccount": "Create account",
-  "pleaseEnterValidEmailShort": "Please enter a valid email.",
-  "todayTimestamp": "TODAY · 09:38",
-  "aiTutorDefaultLesson": "IPv4 & subnetting\nLesson 3 — Choosing a subnet mask",
-  "aiTutorSampleCourseQuestion": "Why does a /26 network have 62 hosts, not 64?",
-  "aiTutorSampleGeneralQuestion": "What is the difference between a switch and a router?",
-  "aiTutorSampleCourseAnswer": "Great question. A /26 prefix leaves 6 host bits. That gives 64 total addresses, but two have special jobs:\n\n1. Network address identifies the subnet.\n2. Broadcast address reaches all hosts.",
-  "aiTutorSampleGeneralAnswer": "Think of a switch as connecting devices inside the same local network. A router connects different networks, such as your home LAN and the internet.",
-  "deletionWarning": "This action cannot be undone.\nYour profile, course progress, quiz history, and all saved notes will be permanently deleted.",
-  "accountDeletionSummary": "• {courses} completed courses • {lessons} finished lessons\n• All offline packages will be wiped",
-  "@accountDeletionSummary": {
-    "placeholders": {
-      "courses": {
-        "type": "int"
-      },
-      "lessons": {
-        "type": "int"
-      }
-    }
-  },
-  "lpCourse1Title": "Network foundations",
-  "lpCourse2Title": "OSI & TCP/IP models",
-  "lpCourse3Title": "IPv4 & subnetting",
-  "lpCourse4Title": "Routing essentials",
-  "lpCourse5Title": "Switching & VLANs",
-  "lpCourse6Title": "Network security",
-  "lpDetails": "{lessons} lessons · {minutes} min",
-  "@lpDetails": {
-    "placeholders": {
-      "lessons": {
-        "type": "int"
-      },
-      "minutes": {
-        "type": "int"
-      }
-    }
-  },
-  "lpStatusComplete": "{percent}% complete · Quiz: {quiz}%",
-  "@lpStatusComplete": {
-    "placeholders": {
-      "percent": {
-        "type": "int"
-      },
-      "quiz": {
-        "type": "int"
-      }
-    }
-  },
-  "lpStatusInProgress": "{done} of {total} lessons · {percent}% complete",
-  "@lpStatusInProgress": {
-    "placeholders": {
-      "done": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      },
-      "percent": {
-        "type": "int"
-      }
-    }
-  },
-  "lpStatusLocked": "Pass course {course} with >70% to unlock",
-  "@lpStatusLocked": {
-    "placeholders": {
-      "course": {
-        "type": "String"
-      }
-    }
-  },
-  "badgeCompleted": "Completed",
-  "badgeInProgress": "In progress",
-  "badgeLocked": "Locked",
-  "lpNextLesson": "Next: Lesson 3 - Choosing a subnet mask",
-  "strongerFoundation": "A stronger foundation",
   "lessonsAndMinutes": "{lessons} lessons · {minutes} min",
   "@lessonsAndMinutes": {
     "placeholders": {
-      "lessons": {
-        "type": "int"
-      },
-      "minutes": {
-        "type": "int"
-      }
+      "lessons": {"type": "int"},
+      "minutes": {"type": "int"}
     }
-  },
-  "navPlaceholderLearn": "Learning Path / Learn Screen",
-  "navPlaceholderAiTutor": "AI Tutor Screen",
-  "navPlaceholderProfile": "Profile Screen",
-  "settingValueLanguage": "English · En-us (US)",
-  "settingValueAppearance": "Dark · More immersive",
-  "settingValueCurriculum": "On · Default 1920",
-  "settingValueOffline": "Secure EN · 1754 MB",
-  "settingValuePasswordUpdated": "Last updated 5 months ago",
-  "settingValueEncryption": "TLS 1.3 · AES-256 secure"
+  }
 }

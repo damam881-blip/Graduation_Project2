@@ -1,21 +1,24 @@
 import 'package:flutter/material.dart';
 import 'package:networking_fundamentals/l10n/app_localizations.dart';
 
-import 'subnet_calculator_screen.dart';
 import 'ai_tutor_screen.dart';
-import 'ai_tutor_quiz_restriction_screen.dart';
-import 'profile_screen.dart';
 import 'learning_path_screen.dart';
+import 'profile_screen.dart';
+import 'subnet_calculator_screen.dart';
 
+/// Persistent learner navigation shared by the top-level screens.
 class CustomBottomNavBar extends StatelessWidget {
-  final int currentIndex;
-  final bool isAssessmentActive;
+  const CustomBottomNavBar({super.key, required this.currentIndex});
 
-  const CustomBottomNavBar({
-    super.key,
-    required this.currentIndex,
-    this.isAssessmentActive = false,
-  });
+  final int currentIndex;
+
+  void _open(BuildContext context, int index, WidgetBuilder builder) {
+    if (currentIndex == index) {
+      return;
+    }
+
+    Navigator.pushReplacement(context, MaterialPageRoute(builder: builder));
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -29,56 +32,50 @@ class CustomBottomNavBar extends StatelessWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceAround,
         children: [
-          _buildNavItem(context, Icons.menu_book, l10n.navLearn, currentIndex == 0, () {
-            if (currentIndex != 0) {
-              Navigator.pushReplacement(
-                context,
-                MaterialPageRoute(builder: (context) => const LearningPathScreen()),
-              );
-            }
-          }),
-
-          _buildNavItem(context, Icons.grid_view_outlined, l10n.navTools, currentIndex == 1, () {
-            if (currentIndex != 1) {
-              Navigator.pushReplacement(
-                context,
-                MaterialPageRoute(builder: (context) => const SubnetCalculatorScreen()),
-              );
-            }
-          }),
-
-          _buildNavItem(context, Icons.psychology_outlined, l10n.navAiTutor, currentIndex == 2, () {
-            if (currentIndex != 2) {
-              if (isAssessmentActive) {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(builder: (context) => const AiTutorQuizRestrictionScreen()),
-                );
-              } else {
-                Navigator.pushReplacement(
-                  context,
-                  MaterialPageRoute(builder: (context) => const AiTutorScreen()),
-                );
-              }
-            }
-          }),
-
-          _buildNavItem(context, Icons.person_outline, l10n.navProfile, currentIndex == 3, () {
-            if (currentIndex != 3) {
-              Navigator.pushReplacement(
-                context,
-                MaterialPageRoute(builder: (context) => const ProfileScreen()),
-              );
-            }
-          }),
+          _buildNavItem(
+            context,
+            Icons.menu_book,
+            l10n.navLearn,
+            currentIndex == 0,
+            () => _open(context, 0, (context) => const LearningPathScreen()),
+          ),
+          _buildNavItem(
+            context,
+            Icons.grid_view_outlined,
+            l10n.navTools,
+            currentIndex == 1,
+            () =>
+                _open(context, 1, (context) => const SubnetCalculatorScreen()),
+          ),
+          _buildNavItem(
+            context,
+            Icons.psychology_outlined,
+            l10n.navAiTutor,
+            currentIndex == 2,
+            () => _open(context, 2, (context) => const AiTutorScreen()),
+          ),
+          _buildNavItem(
+            context,
+            Icons.person_outline,
+            l10n.navProfile,
+            currentIndex == 3,
+            () => _open(context, 3, (context) => const ProfileScreen()),
+          ),
         ],
       ),
     );
   }
 
-  Widget _buildNavItem(BuildContext context, IconData icon, String label, bool isSelected, VoidCallback onTap) {
+  Widget _buildNavItem(
+    BuildContext context,
+    IconData icon,
+    String label,
+    bool isSelected,
+    VoidCallback onTap,
+  ) {
     return GestureDetector(
       onTap: onTap,
+      behavior: HitTestBehavior.opaque,
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [

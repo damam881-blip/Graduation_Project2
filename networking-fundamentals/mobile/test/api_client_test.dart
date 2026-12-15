@@ -7,37 +7,42 @@ import 'package:networking_fundamentals/core/api/api_client.dart';
 
 void main() {
   group('ApiClient', () {
-    test('posts JSON with a bearer token and parses the success envelope', () async {
-      late http.Request captured;
-      final client = ApiClient(
-        httpClient: MockClient((request) async {
-          captured = request;
-          return http.Response(
-            jsonEncode(<String, dynamic>{
-              'success': true,
-              'data': <String, dynamic>{'uid': 'abc', 'role': 'student'},
-            }),
-            200,
-            headers: {'content-type': 'application/json'},
-          );
-        }),
-      );
+    test(
+      'posts JSON with a bearer token and parses the success envelope',
+      () async {
+        late http.Request captured;
+        final client = ApiClient(
+          httpClient: MockClient((request) async {
+            captured = request;
+            return http.Response(
+              jsonEncode(<String, dynamic>{
+                'success': true,
+                'data': <String, dynamic>{'uid': 'abc', 'role': 'student'},
+              }),
+              200,
+              headers: {'content-type': 'application/json'},
+            );
+          }),
+        );
 
-      final result = await client.postJson(
-        'profile',
-        idToken: 'token-123',
-        body: <String, dynamic>{'displayName': 'Sara'},
-      );
+        final result = await client.postJson(
+          'profile',
+          idToken: 'token-123',
+          body: <String, dynamic>{'displayName': 'Sara'},
+        );
 
-      expect(result, isA<ApiSuccess<Map<String, dynamic>>>());
-      final success = result as ApiSuccess<Map<String, dynamic>>;
-      expect(success.data['uid'], 'abc');
-      expect(captured.method, 'POST');
-      expect(captured.url.path, contains('/profile'));
-      expect(captured.headers['Authorization'], 'Bearer token-123');
-      expect(captured.headers['Content-Type'], 'application/json');
-      expect(jsonDecode(captured.body), <String, dynamic>{'displayName': 'Sara'});
-    });
+        expect(result, isA<ApiSuccess<Map<String, dynamic>>>());
+        final success = result as ApiSuccess<Map<String, dynamic>>;
+        expect(success.data['uid'], 'abc');
+        expect(captured.method, 'POST');
+        expect(captured.url.path, contains('/profile'));
+        expect(captured.headers['Authorization'], 'Bearer token-123');
+        expect(captured.headers['Content-Type'], 'application/json');
+        expect(jsonDecode(captured.body), <String, dynamic>{
+          'displayName': 'Sara',
+        });
+      },
+    );
 
     test('parses the documented error envelope', () async {
       final client = ApiClient(
@@ -67,7 +72,9 @@ void main() {
 
     test('maps malformed responses to UNEXPECTED_RESPONSE', () async {
       final client = ApiClient(
-        httpClient: MockClient((request) async => http.Response('not json', 500)),
+        httpClient: MockClient(
+          (request) async => http.Response('not json', 500),
+        ),
       );
 
       final result = await client.postJson('profile', idToken: 'token');
@@ -80,7 +87,9 @@ void main() {
 
     test('maps transport failures to a retryable NETWORK_ERROR', () async {
       final client = ApiClient(
-        httpClient: MockClient((request) async => throw Exception('socket closed')),
+        httpClient: MockClient(
+          (request) async => throw Exception('socket closed'),
+        ),
       );
 
       final result = await client.postJson('profile', idToken: 'token');
@@ -126,6 +135,9 @@ void main() {
 
   test('ApiConfig builds the documented emulator URL', () {
     expect(ApiConfig.projectId, 'demo-networking-p1');
-    expect(ApiConfig.baseUrl, 'http://127.0.0.1:5001/demo-networking-p1/us-central1');
+    expect(
+      ApiConfig.baseUrl,
+      'http://127.0.0.1:5001/demo-networking-p1/us-central1',
+    );
   });
 }
