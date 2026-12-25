@@ -533,7 +533,14 @@ flutter analyze        # verified: No issues found!
 flutter test           # verified: 215/215 passed (2026-12-25)
 ```
 
-### 7.4 AI service check
+### 7.4 AI service check (RAG/SQLite/LLM)
+
+- The service auto-creates `ai_service/data/ai_tutor.db` (gitignored) and applies migrations on startup.
+- Default mode needs no model download and uses deterministic grounded retrieval fallback.
+- Optional local LLM: run a local `llama.cpp` server with a small GGUF (e.g. Qwen3-0.6B-Instruct Q4_K_M, CPU-first, `-ngl 0`) and set `LOCAL_LLM_URL` before starting the AI service. If unavailable, fallback remains active.
+- Conversation endpoints are backend-proxied (`invokeAi` + `aiSessions`); mobile never calls Python directly.
+
+### 7.4a AI service check
 
 ```powershell
 Invoke-RestMethod http://127.0.0.1:8090/health/live

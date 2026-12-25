@@ -2,7 +2,7 @@ import 'package:flutter/foundation.dart';
 
 import '../../../core/api/ai_models.dart';
 
-/// One message in the in-memory AI tutor conversation.
+/// One message in the AI tutor conversation.
 class AiChatMessage {
   const AiChatMessage({
     required this.role,
@@ -19,12 +19,11 @@ class AiChatMessage {
   final String? model;
 }
 
-/// Session-only AI chat state.
+/// AI chat state for the current signed-in app session.
 ///
-/// History lives only in memory for the current signed-in session: it is never
-/// written to Firestore, SharedPreferences, or SQLite. Sign-out clears it, and
-/// starting a quiz hides the conversation, cancels in-flight replies, and
-/// blocks new sends until the quiz screen exits.
+/// The visible conversation is kept in memory for responsiveness, while the
+/// backend persists conversations in local SQLite through the trusted proxy.
+/// Sign-out clears the in-memory state.
 class AiChatSession extends ChangeNotifier {
   AiChatSession();
 
@@ -33,8 +32,10 @@ class AiChatSession extends ChangeNotifier {
   final List<AiChatMessage> _messages = [];
   int _revision = 0;
   int _quizDepth = 0;
+  String? _sessionId;
 
   List<AiChatMessage> get messages => List.unmodifiable(_messages);
+  String? get sessionId => _sessionId;
 
   /// Monotonic token used to discard replies that arrive after a clear or
   /// after a quiz starts.
@@ -46,6 +47,19 @@ class AiChatSession extends ChangeNotifier {
 
   void addMessage(AiChatMessage message) {
     _messages.add(message);
+    notifyListeners();
+  }
+
+  void setSessionId(String? id) {
+    _sessionId = id;
+  }
+
+  void replaceMessages(List<AiChatMessage> messages, {String? sessionId}) {
+    _messages
+      ..clear()
+      ..addAll(messages);
+    _sessionId = sessionId;
+    _revision += 1;
     notifyListeners();
   }
 
@@ -68,7 +82,16 @@ class AiChatSession extends ChangeNotifier {
   /// Clears history and cancels any in-flight reply (used on sign-out).
   void clear() {
     _messages.clear();
+    _sessionId = null;
     _quizDepth = 0;
+    _revision += 1;
+    notifyListeners();
+  }
+
+  /// Starts a fresh conversation (keeps persisted history on backend).
+  void startNewConversation() {
+    _messages.clear();
+    _sessionId = null;
     _revision += 1;
     notifyListeners();
   }

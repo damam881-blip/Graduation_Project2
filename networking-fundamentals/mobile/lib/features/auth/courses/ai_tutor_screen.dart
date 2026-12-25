@@ -186,6 +186,7 @@ class _AiTutorScreenState extends State<AiTutorScreen> {
         courseId: request.courseId,
         lessonId: request.lessonId,
         history: request.history,
+        sessionId: _session.sessionId,
       );
     } catch (_) {
       result = const ApiFailure(
@@ -202,6 +203,9 @@ class _AiTutorScreenState extends State<AiTutorScreen> {
     }
 
     if (result is ApiSuccess<AiChatReply>) {
+      if (result.data.sessionId != null && result.data.sessionId!.isNotEmpty) {
+        _session.setSessionId(result.data.sessionId);
+      }
       _session.addMessage(
         AiChatMessage(
           role: AiChatRole.assistant,
@@ -225,6 +229,97 @@ class _AiTutorScreenState extends State<AiTutorScreen> {
       });
       _scrollToBottom();
     }
+  }
+
+  Future<void> _openConversations() async {
+    if (_sending || _session.quizActive) return;
+    final result = await _api.listSessions();
+    if (!mounted) return;
+    if (result is ApiFailure) {
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(_errorText(result, AppLocalizations.of(context)!))));
+      return;
+    }
+    final sessions = (result as ApiSuccess<List<AiSessionSummary>>).data;
+    await showModalBottomSheet<void>(
+      context: context,
+      backgroundColor: const Color(0xFF0F172A),
+      builder: (ctx) {
+        return SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.all(16),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    const Expanded(child: Text('Conversations', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold))),
+                    TextButton(
+                      onPressed: () async {
+                        Navigator.of(ctx).pop();
+                        _session.startNewConversation();
+                        setState(() { _lastError = null; _lastRequest = null; });
+                      },
+                      child: const Text('New', style: TextStyle(color: Color(0xFF0284C7))),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 8),
+                if (sessions.isEmpty)
+                  const Padding(padding: EdgeInsets.all(12), child: Text('No saved conversations yet.', style: TextStyle(color: Colors.grey)))
+                else
+                  Flexible(
+                    child: ListView.builder(
+                      shrinkWrap: true,
+                      itemCount: sessions.length,
+                      itemBuilder: (ctx, i) {
+                        final s = sessions[i];
+                        final selected = s.id == _session.sessionId;
+                        return ListTile(
+                          dense: true,
+                          title: Text(s.title, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(color: selected ? const Color(0xFF38BDF8) : Colors.white)),
+                          subtitle: Text('${s.messageCount} messages', style: const TextStyle(color: Colors.grey, fontSize: 11)),
+                          onTap: () async {
+                            Navigator.of(ctx).pop();
+                            final loaded = await _api.getSession(s.id);
+                            if (!mounted) return;
+                            if (loaded is ApiFailure) {
+                              ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(_errorText(loaded, AppLocalizations.of(context)!))));
+                              return;
+                            }
+                            final data = (loaded as ApiSuccess<({AiSessionSummary session, List<AiStoredMessage> messages})>).data;
+                            _session.replaceMessages(
+                              data.messages.map((m) => AiChatMessage(role: m.role, text: m.content, grounded: m.grounded ?? true, citations: m.sources, model: m.model)).toList(),
+                              sessionId: data.session.id,
+                            );
+                            setState(() { _lastError = null; _lastRequest = null; });
+                          },
+                          trailing: IconButton(
+                            icon: const Icon(Icons.delete_outline, color: Colors.grey, size: 18),
+                            onPressed: () async {
+                              final del = await _api.deleteSession(s.id);
+                              if (!mounted) return;
+                              if (del is ApiFailure) {
+                                ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(_errorText(del, AppLocalizations.of(context)!))));
+                                return;
+                              }
+                              if (_session.sessionId == s.id) {
+                                _session.startNewConversation();
+                              }
+                              if (ctx.mounted) Navigator.of(ctx).pop();
+                              setState(() {});
+                            },
+                          ),
+                        );
+                      },
+                    ),
+                  ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
   }
 
   String _errorText(ApiFailure failure, AppLocalizations l10n) {
@@ -299,6 +394,12 @@ class _AiTutorScreenState extends State<AiTutorScreen> {
                           ),
                         ],
                       ),
+                    ),
+                    IconButton(
+                      key: const ValueKey('ai-tutor-conversations'),
+                      tooltip: 'Conversations',
+                      onPressed: _openConversations,
+                      icon: const Icon(Icons.history, color: Colors.grey),
                     ),
                     OutlinedButton(
                       onPressed: () => MyApp.maybeOf(context)?.changeLanguage(
@@ -712,8 +813,7 @@ class _AiTutorScreenState extends State<AiTutorScreen> {
                     const SizedBox(width: 6),
                     Expanded(
                       child: Text(
-                        '${citation.courseTitle} — ${citation.lessonTitle} '
-                        '(${citation.sourceId})',
+                        citation.displayLabel(),
                         style: const TextStyle(
                           fontSize: 10,
                           color: Color(0xFF7DD3FC),

@@ -6,3 +6,15 @@
 .env
 .env.*
 !.env.example
+
+# Local AI runtime data (SQLite, models, logs)
+ai_service/data/
+ai_service/**/*.db
+ai_service/**/*.db-shm
+ai_service/**/*.db-wal
+ai_service/**/*.sqlite
+ai_service/**/*.sqlite3
+*.gguf
+ai_service/models/
+ai_service/logs/
+ai_service/**/*.log

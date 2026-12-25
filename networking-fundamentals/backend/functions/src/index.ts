@@ -16,7 +16,13 @@ import {
   finishQuiz as finishQuizService,
   getStudentProgress as getStudentProgressService,
 } from "./assessment";
-import {invokeAi as invokeAiService} from "./ai";
+import {
+  invokeAi as invokeAiService,
+  createAiSession as createAiSessionService,
+  listAiSessions as listAiSessionsService,
+  getAiSession as getAiSessionService,
+  deleteAiSession as deleteAiSessionService,
+} from "./ai";
 
 setGlobalOptions({maxInstances: 10});
 
@@ -391,3 +397,70 @@ export const invokeAi = onRequest(async (request, response) => {
 
   response.status(200).json(successResponse(result.data));
 });
+
+// AI Tutor conversation sessions (SQLite-backed, via Python service)
+export const aiSessions = onRequest(async (request, response) => {
+  response.set("Cache-Control", "no-store");
+
+  const auth = await authorize(request, "student");
+  if (!auth.ok) {
+    sendApiError(response, auth.code);
+    return;
+  }
+
+  if (request.method === "GET") {
+    const sessionId =
+      typeof request.query.sessionId === "string" ?
+        request.query.sessionId :
+        undefined;
+    const result = sessionId ?
+      await getAiSessionService(auth.uid, {sessionId}) :
+      await listAiSessionsService(auth.uid);
+    if (!result.ok) {
+      sendApiError(response, result.code);
+      return;
+    }
+    response.status(200).json(successResponse(result.data));
+    return;
+  }
+
+  if (request.method === "POST") {
+    const result = await createAiSessionService(auth.uid, request.body);
+    if (!result.ok) {
+      sendApiError(response, result.code);
+      return;
+    }
+    response.status(200).json(successResponse(result.data));
+    return;
+  }
+
+  if (request.method === "DELETE") {
+    const body = request.body as Record<string, unknown> | undefined;
+    const sessionId =
+      typeof request.query.sessionId === "string" ?
+        request.query.sessionId :
+        (isPlainObject(body) && typeof body.sessionId === "string" ?
+          body.sessionId :
+          undefined);
+    const result = await deleteAiSessionService(auth.uid, {sessionId});
+    if (!result.ok) {
+      sendApiError(response, result.code);
+      return;
+    }
+    response.status(200).json(successResponse(result.data));
+    return;
+  }
+
+  response.set("Allow", "GET, POST, DELETE");
+  sendApiError(response, "METHOD_NOT_SUPPORTED");
+});
+
+/**
+ * Narrow an unknown value to a plain object.
+ *
+ * @param {unknown} value - Value to test.
+ * @return {boolean} True when value is a non-array object.
+ */
+function isPlainObject(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}

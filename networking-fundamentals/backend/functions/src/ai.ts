@@ -29,15 +29,20 @@ export type AiChatRequest = {
   lessonId?: string;
   contentVersion?: string;
   history: AiHistoryMessage[];
+  sessionId?: string;
 };
 
 export type AiCitation = {
   sourceId: string;
-  courseId: string;
-  lessonId: string;
-  sectionId: string;
-  lessonTitle: string;
-  courseTitle: string;
+  courseId?: string;
+  lessonId?: string;
+  sectionId?: string;
+  lessonTitle?: string;
+  courseTitle?: string;
+  sourceType?: string;
+  title?: string;
+  snippet?: string;
+  score?: number;
 };
 
 export type AiChatView = {
@@ -48,6 +53,9 @@ export type AiChatView = {
   grounded: boolean;
   citations: AiCitation[];
   model: string;
+  sessionId?: string;
+  messageId?: string;
+  warning?: string;
 };
 
 export type AiErrorDetails = {
@@ -63,7 +71,10 @@ export type AiRateLimiter = {
   allow(uid: string, nowMs: number): boolean;
 };
 
-export type AiServicePayload = AiChatRequest & {contentVersion: string};
+export type AiServicePayload = AiChatRequest & {
+  contentVersion: string;
+  userUid?: string;
+};
 
 export type AiDependencies = {
   serviceUrl?: string;
@@ -215,6 +226,18 @@ export function parseAiRequest(
     contentVersion = raw.contentVersion;
   }
 
+  let sessionId: string | undefined;
+  if (raw.sessionId !== undefined) {
+    if (
+      typeof raw.sessionId !== "string" ||
+      raw.sessionId.length < 1 ||
+      raw.sessionId.length > 128
+    ) {
+      return {ok: false, code: "INVALID_REQUEST"};
+    }
+    sessionId = raw.sessionId;
+  }
+
   const history: AiHistoryMessage[] = [];
   if (raw.history !== undefined) {
     if (!Array.isArray(raw.history)) {
@@ -250,6 +273,7 @@ export function parseAiRequest(
   if (courseId !== undefined) request.courseId = courseId;
   if (lessonId !== undefined) request.lessonId = lessonId;
   if (contentVersion !== undefined) request.contentVersion = contentVersion;
+  if (sessionId !== undefined) request.sessionId = sessionId;
   return {ok: true, request};
 }
 
@@ -377,6 +401,10 @@ async function isCourseAllowedDefault(
  */
 function parseServiceResponse(raw: unknown): AiChatView | null {
   if (!isPlainObject(raw)) return null;
+  const asString = (v: unknown): string | undefined =>
+    typeof v === "string" ? v : undefined;
+  const asNumber = (v: unknown): number | undefined =>
+    typeof v === "number" && Number.isFinite(v) ? v : undefined;
   const {
     answer,
     language,
@@ -385,6 +413,9 @@ function parseServiceResponse(raw: unknown): AiChatView | null {
     grounded,
     citations,
     model,
+    sessionId,
+    messageId,
+    warning,
   } = raw;
   if (
     typeof answer !== "string" ||
@@ -401,24 +432,18 @@ function parseServiceResponse(raw: unknown): AiChatView | null {
   const parsedCitations: AiCitation[] = [];
   for (const citation of citations) {
     if (!isPlainObject(citation)) return null;
-    const fields = [
-      "sourceId",
-      "courseId",
-      "lessonId",
-      "sectionId",
-      "lessonTitle",
-      "courseTitle",
-    ] as const;
-    for (const field of fields) {
-      if (typeof citation[field] !== "string") return null;
-    }
+    if (typeof citation.sourceId !== "string") return null;
     parsedCitations.push({
       sourceId: citation.sourceId as string,
-      courseId: citation.courseId as string,
-      lessonId: citation.lessonId as string,
-      sectionId: citation.sectionId as string,
-      lessonTitle: citation.lessonTitle as string,
-      courseTitle: citation.courseTitle as string,
+      courseId: asString(citation.courseId),
+      lessonId: asString(citation.lessonId),
+      sectionId: asString(citation.sectionId),
+      lessonTitle: asString(citation.lessonTitle),
+      courseTitle: asString(citation.courseTitle),
+      sourceType: asString(citation.sourceType),
+      title: asString(citation.title),
+      snippet: asString(citation.snippet),
+      score: asNumber(citation.score),
     });
   }
 
@@ -430,6 +455,9 @@ function parseServiceResponse(raw: unknown): AiChatView | null {
     grounded,
     citations: parsedCitations,
     model,
+    sessionId: asString(sessionId),
+    messageId: asString(messageId),
+    warning: asString(warning),
   };
 }
 
@@ -586,6 +614,7 @@ export async function invokeAi(
   const payload: AiServicePayload = {
     ...request,
     contentVersion: activeVersion,
+    userUid: uid,
   };
   if (request.mode === "general") {
     delete payload.courseId;
@@ -605,4 +634,229 @@ export async function invokeAi(
     return {ok: false, code: "SERVICE_UNAVAILABLE"};
   }
   return {ok: true, data: result.data};
+}
+
+export type AiSessionView = {
+  id: string;
+  user_uid?: string;
+  title: string;
+  created_at: string;
+  updated_at: string;
+  last_message_at?: string | null;
+  message_count: number;
+};
+
+export type AiMessageView = {
+  id: string;
+  session_id: string;
+  role: "user" | "assistant" | "system";
+  content: string;
+  created_at: string;
+  model?: string | null;
+  grounded?: boolean | null;
+  language?: string | null;
+  sources?: AiCitation[];
+};
+
+type AiSessionListResult =
+  | {ok: true; data: {sessions: AiSessionView[]}}
+  | {ok: false; code: ApiErrorCode};
+type AiSessionResult =
+  | {ok: true; data: {session: AiSessionView; messages?: AiMessageView[]}}
+  | {ok: false; code: ApiErrorCode};
+type AiDeleteResult =
+  | {ok: true; data: {deleted: boolean; sessionId: string}}
+  | {ok: false; code: ApiErrorCode};
+
+/**
+ * Resolves AI service config for session proxy calls.
+ *
+ * @param {AiDependencies} deps - Optional overrides.
+ * @return {object} Service config.
+ */
+function aiConfig(deps: AiDependencies): {
+  serviceUrl: string;
+  internalToken: string;
+  timeoutMs: number;
+} {
+  return {
+    serviceUrl:
+      deps.serviceUrl ?? process.env.AI_SERVICE_URL ?? DEFAULT_SERVICE_URL,
+    internalToken:
+      deps.internalToken ??
+      process.env.AI_INTERNAL_TOKEN ??
+      DEFAULT_INTERNAL_TOKEN,
+    timeoutMs: deps.timeoutMs ?? DEFAULT_TIMEOUT_MS,
+  };
+}
+
+/**
+ * Calls the internal AI service and returns parsed JSON.
+ *
+ * @param {string} path - Service path.
+ * @param {object} init - Request init.
+ * @param {object} config - Service config.
+ * @return {Promise<object>} Result.
+ */
+async function callServiceJson<T>(
+  path: string,
+  init: {method: string; body?: unknown; query?: Record<string, string>},
+  config: {serviceUrl: string; internalToken: string; timeoutMs: number}
+): Promise<{ok: true; data: T} | {ok: false; code: ApiErrorCode}> {
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), config.timeoutMs);
+  try {
+    const url = new URL(path, config.serviceUrl);
+    if (init.query) {
+      for (const [key, value] of Object.entries(init.query)) {
+        url.searchParams.set(key, value);
+      }
+    }
+    const response = await fetch(url, {
+      method: init.method,
+      headers: {
+        "Content-Type": "application/json",
+        "X-Internal-Token": config.internalToken,
+      },
+      body: init.body === undefined ? undefined : JSON.stringify(init.body),
+      signal: controller.signal,
+    });
+    const raw = await response.json().catch(() => null);
+    if (!response.ok) {
+      if (response.status === 404) {
+        return {ok: false, code: "NOT_FOUND"};
+      }
+      return {ok: false, code: "SERVICE_UNAVAILABLE"};
+    }
+    return {ok: true, data: raw as T};
+  } catch {
+    return {ok: false, code: "SERVICE_UNAVAILABLE"};
+  } finally {
+    clearTimeout(timeout);
+  }
+}
+
+/**
+ * Creates an AI chat session for the authenticated user.
+ *
+ * @param {string} uid - Authenticated user id.
+ * @param {unknown} raw - Request body.
+ * @param {AiDependencies} deps - Optional overrides.
+ * @return {Promise<AiSessionResult>} Result.
+ */
+export async function createAiSession(
+  uid: string,
+  raw: unknown,
+  deps: AiDependencies = {}
+): Promise<AiSessionResult> {
+  const title =
+    isPlainObject(raw) && typeof raw.title === "string" ?
+      raw.title.slice(0, 120) :
+      undefined;
+  const result = await callServiceJson<{session: AiSessionView}>(
+    "/v1/sessions",
+    {method: "POST", body: {userUid: uid, title}},
+    aiConfig(deps)
+  );
+  if (!result.ok) return result;
+  if (!result.data || !isPlainObject(result.data.session)) {
+    return {ok: false, code: "SERVICE_UNAVAILABLE"};
+  }
+  return {ok: true, data: {session: result.data.session}};
+}
+
+/**
+ * Lists AI chat sessions for the authenticated user.
+ *
+ * @param {string} uid - Authenticated user id.
+ * @param {AiDependencies} deps - Optional overrides.
+ * @return {Promise<AiSessionListResult>} Result.
+ */
+export async function listAiSessions(
+  uid: string,
+  deps: AiDependencies = {}
+): Promise<AiSessionListResult> {
+  const result = await callServiceJson<{sessions: AiSessionView[]}>(
+    "/v1/sessions",
+    {method: "GET", query: {userUid: uid}},
+    aiConfig(deps)
+  );
+  if (!result.ok) return result;
+  const sessions = Array.isArray(result.data?.sessions) ?
+    result.data.sessions :
+    [];
+  return {ok: true, data: {sessions}};
+}
+
+/**
+ * Gets one AI chat session and its messages.
+ *
+ * @param {string} uid - Authenticated user id.
+ * @param {unknown} raw - Request payload containing sessionId.
+ * @param {AiDependencies} deps - Optional overrides.
+ * @return {Promise<AiSessionResult>} Result.
+ */
+export async function getAiSession(
+  uid: string,
+  raw: unknown,
+  deps: AiDependencies = {}
+): Promise<AiSessionResult> {
+  const sessionId = isPlainObject(raw) ? raw.sessionId : undefined;
+  if (typeof sessionId !== "string" || !sessionId) {
+    return {ok: false, code: "INVALID_REQUEST"};
+  }
+  const result = await callServiceJson<{
+    session: AiSessionView;
+    messages: AiMessageView[];
+  }>(
+    `/v1/sessions/${encodeURIComponent(sessionId)}`,
+    {method: "GET", query: {userUid: uid}},
+    aiConfig(deps)
+  );
+  if (!result.ok) return result;
+  if (!result.data || !isPlainObject(result.data.session)) {
+    return {ok: false, code: "SERVICE_UNAVAILABLE"};
+  }
+  return {
+    ok: true,
+    data: {
+      session: result.data.session,
+      messages: Array.isArray(result.data.messages) ? result.data.messages : [],
+    },
+  };
+}
+
+/**
+ * Deletes an AI chat session for the authenticated user.
+ *
+ * @param {string} uid - Authenticated user id.
+ * @param {unknown} raw - Request payload containing sessionId.
+ * @param {AiDependencies} deps - Optional overrides.
+ * @return {Promise<AiDeleteResult>} Result.
+ */
+export async function deleteAiSession(
+  uid: string,
+  raw: unknown,
+  deps: AiDependencies = {}
+): Promise<AiDeleteResult> {
+  const sessionId = isPlainObject(raw) ? raw.sessionId : undefined;
+  if (typeof sessionId !== "string" || !sessionId) {
+    return {ok: false, code: "INVALID_REQUEST"};
+  }
+  const result = await callServiceJson<{
+    deleted: boolean;
+    sessionId: string;
+  }>(
+    `/v1/sessions/${encodeURIComponent(sessionId)}`,
+    {method: "DELETE", query: {userUid: uid}},
+    aiConfig(deps)
+  );
+  if (!result.ok) return result;
+  return {
+    ok: true,
+    data: {
+      deleted: Boolean(result.data?.deleted),
+      sessionId,
+    },
+  };
 }

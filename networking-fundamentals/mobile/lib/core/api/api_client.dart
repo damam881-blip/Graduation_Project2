@@ -125,6 +125,32 @@ class ApiClient {
     }
   }
 
+  /// Sends `DELETE {baseUrl}/{path}` with a bearer token.
+  Future<ApiResult<Map<String, dynamic>>> deleteJson(
+    String path, {
+    required String idToken,
+  }) async {
+    final uri = Uri.parse('${ApiConfig.baseUrl}/$path');
+    try {
+      final response = await _http
+          .delete(uri, headers: {'Authorization': 'Bearer $idToken'})
+          .timeout(_timeout);
+      return _parse(response);
+    } on TimeoutException {
+      return const ApiFailure(
+        'NETWORK_TIMEOUT',
+        'The backend did not answer in time.',
+        0,
+      );
+    } catch (_) {
+      return const ApiFailure(
+        'NETWORK_ERROR',
+        'Cannot reach the backend. Check Wi-Fi and the local emulator.',
+        0,
+      );
+    }
+  }
+
   ApiResult<Map<String, dynamic>> _parse(http.Response response) {
     Map<String, dynamic>? json;
 
