@@ -197,10 +197,39 @@ test("N3-05 approved AI knowledge exporter", async (t) => {
       assert.ok(["en", "ar"].includes(document.language));
       assert.ok(document.body.length > 0);
       assert.ok(document.sourceRef.endsWith("#sections"));
+      assert.deepEqual(document.courseTitle, COURSE.title);
+      assert.equal(typeof document.lessonTitle.en, "string");
+      assert.ok(document.lessonTitle.en.length > 0);
+      assert.ok(document.lessonTitle.ar.length > 0);
+      assert.ok(Array.isArray(document.sourceSectionRefs));
+      assert.ok(document.sourceSectionRefs.length > 0);
+      for (const ref of document.sourceSectionRefs) {
+        assert.match(ref, /^lesson-\d{2}-\d{2}#sec-\d{2}$/);
+        assert.ok(ref.startsWith(`${document.lessonId}#`));
+      }
     }
     const enSection = built.entries.find(([path]) => path.endsWith("ai-c01-l01-001"))[1];
     assert.match(enSection.body, /network connects devices/i);
     assert.doesNotMatch(enSection.body, /[*_`~]/);
+    // Provenance is derived from the sections that actually contributed prose.
+    assert.deepEqual(enSection.sourceSectionRefs, [
+      "lesson-01-01#sec-01",
+      "lesson-01-01#sec-02",
+    ]);
+    const arSection = built.entries.find(([path]) => path.endsWith("ai-c01-l01-002"))[1];
+    assert.deepEqual(arSection.sourceSectionRefs, [
+      "lesson-01-01#sec-01",
+      "lesson-01-01#sec-02",
+    ]);
+  });
+
+  await t.test("missing source provenance fails closed", () => {
+    const lessons = structuredClone(LESSONS);
+    delete lessons[0].sections[0].sectionId;
+    const result = aiExport.buildAiSections({courses: [COURSE], lessons, version: VERSION});
+    assert.equal(result.ok, false);
+    assert.ok(result.errors.some((item) =>
+      item.code === "INVALID_SOURCE_REF" && item.where.includes("sourceSectionRefs")));
   });
 
   await t.test("the same approved input produces the same checksum", () => {

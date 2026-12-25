@@ -78,7 +78,8 @@ abstract class AppLocalizations {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegates.
+  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
+  /// and GlobalWidgetsLocalizations.delegate.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -86,7 +87,9 @@ abstract class AppLocalizations {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
         delegate,
-        ...GlobalMaterialLocalizations.delegates,
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
       ];
 
   /// A list of this localizations delegate's supported locales.
@@ -671,11 +674,11 @@ abstract class AppLocalizations {
   /// **'Your learning identity'**
   String get yourLearningIdentityTitle;
 
-  /// No description provided for @progressTrackingUnavailable.
+  /// No description provided for @progressTrackingSummary.
   ///
   /// In en, this message translates to:
-  /// **'Progress tracking is not available in this version yet. Your reading history is not scored or synced.'**
-  String get progressTrackingUnavailable;
+  /// **'Lesson and quiz progress is synced with your account.'**
+  String get progressTrackingSummary;
 
   /// No description provided for @learningPreferences.
   ///
@@ -2270,7 +2273,7 @@ abstract class AppLocalizations {
   /// No description provided for @aiTutorSuggestion3.
   ///
   /// In en, this message translates to:
-  /// **'What is the difference between a switch and a router?'**
+  /// **'How does a switch forward frames using MAC addresses?'**
   String get aiTutorSuggestion3;
 
   /// No description provided for @aiTutorPrivacyUpdated.

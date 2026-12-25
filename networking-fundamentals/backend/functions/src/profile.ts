@@ -1,3 +1,4 @@
+import {getAuth} from "firebase-admin/auth";
 import {FieldValue, getFirestore} from "firebase-admin/firestore";
 import type {DocumentData} from "firebase-admin/firestore";
 import type {DecodedIdToken} from "firebase-admin/auth";
@@ -106,6 +107,36 @@ export async function ensureProfile(
       ok: true,
       profile: toProfileView(existing.data() ?? {}, false),
     };
+  }
+
+  // First-time self-provisioning assigns the default student role as a
+  // trusted Auth custom claim before the profile exists. An existing custom
+  // role claim (for example an admin pre-provisioned by an operator) is never
+  // overwritten, and later /profile calls never re-grant a removed claim.
+  try {
+    const auth = getAuth();
+    const authUser = await auth.getUser(uid);
+    const currentClaims = authUser.customClaims ?? {};
+
+    if (currentClaims.role === undefined) {
+      await auth.setCustomUserClaims(uid, {
+        ...currentClaims,
+        role: "student",
+      });
+    }
+  } catch (error) {
+    const code =
+      typeof error === "object" &&
+      error !== null &&
+      "code" in error ?
+        (error as {code?: unknown}).code :
+        undefined;
+
+    if (code === "auth/user-not-found") {
+      return {ok: false, code: "FORBIDDEN"};
+    }
+
+    return {ok: false, code: "PROFILE_UNAVAILABLE"};
   }
 
   const record = {

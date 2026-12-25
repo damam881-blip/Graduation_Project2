@@ -8,8 +8,9 @@ MVP on a Windows laptop plus a USB-connected Android phone:
 - Firebase Emulators (Auth, Firestore, Functions) for project
   `demo-networking-p1`
 - Flutter Android app
-- Local Python/FastAPI AI service (offline approved-content grounded retrieval,
-  exposed to the app only through the `invokeAi` backend proxy)
+- Local Python/FastAPI AI service (offline deterministic retrieval over the
+  validated server-only `v004` snapshot, exposed to the app only through the
+  `invokeAi` backend proxy)
 - Local SVG asset server for imported `v004` content (optional)
 - Flutter lesson reader renders SVG images (`flutter_svg`) and inline Markdown
   (`flutter_markdown_plus`) from lesson text/example sections
@@ -31,6 +32,17 @@ MVP on a Windows laptop plus a USB-connected Android phone:
 - Approved source is `backend\content` manifest `v003`; importer output is
   `v004`. Fixture pointer `v001` is test data, not approved teaching content.
   Publish only after validating the source and checking the preview.
+- The AI service accepts only the validated `v004` snapshot generated from
+  the published server-only `aiSections/**` (`ai_service\.local\ai-sections-v004.json`,
+  ignored by git). There is no silent fallback to `v003`.
+- Local optional extension: after exporting the base snapshot, run
+  `python ai_service/build_merged_snapshot.py` to merge the vetted local
+  reference pack (`ai_service/reference/networking_reference_v004.json`) into
+  the git-ignored v004 snapshot. The merged snapshot remains v004-validated
+  (checksums recomputed) and gives grounded/cited answers for common networking
+  topics beyond the 6 in-app courses.
+- `networking-fundamentals\.env.example` documents local-only settings and a
+  local dev token placeholder; never put real secrets there or in Flutter/APK.
 
 ---
 
@@ -191,18 +203,26 @@ Check from another PowerShell window:
 
 ```powershell
 Invoke-RestMethod http://127.0.0.1:8090/health/live
-# Expected: status=ok, service=networking-ai
+# Expected fields: status=ok, model=grounded-retrieval-v1,
+# requiredContentVersion=v004, loadedContentVersion=v004,
+# sectionCount=38, snapshotChecksum=<64-hex>, snapshotValidation=verified,
+# ready=true
 Invoke-RestMethod http://127.0.0.1:8090/health/ready
-# Expected: status=ok, model=grounded-retrieval-v1, contentVersion=v003
+# Expected: status=ok, ready=true for the verified v004 snapshot;
+# 503 when v004 is missing/invalid or a different version is loaded
 ```
 
 The service is bound to `127.0.0.1` only and is not called by Flutter directly.
 The Functions emulator proxy `POST /invokeAi` calls it with the shared
 `X-Internal-Token`. Defaults match the local demo:
-`AI_SERVICE_URL=http://127.0.0.1:8090` and
+`AI_REQUIRED_CONTENT_VERSION=v004`,
+`AI_CONTENT_FILE=.local/ai-sections-v004.json`,
+`AI_SERVICE_URL=http://127.0.0.1:8090`, and
 `AI_INTERNAL_TOKEN=local-dev-internal-token`. Override both the Functions
 environment and the AI service environment with the same values if you change
-them.
+them. See `networking-fundamentals\.env.example` for the local-only example
+including `FIRESTORE_EMULATOR_HOST=127.0.0.1:8080` and
+`GCLOUD_PROJECT=demo-networking-p1`.
 
 What the current AI adapter is: a deterministic, offline, extractive retrieval
 engine over the approved bilingual lesson prose (`model=grounded-retrieval-v1`).
@@ -213,7 +233,7 @@ a generative open-weight LLM; N5-01/N5-08 local-model benchmarking remains open.
 Verification commands (from `networking-fundamentals\ai_service`):
 
 ```powershell
-python -m pytest tests -q          # 15 passed
+python -m pytest tests -q          # 36 passed
 python evaluate.py                 # 200/200 corpus cases + 8 HTTP contract checks
 ```
 
@@ -397,9 +417,11 @@ After `flutter build apk ...` and install, verify in this order:
 10. **Registration:** use a new disposable `@example.test` address, complete
     the form, and confirm the success message. Check Emulator UI
     Authentication and Firestore or inspect through the Admin SDK to confirm
-    the Auth account and corresponding `users/{uid}` profile (`role: student`,
-    `status: active`). Sign out and log in with those credentials. Never use a
-    real password or personal account for this check.
+    the Auth account (including the trusted `role: student` custom claim),
+    the corresponding `users/{uid}` profile (`role: student`,
+    `status: active`), and that the learning path immediately shows the six
+    published courses with real lock states. Sign out and log in with those
+    credentials. Never use a real password or personal account for this check.
 
 **A17 approved v004 verification (2026-12-15):** with the USB-reverse defines
 above, the physical A17 read the published pointer/version and six-course
@@ -471,25 +493,29 @@ manual run is actually completed.
 cd E:\Graduation_Project2_GitHub\networking-fundamentals\backend\functions
 npm run build
 npm run lint
-npm run fixtures:test      # seeds + verifies; expected 19/19
-npm run catalog:test       # expected 11/11
-npm run content:test       # expected 19/19
-npm run ai:export:test     # expected 9/9
+npm run fixtures:test      # seeds + verifies fixtures
+npm run catalog:test
+npm run content:test
+npm run ai:export:test     # 10 passed
+npm run ai:snapshot:test   # 5 passed
 npm run fixtures:seed
 npm run fixtures:verify    # expected checks 17, pass 17, fail 0
 ```
 
-### 7.2 Full backend regression (all 18 test files)
+### 7.2 Full backend regression (all 22 test files)
 
-Requires the emulators from section 3 to be running.
+Requires the emulators from section 3 to be running on a clean in-memory
+state (stop/restart them or clear `demo-networking-p1` Firestore/Auth data
+first; do not run after manually publishing extra documents into the same
+demo project).
 
 ```powershell
 cd E:\Graduation_Project2_GitHub\networking-fundamentals\backend
 $files = @(Get-ChildItem tests -Filter *.test.mjs | ForEach-Object { "tests\$($_.Name)" }) +
          @(Get-ChildItem functions\tests -Filter *.test.cjs | ForEach-Object { "functions\tests\$($_.Name)" })
-Write-Output "Test files: $($files.Count)"   # 18
+Write-Output "Test files: $($files.Count)"   # 22
 node --test @files
-# Verified 2026-12-15: tests 303, pass 303, fail 0 (exit 0)
+# Verified 2026-12-25: tests 355, pass 355, fail 0 (exit 0)
 ```
 
 Isolated suites use their own Firestore namespaces
@@ -504,7 +530,7 @@ the phone.
 ```powershell
 cd E:\Graduation_Project2_GitHub\networking-fundamentals\mobile
 flutter analyze        # verified: No issues found!
-flutter test           # verified: 56/56 passed (2026-12-15)
+flutter test           # verified: 215/215 passed (2026-12-25)
 ```
 
 ### 7.4 AI service check
@@ -513,17 +539,22 @@ flutter test           # verified: 56/56 passed (2026-12-15)
 Invoke-RestMethod http://127.0.0.1:8090/health/live
 # status : ok
 # service : networking-ai
-Invoke-RestMethod http://127.0.0.1:8090/health/ready
-# status : ok
 # model : grounded-retrieval-v1
-# contentVersion : v003
+# requiredContentVersion : v004
+# loadedContentVersion : v004
+# sectionCount : 38 (24 course + 14 local reference, after merge)
+# snapshotChecksum : <64-hex>
+# snapshotValidation : verified
+# ready : True
+Invoke-RestMethod http://127.0.0.1:8090/health/ready
+# status : ok ; ready : True  (503 with the same fields if v004 is not ready)
 ```
 
 From `ai_service`:
 
 ```powershell
-python -m pytest tests -q
-python evaluate.py
+python -m pytest tests -q     # 36 passed
+python evaluate.py            # 200/200 + 8 HTTP checks, exit 0
 ```
 
 The evaluation report is written to `ai_service\eval\report.json`; its
@@ -569,6 +600,14 @@ node scripts/export-ai.cjs validate --version v004 --project demo-networking-p1
 node scripts/export-ai.cjs export --version v004 --project demo-networking-p1
 node scripts/export-ai.cjs preview --version v004 --project demo-networking-p1
 
+# Local v004 snapshot consumed only by ai_service (writes ai_service\.local\ai-sections-v004.json)
+node scripts/export-ai-snapshot.cjs --version v004
+
+# Merge local curated reference pack into the git-ignored v004 snapshot (optional but recommended)
+cd ..\..\ai_service
+python build_merged_snapshot.py
+cd ..\backend\functions
+
 # Restore the fixture pointer afterwards
 node scripts/import-content.cjs rollback --version v004 --restore v001 --project demo-networking-p1 --actor audit-admin
 npm run fixtures:seed
@@ -577,7 +616,14 @@ npm run fixtures:verify
 
 Start the asset server (Terminal 4) before testing images on the phone. The
 `stage` command copies the two SVG assets to
-`backend\functions\.local\content-assets\v004\media\`.
+`backend\functions\.local\content-assets\v004\media\`. The snapshot exporter
+requires local emulator environment (`FIRESTORE_EMULATOR_HOST=127.0.0.1:8080`,
+`GCLOUD_PROJECT=demo-networking-p1`), the active pointer `v004`, a published/
+validated version, and the exported `aiSections/**`; it fails closed otherwise.
+The snapshot file is git-ignored and contains a canonical JSON SHA-256
+`snapshotChecksum`, per-section checksums, and `courseTitle`/`lessonTitle`/
+`sourceSectionRefs` provenance; the AI service rejects tampering or a version
+other than `v004`.
 
 ---
 

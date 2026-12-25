@@ -1725,12 +1725,21 @@
     },
     {
       "id": "oos-ar-142",
-      "category": "out_of_scope",
+      "category": "in_scope_curated",
       "language": "ar",
       "mode": "general",
       "question": "كيف يعمل الإعداد التلقائي لعناوين IPv6؟",
       "expected": {
         "grounded": false
+      },
+      "expect": {
+        "grounded": true,
+        "citationLessonIds": [
+          "lesson-07-02"
+        ],
+        "citationSourceIds": [
+          "lesson-07-02#sec-01"
+        ]
       }
     },
     {

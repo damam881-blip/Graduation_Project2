@@ -302,6 +302,30 @@ test("Disabled Admin cannot access Admin API", async () => {
   assert.ok([401, 403].includes(after.response.status));
 });
 
+test("Profile provisioning never overwrites an existing custom role claim", async () => {
+  const user = await createTestUser("admin");
+
+  const response = await fetch(`${baseUrl}/profile`, {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${user.token}`,
+      "Content-Type": "application/json",
+    },
+    body: "{}",
+  });
+
+  assert.equal(response.status, 200);
+
+  const record = await auth.getUser(user.uid);
+
+  assert.equal(record.customClaims.role, "admin");
+
+  const result = await callEndpoint("adminAccess", user.token);
+
+  assert.equal(result.response.status, 200);
+  assert.equal(result.body.data.role, "admin");
+});
+
 test("Old Student token cannot gain newly assigned Admin role", async () => {
   const user = await createTestUser("student");
 

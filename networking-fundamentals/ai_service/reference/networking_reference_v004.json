@@ -1,0 +1,342 @@
+{
+  "contentVersion": "v004",
+  "source": "curated-local-reference",
+  "sections": [
+    {
+      "aiSectionId": "ai-c07-l01-001",
+      "contentVersion": "v004",
+      "courseId": "course-07",
+      "courseTitle": {
+        "en": "General Networking Reference",
+        "ar": "مرجع شبكات عام"
+      },
+      "lessonId": "lesson-07-01",
+      "lessonTitle": {
+        "en": "TCP, UDP, and Ports",
+        "ar": "TCP وUDP والمنافذ"
+      },
+      "language": "en",
+      "body": "TCP and UDP transport data differently.\nTCP (Transmission Control Protocol) is connection-oriented: it sets up a session, numbers segments, confirms delivery with acknowledgments, and retransmits lost data. It is used when reliability matters, such as web pages, email, and file transfer.\nUDP (User Datagram Protocol) is connectionless: it sends datagrams without a handshake, delivery guarantee, or ordering. It is faster and lighter, so it fits voice/video streaming, DNS queries, and online games where small losses are acceptable.\nPorts identify services on a host. Common examples: HTTP 80/TCP, HTTPS 443/TCP, DNS 53/UDP or TCP, DHCP 67-68/UDP, SMTP 25/TCP, IMAP 143/TCP, SSH 22/TCP. A socket combines an IP address and a port, such as 192.168.1.10:443.",
+      "sourceRef": "lesson-07-01#sections",
+      "sourceSectionRefs": [
+        "lesson-07-01#sec-01",
+        "lesson-07-01#sec-02",
+        "lesson-07-01#sec-03"
+      ],
+      "order": 13,
+      "approved": true
+    },
+    {
+      "aiSectionId": "ai-c07-l01-002",
+      "contentVersion": "v004",
+      "courseId": "course-07",
+      "courseTitle": {
+        "en": "General Networking Reference",
+        "ar": "مرجع شبكات عام"
+      },
+      "lessonId": "lesson-07-01",
+      "lessonTitle": {
+        "en": "TCP, UDP, and Ports",
+        "ar": "TCP وUDP والمنافذ"
+      },
+      "language": "ar",
+      "body": "ينقل TCP وUDP البيانات بطرق مختلفة.\nTCP (بروتوكول التحكم بالنقل) موجه بالاتصال: يُنشئ جلسة، ويرقم المقاطع، ويؤكد التسليم بالإشعارات، ويعيد إرسال البيانات المفقودة. يُستخدم عندما تكون الموثوقية مهمة مثل صفحات الويب والبريد ونقل الملفات.\nUDP (بروتوكول مخططات بيانات المستخدم) غير متصل: يرسل المخططات دون مصافحة أو ضمان تسليم أو ترتيب. هو أخف وأسرع، لذلك يناسب البث الصوتي/المرئي واستعلامات DNS والألعاب حيث يمكن تقبل فقد بسيط.\nتحدد المنافذ الخدمات على المضيف. أمثلة شائعة: HTTP ‏80/TCP، وHTTPS ‏443/TCP، وDNS ‏53/UDP أو TCP، وDHCP ‏67-68/UDP، وSMTP ‏25/TCP، وIMAP ‏143/TCP، وSSH ‏22/TCP. يجمع المقبس بين عنوان IP والمنفذ مثل 192.168.1.10:443.",
+      "sourceRef": "lesson-07-01#sections",
+      "sourceSectionRefs": [
+        "lesson-07-01#sec-01",
+        "lesson-07-01#sec-02",
+        "lesson-07-01#sec-03"
+      ],
+      "order": 13,
+      "approved": true
+    },
+    {
+      "aiSectionId": "ai-c07-l02-001",
+      "contentVersion": "v004",
+      "courseId": "course-07",
+      "courseTitle": {
+        "en": "General Networking Reference",
+        "ar": "مرجع شبكات عام"
+      },
+      "lessonId": "lesson-07-02",
+      "lessonTitle": {
+        "en": "IPv6 Basics",
+        "ar": "أساسيات IPv6"
+      },
+      "language": "en",
+      "body": "IPv6 expands the address space.\nIPv6 uses 128-bit addresses written as eight groups of hexadecimal digits separated by colons, for example 2001:0db8:0000:0000:0000:ff00:0042:8329. Leading zeros in a group can be omitted, and one run of zero groups can be replaced with :: once.\nIPv6 provides a very large address space (about 3.4 x 10^38 addresses), so NAT is not required the same way as in IPv4. Common types include global unicast addresses (public), link-local addresses (fe80::/10, used on the local link), and loopback (::1). IPv6 can autoconfigure addresses using SLAAC and can also use DHCPv6.",
+      "sourceRef": "lesson-07-02#sections",
+      "sourceSectionRefs": [
+        "lesson-07-02#sec-01",
+        "lesson-07-02#sec-02",
+        "lesson-07-02#sec-03"
+      ],
+      "order": 14,
+      "approved": true
+    },
+    {
+      "aiSectionId": "ai-c07-l02-002",
+      "contentVersion": "v004",
+      "courseId": "course-07",
+      "courseTitle": {
+        "en": "General Networking Reference",
+        "ar": "مرجع شبكات عام"
+      },
+      "lessonId": "lesson-07-02",
+      "lessonTitle": {
+        "en": "IPv6 Basics",
+        "ar": "أساسيات IPv6"
+      },
+      "language": "ar",
+      "body": "يوسّع IPv6 مساحة العناوين.\nيستخدم IPv6 عناوين بطول 128 بتًا تُكتب كثماني مجموعات من أرقام سداسية عشرية مفصولة بنقطتين رأسيتين، مثل 2001:0db8:0000:0000:0000:ff00:0042:8329. يمكن حذف الأصفار البادئة في المجموعة، ويمكن استبدال سلسلة واحدة من مجموعات الأصفار بـ :: مرة واحدة.\nيوفر IPv6 مساحة عناوين كبيرة جدًا (نحو ‎3.4×10^38‎ عنوانًا)، لذلك لا تكون NAT ضرورية كما في IPv4. من الأنواع الشائعة: العناوين العامة العالمية (global unicast)، وعناوين الرابط المحلي (fe80::/10 وتُستخدم داخل الرابط المحلي)، وعنوان الاسترجاع (::1). يمكن لـ IPv6 إعداد العناوين تلقائيًا عبر SLAAC ويمكنه أيضًا استخدام DHCPv6.",
+      "sourceRef": "lesson-07-02#sections",
+      "sourceSectionRefs": [
+        "lesson-07-02#sec-01",
+        "lesson-07-02#sec-02",
+        "lesson-07-02#sec-03"
+      ],
+      "order": 14,
+      "approved": true
+    },
+    {
+      "aiSectionId": "ai-c07-l03-001",
+      "contentVersion": "v004",
+      "courseId": "course-07",
+      "courseTitle": {
+        "en": "General Networking Reference",
+        "ar": "مرجع شبكات عام"
+      },
+      "lessonId": "lesson-07-03",
+      "lessonTitle": {
+        "en": "Wi-Fi and Wireless Security",
+        "ar": "Wi-Fi وأمن الشبكات اللاسلكية"
+      },
+      "language": "en",
+      "body": "Wi-Fi connects devices using radio waves.\nCommon Wi-Fi standards include 802.11n (Wi-Fi 4), 802.11ac (Wi-Fi 5), and 802.11ax (Wi-Fi 6). Wi-Fi networks use an SSID as the network name and operate on bands such as 2.4 GHz (longer range, more interference) and 5 GHz (higher speed, shorter range).\nWireless security protects traffic over the air. WPA2 uses AES encryption and is widely used. WPA3 improves protection with stronger authentication and better security for weak passwords. WEP and original WPA are obsolete and insecure. Good practice includes using WPA2/WPA3, a strong passphrase, updated firmware, and disabling WPS when not needed.",
+      "sourceRef": "lesson-07-03#sections",
+      "sourceSectionRefs": [
+        "lesson-07-03#sec-01",
+        "lesson-07-03#sec-02",
+        "lesson-07-03#sec-03"
+      ],
+      "order": 15,
+      "approved": true
+    },
+    {
+      "aiSectionId": "ai-c07-l03-002",
+      "contentVersion": "v004",
+      "courseId": "course-07",
+      "courseTitle": {
+        "en": "General Networking Reference",
+        "ar": "مرجع شبكات عام"
+      },
+      "lessonId": "lesson-07-03",
+      "lessonTitle": {
+        "en": "Wi-Fi and Wireless Security",
+        "ar": "Wi-Fi وأمن الشبكات اللاسلكية"
+      },
+      "language": "ar",
+      "body": "يربط Wi-Fi الأجهزة باستخدام موجات الراديو.\nمن معايير Wi-Fi الشائعة 802.11n ‏(Wi-Fi 4) و802.11ac ‏(Wi-Fi 5) و802.11ax ‏(Wi-Fi 6). تستخدم شبكات Wi-Fi اسم شبكة SSID وتعمل على نطاقات مثل 2.4GHz (مدى أطول وتداخل أكبر) و5GHz (سرعة أعلى ومدى أقصر).\nيحمي أمن الشبكات اللاسلكية المرور عبر الهواء. يستخدم WPA2 تشفير AES وهو واسع الاستخدام. يحسن WPA3 الحماية بمصادقة أقوى وأمان أفضل لكلمات المرور الضعيفة. يعد WEP وWPA الأصلي قديمين وغير آمنين. من الممارسات الجيدة استخدام WPA2/WPA3 وعبارة مرور قوية وتحديث البرنامج الثابت وتعطيل WPS عند عدم الحاجة.",
+      "sourceRef": "lesson-07-03#sections",
+      "sourceSectionRefs": [
+        "lesson-07-03#sec-01",
+        "lesson-07-03#sec-02",
+        "lesson-07-03#sec-03"
+      ],
+      "order": 15,
+      "approved": true
+    },
+    {
+      "aiSectionId": "ai-c07-l04-001",
+      "contentVersion": "v004",
+      "courseId": "course-07",
+      "courseTitle": {
+        "en": "General Networking Reference",
+        "ar": "مرجع شبكات عام"
+      },
+      "lessonId": "lesson-07-04",
+      "lessonTitle": {
+        "en": "VPN, Firewall, and Network Protection",
+        "ar": "VPN والجدار الناري وحماية الشبكة"
+      },
+      "language": "en",
+      "body": "VPNs and firewalls protect network traffic and boundaries.\nA VPN (Virtual Private Network) creates an encrypted tunnel over an untrusted network such as the internet. It can protect remote access to a company network and hide traffic from local observers. Common uses include remote work and site-to-site links.\nA firewall controls traffic based on rules, such as allowing HTTPS but blocking unknown inbound connections. Firewalls can be packet-filtering, stateful, or application-aware. IDS (Intrusion Detection System) detects suspicious activity and alerts, while IPS (Intrusion Prevention System) can also block it. A proxy forwards requests on behalf of clients and can filter or cache traffic.",
+      "sourceRef": "lesson-07-04#sections",
+      "sourceSectionRefs": [
+        "lesson-07-04#sec-01",
+        "lesson-07-04#sec-02",
+        "lesson-07-04#sec-03"
+      ],
+      "order": 16,
+      "approved": true
+    },
+    {
+      "aiSectionId": "ai-c07-l04-002",
+      "contentVersion": "v004",
+      "courseId": "course-07",
+      "courseTitle": {
+        "en": "General Networking Reference",
+        "ar": "مرجع شبكات عام"
+      },
+      "lessonId": "lesson-07-04",
+      "lessonTitle": {
+        "en": "VPN, Firewall, and Network Protection",
+        "ar": "VPN والجدار الناري وحماية الشبكة"
+      },
+      "language": "ar",
+      "body": "تحمي VPNs والجدران النارية حركة الشبكة وحدودها.\nتنشئ VPN (الشبكة الخاصة الافتراضية) نفقًا مشفرًا عبر شبكة غير موثوقة مثل الإنترنت. يمكنها حماية الوصول البعيد إلى شبكة الشركة وإخفاء الحركة عن المراقبين المحليين. من الاستخدامات الشائعة العمل عن بعد والربط بين المواقع.\nيتحكم الجدار الناري بالحركة وفق قواعد، مثل السماح بـ HTTPS وحظر الاتصالات الواردة غير المعروفة. قد يكون الجدار الناري مرشحًا للحزم أو حالفًا للحالة أو واعيًا بالتطبيق. يكتشف IDS النشاط المشبوه وينبه، بينما يستطيع IPS أيضًا منعه. يعمل البروكسي وسيطًا يمرر الطلبات نيابة عن العملاء ويمكنه الترشيح أو التخزين المؤقت.",
+      "sourceRef": "lesson-07-04#sections",
+      "sourceSectionRefs": [
+        "lesson-07-04#sec-01",
+        "lesson-07-04#sec-02",
+        "lesson-07-04#sec-03"
+      ],
+      "order": 16,
+      "approved": true
+    },
+    {
+      "aiSectionId": "ai-c07-l05-001",
+      "contentVersion": "v004",
+      "courseId": "course-07",
+      "courseTitle": {
+        "en": "General Networking Reference",
+        "ar": "مرجع شبكات عام"
+      },
+      "lessonId": "lesson-07-05",
+      "lessonTitle": {
+        "en": "Common Network Tools and Diagnostics",
+        "ar": "أدوات الشبكة والتشخيص الشائعة"
+      },
+      "language": "en",
+      "body": "Basic tools help diagnose network problems.\nping sends ICMP echo requests to test reachability and measure round-trip time. If ping fails, the host may be down, blocked by a firewall, or unreachable due to routing issues.\ntraceroute (tracert on Windows) shows the path packets take to a destination by reporting each hop. nslookup or dig query DNS records such as A, AAAA, CNAME, MX, and NS. ipconfig (Windows) or ip addr (Linux) shows IP configuration. netstat or ss shows active connections and listening ports.\nA simple troubleshooting flow is: check local IP configuration, ping the default gateway, ping a public IP, then test DNS name resolution.",
+      "sourceRef": "lesson-07-05#sections",
+      "sourceSectionRefs": [
+        "lesson-07-05#sec-01",
+        "lesson-07-05#sec-02",
+        "lesson-07-05#sec-03"
+      ],
+      "order": 17,
+      "approved": true
+    },
+    {
+      "aiSectionId": "ai-c07-l05-002",
+      "contentVersion": "v004",
+      "courseId": "course-07",
+      "courseTitle": {
+        "en": "General Networking Reference",
+        "ar": "مرجع شبكات عام"
+      },
+      "lessonId": "lesson-07-05",
+      "lessonTitle": {
+        "en": "Common Network Tools and Diagnostics",
+        "ar": "أدوات الشبكة والتشخيص الشائعة"
+      },
+      "language": "ar",
+      "body": "تساعد الأدوات الأساسية في تشخيص مشاكل الشبكة.\nيرسل ping طلبات صدى ICMP لاختبار إمكانية الوصول وقياس زمن الذهاب والإياب. إذا فشل ping فقد يكون المضيف متوقفًا أو محجوبًا بجدار ناري أو غير قابل للوصول بسبب مشكلة توجيه.\nيعرض traceroute (أو tracert في Windows) المسار الذي تسلكه الحزم إلى الوجهة بإظهار كل قفزة. تستعلم أدوات nslookup أو dig عن سجلات DNS مثل A وAAAA وCNAME وMX وNS. يعرض ipconfig (Windows) أو ip addr ‏(Linux) إعدادات IP. يعرض netstat أو ss الاتصالات النشطة والمنافذ المستمعة.\nتسلسل تشخيص بسيط: افحص إعدادات IP المحلية، ثم اختبر ping للبوابة الافتراضية، ثم ping لعنوان عام، ثم اختبر ترجمة أسماء DNS.",
+      "sourceRef": "lesson-07-05#sections",
+      "sourceSectionRefs": [
+        "lesson-07-05#sec-01",
+        "lesson-07-05#sec-02",
+        "lesson-07-05#sec-03"
+      ],
+      "order": 17,
+      "approved": true
+    },
+    {
+      "aiSectionId": "ai-c07-l06-001",
+      "contentVersion": "v004",
+      "courseId": "course-07",
+      "courseTitle": {
+        "en": "General Networking Reference",
+        "ar": "مرجع شبكات عام"
+      },
+      "lessonId": "lesson-07-06",
+      "lessonTitle": {
+        "en": "DNS Records, HTTP/HTTPS, and TLS",
+        "ar": "سجلات DNS وHTTP/HTTPS وTLS"
+      },
+      "language": "en",
+      "body": "Names, web traffic, and encryption work together.\nDNS records map names to information. Common records include A (IPv4 address), AAAA (IPv6 address), CNAME (alias to another name), MX (mail exchanger), NS (name server), and TXT (text/policy data).\nHTTP is the web application protocol. HTTPS is HTTP over TLS, which encrypts traffic and verifies the server identity with certificates. TLS protects confidentiality and integrity between client and server. A URL like https://example.com:443/path includes scheme, host, port, and path.\nWhen a browser opens an HTTPS site, it resolves DNS, connects to the server port, performs a TLS handshake, then sends an HTTP request such as GET.",
+      "sourceRef": "lesson-07-06#sections",
+      "sourceSectionRefs": [
+        "lesson-07-06#sec-01",
+        "lesson-07-06#sec-02",
+        "lesson-07-06#sec-03"
+      ],
+      "order": 18,
+      "approved": true
+    },
+    {
+      "aiSectionId": "ai-c07-l06-002",
+      "contentVersion": "v004",
+      "courseId": "course-07",
+      "courseTitle": {
+        "en": "General Networking Reference",
+        "ar": "مرجع شبكات عام"
+      },
+      "lessonId": "lesson-07-06",
+      "lessonTitle": {
+        "en": "DNS Records, HTTP/HTTPS, and TLS",
+        "ar": "سجلات DNS وHTTP/HTTPS وTLS"
+      },
+      "language": "ar",
+      "body": "تعمل الأسماء وحركة الويب والتشفير معًا.\nتربط سجلات DNS الأسماء بالمعلومات. من السجلات الشائعة: A (عنوان IPv4)، وAAAA (عنوان IPv6)، وCNAME (اسم مستعار لاسم آخر)، وMX (خادم البريد)، وNS (خادم الأسماء)، وTXT (بيانات نصية/سياسات).\nHTTP هو بروتوكول تطبيق الويب. وHTTPS هو HTTP فوق TLS الذي يشفر الحركة ويتحقق من هوية الخادم بالشهادات. يحمي TLS السرية والسلامة بين العميل والخادم. يحتوي عنوان مثل https://example.com:443/path على المخطط والمضيف والمنفذ والمسار.\nعند فتح موقع HTTPS يحل المتصفح DNS، ثم يتصل بمنفذ الخادم، ثم يجري مصافحة TLS، ثم يرسل طلب HTTP مثل GET.",
+      "sourceRef": "lesson-07-06#sections",
+      "sourceSectionRefs": [
+        "lesson-07-06#sec-01",
+        "lesson-07-06#sec-02",
+        "lesson-07-06#sec-03"
+      ],
+      "order": 18,
+      "approved": true
+    },
+    {
+      "aiSectionId": "ai-c07-l07-001",
+      "contentVersion": "v004",
+      "courseId": "course-07",
+      "courseTitle": {
+        "en": "General Networking Reference",
+        "ar": "مرجع شبكات عام"
+      },
+      "lessonId": "lesson-07-07",
+      "lessonTitle": {
+        "en": "Network Devices and Cables",
+        "ar": "أجهزة الشبكة والكابلات"
+      },
+      "language": "en",
+      "body": "Common network devices have different roles.\nA hub is a basic Layer 1 device that repeats incoming bits to all ports, so all devices share one collision domain. A bridge connects segments and filters traffic by MAC address. A switch is a smarter Layer 2 device that forwards frames to the correct port using a MAC table, reducing collisions.\nA router connects different networks and forwards packets using IP addresses and routing tables. A wireless access point (AP) provides Wi-Fi access to a wired network. A modem connects a network to an ISP link such as cable, DSL, or fiber by converting signals.\nCommon cables include twisted-pair Ethernet (Cat5e/Cat6 with RJ-45), fiber optic for high speed and long distance, and coaxial. Straight-through cables connect different device types; crossover is rarely needed with modern auto-MDI/MDI-X.",
+      "sourceRef": "lesson-07-07#sections",
+      "sourceSectionRefs": [
+        "lesson-07-07#sec-01",
+        "lesson-07-07#sec-02",
+        "lesson-07-07#sec-03"
+      ],
+      "order": 19,
+      "approved": true
+    },
+    {
+      "aiSectionId": "ai-c07-l07-002",
+      "contentVersion": "v004",
+      "courseId": "course-07",
+      "courseTitle": {
+        "en": "General Networking Reference",
+        "ar": "مرجع شبكات عام"
+      },
+      "lessonId": "lesson-07-07",
+      "lessonTitle": {
+        "en": "Network Devices and Cables",
+        "ar": "أجهزة الشبكة والكابلات"
+      },
+      "language": "ar",
+      "body": "لأجهزة الشبكة الشائعة أدوار مختلفة.\nالهاب جهاز أساسي من الطبقة 1 يكرر البتات الواردة إلى كل المنافذ، لذلك تشترك كل الأجهزة في نطاق تصادم واحد. الجسر يربط المقاطع ويرشح الحركة حسب عنوان MAC. السويتش جهاز أذكى من الطبقة 2 يمرر الإطارات إلى المنفذ الصحيح باستخدام جدول MAC فيقلل التصادمات.\nالراوتر يربط شبكات مختلفة ويمرر الحزم باستخدام عناوين IP وجداول التوجيه. نقطة الوصول اللاسلكية (AP) توفر اتصال Wi-Fi لشبكة سلكية. المودم يربط الشبكة بوصلة مزود الخدمة مثل الكابل أو DSL أو الألياف عبر تحويل الإشارات.\nمن الكابلات الشائعة: إيثرنت مزدوج مجدول (Cat5e/Cat6 مع RJ-45)، والألياف الضوئية للسرعة العالية والمسافات الطويلة، والمحوري. توصل الكابلات المستقيمة أنواع أجهزة مختلفة، ونادرًا ما نحتاج كابل crossover مع auto-MDI/MDI-X الحديث.",
+      "sourceRef": "lesson-07-07#sections",
+      "sourceSectionRefs": [
+        "lesson-07-07#sec-01",
+        "lesson-07-07#sec-02",
+        "lesson-07-07#sec-03"
+      ],
+      "order": 19,
+      "approved": true
+    }
+  ]
+}

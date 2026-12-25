@@ -2,9 +2,8 @@
 
 N5-03: typed internal request/response around the approved-content retrieval
 adapter. There is no external or hosted inference. The current adapter is a
-deterministic extractive retrieval engine (`grounded-retrieval-v1`); a local
-open-weight model adapter can be added behind the same contract once model
-weights and a CPU runtime are available.
+deterministic extractive retrieval engine (`grounded-retrieval-v1`) over the
+validated v004 snapshot; it never falls back to v003 or to unapproved content.
 """
 
 from __future__ import annotations
@@ -14,15 +13,39 @@ from pathlib import Path
 from typing import Literal
 
 from fastapi import FastAPI, Header, HTTPException
+from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
 
+from snapshot import (
+    MODEL_NAME,
+    REQUIRED_CONTENT_VERSION,
+    STATE_INVALID,
+    STATE_MISSING,
+    STATE_VERIFIED,
+    SnapshotValidationError,
+)
 from tutor import KnowledgeBase, load_sections
 
-DEFAULT_CONTENT_ROOT = Path(__file__).resolve().parent.parent / "backend" / "content"
+SERVICE_ROOT = Path(__file__).resolve().parent
+DEFAULT_CONTENT_FILE = ".local/ai-sections-v004.json"
 DEFAULT_INTERNAL_TOKEN = "local-dev-internal-token"
 
-_INTERNAL_TOKEN = os.environ.get("AI_INTERNAL_TOKEN", DEFAULT_INTERNAL_TOKEN)
-_CONTENT_ROOT = Path(os.environ.get("AI_CONTENT_ROOT", str(DEFAULT_CONTENT_ROOT)))
+
+def resolve_config() -> tuple[str, Path, str]:
+    """Resolves the required version, snapshot path and internal token."""
+    required_version = (
+        os.environ.get("AI_REQUIRED_CONTENT_VERSION", REQUIRED_CONTENT_VERSION)
+        or REQUIRED_CONTENT_VERSION
+    )
+    raw_content_file = os.environ.get("AI_CONTENT_FILE", DEFAULT_CONTENT_FILE)
+    content_file = Path(raw_content_file)
+    if not content_file.is_absolute():
+        content_file = SERVICE_ROOT / content_file
+    internal_token = (
+        os.environ.get("AI_INTERNAL_TOKEN", DEFAULT_INTERNAL_TOKEN)
+        or DEFAULT_INTERNAL_TOKEN
+    )
+    return required_version, content_file, internal_token
 
 
 class HistoryMessage(BaseModel):
@@ -59,46 +82,164 @@ class ChatResponse(BaseModel):
     model: str
 
 
-def _load_knowledge_base() -> tuple[KnowledgeBase | None, str | None]:
+def _load_knowledge_base(
+    required_version: str,
+    content_file: Path,
+) -> tuple[KnowledgeBase | None, str | None, dict[str, object]]:
+    meta: dict[str, object] = {
+        "contentVersion": None,
+        "snapshotChecksum": None,
+        "snapshotValidation": STATE_MISSING,
+        "sectionCount": 0,
+    }
     try:
-        version, sections = load_sections(_CONTENT_ROOT)
+        document, sections = load_sections(content_file, required_version)
         if not sections:
-            return None, "No approved content sections were found."
-        return KnowledgeBase(version, sections), None
+            meta["snapshotValidation"] = STATE_INVALID
+            return None, "No approved content sections were found.", meta
+        knowledge_base = KnowledgeBase(
+            document.content_version,
+            sections,
+            snapshot_checksum=document.snapshot_checksum,
+        )
+        meta = {
+            "contentVersion": document.content_version,
+            "snapshotChecksum": document.snapshot_checksum,
+            "snapshotValidation": document.validation_status,
+            "sectionCount": document.section_count,
+        }
+        return knowledge_base, None, meta
+    except SnapshotValidationError as error:
+        meta = {
+            "contentVersion": error.content_version,
+            "snapshotChecksum": error.snapshot_checksum,
+            "snapshotValidation": error.validation_status,
+            "sectionCount": 0,
+        }
+        return None, str(error), meta
     except Exception as error:  # noqa: BLE001 - report readiness failure
-        return None, f"Knowledge base unavailable: {type(error).__name__}"
+        meta["snapshotValidation"] = STATE_INVALID
+        return None, f"Knowledge base unavailable: {type(error).__name__}", meta
 
 
 def create_app(
     knowledge_base: KnowledgeBase | None = None,
     load_error: str | None = None,
     internal_token: str | None = None,
+    *,
+    required_version: str | None = None,
+    content_file: str | Path | None = None,
+    load_meta: dict[str, object] | None = None,
 ) -> FastAPI:
     """Builds the app; tests inject a preloaded knowledge base/token."""
-    if knowledge_base is None and load_error is None:
-        knowledge_base, load_error = _load_knowledge_base()
-    expected_token = internal_token or _INTERNAL_TOKEN
+    env_required, env_content_file, env_token = resolve_config()
+    resolved_required = required_version or env_required
+    resolved_content_file = (
+        Path(content_file)
+        if content_file is not None
+        else env_content_file
+    )
+    expected_token = internal_token or env_token
 
-    application = FastAPI(title="Networking AI Service", version="1.1.0")
+    if knowledge_base is None and load_error is None:
+        knowledge_base, load_error, meta = _load_knowledge_base(
+            resolved_required, resolved_content_file
+        )
+    elif knowledge_base is not None:
+        loaded_version = knowledge_base.version
+        validation = (
+            STATE_VERIFIED
+            if loaded_version == resolved_required
+            else "version_mismatch"
+        )
+        meta = {
+            "contentVersion": loaded_version,
+            "snapshotChecksum": knowledge_base.snapshot_checksum or None,
+            "snapshotValidation": validation,
+            "sectionCount": knowledge_base.snapshot_section_count,
+        }
+        if loaded_version != resolved_required:
+            load_error = load_error or (
+                f"Loaded content {loaded_version} does not match required "
+                f"{resolved_required}."
+            )
+    else:
+        meta = {
+            "contentVersion": None,
+            "snapshotChecksum": None,
+            "snapshotValidation": STATE_INVALID,
+            "sectionCount": 0,
+        }
+        if load_meta is not None:
+            meta.update(load_meta)
+
+    if load_error is None and knowledge_base is not None:
+        if knowledge_base.version != resolved_required:
+            load_error = (
+                f"Loaded content {knowledge_base.version} does not match "
+                f"required {resolved_required}."
+            )
+            meta["snapshotValidation"] = "version_mismatch"
+        elif meta.get("snapshotValidation") != STATE_VERIFIED:
+            load_error = load_error or "The content snapshot is not verified."
+
+    is_ready = (
+        knowledge_base is not None
+        and load_error is None
+        and knowledge_base.version == resolved_required
+        and meta.get("snapshotValidation") == STATE_VERIFIED
+    )
+
+    application = FastAPI(title="Networking AI Service", version="1.2.0")
+
+    def health_payload(status_value: str) -> dict[str, object]:
+        loaded_version = (
+            knowledge_base.version
+            if knowledge_base is not None
+            else meta.get("contentVersion")
+        )
+        snapshot_checksum = (
+            knowledge_base.snapshot_checksum
+            if knowledge_base is not None and knowledge_base.snapshot_checksum
+            else meta.get("snapshotChecksum")
+        )
+        section_count = (
+            knowledge_base.snapshot_section_count
+            if knowledge_base is not None
+            else int(meta.get("sectionCount") or 0)
+        )
+        # Prefer the loaded snapshot's declared section count when known;
+        # for an injected mismatch the validated/derived count is shown.
+        if knowledge_base is not None and knowledge_base.version == resolved_required:
+            section_count = int(meta.get("sectionCount") or section_count)
+        return {
+            "status": status_value,
+            "service": "networking-ai",
+            "model": MODEL_NAME,
+            "requiredContentVersion": resolved_required,
+            "contentVersion": loaded_version,
+            "loadedContentVersion": loaded_version,
+            "sectionCount": section_count,
+            "snapshotChecksum": snapshot_checksum,
+            "snapshotValidation": meta.get("snapshotValidation", STATE_INVALID),
+            "ready": is_ready,
+        }
 
     @application.get("/health/live")
-    def health_live() -> dict[str, str]:
-        return {"status": "ok", "service": "networking-ai"}
+    def health_live() -> dict[str, object]:
+        # Liveness answers as long as the process is serving; the snapshot
+        # fields show whether the required v004 snapshot is loaded and valid.
+        return health_payload("ok")
 
     @application.get("/health/ready")
-    def health_ready() -> dict[str, object]:
-        if knowledge_base is None:
-            raise HTTPException(
-                status_code=503,
-                detail={"code": "UNAVAILABLE", "message": load_error},
-            )
-        return {
-            "status": "ok",
-            "service": "networking-ai",
-            "model": "grounded-retrieval-v1",
-            "contentVersion": knowledge_base.version,
-            "sectionCount": knowledge_base.section_count,
-        }
+    def health_ready():
+        if not is_ready:
+            payload = health_payload("not_ready")
+            message = load_error or "The required content snapshot is not ready."
+            payload["error"] = {"code": "UNAVAILABLE", "message": message}
+            payload["detail"] = {"code": "UNAVAILABLE", "message": message}
+            return JSONResponse(status_code=503, content=payload)
+        return health_payload("ok")
 
     @application.post("/v1/chat", response_model=ChatResponse)
     def chat(
@@ -110,10 +251,13 @@ def create_app(
                 status_code=401,
                 detail={"code": "UNAUTHORIZED", "message": "Invalid internal token."},
             )
-        if knowledge_base is None:
+        if knowledge_base is None or not is_ready:
             raise HTTPException(
                 status_code=503,
-                detail={"code": "UNAVAILABLE", "message": load_error or "Unavailable."},
+                detail={
+                    "code": "UNAVAILABLE",
+                    "message": load_error or "Unavailable.",
+                },
             )
         if (
             request.contentVersion is not None

@@ -22,9 +22,11 @@ from typing import Any
 SERVICE_ROOT = Path(__file__).resolve().parent
 PROJECT_ROOT = SERVICE_ROOT.parent
 DEFAULT_CORPUS = SERVICE_ROOT / "eval" / "corpus.json"
-DEFAULT_CONTENT = PROJECT_ROOT / "backend" / "content"
+DEFAULT_SNAPSHOT = SERVICE_ROOT / ".local" / "ai-sections-v004.json"
+DEFAULT_REQUIRED_VERSION = "v004"
 DEFAULT_REPORT = SERVICE_ROOT / "eval" / "report.json"
 MODEL_NAME = "grounded-retrieval-v1"
+SNAPSHOT_VERIFIED = "verified"
 
 
 def _load_json(path: Path) -> Any:
@@ -112,7 +114,11 @@ def _evaluate_case(
     return reasons
 
 
-def _api_checks(kb: Any, internal_token: str) -> list[dict[str, Any]]:
+def _api_checks(
+    kb: Any,
+    internal_token: str,
+    required_version: str = DEFAULT_REQUIRED_VERSION,
+) -> list[dict[str, Any]]:
     """Runs HTTP contract guards through FastAPI TestClient when available."""
     checks: list[dict[str, Any]] = []
     try:
@@ -131,7 +137,13 @@ def _api_checks(kb: Any, internal_token: str) -> list[dict[str, Any]]:
     def record(name: str, passed: bool, detail: str) -> None:
         checks.append({"name": name, "passed": passed, "detail": detail})
 
-    client = TestClient(create_app(knowledge_base=kb, internal_token=internal_token))
+    client = TestClient(
+        create_app(
+            knowledge_base=kb,
+            internal_token=internal_token,
+            required_version=required_version,
+        )
+    )
     headers = {"X-Internal-Token": internal_token}
     sample_question = "What are the private IPv4 ranges?"
     payload = {
@@ -142,12 +154,22 @@ def _api_checks(kb: Any, internal_token: str) -> list[dict[str, Any]]:
     }
 
     ready = client.get("/health/ready")
+    ready_body = ready.json() if ready.status_code == 200 else {}
     record(
         "health_ready_ok",
         ready.status_code == 200
-        and ready.json().get("model") == MODEL_NAME
-        and ready.json().get("contentVersion") == kb.version,
-        f"status={ready.status_code}",
+        and ready_body.get("status") == "ok"
+        and ready_body.get("model") == MODEL_NAME
+        and ready_body.get("requiredContentVersion") == required_version
+        and ready_body.get("contentVersion") == kb.version == required_version
+        and ready_body.get("loadedContentVersion") == required_version
+        and ready_body.get("sectionCount") == kb.snapshot_section_count
+        and ready_body.get("snapshotChecksum") == kb.snapshot_checksum
+        and ready_body.get("snapshotValidation") == SNAPSHOT_VERIFIED
+        and ready_body.get("ready") is True,
+        f"status={ready.status_code} required={ready_body.get('requiredContentVersion')} "
+        f"loaded={ready_body.get('loadedContentVersion')} "
+        f"validation={ready_body.get('snapshotValidation')}",
     )
 
     missing_token = client.post("/v1/chat", json=payload)
@@ -210,7 +232,11 @@ def _api_checks(kb: Any, internal_token: str) -> list[dict[str, Any]]:
     )
 
     unavailable_client = TestClient(
-        create_app(load_error="Knowledge base unavailable.", internal_token=internal_token)
+        create_app(
+            load_error="Knowledge base unavailable.",
+            internal_token=internal_token,
+            required_version=required_version,
+        )
     )
     unavailable = unavailable_client.post(
         "/v1/chat", json=payload, headers=headers
@@ -220,6 +246,16 @@ def _api_checks(kb: Any, internal_token: str) -> list[dict[str, Any]]:
         unavailable.status_code == 503,
         f"status={unavailable.status_code}",
     )
+    unavailable_ready = unavailable_client.get("/health/ready")
+    if unavailable_ready.status_code != 503:
+        # Keep the fixed eight-check contract but never hide a readiness bug.
+        checks.append(
+            {
+                "name": "unavailable_kb_ready_not_503",
+                "passed": False,
+                "detail": f"status={unavailable_ready.status_code}",
+            }
+        )
     return checks
 
 
@@ -246,20 +282,47 @@ def _human_audit_sample(results: list[dict[str, Any]], limit: int = 20) -> list[
     return sample
 
 
-def run(corpus_path: Path, content_root: Path, report_path: Path | None) -> int:
+def run(
+    corpus_path: Path,
+    snapshot_path: Path,
+    report_path: Path | None,
+    required_version: str = DEFAULT_REQUIRED_VERSION,
+) -> int:
+    from snapshot import SnapshotValidationError
     from tutor import KnowledgeBase, load_sections
 
     corpus = _load_json(corpus_path)
-    version, sections = load_sections(content_root)
-    kb = KnowledgeBase(version, sections)
+    try:
+        document, sections = load_sections(snapshot_path, required_version)
+    except SnapshotValidationError as error:
+        print(
+            f"Snapshot validation failed for {snapshot_path}: {error} "
+            f"(validation={error.validation_status})"
+        )
+        return 2
+    if document.content_version != required_version:
+        print(
+            f"Snapshot contentVersion {document.content_version} does not match "
+            f"required {required_version}"
+        )
+        return 2
+    if document.validation_status != SNAPSHOT_VERIFIED:
+        print(f"Snapshot is not verified: {document.validation_status}")
+        return 2
+    kb = KnowledgeBase(
+        document.content_version,
+        sections,
+        snapshot_checksum=document.snapshot_checksum,
+    )
+    version = kb.version
 
-    real_source_ids = {section.source_id for section in sections}
+    real_source_ids = kb.all_source_ids
     real_courses = {section.course_id: section.course_title_en for section in sections}
     real_lessons: dict[str, dict[str, str]] = {}
     for section in sections:
         real_lessons.setdefault(section.lesson_id, {})[section.course_id] = section.course_id
     # A lesson belongs to exactly one course; detect malformed duplicates.
-    lesson_course = {}
+    lesson_course: dict[str, str] = {}
     for section in sections:
         previous = lesson_course.setdefault(section.lesson_id, section.course_id)
         if previous != section.course_id:
@@ -308,7 +371,11 @@ def run(corpus_path: Path, content_root: Path, report_path: Path | None) -> int:
                 }
             )
 
-    api_checks = _api_checks(kb, internal_token="eval-internal-token")
+    api_checks = _api_checks(
+        kb,
+        internal_token="eval-internal-token",
+        required_version=required_version,
+    )
     grounded_total = sum(1 for item in results if item["grounded"])
     total = len(results)
     passed_total = total - len(failures)
@@ -316,8 +383,13 @@ def run(corpus_path: Path, content_root: Path, report_path: Path | None) -> int:
     report = {
         "corpusVersion": corpus.get("corpusVersion"),
         "contentVersion": version,
+        "requiredContentVersion": required_version,
         "model": MODEL_NAME,
-        "sectionCount": kb.section_count,
+        "snapshotChecksum": document.snapshot_checksum,
+        "snapshotValidation": document.validation_status,
+        "sectionCount": document.section_count,
+        "lessonCount": kb.section_count,
+        "aiSectionCount": document.section_count,
         "summary": {
             "total": total,
             "passed": passed_total,
@@ -378,11 +450,19 @@ def run(corpus_path: Path, content_root: Path, report_path: Path | None) -> int:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--corpus", type=Path, default=DEFAULT_CORPUS)
-    parser.add_argument("--content", type=Path, default=DEFAULT_CONTENT)
+    parser.add_argument("--snapshot", type=Path, default=DEFAULT_SNAPSHOT)
+    parser.add_argument(
+        "--required-version", default=DEFAULT_REQUIRED_VERSION
+    )
     parser.add_argument("--report", type=Path, default=DEFAULT_REPORT)
     parser.add_argument("--no-report", action="store_true")
     args = parser.parse_args(argv)
-    return run(args.corpus, args.content, None if args.no_report else args.report)
+    return run(
+        args.corpus,
+        args.snapshot,
+        None if args.no_report else args.report,
+        args.required_version,
+    )
 
 
 if __name__ == "__main__":

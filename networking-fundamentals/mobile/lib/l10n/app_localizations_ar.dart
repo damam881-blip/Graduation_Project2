@@ -321,8 +321,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get yourLearningIdentityTitle => 'هويتك التعليمية';
 
   @override
-  String get progressTrackingUnavailable =>
-      'تتبّع التقدم غير متاح في هذا الإصدار بعد. سجل قراءتك لا يُقيَّم ولا يُزامَن.';
+  String get progressTrackingSummary =>
+      'تقدم الدروس والاختبارات يُتزامن مع حسابك.';
 
   @override
   String get learningPreferences => 'تفضيلات التعلم';
@@ -1246,7 +1246,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get aiTutorSuggestion2 => 'كيف يعمل DHCP؟';
 
   @override
-  String get aiTutorSuggestion3 => 'ما الفرق بين السويتش والراوتر؟';
+  String get aiTutorSuggestion3 =>
+      'كيف يمرر المبدل الإطارات باستخدام عناوين MAC؟';
 
   @override
   String get aiTutorPrivacyUpdated =>

@@ -1,0 +1,8 @@
+# Local, machine-generated runtime state (emulator assets, AI v004 snapshot)
+.local/
+*.local
+
+# Local environment files
+.env
+.env.*
+!.env.example

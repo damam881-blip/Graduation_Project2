@@ -327,8 +327,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get yourLearningIdentityTitle => 'Your learning identity';
 
   @override
-  String get progressTrackingUnavailable =>
-      'Progress tracking is not available in this version yet. Your reading history is not scored or synced.';
+  String get progressTrackingSummary =>
+      'Lesson and quiz progress is synced with your account.';
 
   @override
   String get learningPreferences => 'Learning preferences';
@@ -1263,7 +1263,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get aiTutorSuggestion3 =>
-      'What is the difference between a switch and a router?';
+      'How does a switch forward frames using MAC addresses?';
 
   @override
   String get aiTutorPrivacyUpdated =>

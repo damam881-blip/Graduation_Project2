@@ -23,7 +23,9 @@
     "ai:export:test": "node --test ../tests/ai-export.n3.test.mjs",
     "ai:export:validate": "node scripts/export-ai.cjs validate",
     "ai:export:run": "node scripts/export-ai.cjs export",
-    "ai:export:preview": "node scripts/export-ai.cjs preview"
+    "ai:export:preview": "node scripts/export-ai.cjs preview",
+    "ai:snapshot:run": "node scripts/export-ai-snapshot.cjs",
+    "ai:snapshot:test": "node --test ../tests/ai-snapshot.test.mjs"
   },
   "engines": {
     "node": "24"

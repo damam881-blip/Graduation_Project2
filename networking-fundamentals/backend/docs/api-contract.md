@@ -181,10 +181,13 @@ body**; any body is ignored (tested).
 - `405` → `METHOD_NOT_SUPPORTED` with `Allow: POST`
 - `503` → `PROFILE_UNAVAILABLE` (retryable; never loop)
 
-Deferred by design: provisioning does **not** set the `role` custom claim, so a
-brand-new account still receives `403` from `/studentAccess` until the role
-claim is assigned. Role assignment is an authorization decision, not a profile
-write, and belongs to the N4/N5 work.
+First-time provisioning assigns the trusted `role: "student"` custom claim on
+the Firebase Auth user when that user has no `role` claim yet, before creating
+`users/{uid}`. An existing custom `role` claim (for example an operator-created
+Admin) is preserved, and later `/profile` calls never re-grant a removed claim.
+The current ID token does not yet carry the new claim, so clients must refresh
+it after a successful `POST /profile` before calling role-gated endpoints; the
+Flutter client does this atomically in `ProfileApi.provision()`.
 
 ### 5.6 `POST /deleteAccount` — delete the caller's account
 

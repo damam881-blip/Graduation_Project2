@@ -5,6 +5,9 @@ import {randomUUID} from "node:crypto";
 const profileUrl =
   "http://127.0.0.1:5001/demo-networking-p1/us-central1/profile";
 
+const studentAccessUrl =
+  "http://127.0.0.1:5001/demo-networking-p1/us-central1/studentAccess";
+
 const authUrl =
   "http://127.0.0.1:9099/identitytoolkit.googleapis.com/v1";
 
@@ -43,7 +46,37 @@ async function createTestUser(displayName) {
     `Test user creation failed: ${JSON.stringify(body)}`
   );
 
-  return {token: body.idToken, uid: body.localId};
+  return {
+    token: body.idToken,
+    uid: body.localId,
+    email,
+    password: "LocalTestPassword123!",
+  };
+}
+
+/**
+ * Signs an emulator user in again to obtain a token with current claims.
+ *
+ * @param {{email: string, password: string}} user - Test user credentials.
+ * @return {Promise<string>} Fresh ID token.
+ */
+async function signInAgain(user) {
+  const response = await fetch(
+    `${authUrl}/accounts:signInWithPassword?key=demo-api-key`,
+    {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({
+        email: user.email,
+        password: user.password,
+        returnSecureToken: true,
+      }),
+    }
+  );
+  const body = await response.json();
+
+  assert.equal(response.status, 200, JSON.stringify(body));
+  return body.idToken;
 }
 
 /**
@@ -120,6 +153,29 @@ test("First call creates the profile and disables caching", async () => {
       created: true,
     },
   });
+});
+
+test("First provisioning assigns the student role claim to refreshed tokens", async () => {
+  const user = await createTestUser("New Student");
+  const response = await callProfile(user.token);
+
+  assert.equal(response.status, 200);
+
+  const stale = await fetch(studentAccessUrl, {
+    headers: {Authorization: `Bearer ${user.token}`},
+  });
+
+  assert.equal(stale.status, 403);
+
+  const refreshedToken = await signInAgain(user);
+  const access = await fetch(studentAccessUrl, {
+    headers: {Authorization: `Bearer ${refreshedToken}`},
+  });
+  const body = await access.json();
+
+  assert.equal(access.status, 200);
+  assert.equal(body.data.uid, user.uid);
+  assert.equal(body.data.role, "student");
 });
 
 test("Second call is idempotent", async () => {

@@ -170,12 +170,92 @@ function validateSection(document, where, errors) {
   if (typeof document.body !== "string" || document.body.length === 0) {
     errors.push({code: "MISSING_FIELD", where: `${where}.body`, message: "body is required"});
   }
+  if (!Array.isArray(document.sourceSectionRefs) || document.sourceSectionRefs.length === 0) {
+    errors.push({
+      code: "MISSING_FIELD",
+      where: `${where}.sourceSectionRefs`,
+      message: "sourceSectionRefs is required",
+    });
+  } else {
+    for (const ref of document.sourceSectionRefs) {
+      if (typeof ref !== "string" || !/^lesson-\d{2}-\d{2}#sec-\d{2}$/.test(ref)) {
+        errors.push({
+          code: "INVALID_SOURCE_REF",
+          where: `${where}.sourceSectionRefs`,
+          message: "sourceSectionRefs entries must be lesson-XX-YY#sec-NN",
+        });
+      }
+    }
+  }
+  if (
+    !document.courseTitle ||
+    !localized(document.courseTitle, "en") ||
+    !localized(document.courseTitle, "ar")
+  ) {
+    errors.push({
+      code: "MISSING_FIELD",
+      where: `${where}.courseTitle`,
+      message: "bilingual courseTitle is required",
+    });
+  }
+  if (
+    !document.lessonTitle ||
+    !localized(document.lessonTitle, "en") ||
+    !localized(document.lessonTitle, "ar")
+  ) {
+    errors.push({
+      code: "MISSING_FIELD",
+      where: `${where}.lessonTitle`,
+      message: "bilingual lessonTitle is required",
+    });
+  }
   if (!Array.isArray(document.keywords) || document.keywords.length === 0) {
     errors.push({code: "MISSING_FIELD", where: `${where}.keywords`, message: "keywords are required"});
   }
   if (document.approved !== true) {
     errors.push({code: "NOT_APPROVED", where, message: "approved must be true"});
   }
+}
+
+/**
+ * Builds the approved plain-text body and true source-section provenance for
+ * one lesson and language.
+ *
+ * Only sections that actually contribute non-empty approved prose to this
+ * language's body are listed in `sourceSectionRefs`.
+ *
+ * @param {object} lesson - Published lesson document.
+ * @param {string} language - Language code.
+ * @return {{body: string, sourceSectionRefs: string[]}} Body and refs.
+ */
+function buildBodyWithProvenance(lesson, language) {
+  const parts = [];
+  const refs = [];
+  const summary = localized(lesson.summary, language);
+  if (summary) parts.push(toPlainText(summary));
+
+  for (const section of Array.isArray(lesson.sections) ? lesson.sections : []) {
+    if (!section || typeof section !== "object") continue;
+    let text = "";
+    if (section.type === "text" || section.type === "example") {
+      text = localized(section.text, language);
+    } else {
+      const caption = localized(section.caption, language);
+      const alt = localized(section.alt, language);
+      const fallback = localized(section.fallback, language);
+      text = caption || alt || fallback;
+    }
+    const plain = toPlainText(text);
+    if (!plain) continue;
+    parts.push(plain);
+    const sectionId = typeof section.sectionId === "string" ? section.sectionId : "";
+    const ref = /^sec-\d{2}$/.test(sectionId) ? `${lesson.lessonId}#${sectionId}` : "";
+    if (!refs.includes(ref)) refs.push(ref);
+  }
+  return {
+    body: [...new Set(parts.filter(Boolean))].join("\n"),
+    sourceSectionRefs: refs,
+  };
 }
 
 /**
@@ -186,24 +266,7 @@ function validateSection(document, where, errors) {
  * @return {string} Plain-text body.
  */
 function buildBody(lesson, language) {
-  const parts = [];
-  const summary = localized(lesson.summary, language);
-  if (summary) parts.push(toPlainText(summary));
-
-  for (const section of Array.isArray(lesson.sections) ? lesson.sections : []) {
-    if (!section || typeof section !== "object") continue;
-    if (section.type === "text" || section.type === "example") {
-      const text = localized(section.text, language);
-      if (text) parts.push(toPlainText(text));
-      continue;
-    }
-    const caption = localized(section.caption, language);
-    const alt = localized(section.alt, language);
-    const fallback = localized(section.fallback, language);
-    const text = caption || alt || fallback;
-    if (text) parts.push(toPlainText(text));
-  }
-  return [...new Set(parts.filter(Boolean))].join("\n");
+  return buildBodyWithProvenance(lesson, language).body;
 }
 
 /**
@@ -242,16 +305,25 @@ function buildSection(course, lesson, version, language) {
   const lessonNumber = String(lesson.lessonId).split("-").pop();
   const suffix = language === "en" ? "001" : "002";
   const heading = localized(lesson.title, language);
-  const body = buildBody(lesson, language);
+  const {body, sourceSectionRefs} = buildBodyWithProvenance(lesson, language);
   const section = {
     sectionId: `ai-c${courseNumber}-l${lessonNumber}-${suffix}`,
     courseId: course.courseId,
+    courseTitle: {
+      en: localized(course.title, "en"),
+      ar: localized(course.title, "ar"),
+    },
     lessonId: lesson.lessonId,
+    lessonTitle: {
+      en: localized(lesson.title, "en"),
+      ar: localized(lesson.title, "ar"),
+    },
     language,
     heading,
     body,
     keywords: buildKeywords(course, lesson, body, language),
     sourceRef: `${lesson.lessonId}#sections`,
+    sourceSectionRefs,
     order: ((Number(lesson.order) - 1) * 2) + (language === "en" ? 1 : 2),
     approved: true,
   };
