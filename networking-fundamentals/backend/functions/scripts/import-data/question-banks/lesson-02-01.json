@@ -1,0 +1,548 @@
+{
+  "quizId": "quiz-c02-l01",
+  "type": "lesson",
+  "courseId": "course-02",
+  "lessonId": "lesson-02-01",
+  "questions": [
+    {
+      "questionId": "q001",
+      "type": "mcq",
+      "prompt": {
+        "en": "How is an IPv4 address represented in dotted-decimal notation?",
+        "ar": "كيف يُمثّل عنوان IPv4 باستخدام التدوين العشري المنقط؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "As four decimal octets separated by dots",
+            "ar": "أربع ثمانيات عشرية تفصل بينها نقاط"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "As two decimal numbers separated by a slash",
+            "ar": "رقمين عشريين يفصل بينهما خط مائل"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "As one uninterrupted decimal number",
+            "ar": "رقم عشري واحد متصل"
+          }
+        },
+        {
+          "optionId": "d",
+          "text": {
+            "en": "As eight decimal octets separated by colons",
+            "ar": "ثماني ثمانيات عشرية تفصل بينها نقطتان"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "An IPv4 address is written as four decimal octets separated by dots.",
+        "ar": "يُكتب عنوان IPv4 على شكل أربع ثمانيات عشرية تفصل بينها نقاط."
+      },
+      "difficulty": "easy",
+      "sourceRef": "lesson-02-01/sec-01"
+    },
+    {
+      "questionId": "q002",
+      "type": "mcq",
+      "prompt": {
+        "en": "How many decimal octets make up an IPv4 address?",
+        "ar": "كم عدد الثمانيات العشرية التي يتكون منها عنوان IPv4؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "Two",
+            "ar": "اثنتان"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "Four",
+            "ar": "أربع"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "Six",
+            "ar": "ست"
+          }
+        },
+        {
+          "optionId": "d",
+          "text": {
+            "en": "Eight",
+            "ar": "ثمان"
+          }
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": {
+        "en": "IPv4 uses four decimal octets to represent its 32-bit address.",
+        "ar": "يستخدم IPv4 أربع ثمانيات عشرية لتمثيل عنوانه المكوّن من 32 بت."
+      },
+      "difficulty": "easy",
+      "sourceRef": "lesson-02-01/sec-01"
+    },
+    {
+      "questionId": "q003",
+      "type": "mcq",
+      "prompt": {
+        "en": "What is the valid decimal range for each IPv4 octet?",
+        "ar": "ما النطاق العشري الصحيح لقيم كل ثمانية في عنوان IPv4؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "1 to 128",
+            "ar": "من 1 إلى 128"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "0 to 127",
+            "ar": "من 0 إلى 127"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "0 to 255",
+            "ar": "من 0 إلى 255"
+          }
+        },
+        {
+          "optionId": "d",
+          "text": {
+            "en": "0 to 512",
+            "ar": "من 0 إلى 512"
+          }
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": {
+        "en": "Each IPv4 octet has a decimal value ranging from 0 through 255.",
+        "ar": "تتراوح القيمة العشرية لكل ثمانية في IPv4 من 0 إلى 255."
+      },
+      "difficulty": "easy",
+      "sourceRef": "lesson-02-01/sec-01"
+    },
+    {
+      "questionId": "q004",
+      "type": "mcq",
+      "prompt": {
+        "en": "Consider the address 192.168.1.50. How many values appear in its dotted-decimal representation?",
+        "ar": "تأمل العنوان 192.168.1.50. كم قيمة تظهر في تمثيله العشري المنقط؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "Two",
+            "ar": "اثنتان"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "Three",
+            "ar": "ثلاث"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "Five",
+            "ar": "خمس"
+          }
+        },
+        {
+          "optionId": "d",
+          "text": {
+            "en": "Four",
+            "ar": "أربع"
+          }
+        }
+      ],
+      "correctOptionId": "d",
+      "explanation": {
+        "en": "The example contains four decimal values: 192, 168, 1, and 50.",
+        "ar": "يحتوي المثال على أربع قيم عشرية: 192 و168 و1 و50."
+      },
+      "difficulty": "easy",
+      "sourceRef": "lesson-02-01/sec-01"
+    },
+    {
+      "questionId": "q005",
+      "type": "mcq",
+      "prompt": {
+        "en": "Which of the following values is outside the valid range of a single IPv4 octet?",
+        "ar": "أي من القيم التالية يقع خارج النطاق الصحيح لثمانية واحدة في IPv4؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "255",
+            "ar": "255"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "256",
+            "ar": "256"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "128",
+            "ar": "128"
+          }
+        },
+        {
+          "optionId": "d",
+          "text": {
+            "en": "0",
+            "ar": "0"
+          }
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": {
+        "en": "An octet can range only from 0 to 255, so 256 is outside the valid range.",
+        "ar": "يمكن أن تتراوح قيمة الثمانية فقط من 0 إلى 255، لذلك تقع 256 خارج النطاق الصحيح."
+      },
+      "difficulty": "medium",
+      "sourceRef": "lesson-02-01/sec-01"
+    },
+    {
+      "questionId": "q006",
+      "type": "mcq",
+      "prompt": {
+        "en": "A student writes an IPv4 address using four decimal values but separates them with commas instead of dots. Which part of the required notation is incorrect?",
+        "ar": "كتب طالب عنوان IPv4 باستخدام أربع قيم عشرية، لكنه فصل بينها بفواصل بدلًا من النقاط. ما الجزء غير الصحيح في طريقة الكتابة؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "The values should be separated by dots",
+            "ar": "يجب الفصل بين القيم باستخدام النقاط"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "The address must contain eight values",
+            "ar": "يجب أن يحتوي العنوان على ثماني قيم"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "The values must be written as words",
+            "ar": "يجب كتابة القيم بالكلمات"
+          }
+        },
+        {
+          "optionId": "d",
+          "text": {
+            "en": "The address must contain only one value",
+            "ar": "يجب أن يحتوي العنوان على قيمة واحدة فقط"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "Dotted-decimal notation separates the four decimal octets using dots.",
+        "ar": "يفصل التدوين العشري المنقط بين الثمانيات العشرية الأربع باستخدام النقاط."
+      },
+      "difficulty": "medium",
+      "sourceRef": "lesson-02-01/sec-01"
+    },
+    {
+      "questionId": "q007",
+      "type": "mcq",
+      "prompt": {
+        "en": "Which statement correctly describes the total length of an IPv4 address?",
+        "ar": "أي عبارة تصف بشكل صحيح الطول الإجمالي لعنوان IPv4؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "It contains 16 bits arranged into four octets",
+            "ar": "يتكون من 16 بت موزعة على أربع ثمانيات"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "It contains 64 bits arranged into four octets",
+            "ar": "يتكون من 64 بت موزعة على أربع ثمانيات"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "It contains 32 bits written as four decimal octets",
+            "ar": "يتكون من 32 بت ويُكتب على شكل أربع ثمانيات عشرية"
+          }
+        },
+        {
+          "optionId": "d",
+          "text": {
+            "en": "It contains 128 bits written as eight octets",
+            "ar": "يتكون من 128 بت ويُكتب على شكل ثماني ثمانيات"
+          }
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": {
+        "en": "IPv4 addresses are 32 bits long and are represented using four decimal octets.",
+        "ar": "يبلغ طول عناوين IPv4 مقدار 32 بت، ويتم تمثيلها باستخدام أربع ثمانيات عشرية."
+      },
+      "difficulty": "medium",
+      "sourceRef": "lesson-02-01/sec-01"
+    },
+    {
+      "questionId": "q008",
+      "type": "mcq",
+      "prompt": {
+        "en": "An IPv4 address contains a network part and a host part. What determines the boundary between them?",
+        "ar": "يحتوي عنوان IPv4 على جزء للشبكة وجزء للمضيف. ما الذي يحدد الحد الفاصل بينهما؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "The number of devices currently connected",
+            "ar": "عدد الأجهزة المتصلة حاليًا"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "The subnet mask",
+            "ar": "قناع الشبكة الفرعية"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "The physical length of the network cable",
+            "ar": "الطول الفعلي لكابل الشبكة"
+          }
+        },
+        {
+          "optionId": "d",
+          "text": {
+            "en": "The computer's operating system",
+            "ar": "نظام تشغيل الحاسوب"
+          }
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": {
+        "en": "The subnet mask determines where the network part ends and the host part begins.",
+        "ar": "يحدد قناع الشبكة الفرعية أين ينتهي جزء الشبكة وأين يبدأ جزء المضيف."
+      },
+      "difficulty": "easy",
+      "sourceRef": "lesson-02-01/sec-03"
+    },
+    {
+      "questionId": "q009",
+      "type": "mcq",
+      "prompt": {
+        "en": "Which two logical parts are identified in an IPv4 address by the lesson?",
+        "ar": "ما الجزآن المنطقيان اللذان يحددهما الدرس في عنوان IPv4؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "Source and destination",
+            "ar": "المصدر والوجهة"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "Public and private",
+            "ar": "عام وخاص"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "Network and host",
+            "ar": "الشبكة والمضيف"
+          }
+        },
+        {
+          "optionId": "d",
+          "text": {
+            "en": "Wireless and wired",
+            "ar": "لاسلكي وسلكي"
+          }
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": {
+        "en": "The lesson identifies a network part and a host part within an IPv4 address.",
+        "ar": "يحدد الدرس جزءًا للشبكة وجزءًا للمضيف داخل عنوان IPv4."
+      },
+      "difficulty": "easy",
+      "sourceRef": "lesson-02-01/sec-03"
+    },
+    {
+      "questionId": "q010",
+      "type": "mcq",
+      "prompt": {
+        "en": "Two devices have IPv4 addresses. Their network and host portions must be interpreted according to which information?",
+        "ar": "لدى جهازين عنوانا IPv4. وفقًا لأي معلومة يجب تفسير جزأي الشبكة والمضيف في العنوانين؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "The subnet mask",
+            "ar": "قناع الشبكة الفرعية"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "The device brand",
+            "ar": "الشركة المصنعة للجهاز"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "The number of applications installed",
+            "ar": "عدد التطبيقات المثبتة"
+          }
+        },
+        {
+          "optionId": "d",
+          "text": {
+            "en": "The cable color",
+            "ar": "لون الكابل"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "The subnet mask determines the boundary between the network and host parts of an address.",
+        "ar": "يحدد قناع الشبكة الفرعية الحد الفاصل بين جزأي الشبكة والمضيف في العنوان."
+      },
+      "difficulty": "medium",
+      "sourceRef": "lesson-02-01/sec-03"
+    },
+    {
+      "questionId": "q011",
+      "type": "mcq",
+      "prompt": {
+        "en": "A learner sees the IPv4 address 192.168.1.50. Which statement is supported by the lesson?",
+        "ar": "يرى متعلم عنوان IPv4 وهو 192.168.1.50. أي عبارة يدعمها الدرس؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "It is written using four decimal octets separated by dots",
+            "ar": "يُكتب باستخدام أربع ثمانيات عشرية تفصل بينها نقاط"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "It contains five decimal octets",
+            "ar": "يحتوي على خمس ثمانيات عشرية"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "Every octet must be greater than 255",
+            "ar": "يجب أن تكون قيمة كل ثمانية أكبر من 255"
+          }
+        },
+        {
+          "optionId": "d",
+          "text": {
+            "en": "It has no network or host part",
+            "ar": "لا يحتوي على جزء للشبكة أو المضيف"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "The lesson uses 192.168.1.50 as an example of an IPv4 address written in four dotted decimal octets.",
+        "ar": "يستخدم الدرس 192.168.1.50 مثالًا لعنوان IPv4 مكتوب بأربع ثمانيات عشرية تفصل بينها نقاط."
+      },
+      "difficulty": "medium",
+      "sourceRef": "lesson-02-01/sec-01"
+    },
+    {
+      "questionId": "q012",
+      "type": "mcq",
+      "prompt": {
+        "en": "A learner knows that an IPv4 address has network and host parts but does not know where one ends and the other begins. Which lesson concept provides this information?",
+        "ar": "يعرف متعلم أن عنوان IPv4 يحتوي على جزأين للشبكة والمضيف، لكنه لا يعرف أين ينتهي أحدهما ويبدأ الآخر. أي مفهوم في الدرس يوفر هذه المعلومة؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "The dotted-decimal example",
+            "ar": "مثال التدوين العشري المنقط"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "The subnet mask",
+            "ar": "قناع الشبكة الفرعية"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "The number of connected computers",
+            "ar": "عدد الحواسيب المتصلة"
+          }
+        },
+        {
+          "optionId": "d",
+          "text": {
+            "en": "The address separator dots",
+            "ar": "النقاط الفاصلة في العنوان"
+          }
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": {
+        "en": "The subnet mask determines where the network portion ends and the host portion begins.",
+        "ar": "يحدد قناع الشبكة الفرعية موضع انتهاء جزء الشبكة وبدء جزء المضيف."
+      },
+      "difficulty": "hard",
+      "sourceRef": "lesson-02-01/sec-03"
+    }
+  ]
+}

@@ -217,7 +217,7 @@ function buildFinalQuiz(course) {
     passingPercent: 70,
     maxAttemptsPerCycle: 3,
     cooldownMinutes: 30,
-    bankSize: 24,
+    bankSize: 30,
     status: "approved",
     contentVersion: CONTENT_VERSION,
   };
@@ -1504,8 +1504,8 @@ async function verifyFixtures() {
 
     const totalQuestions = Array.from(questionMap.values())
       .reduce((sum, list) => sum + list.length, 0);
-    assert.equal(totalQuestions, 288);
-    return "18 banks, 288 questions, single correct option";
+    assert.equal(totalQuestions, 324);
+    return "18 banks, 324 questions, single correct option";
   });
 
   await check("checkpoint-keys-isolated", async () => {

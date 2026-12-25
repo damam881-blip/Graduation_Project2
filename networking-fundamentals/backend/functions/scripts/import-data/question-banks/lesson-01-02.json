@@ -1,0 +1,548 @@
+{
+  "quizId": "quiz-c01-l02",
+  "type": "lesson",
+  "courseId": "course-01",
+  "lessonId": "lesson-01-02",
+  "questions": [
+    {
+      "questionId": "q001",
+      "type": "mcq",
+      "prompt": {
+        "en": "What does network topology describe?",
+        "ar": "ماذا تصف طوبولوجيا الشبكة؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "The shape and arrangement of network nodes and links",
+            "ar": "شكل وترتيب عقد الشبكة وروابطها"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "The passwords assigned to network devices",
+            "ar": "كلمات المرور المخصصة لأجهزة الشبكة"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "The amount of data stored on each computer",
+            "ar": "كمية البيانات المخزنة على كل حاسوب"
+          }
+        },
+        {
+          "optionId": "d",
+          "text": {
+            "en": "The geographic location of every network user",
+            "ar": "الموقع الجغرافي لكل مستخدم في الشبكة"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "Topology describes how network nodes and links are arranged, or the overall shape of the network.",
+        "ar": "تصف الطوبولوجيا كيفية ترتيب عقد الشبكة وروابطها، أي الشكل العام للشبكة."
+      },
+      "difficulty": "easy",
+      "sourceRef": "lesson-01-02/sec-01"
+    },
+    {
+      "questionId": "q002",
+      "type": "mcq",
+      "prompt": {
+        "en": "Which is an advantage of a star topology when managing network devices?",
+        "ar": "ما إحدى مميزات طوبولوجيا النجمة عند إدارة أجهزة الشبكة؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "Adding or removing devices is easy",
+            "ar": "إضافة الأجهزة أو إزالتها أمر سهل"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "A single cable break cannot affect the network",
+            "ar": "لا يمكن لقطع كابل واحد أن يؤثر على الشبكة"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "The network has no central device",
+            "ar": "لا تحتوي الشبكة على جهاز مركزي"
+          }
+        },
+        {
+          "optionId": "d",
+          "text": {
+            "en": "Every device has multiple alternative paths",
+            "ar": "يمتلك كل جهاز مسارات بديلة متعددة"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "The lesson states that star topology makes adding or removing devices easy.",
+        "ar": "يوضح الدرس أن طوبولوجيا النجمة تسهّل إضافة الأجهزة أو إزالتها."
+      },
+      "difficulty": "medium",
+      "sourceRef": "lesson-01-02/sec-01"
+    },
+    {
+      "questionId": "q003",
+      "type": "mcq",
+      "prompt": {
+        "en": "A star network stops operating because its central switch has failed. Which weakness does this demonstrate?",
+        "ar": "توقفت شبكة النجمة عن العمل بسبب تعطل المبدل المركزي. ما نقطة الضعف التي يوضحها ذلك؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "High installation cost of every network link",
+            "ar": "ارتفاع تكلفة تركيب كل رابط في الشبكة"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "Slow repair of circular data paths",
+            "ar": "بطء إصلاح مسارات البيانات الدائرية"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "A single point of failure",
+            "ar": "وجود نقطة فشل واحدة"
+          }
+        },
+        {
+          "optionId": "d",
+          "text": {
+            "en": "Dependence on multiple backbone cables",
+            "ar": "الاعتماد على عدة كابلات رئيسية"
+          }
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": {
+        "en": "The central switch is a single point of failure. If it fails, the whole star network stops.",
+        "ar": "يمثل المبدل المركزي نقطة فشل واحدة؛ فإذا تعطل توقفت شبكة النجمة بأكملها."
+      },
+      "difficulty": "easy",
+      "sourceRef": "lesson-01-02/sec-01"
+    },
+    {
+      "questionId": "q004",
+      "type": "mcq",
+      "prompt": {
+        "en": "Which feature is associated with a bus topology?",
+        "ar": "ما الخاصية المرتبطة بطوبولوجيا الناقل (Bus)؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "Every device connects to a central switch",
+            "ar": "يتصل كل جهاز بمبدل مركزي"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "Data travels through a circular sequence of nodes",
+            "ar": "تنتقل البيانات عبر تسلسل دائري من العقد"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "Multiple alternative paths connect nodes",
+            "ar": "تربط العقد مسارات بديلة متعددة"
+          }
+        },
+        {
+          "optionId": "d",
+          "text": {
+            "en": "Devices share one backbone cable",
+            "ar": "تشارك الأجهزة كابلًا رئيسيًا واحدًا"
+          }
+        }
+      ],
+      "correctOptionId": "d",
+      "explanation": {
+        "en": "A bus topology uses one shared backbone cable for the connected devices.",
+        "ar": "تستخدم طوبولوجيا الناقل كابلًا رئيسيًا واحدًا مشتركًا بين الأجهزة المتصلة."
+      },
+      "difficulty": "easy",
+      "sourceRef": "lesson-01-02/sec-03"
+    },
+    {
+      "questionId": "q005",
+      "type": "mcq",
+      "prompt": {
+        "en": "An organization chooses a bus topology because it is inexpensive. Which risk should it consider?",
+        "ar": "اختارت مؤسسة طوبولوجيا الناقل لأنها منخفضة التكلفة. ما الخطر الذي ينبغي أن تأخذه في الاعتبار؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "A single cable break or heavy traffic can bring the network down",
+            "ar": "قد يؤدي قطع واحد في الكابل أو حركة المرور الكثيفة إلى توقف الشبكة"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "The central switch may become a single point of failure",
+            "ar": "قد يصبح المبدل المركزي نقطة فشل واحدة"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "The network always requires expensive multiple paths",
+            "ar": "تتطلب الشبكة دائمًا مسارات متعددة مرتفعة التكلفة"
+          }
+        },
+        {
+          "optionId": "d",
+          "text": {
+            "en": "Data must pass through a circular sequence of nodes",
+            "ar": "يجب أن تمر البيانات عبر تسلسل دائري من العقد"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "A bus is inexpensive, but one backbone break or heavy traffic can bring the network down.",
+        "ar": "تتميز طوبولوجيا الناقل بانخفاض تكلفتها، لكن قطع الكابل الرئيسي أو زيادة حركة المرور قد يؤدي إلى توقف الشبكة."
+      },
+      "difficulty": "medium",
+      "sourceRef": "lesson-01-02/sec-03"
+    },
+    {
+      "questionId": "q006",
+      "type": "mcq",
+      "prompt": {
+        "en": "Which statement best describes how a ring topology handles data?",
+        "ar": "أي عبارة تصف بشكل أفضل طريقة تعامل طوبولوجيا الحلقة مع البيانات؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "All devices connect independently to a central switch",
+            "ar": "تتصل جميع الأجهزة بشكل مستقل بمبدل مركزي"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "Data passes from one node to another in a circle",
+            "ar": "تمر البيانات من عقدة إلى أخرى في دائرة"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "All devices share one backbone cable",
+            "ar": "تشارك جميع الأجهزة كابلًا رئيسيًا واحدًا"
+          }
+        },
+        {
+          "optionId": "d",
+          "text": {
+            "en": "Every node has multiple alternative paths to every other node",
+            "ar": "تمتلك كل عقدة مسارات بديلة متعددة إلى جميع العقد الأخرى"
+          }
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": {
+        "en": "A ring topology passes data from node to node in a circular arrangement.",
+        "ar": "تمرر طوبولوجيا الحلقة البيانات من عقدة إلى أخرى وفق ترتيب دائري."
+      },
+      "difficulty": "easy",
+      "sourceRef": "lesson-01-02/sec-03"
+    },
+    {
+      "questionId": "q007",
+      "type": "mcq",
+      "prompt": {
+        "en": "A company wants a network in which one failed link does not isolate a device because alternative paths are available. Which topology best fits this requirement?",
+        "ar": "تريد شركة شبكة لا يؤدي فيها تعطل رابط واحد إلى عزل جهاز، بسبب توفر مسارات بديلة. أي طوبولوجيا تناسب هذا المتطلب؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "Bus",
+            "ar": "الناقل"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "Ring",
+            "ar": "الحلقة"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "Mesh",
+            "ar": "الشبكة المتداخلة"
+          }
+        },
+        {
+          "optionId": "d",
+          "text": {
+            "en": "Star",
+            "ar": "النجمة"
+          }
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": {
+        "en": "Mesh provides multiple paths between nodes, so one failed link does not isolate a device.",
+        "ar": "توفر الشبكة المتداخلة مسارات متعددة بين العقد، لذلك لا يؤدي تعطل رابط واحد إلى عزل جهاز."
+      },
+      "difficulty": "medium",
+      "sourceRef": "lesson-01-02/sec-03"
+    },
+    {
+      "questionId": "q008",
+      "type": "mcq",
+      "prompt": {
+        "en": "Why is a full mesh topology often expensive?",
+        "ar": "لماذا تكون طوبولوجيا الشبكة المتداخلة الكاملة مرتفعة التكلفة غالبًا؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "It depends on one central switch",
+            "ar": "تعتمد على مبدل مركزي واحد"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "It uses only one shared backbone cable",
+            "ar": "تستخدم كابلًا رئيسيًا مشتركًا واحدًا فقط"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "It cannot provide alternative paths",
+            "ar": "لا يمكنها توفير مسارات بديلة"
+          }
+        },
+        {
+          "optionId": "d",
+          "text": {
+            "en": "Providing multiple paths between nodes requires more network links",
+            "ar": "يتطلب توفير مسارات متعددة بين العقد عددًا أكبر من روابط الشبكة"
+          }
+        }
+      ],
+      "correctOptionId": "d",
+      "explanation": {
+        "en": "A full mesh provides multiple paths between nodes, which makes it expensive; partial mesh is more common in practice.",
+        "ar": "توفر الشبكة المتداخلة الكاملة مسارات متعددة بين العقد، مما يجعلها مرتفعة التكلفة؛ لذلك تكون الشبكة الجزئية أكثر شيوعًا في الواقع."
+      },
+      "difficulty": "medium",
+      "sourceRef": "lesson-01-02/sec-03"
+    },
+    {
+      "questionId": "q009",
+      "type": "mcq",
+      "prompt": {
+        "en": "A network designer needs redundancy between two data centers. Which topology does the lesson identify as suitable for links where redundancy matters?",
+        "ar": "يحتاج مصمم الشبكة إلى التكرار الاحتياطي بين مركزي بيانات. أي طوبولوجيا يحددها الدرس بأنها مناسبة للروابط التي تتطلب التكرار؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "Mesh",
+            "ar": "الشبكة المتداخلة"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "Bus",
+            "ar": "الناقل"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "Ring",
+            "ar": "الحلقة"
+          }
+        },
+        {
+          "optionId": "d",
+          "text": {
+            "en": "Star only",
+            "ar": "النجمة فقط"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "The lesson identifies mesh as suitable where redundancy matters, including links between buildings or data centers.",
+        "ar": "يحدد الدرس الشبكة المتداخلة بأنها مناسبة عندما يكون التكرار مهمًا، بما في ذلك الروابط بين المباني أو مراكز البيانات."
+      },
+      "difficulty": "medium",
+      "sourceRef": "lesson-01-02/sec-04"
+    },
+    {
+      "questionId": "q010",
+      "type": "mcq",
+      "prompt": {
+        "en": "Which three factors should guide the choice of a network topology?",
+        "ar": "ما العوامل الثلاثة التي ينبغي أن توجه اختيار طوبولوجيا الشبكة؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "Device color, screen size, and operating system",
+            "ar": "لون الجهاز وحجم الشاشة ونظام التشغيل"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "Cost, reliability, and ease of management",
+            "ar": "التكلفة والموثوقية وسهولة الإدارة"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "Number of users, keyboard type, and file format",
+            "ar": "عدد المستخدمين ونوع لوحة المفاتيح وتنسيق الملفات"
+          }
+        },
+        {
+          "optionId": "d",
+          "text": {
+            "en": "Internet browser, application version, and display resolution",
+            "ar": "متصفح الإنترنت وإصدار التطبيق ودقة العرض"
+          }
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": {
+        "en": "The lesson states that topology selection depends on cost, reliability, and ease of management.",
+        "ar": "يوضح الدرس أن اختيار الطوبولوجيا يعتمد على التكلفة والموثوقية وسهولة الإدارة."
+      },
+      "difficulty": "easy",
+      "sourceRef": "lesson-01-02/sec-04"
+    },
+    {
+      "questionId": "q011",
+      "type": "mcq",
+      "prompt": {
+        "en": "Why do modern LANs almost always use a star topology or a star of switches?",
+        "ar": "لماذا تستخدم شبكات LAN الحديثة طوبولوجيا النجمة أو مجموعة من المبدلات المرتبة على شكل نجمة في معظم الأحيان؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "Because star networks never have a point of failure",
+            "ar": "لأن شبكات النجمة لا تحتوي أبدًا على نقطة فشل"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "Because star topology is always the cheapest possible design",
+            "ar": "لأن طوبولوجيا النجمة هي دائمًا أقل تصميم ممكن تكلفة"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "Because it is simple and flexible",
+            "ar": "لأنها بسيطة ومرنة"
+          }
+        },
+        {
+          "optionId": "d",
+          "text": {
+            "en": "Because it provides a full mesh between every device",
+            "ar": "لأنها توفر شبكة متداخلة كاملة بين كل الأجهزة"
+          }
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": {
+        "en": "Modern LANs commonly use star arrangements because they are simple and flexible.",
+        "ar": "تستخدم شبكات LAN الحديثة ترتيب النجمة غالبًا لأنه بسيط ومرن."
+      },
+      "difficulty": "medium",
+      "sourceRef": "lesson-01-02/sec-04"
+    },
+    {
+      "questionId": "q012",
+      "type": "mcq",
+      "prompt": {
+        "en": "What is one disadvantage of a ring topology mentioned in the lesson?",
+        "ar": "ما أحد عيوب طوبولوجيا الحلقة المذكورة في الدرس؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "It always requires an expensive full mesh",
+            "ar": "تتطلب دائمًا شبكة متداخلة كاملة مرتفعة التكلفة"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "It can be slow to repair",
+            "ar": "قد يكون إصلاحها بطيئًا"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "It depends on one central switch",
+            "ar": "تعتمد على مبدل مركزي واحد"
+          }
+        },
+        {
+          "optionId": "d",
+          "text": {
+            "en": "It uses one shared backbone cable",
+            "ar": "تستخدم كابلًا رئيسيًا مشتركًا واحدًا"
+          }
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": {
+        "en": "A ring passes data between nodes in a circle. The lesson notes that this topology can be slow to repair.",
+        "ar": "تمرر طوبولوجيا الحلقة البيانات بين العقد في دائرة، ويذكر الدرس أن إصلاحها قد يكون بطيئًا."
+      },
+      "difficulty": "medium",
+      "sourceRef": "lesson-01-02/sec-03"
+    }
+  ]
+}

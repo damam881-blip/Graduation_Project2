@@ -13,13 +13,20 @@ export type ApiErrorCode =
   | "METHOD_NOT_SUPPORTED"
   | "AUTH_SERVICE_UNAVAILABLE"
   | "PROFILE_UNAVAILABLE"
-  | "DELETION_UNAVAILABLE";
+  | "DELETION_UNAVAILABLE"
+  | "INVALID_REQUEST"
+  | "NOT_FOUND"
+  | "STATE_CONFLICT"
+  | "COOLDOWN_ACTIVE"
+  | "IDEMPOTENCY_KEY_CONFLICT"
+  | "ANSWER_REVISION_CONFLICT"
+  | "SERVICE_UNAVAILABLE";
 
 /**
  * Canonical definition of one API error code.
  */
 export type ApiErrorDefinition = {
-  status: 401 | 403 | 405 | 503;
+  status: 400 | 401 | 403 | 404 | 405 | 409 | 503;
   message: string;
 };
 
@@ -27,7 +34,7 @@ export type ApiErrorDefinition = {
  * Authoritative error code to HTTP status and message mapping.
  *
  * The messages here must stay byte-identical to the messages currently
- * asserted by the HTTP tests.
+ * asserted by the HTTP tests and documented in api-contract.md.
  */
 export const API_ERRORS: Record<ApiErrorCode, ApiErrorDefinition> = {
   UNAUTHENTICATED: {
@@ -61,6 +68,34 @@ export const API_ERRORS: Record<ApiErrorCode, ApiErrorDefinition> = {
   DELETION_UNAVAILABLE: {
     status: 503,
     message: "The account deletion service is temporarily unavailable.",
+  },
+  INVALID_REQUEST: {
+    status: 400,
+    message: "The request is invalid.",
+  },
+  NOT_FOUND: {
+    status: 404,
+    message: "The requested resource was not found.",
+  },
+  STATE_CONFLICT: {
+    status: 409,
+    message: "The requested operation conflicts with current state.",
+  },
+  COOLDOWN_ACTIVE: {
+    status: 409,
+    message: "This quiz is temporarily unavailable.",
+  },
+  IDEMPOTENCY_KEY_CONFLICT: {
+    status: 409,
+    message: "The idempotency key was used for a different request.",
+  },
+  ANSWER_REVISION_CONFLICT: {
+    status: 409,
+    message: "The answer changed; reload the acknowledged answer.",
+  },
+  SERVICE_UNAVAILABLE: {
+    status: 503,
+    message: "The service is temporarily unavailable.",
   },
 };
 

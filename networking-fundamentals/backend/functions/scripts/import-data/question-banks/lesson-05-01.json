@@ -1,0 +1,461 @@
+{
+  "quizId": "quiz-c05-l01",
+  "questions": [
+    {
+      "questionId": "q001",
+      "type": "mcq",
+      "prompt": {
+        "en": "What is the main purpose of DNS?",
+        "ar": "ما الغرض الأساسي من DNS؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "Resolve domain names into IP addresses.",
+            "ar": "ترجمة أسماء النطاقات إلى عناوين IP."
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "Assign IP addresses automatically.",
+            "ar": "تعيين عناوين IP تلقائيًا."
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "Assign a default gateway to a router manually.",
+            "ar": "تعيين بوابة افتراضية لجهاز التوجيه يدويًا."
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "DNS resolves names such as example.com into IP addresses.",
+        "ar": "تترجم DNS الأسماء مثل example.com إلى عناوين IP."
+      },
+      "difficulty": "easy",
+      "sourceRef": "lesson-05-01/sec-01"
+    },
+    {
+      "questionId": "q002",
+      "type": "mcq",
+      "prompt": {
+        "en": "Which service automatically provides a device with its network configuration?",
+        "ar": "أي خدمة تزود الجهاز بإعدادات الشبكة تلقائيًا؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "DNS",
+            "ar": "DNS"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "DHCP",
+            "ar": "DHCP"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "HTTP",
+            "ar": "HTTP"
+          }
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": {
+        "en": "DHCP automatically assigns an address, mask, gateway, and DNS server to a device.",
+        "ar": "يعيّن DHCP تلقائيًا عنوانًا وقناعًا وبوابة وخادم DNS للجهاز."
+      },
+      "difficulty": "easy",
+      "sourceRef": "lesson-05-01/sec-01"
+    },
+    {
+      "questionId": "q003",
+      "type": "mcq",
+      "prompt": {
+        "en": "Which set of information can DHCP assign to a device according to the lesson?",
+        "ar": "ما مجموعة المعلومات التي يمكن أن يعيّنها DHCP للجهاز وفقًا للدرس؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "Address, mask, gateway, and DNS server.",
+            "ar": "العنوان والقناع والبوابة وخادم DNS."
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "Username, password, and email address only.",
+            "ar": "اسم المستخدم وكلمة المرور والبريد الإلكتروني فقط."
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "Website name and browser history.",
+            "ar": "اسم الموقع وسجل المتصفح."
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "The lesson lists the address, mask, gateway, and DNS server as DHCP configuration information.",
+        "ar": "يذكر الدرس العنوان والقناع والبوابة وخادم DNS ضمن معلومات الإعداد التي يوفرها DHCP."
+      },
+      "difficulty": "medium",
+      "sourceRef": "lesson-05-01/sec-01"
+    },
+    {
+      "questionId": "q004",
+      "type": "mcq",
+      "prompt": {
+        "en": "A user enters example.com in a browser. Which service helps resolve the name into an IP address?",
+        "ar": "أدخل المستخدم example.com في المتصفح. أي خدمة تساعد على ترجمة الاسم إلى عنوان IP؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "DHCP",
+            "ar": "DHCP"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "DNS",
+            "ar": "DNS"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "DORA",
+            "ar": "DORA"
+          }
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": {
+        "en": "The browser asks DNS for the site's address after the device has network configuration.",
+        "ar": "يطلب المتصفح من DNS عنوان الموقع بعد حصول الجهاز على إعدادات الشبكة."
+      },
+      "difficulty": "easy",
+      "sourceRef": "lesson-05-01/sec-02"
+    },
+    {
+      "questionId": "q005",
+      "type": "mcq",
+      "prompt": {
+        "en": "A laptop joins Wi-Fi and receives 192.168.1.50/24 and DNS 192.168.1.1 automatically. Which service provided these settings?",
+        "ar": "اتصل حاسوب محمول بشبكة Wi-Fi واستلم تلقائيًا 192.168.1.50/24 وخادم DNS بعنوان 192.168.1.1. أي خدمة وفرت هذه الإعدادات؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "DHCP",
+            "ar": "DHCP"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "DNS",
+            "ar": "DNS"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "HTTP",
+            "ar": "HTTP"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "The lesson's Wi-Fi example shows DHCP providing the laptop's address and DNS server.",
+        "ar": "يوضح مثال Wi-Fi في الدرس أن DHCP يوفر عنوان الحاسوب المحمول وخادم DNS."
+      },
+      "difficulty": "medium",
+      "sourceRef": "lesson-05-01/sec-02"
+    },
+    {
+      "questionId": "q006",
+      "type": "mcq",
+      "prompt": {
+        "en": "In the lesson's Wi-Fi example, what does the browser do after the laptop receives its settings?",
+        "ar": "في مثال Wi-Fi بالدرس، ماذا يفعل المتصفح بعد استلام الحاسوب إعداداته؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "Asks DNS for the website's address.",
+            "ar": "يطلب من DNS عنوان الموقع."
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "Requests a new subnet mask from HTTP.",
+            "ar": "يطلب قناع شبكة جديدًا من HTTP."
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "Sends a DHCP Acknowledge message itself.",
+            "ar": "يرسل رسالة DHCP Acknowledge بنفسه."
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "After receiving network settings, the browser asks DNS to resolve the website name.",
+        "ar": "بعد استلام إعدادات الشبكة، يطلب المتصفح من DNS ترجمة اسم الموقع."
+      },
+      "difficulty": "medium",
+      "sourceRef": "lesson-05-01/sec-02"
+    },
+    {
+      "questionId": "q007",
+      "type": "mcq",
+      "prompt": {
+        "en": "What does the abbreviation DORA represent in DHCP?",
+        "ar": "إلى ماذا يشير الاختصار DORA في DHCP؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "Discover, Offer, Request, Acknowledge.",
+            "ar": "الاكتشاف، العرض، الطلب، التأكيد."
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "Download, Open, Read, Accept.",
+            "ar": "التنزيل، الفتح، القراءة، القبول."
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "Discover, Observe, Route, Assign.",
+            "ar": "الاكتشاف، الملاحظة، التوجيه، التعيين."
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "DORA names the four DHCP exchange steps: Discover, Offer, Request, and Acknowledge.",
+        "ar": "يشير DORA إلى خطوات تبادل DHCP الأربع: Discover وOffer وRequest وAcknowledge."
+      },
+      "difficulty": "easy",
+      "sourceRef": "lesson-05-01/sec-03"
+    },
+    {
+      "questionId": "q008",
+      "type": "mcq",
+      "prompt": {
+        "en": "Which DORA step comes immediately after Discover?",
+        "ar": "ما خطوة DORA التي تأتي مباشرة بعد Discover؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "Request",
+            "ar": "Request"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "Offer",
+            "ar": "Offer"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "Acknowledge",
+            "ar": "Acknowledge"
+          }
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": {
+        "en": "The DORA sequence begins with Discover, followed by Offer.",
+        "ar": "يبدأ تسلسل DORA بخطوة Discover، وتليها خطوة Offer."
+      },
+      "difficulty": "easy",
+      "sourceRef": "lesson-05-01/sec-03"
+    },
+    {
+      "questionId": "q009",
+      "type": "mcq",
+      "prompt": {
+        "en": "Which is the correct order of the DHCP DORA exchange?",
+        "ar": "ما الترتيب الصحيح لتبادل DORA في DHCP؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "Offer, Discover, Acknowledge, Request.",
+            "ar": "Offer ثم Discover ثم Acknowledge ثم Request."
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "Discover, Offer, Request, Acknowledge.",
+            "ar": "Discover ثم Offer ثم Request ثم Acknowledge."
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "Request, Acknowledge, Discover, Offer.",
+            "ar": "Request ثم Acknowledge ثم Discover ثم Offer."
+          }
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": {
+        "en": "DORA follows the sequence Discover, Offer, Request, and Acknowledge.",
+        "ar": "يتبع DORA الترتيب Discover ثم Offer ثم Request ثم Acknowledge."
+      },
+      "difficulty": "medium",
+      "sourceRef": "lesson-05-01/sec-03"
+    },
+    {
+      "questionId": "q010",
+      "type": "mcq",
+      "prompt": {
+        "en": "What problem would users face without DNS, according to the lesson?",
+        "ar": "ما المشكلة التي سيواجهها المستخدمون بدون DNS وفقًا للدرس؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "They would have to remember numeric addresses.",
+            "ar": "سيضطرون إلى تذكر العناوين الرقمية."
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "They would no longer need IP addresses.",
+            "ar": "لن يعودوا بحاجة إلى عناوين IP."
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "DHCP would automatically translate every website name.",
+            "ar": "سيقوم DHCP بترجمة كل أسماء المواقع تلقائيًا."
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "DNS makes name resolution possible, so without it users would need to remember numeric addresses.",
+        "ar": "تتيح DNS ترجمة الأسماء، ولذلك سيضطر المستخدمون بدونها إلى تذكر العناوين الرقمية."
+      },
+      "difficulty": "easy",
+      "sourceRef": "lesson-05-01/sec-03"
+    },
+    {
+      "questionId": "q011",
+      "type": "mcq",
+      "prompt": {
+        "en": "Which statement correctly distinguishes DNS from DHCP?",
+        "ar": "أي عبارة تميز بشكل صحيح بين DNS وDHCP؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "DNS resolves names to IP addresses, while DHCP automatically assigns network settings.",
+            "ar": "تترجم DNS الأسماء إلى عناوين IP، بينما يعيّن DHCP إعدادات الشبكة تلقائيًا."
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "DNS assigns network settings, while DHCP resolves website names.",
+            "ar": "يعيّن DNS إعدادات الشبكة، بينما يترجم DHCP أسماء المواقع."
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "Both services only assign subnet masks.",
+            "ar": "تقتصر الخدمتان على تعيين أقنعة الشبكة الفرعية فقط."
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "DNS performs name resolution, whereas DHCP provides automatic network configuration.",
+        "ar": "تتولى DNS ترجمة الأسماء، بينما يوفر DHCP إعدادات الشبكة تلقائيًا."
+      },
+      "difficulty": "medium",
+      "sourceRef": "lesson-05-01/sec-01"
+    },
+    {
+      "questionId": "q012",
+      "type": "mcq",
+      "prompt": {
+        "en": "A laptop receives its IP configuration automatically, then its browser needs to find a website by name. Which sequence correctly identifies the services involved?",
+        "ar": "استلم حاسوب محمول إعدادات IP تلقائيًا، ثم احتاج المتصفح إلى الوصول إلى موقع باستخدام اسمه. أي تسلسل يحدد الخدمتين المستخدمتين بشكل صحيح؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "DHCP provides network settings, then DNS resolves the website name.",
+            "ar": "يوفر DHCP إعدادات الشبكة، ثم تترجم DNS اسم الموقع."
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "DNS provides network settings, then DHCP resolves the website name.",
+            "ar": "توفر DNS إعدادات الشبكة، ثم يترجم DHCP اسم الموقع."
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "HTTP provides the IP configuration, then DORA resolves the website name.",
+            "ar": "يوفر HTTP إعدادات IP، ثم يترجم DORA اسم الموقع."
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "DHCP automatically supplies network configuration, and DNS resolves the website name into an IP address.",
+        "ar": "يوفر DHCP إعدادات الشبكة تلقائيًا، ثم تترجم DNS اسم الموقع إلى عنوان IP."
+      },
+      "difficulty": "hard",
+      "sourceRef": "lesson-05-01/sec-02"
+    }
+  ]
+}

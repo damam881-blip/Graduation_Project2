@@ -1,0 +1,461 @@
+{
+  "quizId": "quiz-c04-l01",
+  "questions": [
+    {
+      "questionId": "q001",
+      "type": "mcq",
+      "prompt": {
+        "en": "What is the main function of a network switch in a LAN?",
+        "ar": "ما الوظيفة الأساسية لمحول الشبكة داخل LAN؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "Forward frames using MAC addresses.",
+            "ar": "إعادة توجيه الإطارات باستخدام عناوين MAC."
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "Assign IP addresses to every device.",
+            "ar": "تعيين عناوين IP لكل جهاز."
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "Translate domain names into addresses.",
+            "ar": "ترجمة أسماء النطاقات إلى عناوين."
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "A switch forwards frames inside a LAN using MAC addresses.",
+        "ar": "يعيد المحول توجيه الإطارات داخل الشبكة المحلية باستخدام عناوين MAC."
+      },
+      "difficulty": "easy",
+      "sourceRef": "lesson-04-01/sec-01"
+    },
+    {
+      "questionId": "q002",
+      "type": "mcq",
+      "prompt": {
+        "en": "Which type of data unit does a switch forward according to the lesson?",
+        "ar": "ما نوع وحدة البيانات التي يعيد المحول توجيهها وفقًا للدرس؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "Frames",
+            "ar": "الإطارات"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "Email messages",
+            "ar": "رسائل البريد الإلكتروني"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "Domain names",
+            "ar": "أسماء النطاقات"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "The lesson identifies frames as the data units forwarded by a switch.",
+        "ar": "يحدد الدرس الإطارات باعتبارها وحدات البيانات التي يعيد المحول توجيهها."
+      },
+      "difficulty": "easy",
+      "sourceRef": "lesson-04-01/sec-01"
+    },
+    {
+      "questionId": "q003",
+      "type": "mcq",
+      "prompt": {
+        "en": "What information does a switch learn about connected devices?",
+        "ar": "ما المعلومات التي يتعلمها المحول عن الأجهزة المتصلة؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "Which MAC address is reachable through each port.",
+            "ar": "عنوان MAC الذي يمكن الوصول إليه عبر كل منفذ."
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "Each device's email password.",
+            "ar": "كلمة مرور البريد الإلكتروني لكل جهاز."
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "The physical location of every user.",
+            "ar": "الموقع الفعلي لكل مستخدم."
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "A switch learns the port through which a particular MAC address can be reached.",
+        "ar": "يتعلم المحول المنفذ الذي يمكن من خلاله الوصول إلى عنوان MAC معين."
+      },
+      "difficulty": "easy",
+      "sourceRef": "lesson-04-01/sec-01"
+    },
+    {
+      "questionId": "q004",
+      "type": "mcq",
+      "prompt": {
+        "en": "A switch receives a frame whose destination MAC address is unknown. What does it do?",
+        "ar": "استقبل المحول إطارًا لا يعرف عنوان MAC الخاص بوجهته. ماذا يفعل؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "Floods the frame out of all ports except the incoming port.",
+            "ar": "يبث الإطار عبر جميع المنافذ باستثناء منفذ الدخول."
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "Deletes the frame immediately.",
+            "ar": "يحذف الإطار فورًا."
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "Sends the frame only back through the incoming port.",
+            "ar": "يرسل الإطار مرة أخرى عبر منفذ الدخول فقط."
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "When the destination MAC is unknown, the switch floods the frame through every other port.",
+        "ar": "عندما يكون عنوان MAC الوجهة غير معروف، يبث المحول الإطار عبر جميع المنافذ الأخرى."
+      },
+      "difficulty": "medium",
+      "sourceRef": "lesson-04-01/sec-02"
+    },
+    {
+      "questionId": "q005",
+      "type": "mcq",
+      "prompt": {
+        "en": "When a switch floods an unknown-destination frame, which port is excluded?",
+        "ar": "عندما يبث المحول إطارًا ذا وجهة غير معروفة، أي منفذ يستثنيه؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "The port where the frame arrived.",
+            "ar": "المنفذ الذي وصل الإطار من خلاله."
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "Every port except the fastest one.",
+            "ar": "جميع المنافذ باستثناء الأسرع."
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "The port with the highest number.",
+            "ar": "المنفذ صاحب الرقم الأكبر."
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "The switch floods the frame out of all ports except the one on which it arrived.",
+        "ar": "يبث المحول الإطار عبر جميع المنافذ باستثناء المنفذ الذي استقبله."
+      },
+      "difficulty": "medium",
+      "sourceRef": "lesson-04-01/sec-02"
+    },
+    {
+      "questionId": "q006",
+      "type": "mcq",
+      "prompt": {
+        "en": "How does a switch learn the location of a previously unknown destination MAC address in the lesson's example?",
+        "ar": "كيف يتعلم المحول موقع عنوان MAC للوجهة الذي لم يكن معروفًا سابقًا في مثال الدرس؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "The reply teaches the switch its location.",
+            "ar": "يعلم الرد المحول موقعه."
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "The switch guesses a random port.",
+            "ar": "يخمن المحول منفذًا عشوائيًا."
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "The switch asks a DNS server.",
+            "ar": "يسأل المحول خادم DNS."
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "The lesson explains that the reply teaches the switch where the destination can be reached.",
+        "ar": "يوضح الدرس أن الرد يعلم المحول المنفذ الذي يمكن الوصول من خلاله إلى الوجهة."
+      },
+      "difficulty": "medium",
+      "sourceRef": "lesson-04-01/sec-02"
+    },
+    {
+      "questionId": "q007",
+      "type": "mcq",
+      "prompt": {
+        "en": "Which technology divides one physical switch into isolated broadcast domains?",
+        "ar": "ما التقنية التي تقسم المحول الفيزيائي الواحد إلى نطاقات بث معزولة؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "VLANs",
+            "ar": "الشبكات المحلية الافتراضية VLANs"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "DNS",
+            "ar": "نظام أسماء النطاقات DNS"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "DHCP",
+            "ar": "بروتوكول DHCP"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "VLANs split one physical switch into isolated broadcast domains.",
+        "ar": "تقسم VLANs المحول الفيزيائي الواحد إلى نطاقات بث معزولة."
+      },
+      "difficulty": "easy",
+      "sourceRef": "lesson-04-01/sec-03"
+    },
+    {
+      "questionId": "q008",
+      "type": "mcq",
+      "prompt": {
+        "en": "What is one benefit of separating a physical switch into isolated broadcast domains?",
+        "ar": "ما إحدى فوائد تقسيم المحول الفيزيائي إلى نطاقات بث معزولة؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "Improved performance and security.",
+            "ar": "تحسين الأداء والأمان."
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "Removing the need for MAC addresses.",
+            "ar": "إلغاء الحاجة إلى عناوين MAC."
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "Preventing all frames from being forwarded.",
+            "ar": "منع إعادة توجيه جميع الإطارات."
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "The lesson states that VLAN isolation improves both performance and security.",
+        "ar": "يذكر الدرس أن العزل باستخدام VLANs يحسن الأداء والأمان معًا."
+      },
+      "difficulty": "easy",
+      "sourceRef": "lesson-04-01/sec-03"
+    },
+    {
+      "questionId": "q009",
+      "type": "mcq",
+      "prompt": {
+        "en": "A switch has not learned the destination MAC address of a frame. Which behavior should you expect?",
+        "ar": "لم يتعلم المحول عنوان MAC الخاص بوجهة إطار ما. ما السلوك المتوقع؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "It floods the frame through the other ports.",
+            "ar": "يبث الإطار عبر المنافذ الأخرى."
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "It forwards the frame using a domain name.",
+            "ar": "يعيد توجيه الإطار باستخدام اسم نطاق."
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "It changes the destination MAC address.",
+            "ar": "يغير عنوان MAC الخاص بالوجهة."
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "Unknown destination MAC addresses cause the switch to flood the frame through ports other than the incoming one.",
+        "ar": "تؤدي عناوين MAC الوجهة غير المعروفة إلى بث الإطار عبر المنافذ الأخرى باستثناء منفذ الدخول."
+      },
+      "difficulty": "medium",
+      "sourceRef": "lesson-04-01/sec-02"
+    },
+    {
+      "questionId": "q010",
+      "type": "mcq",
+      "prompt": {
+        "en": "Which statement correctly describes the relationship between a MAC address and a switch port?",
+        "ar": "أي عبارة تصف بشكل صحيح العلاقة بين عنوان MAC ومنفذ المحول؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "The switch learns which port can reach a particular MAC address.",
+            "ar": "يتعلم المحول المنفذ الذي يمكنه الوصول إلى عنوان MAC معين."
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "Every MAC address must use every switch port.",
+            "ar": "يجب أن يستخدم كل عنوان MAC جميع منافذ المحول."
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "A switch port replaces the MAC address.",
+            "ar": "يحل منفذ المحول محل عنوان MAC."
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "The switch learns the reachable port associated with each MAC address.",
+        "ar": "يتعلم المحول المنفذ المرتبط بإمكانية الوصول إلى كل عنوان MAC."
+      },
+      "difficulty": "medium",
+      "sourceRef": "lesson-04-01/sec-01"
+    },
+    {
+      "questionId": "q011",
+      "type": "mcq",
+      "prompt": {
+        "en": "A reply arrives after a switch flooded a frame for an unknown destination. What is the important result described in the lesson?",
+        "ar": "وصل رد بعد أن بث المحول إطارًا لوجهة غير معروفة. ما النتيجة المهمة التي يوضحها الدرس؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "The switch learns the destination's location.",
+            "ar": "يتعلم المحول موقع الوجهة."
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "The switch becomes a router.",
+            "ar": "يتحول المحول إلى جهاز توجيه."
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "The switch removes all learned MAC addresses.",
+            "ar": "يحذف المحول جميع عناوين MAC التي تعلمها."
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "The reply provides information that teaches the switch where the destination MAC is reachable.",
+        "ar": "يوفر الرد معلومات تعلم المحول المنفذ الذي يمكن الوصول من خلاله إلى عنوان MAC الخاص بالوجهة."
+      },
+      "difficulty": "medium",
+      "sourceRef": "lesson-04-01/sec-02"
+    },
+    {
+      "questionId": "q012",
+      "type": "mcq",
+      "prompt": {
+        "en": "Which statement best summarizes the roles of switching and VLANs described in the lesson?",
+        "ar": "أي عبارة تلخص بشكل أفضل أدوار التبديل وVLANs المذكورة في الدرس؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "A switch forwards LAN frames using MAC addresses, while VLANs create isolated broadcast domains.",
+            "ar": "يعيد المحول توجيه إطارات LAN باستخدام عناوين MAC، بينما تنشئ VLANs نطاقات بث معزولة."
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "A switch assigns public IP addresses, while VLANs translate domain names.",
+            "ar": "يعيّن المحول عناوين IP عامة، بينما تترجم VLANs أسماء النطاقات."
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "A switch forwards email messages, while VLANs replace all physical ports.",
+            "ar": "يعيد المحول توجيه رسائل البريد الإلكتروني، بينما تستبدل VLANs جميع المنافذ الفيزيائية."
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "The lesson covers MAC-based frame forwarding and VLAN-based isolation of broadcast domains.",
+        "ar": "يتناول الدرس إعادة توجيه الإطارات باستخدام MAC وعزل نطاقات البث باستخدام VLANs."
+      },
+      "difficulty": "hard",
+      "sourceRef": "lesson-04-01/sec-01"
+    }
+  ]
+}

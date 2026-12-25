@@ -1,0 +1,548 @@
+{
+  "quizId": "quiz-c03-l01",
+  "type": "lesson",
+  "courseId": "course-03",
+  "lessonId": "lesson-03-01",
+  "questions": [
+    {
+      "questionId": "q001",
+      "type": "mcq",
+      "prompt": {
+        "en": "What is the main function of a subnet mask?",
+        "ar": "ما الوظيفة الأساسية لقناع الشبكة الفرعية؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "To identify the boundary between network and host bits",
+            "ar": "تحديد الحد الفاصل بين بتات الشبكة وبتات المضيف"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "To assign MAC addresses to devices",
+            "ar": "تخصيص عناوين MAC للأجهزة"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "To encrypt network traffic",
+            "ar": "تشفير حركة مرور الشبكة"
+          }
+        },
+        {
+          "optionId": "d",
+          "text": {
+            "en": "To determine the physical cable type",
+            "ar": "تحديد نوع كابل الشبكة"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "A subnet mask marks which bits belong to the network part and which belong to the host part.",
+        "ar": "يحدد قناع الشبكة الفرعية البتات التابعة لجزء الشبكة والبتات التابعة لجزء المضيف."
+      },
+      "difficulty": "easy",
+      "sourceRef": "lesson-03-01/sec-01"
+    },
+    {
+      "questionId": "q002",
+      "type": "mcq",
+      "prompt": {
+        "en": "Which binary value marks network bits in a subnet mask?",
+        "ar": "ما القيمة الثنائية التي تحدد بتات الشبكة في قناع الشبكة الفرعية؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "0",
+            "ar": "0"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "1",
+            "ar": "1"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "2",
+            "ar": "2"
+          }
+        },
+        {
+          "optionId": "d",
+          "text": {
+            "en": "Both 0 and 1 randomly",
+            "ar": "كل من 0 و1 بشكل عشوائي"
+          }
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": {
+        "en": "Network bits are marked with 1s, while host bits are marked with 0s.",
+        "ar": "تُحدد بتات الشبكة بالرقم 1، بينما تُحدد بتات المضيف بالرقم 0."
+      },
+      "difficulty": "easy",
+      "sourceRef": "lesson-03-01/sec-01"
+    },
+    {
+      "questionId": "q003",
+      "type": "mcq",
+      "prompt": {
+        "en": "How are host bits represented in a subnet mask?",
+        "ar": "كيف يتم تمثيل بتات المضيف في قناع الشبكة الفرعية؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "Using 1s",
+            "ar": "باستخدام الرقم 1"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "Using 2s",
+            "ar": "باستخدام الرقم 2"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "Using 0s",
+            "ar": "باستخدام الرقم 0"
+          }
+        },
+        {
+          "optionId": "d",
+          "text": {
+            "en": "Using 9s",
+            "ar": "باستخدام الرقم 9"
+          }
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": {
+        "en": "The subnet mask uses 0s to mark host bits.",
+        "ar": "يستخدم قناع الشبكة الفرعية الرقم 0 لتحديد بتات المضيف."
+      },
+      "difficulty": "easy",
+      "sourceRef": "lesson-03-01/sec-01"
+    },
+    {
+      "questionId": "q004",
+      "type": "mcq",
+      "prompt": {
+        "en": "What does the prefix /24 indicate?",
+        "ar": "إلى ماذا يشير البادئة /24؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "24 host bits",
+            "ar": "24 بت للمضيف"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "24 network bits",
+            "ar": "24 بت للشبكة"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "24 connected devices",
+            "ar": "24 جهازًا متصلًا"
+          }
+        },
+        {
+          "optionId": "d",
+          "text": {
+            "en": "24 subnet masks",
+            "ar": "24 قناع شبكة فرعية"
+          }
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": {
+        "en": "The /24 prefix means that 24 bits are used for the network part.",
+        "ar": "تعني البادئة /24 أن 24 بت تُستخدم لجزء الشبكة."
+      },
+      "difficulty": "easy",
+      "sourceRef": "lesson-03-01/sec-01"
+    },
+    {
+      "questionId": "q005",
+      "type": "mcq",
+      "prompt": {
+        "en": "Which dotted-decimal subnet mask corresponds to /24?",
+        "ar": "أي قناع شبكة عشري منقط يقابل /24؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "255.255.0.0",
+            "ar": "255.255.0.0"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "255.0.0.0",
+            "ar": "255.0.0.0"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "255.255.255.0",
+            "ar": "255.255.255.0"
+          }
+        },
+        {
+          "optionId": "d",
+          "text": {
+            "en": "255.255.255.255",
+            "ar": "255.255.255.255"
+          }
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": {
+        "en": "The lesson gives 255.255.255.0 as the dotted-decimal representation of /24.",
+        "ar": "يذكر الدرس أن 255.255.255.0 هو التمثيل العشري المنقط للبادئة /24."
+      },
+      "difficulty": "medium",
+      "sourceRef": "lesson-03-01/sec-01"
+    },
+    {
+      "questionId": "q006",
+      "type": "mcq",
+      "prompt": {
+        "en": "For the address 192.168.1.50/24, what is the broadcast address given in the lesson?",
+        "ar": "بالنسبة إلى العنوان 192.168.1.50/24، ما عنوان البث المذكور في الدرس؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "192.168.1.0",
+            "ar": "192.168.1.0"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "192.168.1.50",
+            "ar": "192.168.1.50"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "192.168.1.1",
+            "ar": "192.168.1.1"
+          }
+        },
+        {
+          "optionId": "d",
+          "text": {
+            "en": "192.168.1.255",
+            "ar": "192.168.1.255"
+          }
+        }
+      ],
+      "correctOptionId": "d",
+      "explanation": {
+        "en": "The lesson's example identifies 192.168.1.255 as the broadcast address.",
+        "ar": "يحدد مثال الدرس العنوان 192.168.1.255 باعتباره عنوان البث."
+      },
+      "difficulty": "medium",
+      "sourceRef": "lesson-03-01/sec-02"
+    },
+    {
+      "questionId": "q007",
+      "type": "mcq",
+      "prompt": {
+        "en": "In the example 192.168.1.50/24, which address represents the network?",
+        "ar": "في المثال 192.168.1.50/24، أي عنوان يمثل الشبكة؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "192.168.1.255",
+            "ar": "192.168.1.255"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "192.168.1.50",
+            "ar": "192.168.1.50"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "192.168.1.0",
+            "ar": "192.168.1.0"
+          }
+        },
+        {
+          "optionId": "d",
+          "text": {
+            "en": "192.168.0.0",
+            "ar": "192.168.0.0"
+          }
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": {
+        "en": "The lesson gives 192.168.1.0 as the network address for 192.168.1.50/24.",
+        "ar": "يذكر الدرس أن 192.168.1.0 هو عنوان الشبكة للعنوان 192.168.1.50/24."
+      },
+      "difficulty": "medium",
+      "sourceRef": "lesson-03-01/sec-02"
+    },
+    {
+      "questionId": "q008",
+      "type": "mcq",
+      "prompt": {
+        "en": "Which logical operation does a device apply between an IP address and its subnet mask to find the network?",
+        "ar": "ما العملية المنطقية التي يطبقها الجهاز بين عنوان IP وقناع الشبكة الفرعية للعثور على الشبكة؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "OR",
+            "ar": "OR"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "XOR",
+            "ar": "XOR"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "NOT",
+            "ar": "NOT"
+          }
+        },
+        {
+          "optionId": "d",
+          "text": {
+            "en": "AND",
+            "ar": "AND"
+          }
+        }
+      ],
+      "correctOptionId": "d",
+      "explanation": {
+        "en": "A device finds the network by applying a bitwise AND between the address and the subnet mask.",
+        "ar": "يجد الجهاز الشبكة بتطبيق عملية AND على مستوى البت بين العنوان وقناع الشبكة الفرعية."
+      },
+      "difficulty": "easy",
+      "sourceRef": "lesson-03-01/sec-03"
+    },
+    {
+      "questionId": "q009",
+      "type": "mcq",
+      "prompt": {
+        "en": "What does the device use as the two inputs for the bitwise AND operation described in the lesson?",
+        "ar": "ما المدخلان اللذان يستخدمهما الجهاز في عملية AND على مستوى البت كما ورد في الدرس؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "The IP address and the subnet mask",
+            "ar": "عنوان IP وقناع الشبكة الفرعية"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "The MAC address and cable type",
+            "ar": "عنوان MAC ونوع الكابل"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "The broadcast address and router name",
+            "ar": "عنوان البث واسم الموجه"
+          }
+        },
+        {
+          "optionId": "d",
+          "text": {
+            "en": "The device name and network speed",
+            "ar": "اسم الجهاز وسرعة الشبكة"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "The bitwise AND operation is applied between the address and its subnet mask.",
+        "ar": "يتم تطبيق عملية AND على مستوى البت بين العنوان وقناع الشبكة الفرعية الخاص به."
+      },
+      "difficulty": "medium",
+      "sourceRef": "lesson-03-01/sec-03"
+    },
+    {
+      "questionId": "q010",
+      "type": "mcq",
+      "prompt": {
+        "en": "What do hosts in the same subnet share when the network is found using the described AND operation?",
+        "ar": "ما الذي تشترك فيه الأجهزة الموجودة في الشبكة الفرعية نفسها عند تحديد الشبكة باستخدام عملية AND المذكورة؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "The same MAC address",
+            "ar": "عنوان MAC نفسه"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "The same AND result",
+            "ar": "ناتج عملية AND نفسه"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "The same physical device",
+            "ar": "الجهاز الفعلي نفسه"
+          }
+        },
+        {
+          "optionId": "d",
+          "text": {
+            "en": "The same host address",
+            "ar": "عنوان المضيف نفسه"
+          }
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": {
+        "en": "Hosts in the same subnet share the result of applying the address and mask operation.",
+        "ar": "تشترك الأجهزة في الشبكة الفرعية نفسها في ناتج تطبيق العملية على العنوان والقناع."
+      },
+      "difficulty": "medium",
+      "sourceRef": "lesson-03-01/sec-03"
+    },
+    {
+      "questionId": "q011",
+      "type": "mcq",
+      "prompt": {
+        "en": "A device needs to determine which network an IP address belongs to. Which information is essential for the method described in the lesson?",
+        "ar": "يحتاج جهاز إلى تحديد الشبكة التي ينتمي إليها عنوان IP. ما المعلومة الأساسية للطريقة الموضحة في الدرس؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "The IP address and its subnet mask",
+            "ar": "عنوان IP وقناع الشبكة الفرعية الخاص به"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "The device's screen resolution",
+            "ar": "دقة شاشة الجهاز"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "The router's physical size",
+            "ar": "الحجم الفعلي للموجه"
+          }
+        },
+        {
+          "optionId": "d",
+          "text": {
+            "en": "The number of installed applications",
+            "ar": "عدد التطبيقات المثبتة"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "The device applies a bitwise AND between the IP address and subnet mask to find the network.",
+        "ar": "يطبق الجهاز عملية AND على مستوى البت بين عنوان IP وقناع الشبكة الفرعية للعثور على الشبكة."
+      },
+      "difficulty": "hard",
+      "sourceRef": "lesson-03-01/sec-03"
+    },
+    {
+      "questionId": "q012",
+      "type": "mcq",
+      "prompt": {
+        "en": "Which statement correctly combines the meaning of /24 and its dotted-decimal mask?",
+        "ar": "أي عبارة تجمع بشكل صحيح بين معنى /24 وقناعها العشري المنقط؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "It means 24 host bits and is written as 255.0.0.0",
+            "ar": "تعني 24 بت للمضيف وتكتب 255.0.0.0"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "It means 24 network bits and is written as 255.255.255.0",
+            "ar": "تعني 24 بت للشبكة وتكتب 255.255.255.0"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "It means 24 connected devices and is written as 255.255.0.0",
+            "ar": "تعني 24 جهازًا متصلًا وتكتب 255.255.0.0"
+          }
+        },
+        {
+          "optionId": "d",
+          "text": {
+            "en": "It means 24 network addresses and is written as 255.255.255.255",
+            "ar": "تعني 24 عنوان شبكة وتكتب 255.255.255.255"
+          }
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": {
+        "en": "The /24 prefix represents 24 network bits and corresponds to 255.255.255.0.",
+        "ar": "تمثل البادئة /24 عدد 24 بت للشبكة، ويقابلها القناع 255.255.255.0."
+      },
+      "difficulty": "hard",
+      "sourceRef": "lesson-03-01/sec-01"
+    }
+  ]
+}

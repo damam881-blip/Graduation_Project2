@@ -123,6 +123,97 @@ void main() {
       expect(failure.status, 503);
       expect(failure.isRetryable, isTrue);
     });
+
+    test(
+      'gets JSON with a bearer token and encoded query parameters',
+      () async {
+        late http.Request captured;
+        final client = ApiClient(
+          httpClient: MockClient((request) async {
+            captured = request;
+            return http.Response(
+              jsonEncode(<String, dynamic>{
+                'success': true,
+                'data': <String, dynamic>{'attemptId': 'a1'},
+              }),
+              200,
+              headers: {'content-type': 'application/json'},
+            );
+          }),
+        );
+
+        const query = <String, String>{
+          'quizId': 'quiz-c01/l01&x=y',
+          'questionIndex': '0',
+        };
+        final result = await client.getJson(
+          'getQuizStatus',
+          idToken: 'token-123',
+          query: query,
+        );
+
+        expect(result, isA<ApiSuccess<Map<String, dynamic>>>());
+        final success = result as ApiSuccess<Map<String, dynamic>>;
+        expect(success.data['attemptId'], 'a1');
+        expect(captured.method, 'GET');
+        expect(
+          captured.url.path,
+          '/demo-networking-p1/us-central1/getQuizStatus',
+        );
+        expect(captured.url.queryParameters, query);
+        expect(captured.url.query, Uri(queryParameters: query).query);
+        expect(captured.url.query, isNot(contains('quiz-c01/l01&x=y')));
+        expect(captured.headers['Authorization'], 'Bearer token-123');
+        expect(captured.headers.containsKey('Content-Type'), isFalse);
+      },
+    );
+
+    test('parses the documented error envelope for GET', () async {
+      final client = ApiClient(
+        httpClient: MockClient(
+          (request) async => http.Response(
+            jsonEncode(<String, dynamic>{
+              'success': false,
+              'error': <String, dynamic>{
+                'code': 'NOT_FOUND',
+                'message': 'Unknown quiz.',
+              },
+            }),
+            404,
+          ),
+        ),
+      );
+
+      final result = await client.getJson(
+        'getQuizStatus',
+        idToken: 'token',
+        query: <String, String>{'quizId': 'quiz-unknown'},
+      );
+
+      final failure = result as ApiFailure;
+      expect(failure.code, 'NOT_FOUND');
+      expect(failure.message, 'Unknown quiz.');
+      expect(failure.status, 404);
+      expect(failure.isRetryable, isFalse);
+    });
+
+    test('maps malformed GET responses to UNEXPECTED_RESPONSE', () async {
+      final client = ApiClient(
+        httpClient: MockClient(
+          (request) async => http.Response('not json', 200),
+        ),
+      );
+
+      final result = await client.getJson(
+        'getStudentProgress',
+        idToken: 'token',
+      );
+
+      final failure = result as ApiFailure;
+      expect(failure.code, 'UNEXPECTED_RESPONSE');
+      expect(failure.message, 'Unexpected response from the backend.');
+      expect(failure.status, 200);
+    });
   });
 
   test('ApiFailure constants are stable', () async {

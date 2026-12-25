@@ -1,0 +1,1145 @@
+{
+  "quizId": "quiz-c01-final",
+  "questions": [
+    {
+      "questionId": "q001",
+      "type": "mcq",
+      "prompt": {
+        "en": "What is the primary purpose of a computer network?",
+        "ar": "ما الغرض الأساسي من شبكة الحاسوب؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "To connect devices for data exchange and resource sharing",
+            "ar": "ربط الأجهزة لتبادل البيانات ومشاركة الموارد"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "To prevent devices from communicating",
+            "ar": "منع الأجهزة من التواصل"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "To replace every application with hardware",
+            "ar": "استبدال كل التطبيقات بالأجهزة"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "A network connects devices so they can exchange data and share resources.",
+        "ar": "تربط الشبكة الأجهزة حتى تتمكن من تبادل البيانات ومشاركة الموارد."
+      },
+      "difficulty": "easy",
+      "sourceRef": "lesson-01-01/sec-01"
+    },
+    {
+      "questionId": "q002",
+      "type": "mcq",
+      "prompt": {
+        "en": "In networking terminology, what does a node represent?",
+        "ar": "في مصطلحات الشبكات، إلى ماذا تشير العقدة (Node)؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "A connection between two devices",
+            "ar": "اتصال بين جهازين"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "A device connected to the network",
+            "ar": "جهاز متصل بالشبكة"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "A network service provider",
+            "ar": "مزود خدمة الشبكة"
+          }
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": {
+        "en": "A node is an individual device in a network, such as a computer, phone, printer, or server.",
+        "ar": "العقدة هي جهاز منفرد في الشبكة، مثل الحاسوب أو الهاتف أو الطابعة أو الخادم."
+      },
+      "difficulty": "easy",
+      "sourceRef": "lesson-01-01/sec-01"
+    },
+    {
+      "questionId": "q003",
+      "type": "mcq",
+      "prompt": {
+        "en": "Two computers are connected so they can exchange files. What does the connection between them represent?",
+        "ar": "حاسوبان متصلان لتبادل الملفات. ماذا يمثل الاتصال بينهما؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "A link",
+            "ar": "رابط"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "A node",
+            "ar": "عقدة"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "A WAN",
+            "ar": "شبكة واسعة"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "A link is the connection between network nodes.",
+        "ar": "الرابط هو الاتصال بين عقد الشبكة."
+      },
+      "difficulty": "easy",
+      "sourceRef": "lesson-01-01/sec-01"
+    },
+    {
+      "questionId": "q004",
+      "type": "mcq",
+      "prompt": {
+        "en": "Which set contains only examples of network nodes mentioned in the lesson?",
+        "ar": "أي مجموعة تحتوي فقط على أمثلة لعقد الشبكة المذكورة في الدرس؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "Cables, fiber, and wireless radio",
+            "ar": "الكابلات والألياف الضوئية والموجات اللاسلكية"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "Computers, phones, printers, and servers",
+            "ar": "الحواسيب والهواتف والطابعات والخوادم"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "Rooms, offices, and countries",
+            "ar": "الغرف والمكاتب والدول"
+          }
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": {
+        "en": "Computers, phones, printers, and servers are devices that can act as nodes.",
+        "ar": "الحواسيب والهواتف والطابعات والخوادم أجهزة يمكن أن تعمل كعقد في الشبكة."
+      },
+      "difficulty": "easy",
+      "sourceRef": "lesson-01-01/sec-01"
+    },
+    {
+      "questionId": "q005",
+      "type": "mcq",
+      "prompt": {
+        "en": "Which option lists possible network links rather than devices?",
+        "ar": "أي اختيار يسرد روابط شبكة محتملة بدلًا من الأجهزة؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "Phones, printers, and servers",
+            "ar": "الهواتف والطابعات والخوادم"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "Computers, laptops, and phones",
+            "ar": "الحواسيب والمحمولة والهواتف"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "Cables, fiber, and wireless radio",
+            "ar": "الكابلات والألياف الضوئية والموجات اللاسلكية"
+          }
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": {
+        "en": "Links can use cables, fiber, or wireless radio to connect nodes.",
+        "ar": "يمكن أن تستخدم الروابط الكابلات أو الألياف الضوئية أو الموجات اللاسلكية لربط العقد."
+      },
+      "difficulty": "easy",
+      "sourceRef": "lesson-01-01/sec-01"
+    },
+    {
+      "questionId": "q006",
+      "type": "mcq",
+      "prompt": {
+        "en": "Two laptops share a file directly through a network. What does this example demonstrate?",
+        "ar": "يتشارك حاسوبان محمولان ملفًا عبر شبكة. ماذا يوضح هذا المثال؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "A network must cover several countries",
+            "ar": "يجب أن تغطي الشبكة عدة دول"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "A network can be very small and still connect devices",
+            "ar": "يمكن أن تكون الشبكة صغيرة جدًا ومع ذلك تربط الأجهزة"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "Only servers can exchange information",
+            "ar": "الخوادم فقط يمكنها تبادل المعلومات"
+          }
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": {
+        "en": "A network can be as small as two laptops sharing a file.",
+        "ar": "يمكن أن تكون الشبكة صغيرة مثل حاسوبين محمولين يتشاركان ملفًا."
+      },
+      "difficulty": "medium",
+      "sourceRef": "lesson-01-01/sec-01"
+    },
+    {
+      "questionId": "q007",
+      "type": "mcq",
+      "prompt": {
+        "en": "A network covers computers in one office building and is owned by one organization. Which type best describes it?",
+        "ar": "تغطي شبكة حواسيب داخل مبنى مكتب واحد وتملكها مؤسسة واحدة. ما نوعها؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "WAN",
+            "ar": "شبكة واسعة"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "The global Internet",
+            "ar": "الإنترنت العالمي"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "LAN",
+            "ar": "شبكة محلية"
+          }
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": {
+        "en": "A LAN covers a small area such as a room, office, or building and is usually owned by one organization.",
+        "ar": "تغطي الشبكة المحلية مساحة صغيرة مثل غرفة أو مكتب أو مبنى، وتملكها عادة مؤسسة واحدة."
+      },
+      "difficulty": "easy",
+      "sourceRef": "lesson-01-01/sec-03"
+    },
+    {
+      "questionId": "q008",
+      "type": "mcq",
+      "prompt": {
+        "en": "Which characteristic best distinguishes a WAN from a LAN?",
+        "ar": "ما الخاصية التي تميز الشبكة الواسعة عن الشبكة المحلية؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "A WAN spans cities or countries",
+            "ar": "تمتد الشبكة الواسعة بين المدن أو الدول"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "A WAN must be contained in one room",
+            "ar": "يجب أن تقتصر الشبكة الواسعة على غرفة واحدة"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "A WAN cannot connect different locations",
+            "ar": "لا تستطيع الشبكة الواسعة ربط مواقع مختلفة"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "A WAN spans large geographical areas, such as cities or countries.",
+        "ar": "تمتد الشبكة الواسعة عبر مناطق جغرافية كبيرة مثل المدن أو الدول."
+      },
+      "difficulty": "easy",
+      "sourceRef": "lesson-01-01/sec-03"
+    },
+    {
+      "questionId": "q009",
+      "type": "mcq",
+      "prompt": {
+        "en": "Why does a WAN usually rely on a service provider?",
+        "ar": "لماذا تعتمد الشبكة الواسعة عادة على مزود خدمة؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "Because it only connects devices in one room",
+            "ar": "لأنها تربط أجهزة داخل غرفة واحدة فقط"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "Because it spans cities or countries",
+            "ar": "لأنها تمتد بين المدن أو الدول"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "Because it cannot use links",
+            "ar": "لأنها لا تستطيع استخدام الروابط"
+          }
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": {
+        "en": "WANs cover wide geographical areas and usually rely on service providers.",
+        "ar": "تغطي الشبكات الواسعة مناطق جغرافية كبيرة وتعتمد عادة على مزودي الخدمة."
+      },
+      "difficulty": "medium",
+      "sourceRef": "lesson-01-01/sec-03"
+    },
+    {
+      "questionId": "q010",
+      "type": "mcq",
+      "prompt": {
+        "en": "According to the lesson, how is the Internet classified in relation to WANs?",
+        "ar": "وفقًا للدرس، كيف يُصنف الإنترنت بالنسبة إلى الشبكات الواسعة؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "As a small office LAN",
+            "ar": "كشبكة محلية صغيرة لمكتب"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "As a single network link",
+            "ar": "كرابط شبكة واحد"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "As the largest WAN",
+            "ar": "كأكبر شبكة واسعة"
+          }
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": {
+        "en": "The lesson identifies the Internet as the largest WAN.",
+        "ar": "يحدد الدرس الإنترنت باعتباره أكبر شبكة واسعة."
+      },
+      "difficulty": "easy",
+      "sourceRef": "lesson-01-01/sec-03"
+    },
+    {
+      "questionId": "q011",
+      "type": "mcq",
+      "prompt": {
+        "en": "A company allows several employees to use the same printer and files. Which network purpose does this illustrate?",
+        "ar": "تسمح شركة لعدة موظفين باستخدام الطابعة والملفات نفسها. أي غرض للشبكات يوضحه ذلك؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "Resource sharing",
+            "ar": "مشاركة الموارد"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "Preventing communication",
+            "ar": "منع التواصل"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "Removing all network nodes",
+            "ar": "إزالة جميع عقد الشبكة"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "Networks allow users to share resources such as printers and files.",
+        "ar": "تسمح الشبكات للمستخدمين بمشاركة موارد مثل الطابعات والملفات."
+      },
+      "difficulty": "easy",
+      "sourceRef": "lesson-01-01/sec-04"
+    },
+    {
+      "questionId": "q012",
+      "type": "mcq",
+      "prompt": {
+        "en": "How can a network help applications in an organization?",
+        "ar": "كيف يمكن للشبكة مساعدة التطبيقات داخل مؤسسة؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "By preventing applications from accessing information",
+            "ar": "بمنع التطبيقات من الوصول إلى المعلومات"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "By allowing applications to communicate with servers",
+            "ar": "بتمكين التطبيقات من التواصل مع الخوادم"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "By turning every application into a physical link",
+            "ar": "بتحويل كل تطبيق إلى رابط مادي"
+          }
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": {
+        "en": "Networks let applications communicate with servers and access shared information.",
+        "ar": "تتيح الشبكات للتطبيقات التواصل مع الخوادم والوصول إلى المعلومات المشتركة."
+      },
+      "difficulty": "medium",
+      "sourceRef": "lesson-01-01/sec-04"
+    },
+    {
+      "questionId": "q013",
+      "type": "mcq",
+      "prompt": {
+        "en": "A central switch connects several devices, and each device has its own connection to that switch. Which topology is shown?",
+        "ar": "يربط مبدل مركزي عدة أجهزة، ولكل جهاز اتصال خاص به مع المبدل. ما الطوبولوجيا الموضحة؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "Ring",
+            "ar": "الحلقة"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "Bus",
+            "ar": "الناقل"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "Star",
+            "ar": "النجمة"
+          }
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": {
+        "en": "In a star topology, every device connects to a central switch.",
+        "ar": "في طوبولوجيا النجمة، يتصل كل جهاز بمبدل مركزي."
+      },
+      "difficulty": "easy",
+      "sourceRef": "lesson-01-02/sec-01"
+    },
+    {
+      "questionId": "q014",
+      "type": "mcq",
+      "prompt": {
+        "en": "What is an important management advantage of a star topology?",
+        "ar": "ما إحدى المزايا المهمة لإدارة طوبولوجيا النجمة؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "Devices are easy to add or remove",
+            "ar": "يسهل إضافة الأجهزة أو إزالتها"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "It has no central device",
+            "ar": "لا تحتوي على جهاز مركزي"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "It requires multiple paths between every pair of nodes",
+            "ar": "تتطلب مسارات متعددة بين كل زوج من العقد"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "The star layout makes adding or removing devices relatively easy.",
+        "ar": "يجعل تصميم النجمة إضافة الأجهزة أو إزالتها أمرًا سهلًا نسبيًا."
+      },
+      "difficulty": "easy",
+      "sourceRef": "lesson-01-02/sec-01"
+    },
+    {
+      "questionId": "q015",
+      "type": "mcq",
+      "prompt": {
+        "en": "A star network stops working because its central switch fails. What weakness does this demonstrate?",
+        "ar": "توقفت شبكة نجمة عن العمل بسبب تعطل المبدل المركزي. ما نقطة الضعف التي يوضحها ذلك؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "A shared backbone cable",
+            "ar": "كابل رئيسي مشترك"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "A single point of failure",
+            "ar": "نقطة فشل واحدة"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "Multiple alternative paths",
+            "ar": "مسارات بديلة متعددة"
+          }
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": {
+        "en": "The central switch is a single point of failure; if it fails, the whole star network stops.",
+        "ar": "يمثل المبدل المركزي نقطة فشل واحدة؛ فإذا تعطل توقفت شبكة النجمة بأكملها."
+      },
+      "difficulty": "medium",
+      "sourceRef": "lesson-01-02/sec-01"
+    },
+    {
+      "questionId": "q016",
+      "type": "mcq",
+      "prompt": {
+        "en": "Which topology uses one shared backbone cable?",
+        "ar": "أي طوبولوجيا تستخدم كابلًا رئيسيًا واحدًا مشتركًا؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "Mesh",
+            "ar": "الشبكة المتداخلة"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "Ring",
+            "ar": "الحلقة"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "Bus",
+            "ar": "الناقل"
+          }
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": {
+        "en": "A bus topology connects devices through one shared backbone cable.",
+        "ar": "تربط طوبولوجيا الناقل الأجهزة من خلال كابل رئيسي واحد مشترك."
+      },
+      "difficulty": "easy",
+      "sourceRef": "lesson-01-02/sec-03"
+    },
+    {
+      "questionId": "q017",
+      "type": "mcq",
+      "prompt": {
+        "en": "Why can a break in the backbone cable seriously affect a bus topology?",
+        "ar": "لماذا يمكن أن يؤثر انقطاع الكابل الرئيسي بشدة على طوبولوجيا الناقل؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "Because devices depend on the shared backbone",
+            "ar": "لأن الأجهزة تعتمد على الكابل الرئيسي المشترك"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "Because every device has several independent routes",
+            "ar": "لأن لكل جهاز عدة مسارات مستقلة"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "Because the topology has no cable",
+            "ar": "لأن الطوبولوجيا لا تحتوي على كابل"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "The shared backbone is central to bus communication, so a break can bring the network down.",
+        "ar": "يُعد الكابل الرئيسي المشترك أساسيًا للاتصال في الناقل، لذلك قد يؤدي انقطاعه إلى توقف الشبكة."
+      },
+      "difficulty": "medium",
+      "sourceRef": "lesson-01-02/sec-03"
+    },
+    {
+      "questionId": "q018",
+      "type": "mcq",
+      "prompt": {
+        "en": "Which condition can also cause a bus topology to become unavailable, according to the lesson?",
+        "ar": "أي حالة أخرى يمكن أن تجعل طوبولوجيا الناقل غير متاحة وفقًا للدرس؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "Adding one printer",
+            "ar": "إضافة طابعة واحدة"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "Heavy network traffic",
+            "ar": "حركة مرور كثيفة على الشبكة"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "Using a central switch",
+            "ar": "استخدام مبدل مركزي"
+          }
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": {
+        "en": "The lesson states that heavy traffic can bring a bus topology down.",
+        "ar": "يوضح الدرس أن حركة المرور الكثيفة قد تؤدي إلى توقف طوبولوجيا الناقل."
+      },
+      "difficulty": "medium",
+      "sourceRef": "lesson-01-02/sec-03"
+    },
+    {
+      "questionId": "q019",
+      "type": "mcq",
+      "prompt": {
+        "en": "How does a ring topology arrange data movement?",
+        "ar": "كيف تنظم طوبولوجيا الحلقة انتقال البيانات؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "Data passes from node to node in a circle",
+            "ar": "تنتقل البيانات من عقدة إلى أخرى في دائرة"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "Every device connects only to one central switch",
+            "ar": "يتصل كل جهاز بمبدل مركزي واحد فقط"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "All nodes use one shared backbone cable",
+            "ar": "تستخدم جميع العقد كابلًا رئيسيًا مشتركًا واحدًا"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "A ring topology passes data from one node to the next in a circular arrangement.",
+        "ar": "تمرر طوبولوجيا الحلقة البيانات من عقدة إلى التالية في ترتيب دائري."
+      },
+      "difficulty": "easy",
+      "sourceRef": "lesson-01-02/sec-03"
+    },
+    {
+      "questionId": "q020",
+      "type": "mcq",
+      "prompt": {
+        "en": "What disadvantage of a ring topology is highlighted in the lesson?",
+        "ar": "ما العيب الذي يوضحه الدرس في طوبولوجيا الحلقة؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "It is always the most expensive topology",
+            "ar": "هي دائمًا الطوبولوجيا الأعلى تكلفة"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "It can be slow to repair",
+            "ar": "قد يكون إصلاحها بطيئًا"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "It requires a central switch for every device",
+            "ar": "تتطلب مبدلًا مركزيًا لكل جهاز"
+          }
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": {
+        "en": "The lesson describes ring data movement as orderly but notes that repair can be slow.",
+        "ar": "يصف الدرس انتقال البيانات في الحلقة بأنه منظم، لكنه يشير إلى أن إصلاحها قد يكون بطيئًا."
+      },
+      "difficulty": "medium",
+      "sourceRef": "lesson-01-02/sec-03"
+    },
+    {
+      "questionId": "q021",
+      "type": "mcq",
+      "prompt": {
+        "en": "What feature makes a mesh topology more resilient to a single link failure?",
+        "ar": "ما الخاصية التي تجعل طوبولوجيا الشبكة المتداخلة أكثر قدرة على تحمل فشل رابط واحد؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "It uses only one backbone cable",
+            "ar": "تستخدم كابلًا رئيسيًا واحدًا فقط"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "It has a single central switch",
+            "ar": "لديها مبدل مركزي واحد"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "It provides multiple paths between nodes",
+            "ar": "توفر مسارات متعددة بين العقد"
+          }
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": {
+        "en": "Multiple paths mean one failed link does not necessarily isolate a device.",
+        "ar": "تعني المسارات المتعددة أن فشل رابط واحد لا يؤدي بالضرورة إلى عزل جهاز."
+      },
+      "difficulty": "easy",
+      "sourceRef": "lesson-01-02/sec-03"
+    },
+    {
+      "questionId": "q022",
+      "type": "mcq",
+      "prompt": {
+        "en": "Why is a full mesh topology not always selected for a network?",
+        "ar": "لماذا لا يتم اختيار طوبولوجيا الشبكة المتداخلة الكاملة دائمًا؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "Because it is expensive",
+            "ar": "لأنها مكلفة"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "Because it has no alternative paths",
+            "ar": "لأنها لا تحتوي على مسارات بديلة"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "Because it cannot connect nodes",
+            "ar": "لأنها لا تستطيع ربط العقد"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "A full mesh provides multiple paths but can be expensive, which is why partial mesh is common.",
+        "ar": "توفر الشبكة المتداخلة الكاملة مسارات متعددة لكنها قد تكون مكلفة، لذلك تنتشر الشبكة المتداخلة الجزئية."
+      },
+      "difficulty": "easy",
+      "sourceRef": "lesson-01-02/sec-03"
+    },
+    {
+      "questionId": "q023",
+      "type": "mcq",
+      "prompt": {
+        "en": "Which mesh arrangement is described as common in practice?",
+        "ar": "أي نوع من الشبكة المتداخلة يوصف بأنه شائع في التطبيق العملي؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "Full mesh only",
+            "ar": "الشبكة المتداخلة الكاملة فقط"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "Partial mesh",
+            "ar": "الشبكة المتداخلة الجزئية"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "Bus mesh",
+            "ar": "شبكة الناقل المتداخلة"
+          }
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": {
+        "en": "Partial mesh is common because full mesh can be expensive.",
+        "ar": "الشبكة المتداخلة الجزئية شائعة لأن الشبكة الكاملة قد تكون مكلفة."
+      },
+      "difficulty": "medium",
+      "sourceRef": "lesson-01-02/sec-03"
+    },
+    {
+      "questionId": "q024",
+      "type": "mcq",
+      "prompt": {
+        "en": "A network designer needs redundant links between two buildings. Which topology is most suitable for the links described in the lesson?",
+        "ar": "يحتاج مصمم شبكة إلى روابط احتياطية بين مبنيين. ما الطوبولوجيا الأنسب لهذه الروابط وفقًا للدرس؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "Mesh",
+            "ar": "الشبكة المتداخلة"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "Bus",
+            "ar": "الناقل"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "Ring",
+            "ar": "الحلقة"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "The lesson identifies mesh for links where redundancy matters, including links between buildings.",
+        "ar": "يخصص الدرس الشبكة المتداخلة للروابط التي تتطلب التكرار، ومنها الروابط بين المباني."
+      },
+      "difficulty": "medium",
+      "sourceRef": "lesson-01-02/sec-04"
+    },
+    {
+      "questionId": "q025",
+      "type": "mcq",
+      "prompt": {
+        "en": "Which three factors should guide the selection of a network topology?",
+        "ar": "ما العوامل الثلاثة التي يجب أن توجه اختيار طوبولوجيا الشبكة؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "Cost, reliability, and ease of management",
+            "ar": "التكلفة والموثوقية وسهولة الإدارة"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "Device color, screen size, and brand",
+            "ar": "لون الجهاز وحجم الشاشة والعلامة التجارية"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "File name, password length, and application theme",
+            "ar": "اسم الملف وطول كلمة المرور ومظهر التطبيق"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "The lesson says topology selection depends on cost, reliability, and ease of management.",
+        "ar": "يوضح الدرس أن اختيار الطوبولوجيا يعتمد على التكلفة والموثوقية وسهولة الإدارة."
+      },
+      "difficulty": "easy",
+      "sourceRef": "lesson-01-02/sec-04"
+    },
+    {
+      "questionId": "q026",
+      "type": "mcq",
+      "prompt": {
+        "en": "Why do modern LANs commonly use a star topology or a star of switches?",
+        "ar": "لماذا تستخدم الشبكات المحلية الحديثة عادة طوبولوجيا النجمة أو سلسلة من النجوم باستخدام المبدلات؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "Because it is simple and flexible",
+            "ar": "لأنها بسيطة ومرنة"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "Because it removes the central point of failure",
+            "ar": "لأنها تلغي نقطة الفشل المركزية"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "Because it requires a shared backbone cable",
+            "ar": "لأنها تتطلب كابلًا رئيسيًا مشتركًا"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "Modern LANs commonly use star layouts because they are simple and flexible.",
+        "ar": "تستخدم الشبكات المحلية الحديثة تصميم النجمة عادة لأنه بسيط ومرن."
+      },
+      "difficulty": "medium",
+      "sourceRef": "lesson-01-02/sec-04"
+    },
+    {
+      "questionId": "q027",
+      "type": "mcq",
+      "prompt": {
+        "en": "A small office wants a topology that makes adding and removing devices straightforward. Which option best fits the lesson's comparison?",
+        "ar": "يريد مكتب صغير طوبولوجيا تجعل إضافة الأجهزة وإزالتها أمرًا سهلًا. أي اختيار يناسب مقارنة الدرس؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "Star",
+            "ar": "النجمة"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "Bus",
+            "ar": "الناقل"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "Ring",
+            "ar": "الحلقة"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "The star topology is easy to manage when adding or removing devices.",
+        "ar": "يسهل التعامل مع طوبولوجيا النجمة عند إضافة الأجهزة أو إزالتها."
+      },
+      "difficulty": "medium",
+      "sourceRef": "lesson-01-02/sec-01"
+    },
+    {
+      "questionId": "q028",
+      "type": "mcq",
+      "prompt": {
+        "en": "A designer wants to reduce the chance that one failed connection isolates a device. Which property should be prioritized?",
+        "ar": "يريد المصمم تقليل احتمال عزل جهاز عند فشل اتصال واحد. ما الخاصية التي يجب إعطاؤها الأولوية؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "A single shared backbone",
+            "ar": "كابل رئيسي مشترك واحد"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "Multiple paths between nodes",
+            "ar": "مسارات متعددة بين العقد"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "A single central point only",
+            "ar": "نقطة مركزية واحدة فقط"
+          }
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": {
+        "en": "Multiple paths are the defining resilience advantage of mesh topology.",
+        "ar": "تُعد المسارات المتعددة ميزة المرونة الأساسية في طوبولوجيا الشبكة المتداخلة."
+      },
+      "difficulty": "hard",
+      "sourceRef": "lesson-01-02/sec-03"
+    },
+    {
+      "questionId": "q029",
+      "type": "mcq",
+      "prompt": {
+        "en": "Which statement correctly compares bus and mesh topologies?",
+        "ar": "أي عبارة تقارن بشكل صحيح بين طوبولوجيتي الناقل والشبكة المتداخلة؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "Bus uses a shared backbone, while mesh provides multiple paths",
+            "ar": "يستخدم الناقل كابلًا رئيسيًا مشتركًا، بينما توفر الشبكة المتداخلة مسارات متعددة"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "Both require every device to connect to one central switch",
+            "ar": "يتطلب كلاهما اتصال كل جهاز بمبدل مركزي واحد"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "Mesh uses one backbone and bus uses a circular path",
+            "ar": "تستخدم الشبكة المتداخلة كابلًا رئيسيًا ويستخدم الناقل مسارًا دائريًا"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "Bus relies on a shared backbone cable, whereas mesh offers multiple paths between nodes.",
+        "ar": "يعتمد الناقل على كابل رئيسي مشترك، بينما توفر الشبكة المتداخلة مسارات متعددة بين العقد."
+      },
+      "difficulty": "hard",
+      "sourceRef": "lesson-01-02/sec-03"
+    },
+    {
+      "questionId": "q030",
+      "type": "mcq",
+      "prompt": {
+        "en": "A company is choosing between a simple flexible LAN design and a design with redundant links between important sites. Which statement best reflects the lesson?",
+        "ar": "تختار شركة بين تصميم بسيط ومرن لشبكة محلية وتصميم يحتوي على روابط احتياطية بين المواقع المهمة. أي عبارة تعكس الدرس بشكل أفضل؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "Star is common for modern LANs, while mesh is useful where redundancy matters",
+            "ar": "النجمة شائعة في الشبكات المحلية الحديثة، بينما تفيد الشبكة المتداخلة عندما تكون الروابط الاحتياطية مهمة"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "Bus is always the best choice for every modern network",
+            "ar": "الناقل هو دائمًا أفضل اختيار لكل شبكة حديثة"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "Ring and mesh have exactly the same structure",
+            "ar": "الحلقة والشبكة المتداخلة لهما التصميم نفسه تمامًا"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "The lesson describes star as common in modern LANs and mesh as useful where redundancy is important, such as between buildings or data centers.",
+        "ar": "يصف الدرس النجمة بأنها شائعة في الشبكات المحلية الحديثة، والشبكة المتداخلة بأنها مفيدة عندما يكون التكرار مهمًا، مثل الروابط بين المباني أو مراكز البيانات."
+      },
+      "difficulty": "hard",
+      "sourceRef": "lesson-01-02/sec-04"
+    }
+  ]
+}

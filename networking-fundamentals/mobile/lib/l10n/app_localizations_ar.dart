@@ -741,6 +741,83 @@ class AppLocalizationsAr extends AppLocalizations {
   String get requiredCheckpoint => 'نقطة تحقق مطلوبة';
 
   @override
+  String get checkpointTitle => 'نقطة التحقق';
+
+  @override
+  String get checkpointUnsaved => 'تم الاختيار محلياً — لم تُرسل الإجابة بعد.';
+
+  @override
+  String get checkpointSubmit => 'إرسال الإجابة';
+
+  @override
+  String get checkpointSubmitting => 'جارٍ إرسال الإجابة...';
+
+  @override
+  String get checkpointSavedCorrect => 'تم الحفظ — صحيح';
+
+  @override
+  String get checkpointSavedIncorrect => 'تم الحفظ — غير صحيح';
+
+  @override
+  String get checkpointPassed => 'تم اجتياز نقطة التحقق';
+
+  @override
+  String get checkpointNotPassed => 'لم تُجتز نقطة التحقق';
+
+  @override
+  String get checkpointAlreadyPassed => 'تم اجتياز نقطة التحقق هذه مسبقاً.';
+
+  @override
+  String get checkpointTryAgain => 'حاول مرة أخرى';
+
+  @override
+  String get checkpointExplanation => 'الشرح';
+
+  @override
+  String get checkpointUnavailable =>
+      'نقطة التحقق هذه تنقصها معرفات مطلوبة ولا يمكن إرسالها.';
+
+  @override
+  String get checkpointErrorNetwork =>
+      'تعذّر الوصول إلى الخادم. لم تُحفظ إجابتك. تحقق من اتصالك وحاول مرة أخرى.';
+
+  @override
+  String get checkpointErrorTimeout =>
+      'لم يستجب الخادم في الوقت المحدد. لم تُحفظ إجابتك. حاول مرة أخرى.';
+
+  @override
+  String get checkpointErrorUnauthenticated =>
+      'سجّل الدخول لإرسال إجابتك. لم تُحفظ إجابتك.';
+
+  @override
+  String get checkpointErrorInvalidToken =>
+      'انتهت صلاحية جلستك. سجّل الدخول مجدداً لإرسال إجابتك. لم تُحفظ إجابتك.';
+
+  @override
+  String get checkpointErrorServiceUnavailable =>
+      'خدمة التقييم غير متاحة مؤقتاً. لم تُحفظ إجابتك. حاول مرة أخرى.';
+
+  @override
+  String get checkpointErrorInvalidRequest =>
+      'تعذّر إرسال هذه الإجابة. تحقق من اختيارك وحاول مرة أخرى. لم تُحفظ إجابتك.';
+
+  @override
+  String get checkpointErrorNotFound =>
+      'نقطة التحقق هذه لم تعد متاحة في محتوى الدرس النشط. أعد تحميل الدرس وحاول مرة أخرى.';
+
+  @override
+  String get checkpointErrorIdempotencyConflict =>
+      'تعارض هذا الإرسال مع طلب سابق. أعد اختيار إجابتك أو أعد تحميل الدرس.';
+
+  @override
+  String get checkpointErrorUnexpectedResponse =>
+      'أعاد الخادم استجابة غير متوقعة. لم تُحفظ إجابتك. حاول مرة أخرى.';
+
+  @override
+  String get checkpointErrorGeneric =>
+      'تعذّر إرسال إجابتك ولم تُحفظ. حاول مرة أخرى.';
+
+  @override
   String get lessonCouldNotBeLoaded => 'تعذّر تحميل هذا الدرس.';
 
   @override
@@ -802,4 +879,388 @@ class AppLocalizationsAr extends AppLocalizations {
   String lessonsAndMinutes(int lessons, int minutes) {
     return '$lessons دروساً · $minutes دقيقة';
   }
+
+  @override
+  String get lessonQuizTitle => 'اختبار الدرس';
+
+  @override
+  String get finalQuizTitle => 'الاختبار النهائي';
+
+  @override
+  String get lessonQuizCardBody =>
+      'أجب عن اختبار الدرس قبل انتهاء الوقت. تُحتسب الإجابات المحفوظة فقط.';
+
+  @override
+  String get finalQuizCardBody =>
+      'أدِّ الاختبار النهائي للدورة قبل انتهاء الوقت. تُحتسب الإجابات المحفوظة فقط.';
+
+  @override
+  String get quizStart => 'بدء الاختبار';
+
+  @override
+  String get quizUnavailableIdentifier =>
+      'هذا الاختبار غير متاح لأن معرّفه مفقود.';
+
+  @override
+  String get quizLoading => 'جارٍ تحميل الاختبار...';
+
+  @override
+  String get quizLoadingQuestion => 'جارٍ تحميل السؤال...';
+
+  @override
+  String quizQuestionProgress(int current, int total) {
+    return 'السؤال $current من $total';
+  }
+
+  @override
+  String quizTimeRemaining(String time) {
+    return 'الوقت المتبقي: $time';
+  }
+
+  @override
+  String get quizTypeMultipleChoice => 'اختيار من متعدد';
+
+  @override
+  String get quizTypeTrueFalse => 'صح / خطأ';
+
+  @override
+  String get quizChooseAnswer => 'اختر إجابة ثم احفظها.';
+
+  @override
+  String get quizUnsavedSelection => 'تم الاختيار محلياً — لم تُحفظ بعد.';
+
+  @override
+  String get quizSaveAnswer => 'حفظ الإجابة';
+
+  @override
+  String get quizSavingAnswer => 'جارٍ حفظ الإجابة...';
+
+  @override
+  String get quizAnswerSaved => 'تم حفظ الإجابة';
+
+  @override
+  String get quizPrevious => 'السابق';
+
+  @override
+  String get quizNext => 'التالي';
+
+  @override
+  String get quizFinish => 'إنهاء الاختبار';
+
+  @override
+  String get quizFinishing => 'جارٍ إنهاء الاختبار...';
+
+  @override
+  String get quizBack => 'رجوع';
+
+  @override
+  String get quizRefreshStatus => 'تحديث الحالة';
+
+  @override
+  String get quizStay => 'البقاء';
+
+  @override
+  String get quizDiscard => 'تجاهل';
+
+  @override
+  String get quizDiscardSelectionTitle => 'تجاهل الاختيار غير المحفوظ؟';
+
+  @override
+  String get quizDiscardSelectionBody =>
+      'لم تُحفظ إجابتك المختارة بعد. إذا غادرت هذا السؤال فسيُفقد الاختيار.';
+
+  @override
+  String get quizFinishUnsavedTitle => 'إنهاء دون حفظ؟';
+
+  @override
+  String get quizFinishUnsavedBody =>
+      'لديك اختيار غير محفوظ في هذا السؤال. الإنهاء الآن يصحّح فقط الإجابات التي حفظها الخادم.';
+
+  @override
+  String get quizFinishWithoutSaving => 'إنهاء دون حفظ';
+
+  @override
+  String get quizVerifyingStatus => 'جارٍ التحقق من حالة الاختبار مع الخادم...';
+
+  @override
+  String get quizConnectionRequired => 'الاتصال مطلوب';
+
+  @override
+  String get quizTerminalTitle => 'تم إرسال الاختبار';
+
+  @override
+  String get quizTerminalBody => 'تم إرسال إجاباتك وتصحيحها من الخادم.';
+
+  @override
+  String get quizTerminalExpiredTitle => 'انتهى الوقت';
+
+  @override
+  String get quizTerminalExpiredBody =>
+      'انتهى الوقت. أنهى الخادم محاولتك باستخدام الإجابات المحفوظة.';
+
+  @override
+  String get quizErrorNetwork =>
+      'تعذّر الوصول إلى الخادم. تحقق من اتصالك وحاول مرة أخرى.';
+
+  @override
+  String get quizErrorTimeout =>
+      'استغرق الخادم وقتاً طويلاً للاستجابة. حاول مرة أخرى.';
+
+  @override
+  String get quizErrorUnauthenticated => 'سجّل الدخول لإجراء اختبار.';
+
+  @override
+  String get quizErrorInvalidToken =>
+      'انتهت صلاحية جلستك. سجّل الدخول مجدداً للمتابعة.';
+
+  @override
+  String get quizErrorForbidden =>
+      'ليس لديك صلاحية للوصول إلى هذا الاختبار حالياً.';
+
+  @override
+  String get quizErrorNotFound => 'هذا الاختبار غير متاح في المحتوى النشط.';
+
+  @override
+  String get quizErrorConflict =>
+      'تغيّرت حالة الاختبار. حدّث الحالة أو حاول مرة أخرى.';
+
+  @override
+  String get quizErrorCooldown =>
+      'هذا الاختبار غير متاح مؤقتاً. حاول مرة أخرى بعد انتهاء فترة الانتظار.';
+
+  @override
+  String get quizErrorRevisionConflict =>
+      'تغيّرت إجابتك على الخادم. تم تحديث السؤال؛ اختر إجابتك مرة أخرى.';
+
+  @override
+  String get quizErrorIdempotencyConflict =>
+      'تعارض هذا الطلب مع محاولة سابقة. اختر إجابتك مرة أخرى.';
+
+  @override
+  String get quizErrorServiceUnavailable =>
+      'خدمة التقييم غير متاحة مؤقتاً. حاول مرة أخرى.';
+
+  @override
+  String get quizErrorInvalidRequest =>
+      'تعذّر إكمال هذا الطلب. تحقق من الاختبار وحاول مرة أخرى.';
+
+  @override
+  String get quizErrorUnexpectedResponse =>
+      'أعاد الخادم استجابة غير متوقعة. حاول مرة أخرى.';
+
+  @override
+  String get quizErrorGeneric => 'تعذّر إكمال طلب الاختبار. حاول مرة أخرى.';
+
+  @override
+  String get quizResultTitle => 'نتيجة الاختبار';
+
+  @override
+  String get quizResultPassed => 'ناجح';
+
+  @override
+  String get quizResultFailed => 'غير ناجح';
+
+  @override
+  String get quizResultScoreLabel => 'النتيجة';
+
+  @override
+  String quizResultCorrectCount(int correct, int total) {
+    return '$correct من $total صحيحة';
+  }
+
+  @override
+  String get quizResultFinalizedAt => 'تم الإنهاء في';
+
+  @override
+  String get quizResultReviewTitle => 'مراجعة الإجابات';
+
+  @override
+  String quizResultQuestionLabel(int number) {
+    return 'السؤال $number';
+  }
+
+  @override
+  String get quizResultYourAnswer => 'إجابتك';
+
+  @override
+  String get quizResultCorrectAnswer => 'الإجابة الصحيحة';
+
+  @override
+  String get quizResultNoAnswer => 'لم تُجب';
+
+  @override
+  String get quizResultCorrect => 'صحيحة';
+
+  @override
+  String get quizResultIncorrect => 'خاطئة';
+
+  @override
+  String get quizResultExplanation => 'التفسير';
+
+  @override
+  String get quizResultNoExplanation => 'لا يوجد تفسير متاح.';
+
+  @override
+  String get quizResultNoReview => 'لم تُعَد أي عناصر للمراجعة.';
+
+  @override
+  String get progressTitle => 'تقدمك';
+
+  @override
+  String get progressLoading => 'جارٍ تحميل التقدم...';
+
+  @override
+  String get progressUnavailable => 'التقدم غير متاح الآن. حاول مرة أخرى.';
+
+  @override
+  String get progressEmpty => 'لم يُسجَّل أي تقدم بعد.';
+
+  @override
+  String progressCompletedLessonsCount(int count) {
+    return 'الدروس المكتملة: $count';
+  }
+
+  @override
+  String progressPassedQuizzesCount(int count) {
+    return 'الاختبارات الناجحة: $count';
+  }
+
+  @override
+  String progressSummaryLessons(int completed, int total) {
+    return 'اكتمل $completed من $total درساً';
+  }
+
+  @override
+  String get progressStatusInProgress => 'قيد التقدم';
+
+  @override
+  String get progressStatusCompleted => 'مكتمل';
+
+  @override
+  String get progressLessonCheckpointPassed => 'تم اجتياز نقطة التحقق';
+
+  @override
+  String get progressLessonCheckpointPending => 'لم تُجتَز نقطة التحقق';
+
+  @override
+  String get progressLessonQuizPassed => 'تم اجتياز اختبار الدرس';
+
+  @override
+  String get progressLessonQuizPending => 'لم يُجتَز اختبار الدرس';
+
+  @override
+  String get progressLessonCompleted => 'اكتمل الدرس';
+
+  @override
+  String progressFinalBestScore(int correct, int total) {
+    return 'أفضل نتيجة للاختبار النهائي: $correct من $total';
+  }
+
+  @override
+  String progressQuizBestPercent(int percent) {
+    return 'أفضل نتيجة: $percent%';
+  }
+
+  @override
+  String progressQuizAttemptsUsed(int used) {
+    return 'المحاولات المستخدمة في هذه الدورة: $used';
+  }
+
+  @override
+  String progressQuizCooldownUntil(String time) {
+    return 'المحاولة التالية بعد $time';
+  }
+
+  @override
+  String get progressQuizPassed => 'تم اجتياز الاختبار النهائي';
+
+  @override
+  String get progressQuizNotPassed => 'لم يُجتَز الاختبار النهائي';
+
+  @override
+  String get aiTutorTitle => 'مدرّس الشبكات';
+
+  @override
+  String get aiTutorSubtitle => 'مدرّس محلي يستند إلى محتوى الدورة المعتمد';
+
+  @override
+  String get aiTutorGeneralMode => 'عام';
+
+  @override
+  String get aiTutorCourseMode => 'الدورة';
+
+  @override
+  String get aiTutorInputHint => 'اسأل عن أساسيات الشبكات...';
+
+  @override
+  String get aiTutorSend => 'إرسال';
+
+  @override
+  String get aiTutorThinking => 'جارٍ التفكير...';
+
+  @override
+  String get aiTutorBlockedTitle => 'المدرّس متوقف أثناء الاختبارات';
+
+  @override
+  String get aiTutorBlockedBody =>
+      'المحادثة مخفية أثناء سير الاختبار. أنهِ الاختبار أو غادره للمتابعة.';
+
+  @override
+  String get aiTutorErrorNetwork =>
+      'تعذّر الوصول إلى المدرّس. تحقّق من الاتصال وأعد المحاولة.';
+
+  @override
+  String get aiTutorErrorUnavailable =>
+      'المدرّس غير متاح مؤقتًا. أعد المحاولة لاحقًا.';
+
+  @override
+  String get aiTutorErrorBusy =>
+      'ترسل الرسائل بسرعة كبيرة. انتظر قليلًا وأعد المحاولة.';
+
+  @override
+  String get aiTutorErrorAuth => 'سجّل الدخول لاستخدام المدرّس.';
+
+  @override
+  String get aiTutorErrorGeneric => 'تعذّر على المدرّس الإجابة عن هذا الطلب.';
+
+  @override
+  String get aiTutorRetry => 'إعادة المحاولة';
+
+  @override
+  String get aiTutorSources => 'المصادر';
+
+  @override
+  String get aiTutorNotGrounded => 'غير موجود في محتوى الدورة المعتمد';
+
+  @override
+  String get aiTutorEmptyTitle => 'اطرح سؤالك الأول';
+
+  @override
+  String get aiTutorEmptyBody =>
+      'تأتي الإجابات من الدروس المعتمدة فقط وتُظهر أقسام المصدر.';
+
+  @override
+  String get aiTutorSuggestion1 => 'ما هي نطاقات عناوين IPv4 الخاصة؟';
+
+  @override
+  String get aiTutorSuggestion2 => 'كيف يعمل DHCP؟';
+
+  @override
+  String get aiTutorSuggestion3 => 'ما الفرق بين السويتش والراوتر؟';
+
+  @override
+  String get aiTutorPrivacyUpdated =>
+      'يُحفظ سجل المحادثة في الذاكرة لهذه الجلسة فقط ويُمسح عند تسجيل الخروج.';
+
+  @override
+  String get aiTutorClear => 'مسح المحادثة';
+
+  @override
+  String get aiTutorYou => 'أنت';
+
+  @override
+  String get aiTutorAssistant => 'المدرّس';
+
+  @override
+  String get aiTutorModelGrounded => 'إجابة مستندة إلى الدروس المعتمدة';
 }

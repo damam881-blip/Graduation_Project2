@@ -82,16 +82,16 @@ Severity: **P** = publish blocker (content import), **R** = runtime rejection (f
 | V-05 | `type == "final"` ⇔ `lessonId == null`; `type == "lesson"` ⇒ `lessonId != null` | P | importer |
 | V-06 | Quiz constants: lesson `questionCount=10`, `timeLimitMinutes=15`, `passingScore=7`; final `20`, `30`, `14`; both `passingPercent=70`, `maxAttemptsPerCycle=3`, `cooldownMinutes=30` | P | importer |
 | V-07 | `bankSize >= questionCount`; actual question-document count equals `bankSize` | P | importer |
-| V-08 | Each question has 2–4 unique options, exactly one `correctOptionIds` entry, and that option exists | P | importer |
+| V-08 | Each question has 2–4 unique options, one singular `correctOptionId`, and that option exists | P | importer |
 | V-09 | Every checkpoint has exactly one private key; `correctOptionId` exists in the public options | P | importer |
-| V-10 | No client-readable document contains `correctOptionIds`, `correctOptionId`, `explanation`, or `review` | P | importer + N2-04 tests |
+| V-10 | No client-readable document contains `correctOptionId`, `explanation`, or `review` | P | importer + N2-04 tests |
 | V-11 | Every AI section has `approved=true`, `language` in `{en, ar}`, and contains no quiz IDs, answers, or explanations | P | importer + export validator |
 | V-12 | The pointer's `contentVersion` exists and has `status == "published"` | P | publish transaction |
 | V-13 | `course.finalQuizId` resolves to a final quiz; `lesson.quizId` resolves to a lesson quiz in the same course | P | importer |
 | V-14 | For every user subcollection document, the path `uid` equals any embedded `uid` | R | functions |
 | V-15 | `attempt.uid == path uid`; `attempt.quizId` resolves; `attempt.contentVersion` exists (may be archived) | R | start/finish transaction |
 | V-16 | `draw.questionIds` has exactly `questionCount` unique IDs, all present in the pinned bank; `draw.optionOrder[q]` is a permutation of that question's options | R | start transaction |
-| V-17 | Every `answers` key is in `draw.questionIds`; every selected option exists; no answer after `deadlineAt` | R | save transaction |
+| V-17 | Every `answers` key is in `draw.questionIds`; each answer is `{ selectedOptionId, answerRevision, savedAt }`; every selected option exists; saves are rejected at `now >= deadlineAt` | R | save transaction |
 | V-18 | `deadlineAt == startedAt + timeLimitMinutes × 60 × 1000 ms`; `finalizedAt` is set once; `gradedAt >= finalizedAt` | R | start/finish transaction |
 | V-19 | `checkpointPassed`, `lessonQuizPassed`, `isCompleted`, `passedAt` never regress; best scores never decrease | R | progress writes |
 | V-20 | If `accountTombstones/{uid}` exists, every user-data mutation fails closed | R | functions guard |
@@ -124,7 +124,8 @@ Severity: **P** = publish blocker (content import), **R** = runtime rejection (f
 **Boundary decisions** (must be tested in N4):
 
 - `now == deadlineAt` ⇒ expired.
-- A save that arrives exactly at the deadline is accepted only if the transaction's server time is `< deadlineAt`.
+- A save at `now == deadlineAt` is rejected.
+- `finishQuiz` remains allowed after the deadline and records terminal grading once.
 - Cooldown ends at `now >= cooldownUntil`; the next start transaction resets the cycle.
 
 ### 4.2 Ordering
@@ -279,3 +280,38 @@ No source, rules, index, or test file is modified. Evidence:
 - The coordinated six-file test command prints **tests 43 / pass 43 / fail 0**.
 
 N2-02 does not seed the emulator and does not deploy indexes. Those are N2-03 and N2-06.
+
+
+## 10. N4 amendment/history (documentation-only)
+
+This section is an N4 amendment to the historical N2-02 lock. The original N2-02 verification record in [§9](#9-verification-of-n2-02-documentation-only-change) remains historical and does not claim N4 implementation or runtime testing.
+
+### 10.1 Approved N4 invariants
+
+- Each private question has localized `prompt: { en, ar }`, localized option text, singular `correctOptionId`, localized explanation, difficulty, and pinned content version. Client delivery never includes `correctOptionId` or explanation before final grading.
+- Answers are one option per question: `answers[questionId] = { selectedOptionId, answerRevision, savedAt }`. Initial `expectedRevision` is `0` when no answer exists. The submitted `expectedRevision` must equal the stored revision; the server assigns `answerRevision = expectedRevision + 1`. A stale revision returns HTTP 409 `ANSWER_REVISION_CONFLICT` with `error.details.currentAnswer` and `error.details.currentRevision`, and does not update the answer.
+- The same idempotency key with the same canonical request replays the original result. A different canonical request returns HTTP 409 `IDEMPOTENCY_KEY_CONFLICT`.
+- `startQuiz` returns/resumes the same active attempt when one exists, even with a different key; it never creates or charges another attempt. It returns one question only. `getQuizStatus` returns one requested question from the immutable fixed draw and creates no idempotency record. `getStudentProgress` is also read-only and creates no idempotency record.
+- The draw, question order, option order, acknowledged answers, and deadline survive resume. The server deadline is authoritative; disconnecting or closing the app never pauses or extends it.
+- Saves require `now < deadlineAt`; at `now >= deadlineAt` they return a state conflict and do not write. `finishQuiz` remains allowed after the deadline and grades only acknowledged answers. Terminal state and grading are recorded exactly once.
+- Finalized or expired attempt results, including grading and review data, remain stored in the `attempts` document for the full attempt-retention period. The 24-hour idempotency TTL applies only to replay records; expiration cannot delete, re-grade, reopen, or modify a terminal attempt.
+- `cycleNumber` is one-based in quiz state and attempts. Three unsuccessful formal attempts per cycle trigger a 30-minute per-quiz cooldown; at `now >= cooldownUntil`, the next cycle may begin and `cycleNumber` increments. Checkpoint retries are unlimited and do not consume formal attempts. `checkpointContentVersion` records the version under which the checkpoint passed.
+- Checkpoint explanation is returned only after a correct answer. Lesson completion is `checkpointPassed && lessonQuizPassed`, and `finishQuiz` atomically finalizes the attempt and updates quiz state, lesson progress, and applicable unlock state.
+
+### 10.2 N4 HTTP catalog
+
+| Code | HTTP | Meaning |
+|---|---:|---|
+| `INVALID_REQUEST` | 400 | Malformed or invalid request. |
+| `UNAUTHENTICATED` / `INVALID_TOKEN` | 401 | Authentication failure. |
+| `FORBIDDEN` | 403 | Not authorized or not eligible; tombstones fail closed. |
+| `NOT_FOUND` | 404 | Unknown resource. |
+| `STATE_CONFLICT` | 409 | Current state prevents the operation. |
+| `COOLDOWN_ACTIVE` | 409 | Per-quiz cooldown; details include `cooldownUntil`. |
+| `IDEMPOTENCY_KEY_CONFLICT` | 409 | Key reused with a different canonical request. |
+| `ANSWER_REVISION_CONFLICT` | 409 | Stale revision; details include current answer/revision. |
+| `METHOD_NOT_ALLOWED` | 405 | Unsupported method on GET; `Allow: GET`. |
+| `METHOD_NOT_SUPPORTED` | 405 | Unsupported method on POST; `Allow: POST`. |
+| `SERVICE_UNAVAILABLE` | 503 | Temporary service failure. |
+
+The six N4 operations are exactly `POST /submitCheckpointAnswer`, `POST /startQuiz`, `GET /getQuizStatus`, `POST /saveQuizAnswer`, `POST /finishQuiz`, and `GET /getStudentProgress`. No separate lesson-completion operation is defined.

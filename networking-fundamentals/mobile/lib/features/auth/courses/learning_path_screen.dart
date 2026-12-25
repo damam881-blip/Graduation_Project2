@@ -2,12 +2,16 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:networking_fundamentals/l10n/app_localizations.dart';
 
+import '../../../core/api/api_client.dart';
+import '../../../core/api/assessment_api.dart';
+import '../../../core/api/assessment_models.dart' as assessment;
 import '../../../main.dart';
 import '../../content/data/content_repository.dart';
 import '../../content/domain/content_models.dart';
 import '../../profile/data/profile_repository.dart';
 import 'course_detail_screen.dart';
 import 'custom_bottom_nav_bar.dart';
+import 'progress_views.dart';
 import '../register_screen.dart';
 
 /// The learner home: the real published catalog with real unlock state.
@@ -21,11 +25,13 @@ class LearningPathScreen extends StatefulWidget {
     this.repository,
     this.profile,
     this.signedIn,
+    this.assessmentApi,
   });
 
   final ContentRepository? repository;
   final ProfileDataSource? profile;
   final bool? signedIn;
+  final AssessmentApi? assessmentApi;
 
   @override
   State<LearningPathScreen> createState() => _LearningPathScreenState();
@@ -33,17 +39,23 @@ class LearningPathScreen extends StatefulWidget {
 
 class _LearningPathScreenState extends State<LearningPathScreen> {
   late final ContentRepository _repository;
+  late final AssessmentApi _assessmentApi;
   late Future<_LearningPathView> _view;
 
   @override
   void initState() {
     super.initState();
     _repository = widget.repository ?? ContentRepository();
+    _assessmentApi = widget.assessmentApi ?? AssessmentApi();
     _view = _load();
   }
 
   Future<_LearningPathView> _load() async {
-    final catalog = await _repository.fetchCatalog();
+    final signedIn = _signedIn;
+    final catalogFuture = _repository.fetchCatalog();
+    final progressFuture = signedIn ? _loadProgress() : null;
+
+    final catalog = await catalogFuture;
     final unlocked = <String, bool>{};
 
     for (final course in catalog.items) {
@@ -66,10 +78,43 @@ class _LearningPathScreenState extends State<LearningPathScreen> {
       name = _authDisplayName;
     }
 
+    final progressLoad = progressFuture == null
+        ? null
+        : await progressFuture;
+
     return _LearningPathView(
       catalog: catalog,
       unlocked: unlocked,
       displayName: name,
+      progress: progressLoad?.progress,
+      progressFailure: progressLoad?.failure,
+      hasProgress: progressLoad != null,
+    );
+  }
+
+  Future<_ProgressLoad> _loadProgress() async {
+    ApiResult<assessment.StudentProgressResponse> result;
+    try {
+      result = await _assessmentApi.getStudentProgress();
+    } catch (_) {
+      result = const ApiFailure(
+        'UNEXPECTED_RESPONSE',
+        'Unexpected response from the backend.',
+        200,
+      );
+    }
+    if (result is ApiSuccess<assessment.StudentProgressResponse>) {
+      return _ProgressLoad(progress: result.data);
+    }
+    if (result is ApiFailure) {
+      return _ProgressLoad(failure: result);
+    }
+    return const _ProgressLoad(
+      failure: ApiFailure(
+        'UNEXPECTED_RESPONSE',
+        'Unexpected response from the backend.',
+        200,
+      ),
     );
   }
 
@@ -104,10 +149,16 @@ class _LearningPathScreenState extends State<LearningPathScreen> {
     await Navigator.push(
       context,
       MaterialPageRoute(
-        builder: (context) =>
-            CourseDetailScreen(course: course, repository: _repository),
+        builder: (context) => CourseDetailScreen(
+          course: course,
+          repository: _repository,
+          assessmentApi: _assessmentApi,
+        ),
       ),
     );
+    if (mounted) {
+      _reload();
+    }
   }
 
   void _showLockedMessage(BuildContext context) {
@@ -284,11 +335,10 @@ class _LearningPathScreenState extends State<LearningPathScreen> {
   ) {
     final l10n = AppLocalizations.of(context)!;
     final continueCourse = view.catalog.items.firstWhere(
-      (course) =>
-          (view.unlocked[course.courseId] ?? false) && course.lessonCount > 0,
+      (course) => _isCourseOpen(view, course) && course.lessonCount > 0,
       orElse: () => view.catalog.items.first,
     );
-    final showContinue = view.unlocked[continueCourse.courseId] ?? false;
+    final showContinue = _isCourseOpen(view, continueCourse);
 
     return [
       if (view.catalog.fromCache)
@@ -317,6 +367,17 @@ class _LearningPathScreenState extends State<LearningPathScreen> {
             ],
           ),
         ),
+
+      if (view.progress != null && _hasAnyProgress(view.progress!)) ...[
+        ProgressSummaryCard(progress: view.progress!),
+        const SizedBox(height: 12),
+      ] else if (view.progress != null) ...[
+        const ProgressEmptyCard(),
+        const SizedBox(height: 12),
+      ] else if (view.hasProgress && view.progressFailure != null) ...[
+        ProgressErrorCard(onRetry: _reload),
+        const SizedBox(height: 12),
+      ],
 
       if (showContinue)
         Container(
@@ -431,7 +492,11 @@ class _LearningPathScreenState extends State<LearningPathScreen> {
           itemCount: view.catalog.items.length,
           itemBuilder: (context, index) {
             final course = view.catalog.items[index];
-            final isOpen = view.unlocked[course.courseId] ?? false;
+            final serverCourse = view.courseProgress[course.courseId];
+            final isOpen = _isCourseOpen(view, course);
+            final statusLabel = serverCourse != null
+                ? courseProgressStatusLabel(l10n, serverCourse.status)
+                : (isOpen ? l10n.openBadge : l10n.lockedBadge);
             final total = view.catalog.items.length;
 
             return Container(
@@ -496,7 +561,7 @@ class _LearningPathScreenState extends State<LearningPathScreen> {
                               borderRadius: BorderRadius.circular(4),
                             ),
                             child: Text(
-                              isOpen ? l10n.openBadge : l10n.lockedBadge,
+                              statusLabel,
                               style: TextStyle(
                                 fontSize: 10,
                                 color: isOpen
@@ -615,14 +680,53 @@ class _LearningPathScreenState extends State<LearningPathScreen> {
   }
 }
 
+bool _isCourseOpen(_LearningPathView view, CourseSummary course) {
+  final serverCourse = view.courseProgress[course.courseId];
+  if (serverCourse != null) {
+    return serverCourse.status != 'locked';
+  }
+  return view.unlocked[course.courseId] ?? false;
+}
+
+bool _hasAnyProgress(assessment.StudentProgressResponse progress) {
+  return progress.courses.isNotEmpty ||
+      progress.lessons.isNotEmpty ||
+      progress.quizzes.isNotEmpty;
+}
+
+class _ProgressLoad {
+  const _ProgressLoad({this.progress, this.failure});
+
+  final assessment.StudentProgressResponse? progress;
+  final ApiFailure? failure;
+}
+
 class _LearningPathView {
   const _LearningPathView({
     required this.catalog,
     required this.unlocked,
     required this.displayName,
+    required this.progress,
+    required this.progressFailure,
+    required this.hasProgress,
   });
 
   final VersionedContent<CourseSummary> catalog;
   final Map<String, bool> unlocked;
   final String? displayName;
+  final assessment.StudentProgressResponse? progress;
+  final ApiFailure? progressFailure;
+  final bool hasProgress;
+
+  Map<String, assessment.CourseProgressView> get courseProgress {
+    final result = <String, assessment.CourseProgressView>{};
+    final progress = this.progress;
+    if (progress == null) {
+      return result;
+    }
+    for (final course in progress.courses) {
+      result[course.courseId] = course;
+    }
+    return result;
+  }
 }

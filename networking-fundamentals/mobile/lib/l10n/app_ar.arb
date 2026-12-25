@@ -217,6 +217,28 @@
   "logIn": "تسجيل الدخول",
   "pleaseLogInOrCreateAccount": "الرجاء تسجيل الدخول أو إنشاء حساب للوصول إلى الامتحانات.",
   "requiredCheckpoint": "نقطة تحقق مطلوبة",
+  "checkpointTitle": "نقطة التحقق",
+  "checkpointUnsaved": "تم الاختيار محلياً — لم تُرسل الإجابة بعد.",
+  "checkpointSubmit": "إرسال الإجابة",
+  "checkpointSubmitting": "جارٍ إرسال الإجابة...",
+  "checkpointSavedCorrect": "تم الحفظ — صحيح",
+  "checkpointSavedIncorrect": "تم الحفظ — غير صحيح",
+  "checkpointPassed": "تم اجتياز نقطة التحقق",
+  "checkpointNotPassed": "لم تُجتز نقطة التحقق",
+  "checkpointAlreadyPassed": "تم اجتياز نقطة التحقق هذه مسبقاً.",
+  "checkpointTryAgain": "حاول مرة أخرى",
+  "checkpointExplanation": "الشرح",
+  "checkpointUnavailable": "نقطة التحقق هذه تنقصها معرفات مطلوبة ولا يمكن إرسالها.",
+  "checkpointErrorNetwork": "تعذّر الوصول إلى الخادم. لم تُحفظ إجابتك. تحقق من اتصالك وحاول مرة أخرى.",
+  "checkpointErrorTimeout": "لم يستجب الخادم في الوقت المحدد. لم تُحفظ إجابتك. حاول مرة أخرى.",
+  "checkpointErrorUnauthenticated": "سجّل الدخول لإرسال إجابتك. لم تُحفظ إجابتك.",
+  "checkpointErrorInvalidToken": "انتهت صلاحية جلستك. سجّل الدخول مجدداً لإرسال إجابتك. لم تُحفظ إجابتك.",
+  "checkpointErrorServiceUnavailable": "خدمة التقييم غير متاحة مؤقتاً. لم تُحفظ إجابتك. حاول مرة أخرى.",
+  "checkpointErrorInvalidRequest": "تعذّر إرسال هذه الإجابة. تحقق من اختيارك وحاول مرة أخرى. لم تُحفظ إجابتك.",
+  "checkpointErrorNotFound": "نقطة التحقق هذه لم تعد متاحة في محتوى الدرس النشط. أعد تحميل الدرس وحاول مرة أخرى.",
+  "checkpointErrorIdempotencyConflict": "تعارض هذا الإرسال مع طلب سابق. أعد اختيار إجابتك أو أعد تحميل الدرس.",
+  "checkpointErrorUnexpectedResponse": "أعاد الخادم استجابة غير متوقعة. لم تُحفظ إجابتك. حاول مرة أخرى.",
+  "checkpointErrorGeneric": "تعذّر إرسال إجابتك ولم تُحفظ. حاول مرة أخرى.",
   "lessonCouldNotBeLoaded": "تعذّر تحميل هذا الدرس.",
   "noPublishedContent": "هذا الدرس ليس له محتوى منشور بعد.",
   "videoLesson": "درس فيديو",
@@ -232,5 +254,177 @@
   "backToLesson": "العودة إلى الدرس",
   "signIn": "تسجيل الدخول",
   "createAccount": "إنشاء حساب",
-  "lessonsAndMinutes": "{lessons} دروساً · {minutes} دقيقة"
+  "lessonsAndMinutes": "{lessons} دروساً · {minutes} دقيقة",
+  "lessonQuizTitle": "اختبار الدرس",
+  "finalQuizTitle": "الاختبار النهائي",
+  "lessonQuizCardBody": "أجب عن اختبار الدرس قبل انتهاء الوقت. تُحتسب الإجابات المحفوظة فقط.",
+  "finalQuizCardBody": "أدِّ الاختبار النهائي للدورة قبل انتهاء الوقت. تُحتسب الإجابات المحفوظة فقط.",
+  "quizStart": "بدء الاختبار",
+  "quizUnavailableIdentifier": "هذا الاختبار غير متاح لأن معرّفه مفقود.",
+  "quizLoading": "جارٍ تحميل الاختبار...",
+  "quizLoadingQuestion": "جارٍ تحميل السؤال...",
+  "quizQuestionProgress": "السؤال {current} من {total}",
+  "@quizQuestionProgress": {
+    "placeholders": {
+      "current": {"type": "int"},
+      "total": {"type": "int"}
+    }
+  },
+  "quizTimeRemaining": "الوقت المتبقي: {time}",
+  "@quizTimeRemaining": {
+    "placeholders": {
+      "time": {"type": "String"}
+    }
+  },
+  "quizTypeMultipleChoice": "اختيار من متعدد",
+  "quizTypeTrueFalse": "صح / خطأ",
+  "quizChooseAnswer": "اختر إجابة ثم احفظها.",
+  "quizUnsavedSelection": "تم الاختيار محلياً — لم تُحفظ بعد.",
+  "quizSaveAnswer": "حفظ الإجابة",
+  "quizSavingAnswer": "جارٍ حفظ الإجابة...",
+  "quizAnswerSaved": "تم حفظ الإجابة",
+  "quizPrevious": "السابق",
+  "quizNext": "التالي",
+  "quizFinish": "إنهاء الاختبار",
+  "quizFinishing": "جارٍ إنهاء الاختبار...",
+  "quizBack": "رجوع",
+  "quizRefreshStatus": "تحديث الحالة",
+  "quizStay": "البقاء",
+  "quizDiscard": "تجاهل",
+  "quizDiscardSelectionTitle": "تجاهل الاختيار غير المحفوظ؟",
+  "quizDiscardSelectionBody": "لم تُحفظ إجابتك المختارة بعد. إذا غادرت هذا السؤال فسيُفقد الاختيار.",
+  "quizFinishUnsavedTitle": "إنهاء دون حفظ؟",
+  "quizFinishUnsavedBody": "لديك اختيار غير محفوظ في هذا السؤال. الإنهاء الآن يصحّح فقط الإجابات التي حفظها الخادم.",
+  "quizFinishWithoutSaving": "إنهاء دون حفظ",
+  "quizVerifyingStatus": "جارٍ التحقق من حالة الاختبار مع الخادم...",
+  "quizConnectionRequired": "الاتصال مطلوب",
+  "quizTerminalTitle": "تم إرسال الاختبار",
+  "quizTerminalBody": "تم إرسال إجاباتك وتصحيحها من الخادم.",
+  "quizTerminalExpiredTitle": "انتهى الوقت",
+  "quizTerminalExpiredBody": "انتهى الوقت. أنهى الخادم محاولتك باستخدام الإجابات المحفوظة.",
+  "quizErrorNetwork": "تعذّر الوصول إلى الخادم. تحقق من اتصالك وحاول مرة أخرى.",
+  "quizErrorTimeout": "استغرق الخادم وقتاً طويلاً للاستجابة. حاول مرة أخرى.",
+  "quizErrorUnauthenticated": "سجّل الدخول لإجراء اختبار.",
+  "quizErrorInvalidToken": "انتهت صلاحية جلستك. سجّل الدخول مجدداً للمتابعة.",
+  "quizErrorForbidden": "ليس لديك صلاحية للوصول إلى هذا الاختبار حالياً.",
+  "quizErrorNotFound": "هذا الاختبار غير متاح في المحتوى النشط.",
+  "quizErrorConflict": "تغيّرت حالة الاختبار. حدّث الحالة أو حاول مرة أخرى.",
+  "quizErrorCooldown": "هذا الاختبار غير متاح مؤقتاً. حاول مرة أخرى بعد انتهاء فترة الانتظار.",
+  "quizErrorRevisionConflict": "تغيّرت إجابتك على الخادم. تم تحديث السؤال؛ اختر إجابتك مرة أخرى.",
+  "quizErrorIdempotencyConflict": "تعارض هذا الطلب مع محاولة سابقة. اختر إجابتك مرة أخرى.",
+  "quizErrorServiceUnavailable": "خدمة التقييم غير متاحة مؤقتاً. حاول مرة أخرى.",
+  "quizErrorInvalidRequest": "تعذّر إكمال هذا الطلب. تحقق من الاختبار وحاول مرة أخرى.",
+  "quizErrorUnexpectedResponse": "أعاد الخادم استجابة غير متوقعة. حاول مرة أخرى.",
+  "quizErrorGeneric": "تعذّر إكمال طلب الاختبار. حاول مرة أخرى.",
+  "quizResultTitle": "نتيجة الاختبار",
+  "quizResultPassed": "ناجح",
+  "quizResultFailed": "غير ناجح",
+  "quizResultScoreLabel": "النتيجة",
+  "quizResultCorrectCount": "{correct} من {total} صحيحة",
+  "@quizResultCorrectCount": {
+    "placeholders": {
+      "correct": {"type": "int"},
+      "total": {"type": "int"}
+    }
+  },
+  "quizResultFinalizedAt": "تم الإنهاء في",
+  "quizResultReviewTitle": "مراجعة الإجابات",
+  "quizResultQuestionLabel": "السؤال {number}",
+  "@quizResultQuestionLabel": {
+    "placeholders": {
+      "number": {"type": "int"}
+    }
+  },
+  "quizResultYourAnswer": "إجابتك",
+  "quizResultCorrectAnswer": "الإجابة الصحيحة",
+  "quizResultNoAnswer": "لم تُجب",
+  "quizResultCorrect": "صحيحة",
+  "quizResultIncorrect": "خاطئة",
+  "quizResultExplanation": "التفسير",
+  "quizResultNoExplanation": "لا يوجد تفسير متاح.",
+  "quizResultNoReview": "لم تُعَد أي عناصر للمراجعة.",
+  "progressTitle": "تقدمك",
+  "progressLoading": "جارٍ تحميل التقدم...",
+  "progressUnavailable": "التقدم غير متاح الآن. حاول مرة أخرى.",
+  "progressEmpty": "لم يُسجَّل أي تقدم بعد.",
+  "progressCompletedLessonsCount": "الدروس المكتملة: {count}",
+  "@progressCompletedLessonsCount": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "progressPassedQuizzesCount": "الاختبارات الناجحة: {count}",
+  "@progressPassedQuizzesCount": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "progressSummaryLessons": "اكتمل {completed} من {total} درساً",
+  "@progressSummaryLessons": {
+    "placeholders": {
+      "completed": {"type": "int"},
+      "total": {"type": "int"}
+    }
+  },
+  "progressStatusInProgress": "قيد التقدم",
+  "progressStatusCompleted": "مكتمل",
+  "progressLessonCheckpointPassed": "تم اجتياز نقطة التحقق",
+  "progressLessonCheckpointPending": "لم تُجتَز نقطة التحقق",
+  "progressLessonQuizPassed": "تم اجتياز اختبار الدرس",
+  "progressLessonQuizPending": "لم يُجتَز اختبار الدرس",
+  "progressLessonCompleted": "اكتمل الدرس",
+  "progressFinalBestScore": "أفضل نتيجة للاختبار النهائي: {correct} من {total}",
+  "@progressFinalBestScore": {
+    "placeholders": {
+      "correct": {"type": "int"},
+      "total": {"type": "int"}
+    }
+  },
+  "progressQuizBestPercent": "أفضل نتيجة: {percent}%",
+  "@progressQuizBestPercent": {
+    "placeholders": {
+      "percent": {"type": "int"}
+    }
+  },
+  "progressQuizAttemptsUsed": "المحاولات المستخدمة في هذه الدورة: {used}",
+  "@progressQuizAttemptsUsed": {
+    "placeholders": {
+      "used": {"type": "int"}
+    }
+  },
+  "progressQuizCooldownUntil": "المحاولة التالية بعد {time}",
+  "@progressQuizCooldownUntil": {
+    "placeholders": {
+      "time": {"type": "String"}
+    }
+  },
+  "progressQuizPassed": "تم اجتياز الاختبار النهائي",
+  "progressQuizNotPassed": "لم يُجتَز الاختبار النهائي",
+  "aiTutorTitle": "مدرّس الشبكات",
+  "aiTutorSubtitle": "مدرّس محلي يستند إلى محتوى الدورة المعتمد",
+  "aiTutorGeneralMode": "عام",
+  "aiTutorCourseMode": "الدورة",
+  "aiTutorInputHint": "اسأل عن أساسيات الشبكات...",
+  "aiTutorSend": "إرسال",
+  "aiTutorThinking": "جارٍ التفكير...",
+  "aiTutorBlockedTitle": "المدرّس متوقف أثناء الاختبارات",
+  "aiTutorBlockedBody": "المحادثة مخفية أثناء سير الاختبار. أنهِ الاختبار أو غادره للمتابعة.",
+  "aiTutorErrorNetwork": "تعذّر الوصول إلى المدرّس. تحقّق من الاتصال وأعد المحاولة.",
+  "aiTutorErrorUnavailable": "المدرّس غير متاح مؤقتًا. أعد المحاولة لاحقًا.",
+  "aiTutorErrorBusy": "ترسل الرسائل بسرعة كبيرة. انتظر قليلًا وأعد المحاولة.",
+  "aiTutorErrorAuth": "سجّل الدخول لاستخدام المدرّس.",
+  "aiTutorErrorGeneric": "تعذّر على المدرّس الإجابة عن هذا الطلب.",
+  "aiTutorRetry": "إعادة المحاولة",
+  "aiTutorSources": "المصادر",
+  "aiTutorNotGrounded": "غير موجود في محتوى الدورة المعتمد",
+  "aiTutorEmptyTitle": "اطرح سؤالك الأول",
+  "aiTutorEmptyBody": "تأتي الإجابات من الدروس المعتمدة فقط وتُظهر أقسام المصدر.",
+  "aiTutorSuggestion1": "ما هي نطاقات عناوين IPv4 الخاصة؟",
+  "aiTutorSuggestion2": "كيف يعمل DHCP؟",
+  "aiTutorSuggestion3": "ما الفرق بين السويتش والراوتر؟",
+  "aiTutorPrivacyUpdated": "يُحفظ سجل المحادثة في الذاكرة لهذه الجلسة فقط ويُمسح عند تسجيل الخروج.",
+  "aiTutorClear": "مسح المحادثة",
+  "aiTutorYou": "أنت",
+  "aiTutorAssistant": "المدرّس",
+  "aiTutorModelGrounded": "إجابة مستندة إلى الدروس المعتمدة"
 }

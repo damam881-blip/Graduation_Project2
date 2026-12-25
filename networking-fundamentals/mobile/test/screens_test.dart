@@ -182,7 +182,7 @@ void main() {
     await tester.tap(find.text('AI Tutor'));
     await tester.pumpAndSettle();
 
-    expect(find.text("The AI tutor isn't available yet"), findsOneWidget);
+    expect(find.text('Ask your first question'), findsOneWidget);
     expect(find.byType(AiTutorScreen), findsOneWidget);
   });
 

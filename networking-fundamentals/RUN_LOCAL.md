@@ -8,7 +8,8 @@ MVP on a Windows laptop plus a USB-connected Android phone:
 - Firebase Emulators (Auth, Firestore, Functions) for project
   `demo-networking-p1`
 - Flutter Android app
-- Local Python/FastAPI AI service (health stub only in the MVP)
+- Local Python/FastAPI AI service (offline approved-content grounded retrieval,
+  exposed to the app only through the `invokeAi` backend proxy)
 - Local SVG asset server for imported `v004` content (optional)
 - Flutter lesson reader renders SVG images (`flutter_svg`) and inline Markdown
   (`flutter_markdown_plus`) from lesson text/example sections
@@ -179,7 +180,7 @@ soon after seeding: the seeded active attempt deadline expires 5 minutes after
 the seed, so a later verify can legitimately report the deadline check as
 failed; re-run both commands if that happens.
 
-### Terminal 3 - Local AI service (optional for current MVP)
+### Terminal 3 - Local AI service (required for AI tutor chat)
 
 ```powershell
 cd E:\Graduation_Project2_GitHub\networking-fundamentals\ai_service
@@ -191,10 +192,35 @@ Check from another PowerShell window:
 ```powershell
 Invoke-RestMethod http://127.0.0.1:8090/health/live
 # Expected: status=ok, service=networking-ai
+Invoke-RestMethod http://127.0.0.1:8090/health/ready
+# Expected: status=ok, model=grounded-retrieval-v1, contentVersion=v003
 ```
 
-Note: the Flutter AI tutor deliberately shows an unavailable state; the local
-service currently exposes only `/health/live`, not tutoring or inference.
+The service is bound to `127.0.0.1` only and is not called by Flutter directly.
+The Functions emulator proxy `POST /invokeAi` calls it with the shared
+`X-Internal-Token`. Defaults match the local demo:
+`AI_SERVICE_URL=http://127.0.0.1:8090` and
+`AI_INTERNAL_TOKEN=local-dev-internal-token`. Override both the Functions
+environment and the AI service environment with the same values if you change
+them.
+
+What the current AI adapter is: a deterministic, offline, extractive retrieval
+engine over the approved bilingual lesson prose (`model=grounded-retrieval-v1`).
+It returns quoted approved sections with real structured citations, or an
+honest "not covered in approved content" reply with no citations. It is **not**
+a generative open-weight LLM; N5-01/N5-08 local-model benchmarking remains open.
+
+Verification commands (from `networking-fundamentals\ai_service`):
+
+```powershell
+python -m pytest tests -q          # 15 passed
+python evaluate.py                 # 200/200 corpus cases + 8 HTTP contract checks
+```
+
+If the AI service is stopped or times out, `invokeAi` returns 503
+`SERVICE_UNAVAILABLE` and the Flutter chat shows a controlled retry state; the
+rest of the app keeps working. While a quiz is active the backend rejects
+`invokeAi` with 409 `ACTIVE_QUIZ` and the Flutter chat is hidden/blocked.
 
 ### Terminal 4 - Local SVG asset server (only needed for imported `v004` images)
 
@@ -389,8 +415,10 @@ For USB mode, map 8081 when testing SVGs (the catalog does not fetch assets).
 Two-account physical isolation, logout cleanup, reconnect/version refresh, and
 clean-checkout setup remain owner acceptance gates. The cache never stores
 profile, progress, quiz answers, or user mutations. Quiz/checkpoint grading,
-learning-path progress and the AI tutor intentionally show unavailable states
-rather than simulated results.
+results, learning-path progress and the grounded AI tutor chat are implemented
+in the working tree; this file records the earlier 2026-12-15 physical-device
+baseline, so any statement above about those features being unavailable is
+historical for that baseline only.
 
 ### Second-developer USB/LAN procedure
 
@@ -485,7 +513,22 @@ flutter test           # verified: 56/56 passed (2026-12-15)
 Invoke-RestMethod http://127.0.0.1:8090/health/live
 # status : ok
 # service : networking-ai
+Invoke-RestMethod http://127.0.0.1:8090/health/ready
+# status : ok
+# model : grounded-retrieval-v1
+# contentVersion : v003
 ```
+
+From `ai_service`:
+
+```powershell
+python -m pytest tests -q
+python evaluate.py
+```
+
+The evaluation report is written to `ai_service\eval\report.json`; its
+`humanAudit.status` stays `pending` until a reviewer scores the stratified
+sample. `humanAudit` is not complete merely because the automated corpus passes.
 
 ### 7.5 Optional security audit snapshot (do not auto-fix)
 
