@@ -58,6 +58,7 @@ class ApiClient {
     String path, {
     required String idToken,
     Map<String, dynamic>? body,
+    Duration timeout = _timeout,
   }) async {
     final uri = Uri.parse('${ApiConfig.baseUrl}/$path');
 
@@ -71,7 +72,7 @@ class ApiClient {
             },
             body: body == null ? null : jsonEncode(body),
           )
-          .timeout(_timeout);
+          .timeout(timeout);
 
       return _parse(response);
     } on TimeoutException {

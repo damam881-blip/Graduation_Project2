@@ -620,6 +620,9 @@ class _LessonReaderScreenState extends State<LessonReaderScreen> {
                   content.order,
                   content.title.resolve(languageCode),
                 ),
+                courseId: widget.course.courseId,
+                lessonId: content.lessonId,
+                contentVersion: content.contentVersion,
               ),
             ),
           );

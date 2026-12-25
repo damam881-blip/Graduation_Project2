@@ -1,0 +1,34 @@
+{
+  "releaseId": "N5-KB-BATCH-01-1.0.0",
+  "knowledgeBaseVersion": "1.0.0",
+  "releaseDate": "2026-12-18",
+  "releaseStatus": "frozen",
+  "approvalStatus": "approved",
+  "approvalAuthority": "Project owner — explicit approval in conversation",
+  "approvalScope": "Five bilingual Knowledge Units in N5-02C Batch 01 Final Audit v1; English master content and reviewed Arabic adaptations.",
+  "sourceAuditSnapshot": "N5-02C Batch 01 Final Audit v1 / consolidated batch v2.4",
+  "unitIds": [
+    "KU-NET-001",
+    "KU-NET-002",
+    "KU-NET-003",
+    "KU-IP-001",
+    "KU-SUBNET-001"
+  ],
+  "englishRecordCount": 5,
+  "arabicRecordCount": 5,
+  "unitVersion": 2,
+  "schemaVersion": "n5-knowledge-unit.v1",
+  "sourceRegistry": "N5-KB-SOURCE-REGISTRY_v7_frozen.csv",
+  "sourceRegistryRows": 34,
+  "retrievalPolicy": {
+    "corpus": "shared_networking_kb",
+    "lessonContext": "boost_only",
+    "hardFilterByCurrentLesson": false
+  },
+  "retrievalIndexBuilt": false,
+  "productionExportPerformed": false,
+  "n3AiSectionsExporterModified": false,
+  "ingestionAdapterRequired": true,
+  "immutabilityPolicy": "Do not edit files in this release. Any content or metadata change requires a new release version and new checksums.",
+  "assessmentBoundary": "No quizzes, checkpoints, answer keys, correct answers, grading payloads, or quiz-bank content included."
+}

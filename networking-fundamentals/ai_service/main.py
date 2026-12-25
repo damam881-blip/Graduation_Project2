@@ -1,7 +1,3 @@
-﻿from fastapi import FastAPI
+from app.main import create_app
 
-app = FastAPI(title="Networking AI Service")
-
-@app.get("/health/live")
-def health_live():
-    return {"status": "ok", "service": "networking-ai"}
+app = create_app()

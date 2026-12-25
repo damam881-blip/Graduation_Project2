@@ -1,0 +1,44 @@
+{
+  "package": "N5-04 Internal Preview Endpoint Development Patch",
+  "version": "0.1.1",
+  "base_versions": {
+    "N5-03": "0.1.1",
+    "N5-04": "0.1.1",
+    "BM25": "2.0.0 baseline",
+    "EvidenceGate": "2.1 development-only; pending independent held-out v4"
+  },
+  "endpoint": "POST /internal/v1/preview-answer",
+  "required_feature_flags_default_false": [
+    "AI_PREVIEW_ENDPOINT_ENABLED",
+    "AI_GENERATION_ENABLED",
+    "AI_ALLOW_UNAPPROVED_GATE_PREVIEW"
+  ],
+  "student_facing_enabled": false,
+  "semantic_entailment": "not_performed",
+  "expected_test_count": 87,
+  "test_provider": "fake-only; no real model acceptance",
+  "required_files": [
+    "app/main.py",
+    "app/settings.py",
+    "app/schemas.py",
+    "app/n5_04/__init__.py",
+    "app/n5_04/finalizer.py",
+    "app/n5_04/orchestrator.py",
+    "app/n5_04/prompts.py",
+    "app/n5_04/retrieval.py",
+    "app/n5_04/vendor/n5_evidence_sufficiency_gate_v2.py",
+    "app/n5_04/vendor/engine/n5_knowledge_ingestion_v2.py",
+    "fixtures/N5-KB-BATCH-01_RELEASE_v1.0.0/N5-KB-BATCH-01_EN_approved_v1.0.0.jsonl",
+    "fixtures/N5-KB-BATCH-01_RELEASE_v1.0.0/N5-KB-BATCH-01_AR_approved_v1.0.0.jsonl",
+    "fixtures/N5-KB-BATCH-01_RELEASE_v1.0.0/N5-KB-RELEASE-MANIFEST_v1.0.0.json",
+    "fixtures/N5-KB-BATCH-01_RELEASE_v1.0.0/N5-KB-SOURCE-REGISTRY_v7_frozen.csv",
+    "tests/test_api.py",
+    "tests/test_n5_04.py",
+    "tests/test_n5_04_integration.py",
+    "tests/test_preview_endpoint.py",
+    "PREVIEW_ENDPOINT_CONTRACT.md",
+    ".env.preview.example"
+  ],
+  "revision": "remote-subnet-arp-scenario-hints-v2",
+  "real_model_acceptance": "pending_real_Qwen3_rerun_after_prompt_hints"
+}

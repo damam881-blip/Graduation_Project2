@@ -194,3 +194,5 @@ export const adminAccess = onRequest(async (request, response) => {
     })
   );
 });
+
+export {aiTutorPreview} from "./ai-tutor";

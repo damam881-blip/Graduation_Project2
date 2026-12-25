@@ -32,7 +32,7 @@ class FirebaseBootstrap {
   );
 
   static const int authPort = 9099;
-  static const int firestorePort = 8080;
+  static const int firestorePort = 8082;
 
   static bool _initialized = false;
 
