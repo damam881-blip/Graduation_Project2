@@ -1,0 +1,461 @@
+{
+  "quizId": "quiz-c03-l02",
+  "questions": [
+    {
+      "questionId": "q001",
+      "type": "mcq",
+      "prompt": {
+        "en": "What does VLSM allow a network administrator to do?",
+        "ar": "ما الذي تسمح VLSM لمسؤول الشبكة بالقيام به؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "Use different subnet mask sizes for different subnets.",
+            "ar": "استخدام أحجام أقنعة مختلفة للشبكات الفرعية المختلفة."
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "Assign the same mask to every subnet.",
+            "ar": "تعيين القناع نفسه لكل الشبكات الفرعية."
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "Remove all subnet masks.",
+            "ar": "إزالة جميع أقنعة الشبكة الفرعية."
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "VLSM allows each subnet to use a mask size suited to its requirements.",
+        "ar": "تسمح VLSM لكل شبكة فرعية باستخدام حجم قناع يناسب احتياجاتها."
+      },
+      "difficulty": "easy",
+      "sourceRef": "lesson-03-02/sec-01"
+    },
+    {
+      "questionId": "q002",
+      "type": "mcq",
+      "prompt": {
+        "en": "Why can using one large subnet block for every network segment be inefficient?",
+        "ar": "لماذا قد يكون استخدام كتلة شبكة كبيرة واحدة لكل مقطع شبكي غير فعال؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "Every segment may receive more address space than it needs.",
+            "ar": "قد يحصل كل مقطع على مساحة عناوين أكبر من احتياجه."
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "It prevents devices from using IP addresses.",
+            "ar": "يمنع الأجهزة من استخدام عناوين IP."
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "It automatically disables routing.",
+            "ar": "يعطّل التوجيه تلقائيًا."
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "VLSM avoids giving every segment the same large block by sizing each subnet for its actual host requirement.",
+        "ar": "تتجنب VLSM منح كل مقطع الكتلة الكبيرة نفسها، إذ تحدد حجم كل شبكة حسب احتياجها الفعلي من المضيفين."
+      },
+      "difficulty": "medium",
+      "sourceRef": "lesson-03-02/sec-01"
+    },
+    {
+      "questionId": "q003",
+      "type": "mcq",
+      "prompt": {
+        "en": "A network segment requires 50 hosts. Which subnet size is given as a suitable example in the lesson?",
+        "ar": "يحتاج مقطع شبكي إلى 50 مضيفًا. ما حجم الشبكة الفرعية المذكور كمثال مناسب في الدرس؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "/28",
+            "ar": "/28"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "/26",
+            "ar": "/26"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "/24",
+            "ar": "/24"
+          }
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": {
+        "en": "The lesson gives /26 as the suitable example for a segment with 50 hosts.",
+        "ar": "يذكر الدرس أن /26 هو المثال المناسب لمقطع يحتاج إلى 50 مضيفًا."
+      },
+      "difficulty": "easy",
+      "sourceRef": "lesson-03-02/sec-02"
+    },
+    {
+      "questionId": "q004",
+      "type": "mcq",
+      "prompt": {
+        "en": "How many usable addresses does the lesson's /26 example provide?",
+        "ar": "كم عدد العناوين القابلة للاستخدام التي يوفرها مثال /26 في الدرس؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "14",
+            "ar": "14"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "50",
+            "ar": "50"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "62",
+            "ar": "62"
+          }
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": {
+        "en": "The lesson states that a /26 provides 62 usable addresses.",
+        "ar": "يوضح الدرس أن /26 يوفر 62 عنوانًا قابلًا للاستخدام."
+      },
+      "difficulty": "easy",
+      "sourceRef": "lesson-03-02/sec-02"
+    },
+    {
+      "questionId": "q005",
+      "type": "mcq",
+      "prompt": {
+        "en": "A segment needs 10 hosts. Which subnet size is used in the lesson's example?",
+        "ar": "يحتاج مقطع شبكي إلى 10 مضيفين. ما حجم الشبكة الفرعية المستخدم في مثال الدرس؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "/28",
+            "ar": "/28"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "/26",
+            "ar": "/26"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "/22",
+            "ar": "/22"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "The lesson uses /28 for a segment with 10 hosts.",
+        "ar": "يستخدم الدرس /28 لمقطع يحتاج إلى 10 مضيفين."
+      },
+      "difficulty": "easy",
+      "sourceRef": "lesson-03-02/sec-02"
+    },
+    {
+      "questionId": "q006",
+      "type": "mcq",
+      "prompt": {
+        "en": "How many usable addresses are available in the lesson's /28 example?",
+        "ar": "كم عدد العناوين القابلة للاستخدام في مثال /28 بالدرس؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "10",
+            "ar": "10"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "14",
+            "ar": "14"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "62",
+            "ar": "62"
+          }
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": {
+        "en": "The lesson specifies 14 usable addresses for a /28 subnet.",
+        "ar": "يحدد الدرس 14 عنوانًا قابلًا للاستخدام لشبكة فرعية بحجم /28."
+      },
+      "difficulty": "easy",
+      "sourceRef": "lesson-03-02/sec-02"
+    },
+    {
+      "questionId": "q007",
+      "type": "mcq",
+      "prompt": {
+        "en": "When planning VLSM allocation, which subnet should be allocated first?",
+        "ar": "عند تخطيط تخصيص VLSM، أي شبكة فرعية يجب تخصيصها أولًا؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "The smallest subnet.",
+            "ar": "أصغر شبكة فرعية."
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "The largest subnet.",
+            "ar": "أكبر شبكة فرعية."
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "The subnet with the shortest name.",
+            "ar": "الشبكة الفرعية ذات الاسم الأقصر."
+          }
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": {
+        "en": "The lesson recommends allocating the largest subnets first.",
+        "ar": "يوصي الدرس بتخصيص أكبر الشبكات الفرعية أولًا."
+      },
+      "difficulty": "easy",
+      "sourceRef": "lesson-03-02/sec-03"
+    },
+    {
+      "questionId": "q008",
+      "type": "mcq",
+      "prompt": {
+        "en": "What should an administrator do after deciding the required subnet sizes?",
+        "ar": "ماذا يجب على مسؤول الشبكة فعله بعد تحديد أحجام الشبكات الفرعية المطلوبة؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "Allocate the subnets while keeping them aligned.",
+            "ar": "تخصيص الشبكات الفرعية مع الحفاظ على محاذاتها."
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "Assign random locations to the subnets.",
+            "ar": "تعيين مواقع عشوائية للشبكات الفرعية."
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "Give every subnet an identical size.",
+            "ar": "منح كل الشبكات الفرعية الحجم نفسه."
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "The lesson says to keep subnet allocations aligned as part of the VLSM plan.",
+        "ar": "يذكر الدرس ضرورة الحفاظ على محاذاة تخصيص الشبكات الفرعية ضمن خطة VLSM."
+      },
+      "difficulty": "medium",
+      "sourceRef": "lesson-03-02/sec-03"
+    },
+    {
+      "questionId": "q009",
+      "type": "mcq",
+      "prompt": {
+        "en": "Why should a VLSM allocation plan be documented?",
+        "ar": "لماذا يجب توثيق خطة تخصيص VLSM؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "To keep routes and firewall rules predictable.",
+            "ar": "لجعل المسارات وقواعد الجدار الناري قابلة للتوقع."
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "To eliminate the need for subnets.",
+            "ar": "لإلغاء الحاجة إلى الشبكات الفرعية."
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "To make every host use the same address.",
+            "ar": "لجعل كل مضيف يستخدم العنوان نفسه."
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "Documentation helps keep routing and firewall rules predictable.",
+        "ar": "يساعد التوثيق على إبقاء التوجيه وقواعد الجدار الناري قابلة للتوقع."
+      },
+      "difficulty": "medium",
+      "sourceRef": "lesson-03-02/sec-03"
+    },
+    {
+      "questionId": "q010",
+      "type": "mcq",
+      "prompt": {
+        "en": "Two segments need different numbers of hosts. Which VLSM approach best matches the lesson?",
+        "ar": "يحتاج مقطعان إلى عددين مختلفين من المضيفين. أي أسلوب VLSM يتوافق مع الدرس؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "Give both segments the same large block.",
+            "ar": "منح المقطعين الكتلة الكبيرة نفسها."
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "Choose a subnet size for each segment's actual host count.",
+            "ar": "اختيار حجم شبكة فرعية يناسب عدد المضيفين الفعلي لكل مقطع."
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "Avoid assigning subnet masks.",
+            "ar": "تجنب تعيين أقنعة الشبكات الفرعية."
+          }
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": {
+        "en": "VLSM sizes each subnet according to the real host requirement of its segment.",
+        "ar": "تحدد VLSM حجم كل شبكة فرعية وفقًا لاحتياج المقطع الفعلي من المضيفين."
+      },
+      "difficulty": "medium",
+      "sourceRef": "lesson-03-02/sec-01"
+    },
+    {
+      "questionId": "q011",
+      "type": "mcq",
+      "prompt": {
+        "en": "A team allocates smaller subnets before a much larger subnet. Which lesson recommendation are they not following?",
+        "ar": "خصص فريق الشبكات الشبكات الأصغر قبل شبكة أكبر بكثير. ما التوصية التي لم يتبعها الفريق؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "Allocate the largest subnets first.",
+            "ar": "تخصيص أكبر الشبكات الفرعية أولًا."
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "Document the plan.",
+            "ar": "توثيق الخطة."
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "Use different mask sizes.",
+            "ar": "استخدام أحجام أقنعة مختلفة."
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "The stated allocation order is to assign the largest subnets first.",
+        "ar": "ترتيب التخصيص المذكور في الدرس هو تخصيص أكبر الشبكات الفرعية أولًا."
+      },
+      "difficulty": "medium",
+      "sourceRef": "lesson-03-02/sec-03"
+    },
+    {
+      "questionId": "q012",
+      "type": "mcq",
+      "prompt": {
+        "en": "Which plan best follows all three allocation recommendations in the lesson?",
+        "ar": "أي خطة تتبع توصيات التخصيص الثلاث الواردة في الدرس؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "Allocate the largest subnets first, keep allocations aligned, and document the plan.",
+            "ar": "تخصيص أكبر الشبكات أولًا، والحفاظ على المحاذاة، وتوثيق الخطة."
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "Allocate the smallest subnets first and leave the plan undocumented.",
+            "ar": "تخصيص أصغر الشبكات أولًا وترك الخطة دون توثيق."
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "Use one identical mask for every segment and ignore alignment.",
+            "ar": "استخدام قناع واحد متطابق لكل المقاطع وتجاهل المحاذاة."
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "The lesson combines three recommendations: largest subnets first, aligned allocation, and documentation.",
+        "ar": "يجمع الدرس ثلاث توصيات: تخصيص أكبر الشبكات أولًا، والحفاظ على المحاذاة، وتوثيق الخطة."
+      },
+      "difficulty": "hard",
+      "sourceRef": "lesson-03-02/sec-03"
+    }
+  ]
+}

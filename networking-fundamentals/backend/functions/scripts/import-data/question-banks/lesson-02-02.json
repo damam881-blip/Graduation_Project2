@@ -1,0 +1,548 @@
+{
+  "quizId": "quiz-c02-l02",
+  "type": "lesson",
+  "courseId": "course-02",
+  "lessonId": "lesson-02-02",
+  "questions": [
+    {
+      "questionId": "q001",
+      "type": "mcq",
+      "prompt": {
+        "en": "What is the main purpose of private IPv4 address ranges?",
+        "ar": "ما الغرض الأساسي من نطاقات عناوين IPv4 الخاصة؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "To identify devices within local networks",
+            "ar": "لتحديد الأجهزة داخل الشبكات المحلية"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "To provide a globally unique address to every device",
+            "ar": "لتوفير عنوان فريد عالميًا لكل جهاز"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "To replace all public addresses on the internet",
+            "ar": "لاستبدال جميع العناوين العامة على الإنترنت"
+          }
+        },
+        {
+          "optionId": "d",
+          "text": {
+            "en": "To route directly across the public internet",
+            "ar": "للتوجيه مباشرة عبر الإنترنت العام"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "Private IPv4 ranges are reused inside local networks.",
+        "ar": "يعاد استخدام نطاقات IPv4 الخاصة داخل الشبكات المحلية."
+      },
+      "difficulty": "easy",
+      "sourceRef": "lesson-02-02/sec-01"
+    },
+    {
+      "questionId": "q002",
+      "type": "mcq",
+      "prompt": {
+        "en": "Which set contains all three private IPv4 ranges listed in the lesson?",
+        "ar": "أي مجموعة تحتوي على نطاقات IPv4 الخاصة الثلاثة المذكورة في الدرس؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "10.0.0.0/8, 172.16.0.0/12, and 192.168.0.0/16",
+            "ar": "10.0.0.0/8 و172.16.0.0/12 و192.168.0.0/16"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "10.0.0.0/8, 8.8.8.0/24, and 192.168.0.0/16",
+            "ar": "10.0.0.0/8 و8.8.8.0/24 و192.168.0.0/16"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "172.16.0.0/12, 203.0.113.0/24, and 192.168.0.0/16",
+            "ar": "172.16.0.0/12 و203.0.113.0/24 و192.168.0.0/16"
+          }
+        },
+        {
+          "optionId": "d",
+          "text": {
+            "en": "10.0.0.0/8, 172.16.0.0/12, and 8.8.8.0/24",
+            "ar": "10.0.0.0/8 و172.16.0.0/12 و8.8.8.0/24"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "The lesson lists 10.0.0.0/8, 172.16.0.0/12, and 192.168.0.0/16 as the private IPv4 ranges.",
+        "ar": "يذكر الدرس النطاقات 10.0.0.0/8 و172.16.0.0/12 و192.168.0.0/16 باعتبارها نطاقات IPv4 الخاصة."
+      },
+      "difficulty": "medium",
+      "sourceRef": "lesson-02-02/sec-01"
+    },
+    {
+      "questionId": "q003",
+      "type": "mcq",
+      "prompt": {
+        "en": "What happens when a private IPv4 address is used inside a local network?",
+        "ar": "ماذا يحدث عند استخدام عنوان IPv4 خاص داخل شبكة محلية؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "It must be globally unique",
+            "ar": "يجب أن يكون فريدًا عالميًا"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "It can be reused in other local networks",
+            "ar": "يمكن إعادة استخدامه في شبكات محلية أخرى"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "It becomes a public address automatically",
+            "ar": "يتحول تلقائيًا إلى عنوان عام"
+          }
+        },
+        {
+          "optionId": "d",
+          "text": {
+            "en": "It cannot identify a local device",
+            "ar": "لا يمكنه تحديد جهاز محلي"
+          }
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": {
+        "en": "Private IPv4 addresses can be reused inside different local networks.",
+        "ar": "يمكن إعادة استخدام عناوين IPv4 الخاصة داخل شبكات محلية مختلفة."
+      },
+      "difficulty": "easy",
+      "sourceRef": "lesson-02-02/sec-01"
+    },
+    {
+      "questionId": "q004",
+      "type": "mcq",
+      "prompt": {
+        "en": "According to the lesson, how are private IPv4 addresses treated by internet routing?",
+        "ar": "وفقًا للدرس، كيف يتم التعامل مع عناوين IPv4 الخاصة في توجيه الإنترنت؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "They are always routed directly over the internet",
+            "ar": "يتم توجيهها دائمًا مباشرة عبر الإنترنت"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "They are converted into domain names",
+            "ar": "يتم تحويلها إلى أسماء نطاقات"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "They are not routed on the internet",
+            "ar": "لا يتم توجيهها على الإنترنت"
+          }
+        },
+        {
+          "optionId": "d",
+          "text": {
+            "en": "They are assigned only to public servers",
+            "ar": "يتم تخصيصها للخوادم العامة فقط"
+          }
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": {
+        "en": "The lesson states that private IPv4 ranges are not routed on the internet.",
+        "ar": "يوضح الدرس أن نطاقات IPv4 الخاصة لا يتم توجيهها على الإنترنت."
+      },
+      "difficulty": "easy",
+      "sourceRef": "lesson-02-02/sec-01"
+    },
+    {
+      "questionId": "q005",
+      "type": "mcq",
+      "prompt": {
+        "en": "A home router assigns 192.168.1.50 to a laptop. What role does NAT perform in the lesson's example?",
+        "ar": "يمنح موجه منزلي الحاسوب المحمول العنوان 192.168.1.50. ما الدور الذي يؤديه NAT في مثال الدرس؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "It translates the private address to one public address",
+            "ar": "يترجم العنوان الخاص إلى عنوان عام واحد"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "It changes the laptop into a router",
+            "ar": "يحوّل الحاسوب المحمول إلى موجه"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "It assigns a new MAC address to the laptop",
+            "ar": "يخصص عنوان MAC جديدًا للحاسوب المحمول"
+          }
+        },
+        {
+          "optionId": "d",
+          "text": {
+            "en": "It removes the laptop from the local network",
+            "ar": "يزيل الحاسوب المحمول من الشبكة المحلية"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "In the example, NAT translates the laptop's private address to one public address.",
+        "ar": "في المثال، يترجم NAT عنوان الحاسوب الخاص إلى عنوان عام واحد."
+      },
+      "difficulty": "easy",
+      "sourceRef": "lesson-02-02/sec-02"
+    },
+    {
+      "questionId": "q006",
+      "type": "mcq",
+      "prompt": {
+        "en": "Which device performs the address translation in the home-network example?",
+        "ar": "أي جهاز ينفذ ترجمة العنوان في مثال الشبكة المنزلية؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "The laptop",
+            "ar": "الحاسوب المحمول"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "The home router",
+            "ar": "موجه المنزل"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "A network printer",
+            "ar": "طابعة الشبكة"
+          }
+        },
+        {
+          "optionId": "d",
+          "text": {
+            "en": "A public DNS server",
+            "ar": "خادم DNS عام"
+          }
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": {
+        "en": "The lesson's example uses a home router to assign the private address and translate it using NAT.",
+        "ar": "يستخدم مثال الدرس موجه المنزل لمنح العنوان الخاص وترجمته باستخدام NAT."
+      },
+      "difficulty": "medium",
+      "sourceRef": "lesson-02-02/sec-02"
+    },
+    {
+      "questionId": "q007",
+      "type": "mcq",
+      "prompt": {
+        "en": "What requirement applies to public IPv4 addresses?",
+        "ar": "ما المتطلب الذي ينطبق على عناوين IPv4 العامة؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "They must be globally unique",
+            "ar": "يجب أن تكون فريدة عالميًا"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "They must always begin with 192.168",
+            "ar": "يجب أن تبدأ دائمًا بـ 192.168"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "They can be reused by every local network",
+            "ar": "يمكن لكل شبكة محلية إعادة استخدامها"
+          }
+        },
+        {
+          "optionId": "d",
+          "text": {
+            "en": "They must never be used on the internet",
+            "ar": "يجب ألا تُستخدم مطلقًا على الإنترنت"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "Public addresses must be globally unique.",
+        "ar": "يجب أن تكون العناوين العامة فريدة عالميًا."
+      },
+      "difficulty": "easy",
+      "sourceRef": "lesson-02-02/sec-03"
+    },
+    {
+      "questionId": "q008",
+      "type": "mcq",
+      "prompt": {
+        "en": "How do private IPv4 addresses help conserve public address space?",
+        "ar": "كيف تساعد عناوين IPv4 الخاصة في الحفاظ على مساحة العناوين العامة؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "They allow local networks to reuse addresses",
+            "ar": "تسمح للشبكات المحلية بإعادة استخدام العناوين"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "They make every local device require a unique public address",
+            "ar": "تجعل كل جهاز محلي يحتاج إلى عنوان عام فريد"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "They increase the number of public addresses automatically",
+            "ar": "تزيد عدد العناوين العامة تلقائيًا"
+          }
+        },
+        {
+          "optionId": "d",
+          "text": {
+            "en": "They eliminate the need for local networks",
+            "ar": "تلغي الحاجة إلى الشبكات المحلية"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "Private addresses can be reused inside local networks, helping save public address space.",
+        "ar": "يمكن إعادة استخدام العناوين الخاصة داخل الشبكات المحلية، مما يساعد على توفير مساحة العناوين العامة."
+      },
+      "difficulty": "medium",
+      "sourceRef": "lesson-02-02/sec-03"
+    },
+    {
+      "questionId": "q009",
+      "type": "mcq",
+      "prompt": {
+        "en": "A company uses private IPv4 addresses inside its local network. Which statement about those addresses is correct?",
+        "ar": "تستخدم شركة عناوين IPv4 خاصة داخل شبكتها المحلية. أي عبارة عن هذه العناوين صحيحة؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "They must be unique across the entire world",
+            "ar": "يجب أن تكون فريدة على مستوى العالم"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "They can also be used inside other local networks",
+            "ar": "يمكن استخدامها أيضًا داخل شبكات محلية أخرى"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "They are public addresses because a company owns them",
+            "ar": "تُعد عناوين عامة لأن الشركة تمتلكها"
+          }
+        },
+        {
+          "optionId": "d",
+          "text": {
+            "en": "They are automatically routed across the internet",
+            "ar": "يتم توجيهها تلقائيًا عبر الإنترنت"
+          }
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": {
+        "en": "Private addresses are reusable in different local networks and do not need to be globally unique.",
+        "ar": "يمكن إعادة استخدام العناوين الخاصة في شبكات محلية مختلفة ولا يلزم أن تكون فريدة عالميًا."
+      },
+      "difficulty": "medium",
+      "sourceRef": "lesson-02-02/sec-01"
+    },
+    {
+      "questionId": "q010",
+      "type": "mcq",
+      "prompt": {
+        "en": "What boundary do private addresses add according to the lesson?",
+        "ar": "ما الحد الفاصل الذي تضيفه العناوين الخاصة وفقًا للدرس؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "A small boundary between the local network and the internet",
+            "ar": "حدًا بسيطًا بين الشبكة المحلية والإنترنت"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "A boundary between two CPU cores",
+            "ar": "حدًا فاصلًا بين نواتي المعالج"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "A boundary between two wireless channels",
+            "ar": "حدًا فاصلًا بين قناتين لاسلكيتين"
+          }
+        },
+        {
+          "optionId": "d",
+          "text": {
+            "en": "A boundary between two application windows",
+            "ar": "حدًا فاصلًا بين نافذتي تطبيق"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "The lesson says private addresses add a small boundary between the local network and the internet.",
+        "ar": "يذكر الدرس أن العناوين الخاصة تضيف حدًا بسيطًا بين الشبكة المحلية والإنترنت."
+      },
+      "difficulty": "medium",
+      "sourceRef": "lesson-02-02/sec-03"
+    },
+    {
+      "questionId": "q011",
+      "type": "mcq",
+      "prompt": {
+        "en": "A laptop uses 192.168.1.50 inside a home network. Which explanation best matches the lesson?",
+        "ar": "يستخدم حاسوب محمول العنوان 192.168.1.50 داخل شبكة منزلية. أي تفسير يتوافق أكثر مع الدرس؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "It is using a private address that the home router can translate with NAT",
+            "ar": "يستخدم عنوانًا خاصًا يمكن لموجه المنزل ترجمته باستخدام NAT"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "It is using a globally unique public address",
+            "ar": "يستخدم عنوانًا عامًا فريدًا عالميًا"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "It is using an address that cannot be reused",
+            "ar": "يستخدم عنوانًا لا يمكن إعادة استخدامه"
+          }
+        },
+        {
+          "optionId": "d",
+          "text": {
+            "en": "It is using an address that must be routed directly on the internet",
+            "ar": "يستخدم عنوانًا يجب توجيهه مباشرة على الإنترنت"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "The lesson uses 192.168.1.50 as a private laptop address that a home router translates to a public address using NAT.",
+        "ar": "يستخدم الدرس 192.168.1.50 كعنوان خاص للحاسوب المحمول يترجمه موجه المنزل إلى عنوان عام باستخدام NAT."
+      },
+      "difficulty": "hard",
+      "sourceRef": "lesson-02-02/sec-02"
+    },
+    {
+      "questionId": "q012",
+      "type": "mcq",
+      "prompt": {
+        "en": "Which statement correctly compares public and private IPv4 addressing?",
+        "ar": "أي عبارة تقارن بشكل صحيح بين العنونة العامة والخاصة في IPv4؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "Public addresses are globally unique, while private addresses can be reused in local networks",
+            "ar": "العناوين العامة فريدة عالميًا، بينما يمكن إعادة استخدام العناوين الخاصة في الشبكات المحلية"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "Both public and private addresses must be globally unique",
+            "ar": "يجب أن تكون العناوين العامة والخاصة فريدة عالميًا"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "Private addresses are routed on the internet, while public addresses are not",
+            "ar": "يتم توجيه العناوين الخاصة على الإنترنت، بينما لا يتم توجيه العناوين العامة"
+          }
+        },
+        {
+          "optionId": "d",
+          "text": {
+            "en": "Public addresses are reused freely inside every local network",
+            "ar": "يمكن إعادة استخدام العناوين العامة بحرية داخل كل شبكة محلية"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "Public addresses must be globally unique. Private addresses are reused inside local networks and are not routed on the internet.",
+        "ar": "يجب أن تكون العناوين العامة فريدة عالميًا. أما العناوين الخاصة فيعاد استخدامها داخل الشبكات المحلية ولا يتم توجيهها على الإنترنت."
+      },
+      "difficulty": "hard",
+      "sourceRef": "lesson-02-02/sec-01"
+    }
+  ]
+}

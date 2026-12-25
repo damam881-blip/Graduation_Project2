@@ -1,0 +1,203 @@
+{
+  "banks": [
+    {
+      "courseId": "course-01",
+      "lessonId": "lesson-01-01",
+      "quizId": "quiz-c01-l01",
+      "type": "lesson",
+      "expectedBankSize": 12,
+      "file": "lesson-01-01.json",
+      "questionCount": 12,
+      "checksum": "c7489a65354c7e7655e4225f53ec6b487336f76234d5f05a19a8c98f71d5d004",
+      "updatedAt": "2026-12-17T00:00:00.000Z"
+    },
+    {
+      "courseId": "course-01",
+      "lessonId": "lesson-01-02",
+      "quizId": "quiz-c01-l02",
+      "type": "lesson",
+      "expectedBankSize": 12,
+      "file": "lesson-01-02.json",
+      "questionCount": 12,
+      "checksum": "0d1e92115f7a912c3fff48561f3f38067dd835c00d30e84a99e0201243089c34",
+      "updatedAt": "2026-12-17T00:00:00.000Z"
+    },
+    {
+      "courseId": "course-02",
+      "lessonId": "lesson-02-01",
+      "quizId": "quiz-c02-l01",
+      "type": "lesson",
+      "expectedBankSize": 12,
+      "file": "lesson-02-01.json",
+      "questionCount": 12,
+      "checksum": "7b6981bb996dd7e9db26c8069518f0541a74d845d6fdc3d20d5f0f633c8340f8",
+      "updatedAt": "2026-12-17T00:00:00.000Z"
+    },
+    {
+      "courseId": "course-02",
+      "lessonId": "lesson-02-02",
+      "quizId": "quiz-c02-l02",
+      "type": "lesson",
+      "expectedBankSize": 12,
+      "file": "lesson-02-02.json",
+      "questionCount": 12,
+      "checksum": "40d642e2eb91dc6510420eb6e1564f85699808fbd9ab6b5913ce3f0606f6eafb",
+      "updatedAt": "2026-12-17T00:00:00.000Z"
+    },
+    {
+      "courseId": "course-03",
+      "lessonId": "lesson-03-01",
+      "quizId": "quiz-c03-l01",
+      "type": "lesson",
+      "expectedBankSize": 12,
+      "file": "lesson-03-01.json",
+      "questionCount": 12,
+      "checksum": "6269819c5fb89df3491f63fa326b834f0691ace9ee0060f4ba0e75e8f0996b0d",
+      "updatedAt": "2026-12-17T00:00:00.000Z"
+    },
+    {
+      "courseId": "course-03",
+      "lessonId": "lesson-03-02",
+      "quizId": "quiz-c03-l02",
+      "type": "lesson",
+      "expectedBankSize": 12,
+      "file": "lesson-03-02.json",
+      "questionCount": 12,
+      "checksum": "c1e24f5343571b795bc058aeb041e610116724758b48d2558c6ffbe6cffdb983",
+      "updatedAt": "2026-12-17T00:00:00.000Z"
+    },
+    {
+      "courseId": "course-04",
+      "lessonId": "lesson-04-01",
+      "quizId": "quiz-c04-l01",
+      "type": "lesson",
+      "expectedBankSize": 12,
+      "file": "lesson-04-01.json",
+      "questionCount": 12,
+      "checksum": "f6f050fe206dae7c36fde2daf7c02ad94fa559169e4c767457e3c4c678722873",
+      "updatedAt": "2026-12-17T00:00:00.000Z"
+    },
+    {
+      "courseId": "course-04",
+      "lessonId": "lesson-04-02",
+      "quizId": "quiz-c04-l02",
+      "type": "lesson",
+      "expectedBankSize": 12,
+      "file": "lesson-04-02.json",
+      "questionCount": 12,
+      "checksum": "bd8dc5e4c21aa21f9c3f6496cd85d05fbd7df4c27e96caf9f15c522b20b0a4aa",
+      "updatedAt": "2026-12-17T00:00:00.000Z"
+    },
+    {
+      "courseId": "course-05",
+      "lessonId": "lesson-05-01",
+      "quizId": "quiz-c05-l01",
+      "type": "lesson",
+      "expectedBankSize": 12,
+      "file": "lesson-05-01.json",
+      "questionCount": 12,
+      "checksum": "6d183359f555edbf97d3d2967ef1d966b42cbd1e0248b9401dadfe9c99114dd3",
+      "updatedAt": "2026-12-17T00:00:00.000Z"
+    },
+    {
+      "courseId": "course-05",
+      "lessonId": "lesson-05-02",
+      "quizId": "quiz-c05-l02",
+      "type": "lesson",
+      "expectedBankSize": 12,
+      "file": "lesson-05-02.json",
+      "questionCount": 12,
+      "checksum": "753fbe2816139978231c04460f272aa7080709886b5fe8725816c6db9b186ea5",
+      "updatedAt": "2026-12-17T00:00:00.000Z"
+    },
+    {
+      "courseId": "course-06",
+      "lessonId": "lesson-06-01",
+      "quizId": "quiz-c06-l01",
+      "type": "lesson",
+      "expectedBankSize": 12,
+      "file": "lesson-06-01.json",
+      "questionCount": 12,
+      "checksum": "35a9cb6d836785c9b5ce0cc8207bfa36ea81022b6cc309807643840dd1ca060b",
+      "updatedAt": "2026-12-17T00:00:00.000Z"
+    },
+    {
+      "courseId": "course-06",
+      "lessonId": "lesson-06-02",
+      "quizId": "quiz-c06-l02",
+      "type": "lesson",
+      "expectedBankSize": 12,
+      "file": "lesson-06-02.json",
+      "questionCount": 12,
+      "checksum": "a5060e9fefb59ee3f4293daab422d887d70b95c9d241e3756c20610f7a9c293b",
+      "updatedAt": "2026-12-17T00:00:00.000Z"
+    },
+    {
+      "courseId": "course-01",
+      "lessonId": null,
+      "quizId": "quiz-c01-final",
+      "type": "final",
+      "expectedBankSize": 30,
+      "file": "final-course-01.json",
+      "questionCount": 30,
+      "checksum": "07e7b838a8accd6f0c8026ceb5f94deac6710dab69bd8c72891b5c757fa7868c",
+      "updatedAt": "2026-12-17T00:00:00.000Z"
+    },
+    {
+      "courseId": "course-02",
+      "lessonId": null,
+      "quizId": "quiz-c02-final",
+      "type": "final",
+      "expectedBankSize": 30,
+      "file": "final-course-02.json",
+      "questionCount": 30,
+      "checksum": "747ecb076096097c357bf7977399f367113235ecfa3bb7dec0458ecb526a9e23",
+      "updatedAt": "2026-12-17T00:00:00.000Z"
+    },
+    {
+      "courseId": "course-03",
+      "lessonId": null,
+      "quizId": "quiz-c03-final",
+      "type": "final",
+      "expectedBankSize": 30,
+      "file": "final-course-03.json",
+      "questionCount": 30,
+      "checksum": "36a52868614c498900262ae515c5b0d7a56cddf68bfd8db1ba477075d96d27b4",
+      "updatedAt": "2026-12-17T00:00:00.000Z"
+    },
+    {
+      "courseId": "course-04",
+      "lessonId": null,
+      "quizId": "quiz-c04-final",
+      "type": "final",
+      "expectedBankSize": 30,
+      "file": "final-course-04.json",
+      "questionCount": 30,
+      "checksum": "5e53a6b1e4ed73f527a7424043744c04f30f5d7214afe34d7fd3547ea8cc46ff",
+      "updatedAt": "2026-12-17T00:00:00.000Z"
+    },
+    {
+      "courseId": "course-05",
+      "lessonId": null,
+      "quizId": "quiz-c05-final",
+      "type": "final",
+      "expectedBankSize": 30,
+      "file": "final-course-05.json",
+      "questionCount": 30,
+      "checksum": "f33b8aabea7234330a7737e6b829708b6eeee71aa48065d5138b187a7b878e47",
+      "updatedAt": "2026-12-17T00:00:00.000Z"
+    },
+    {
+      "courseId": "course-06",
+      "lessonId": null,
+      "quizId": "quiz-c06-final",
+      "type": "final",
+      "expectedBankSize": 30,
+      "file": "final-course-06.json",
+      "questionCount": 30,
+      "checksum": "abecf0a0928b5e600b92d24806ab531d5645e67198e321ea1f160df411205361",
+      "updatedAt": "2026-12-17T00:00:00.000Z"
+    }
+  ],
+  "formatVersion": 1
+}

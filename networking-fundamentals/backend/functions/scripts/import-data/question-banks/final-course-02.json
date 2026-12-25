@@ -1,0 +1,1145 @@
+{
+  "quizId": "quiz-c02-final",
+  "questions": [
+    {
+      "questionId": "q001",
+      "type": "mcq",
+      "prompt": {
+        "en": "How is an IPv4 address written in its standard dotted-decimal form?",
+        "ar": "كيف يُكتب عنوان IPv4 بصيغته العشرية المنقطة المعتادة؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "As four decimal octets separated by dots",
+            "ar": "أربع ثمانيات عشرية تفصل بينها نقاط"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "As two decimal numbers separated by a dash",
+            "ar": "رقمان عشريان يفصل بينهما شرطة"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "As eight words separated by spaces",
+            "ar": "ثماني كلمات تفصل بينها مسافات"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "IPv4 uses four decimal octets separated by dots, such as 192.168.1.50.",
+        "ar": "يستخدم IPv4 أربع ثمانيات عشرية تفصل بينها نقاط، مثل 192.168.1.50."
+      },
+      "difficulty": "easy",
+      "sourceRef": "lesson-02-01/sec-01"
+    },
+    {
+      "questionId": "q002",
+      "type": "mcq",
+      "prompt": {
+        "en": "How many decimal octets make up an IPv4 address?",
+        "ar": "كم عدد الثمانيات العشرية التي يتكون منها عنوان IPv4؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "Two",
+            "ar": "اثنتان"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "Four",
+            "ar": "أربع"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "Six",
+            "ar": "ست"
+          }
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": {
+        "en": "An IPv4 address is represented by four decimal octets.",
+        "ar": "يُمثّل عنوان IPv4 بأربع ثمانيات عشرية."
+      },
+      "difficulty": "easy",
+      "sourceRef": "lesson-02-01/sec-01"
+    },
+    {
+      "questionId": "q003",
+      "type": "mcq",
+      "prompt": {
+        "en": "Which value can be used as a single IPv4 octet?",
+        "ar": "أي قيمة يمكن استخدامها كثمانية واحدة في عنوان IPv4؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "275",
+            "ar": "275"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "-1",
+            "ar": "-1"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "200",
+            "ar": "200"
+          }
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": {
+        "en": "Each IPv4 octet must be between 0 and 255.",
+        "ar": "يجب أن تكون قيمة كل ثمانية في IPv4 بين 0 و255."
+      },
+      "difficulty": "easy",
+      "sourceRef": "lesson-02-01/sec-01"
+    },
+    {
+      "questionId": "q004",
+      "type": "mcq",
+      "prompt": {
+        "en": "What separates the octets in an IPv4 dotted-decimal address?",
+        "ar": "ما الذي يفصل بين الثمانيات في عنوان IPv4 العشري المنقط؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "Dots",
+            "ar": "النقاط"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "Colons",
+            "ar": "النقطتان الرأسيتان"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "Slashes",
+            "ar": "الشرطات المائلة"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "The four decimal octets are separated by dots.",
+        "ar": "تفصل النقاط بين الثمانيات العشرية الأربع."
+      },
+      "difficulty": "easy",
+      "sourceRef": "lesson-02-01/sec-01"
+    },
+    {
+      "questionId": "q005",
+      "type": "mcq",
+      "prompt": {
+        "en": "Which of these is outside the permitted range for one IPv4 octet?",
+        "ar": "أي من القيم التالية خارج النطاق المسموح به لثمانية واحدة في IPv4؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "0",
+            "ar": "0"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "255",
+            "ar": "255"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "256",
+            "ar": "256"
+          }
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": {
+        "en": "The maximum value of an IPv4 octet is 255.",
+        "ar": "أقصى قيمة للثمانية في IPv4 هي 255."
+      },
+      "difficulty": "medium",
+      "sourceRef": "lesson-02-01/sec-01"
+    },
+    {
+      "questionId": "q006",
+      "type": "mcq",
+      "prompt": {
+        "en": "What does the example 192.168.1.50 illustrate?",
+        "ar": "ماذا يوضح المثال 192.168.1.50؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "An IPv4 address represented by four octets",
+            "ar": "عنوان IPv4 ممثل بأربع ثمانيات"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "A subnet mask with two parts",
+            "ar": "قناع شبكة فرعية يتكون من جزأين"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "A public address range containing one octet",
+            "ar": "نطاق عناوين عامة يحتوي على ثمانية واحدة"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "The example contains four decimal values separated by dots.",
+        "ar": "يحتوي المثال على أربع قيم عشرية تفصل بينها نقاط."
+      },
+      "difficulty": "easy",
+      "sourceRef": "lesson-02-01/sec-01"
+    },
+    {
+      "questionId": "q007",
+      "type": "mcq",
+      "prompt": {
+        "en": "What is the total length of an IPv4 address?",
+        "ar": "ما الطول الإجمالي لعنوان IPv4؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "16 bits",
+            "ar": "16 بت"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "32 bits",
+            "ar": "32 بت"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "128 bits",
+            "ar": "128 بت"
+          }
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": {
+        "en": "An IPv4 address is 32 bits long and is grouped into four octets.",
+        "ar": "يبلغ طول عنوان IPv4 مقدار 32 بت، وتُجمع في أربع ثمانيات."
+      },
+      "difficulty": "medium",
+      "sourceRef": "lesson-02-01/sec-01"
+    },
+    {
+      "questionId": "q008",
+      "type": "mcq",
+      "prompt": {
+        "en": "Which two logical parts does an IP address contain according to the lesson?",
+        "ar": "ما الجزآن المنطقيان اللذان يحتوي عليهما عنوان IP وفقًا للدرس؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "Source and destination",
+            "ar": "المصدر والوجهة"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "Network and host",
+            "ar": "الشبكة والمضيف"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "Public and wireless",
+            "ar": "عام ولاسلكي"
+          }
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": {
+        "en": "An address has a network part and a host part.",
+        "ar": "يتكون العنوان من جزء للشبكة وجزء للمضيف."
+      },
+      "difficulty": "easy",
+      "sourceRef": "lesson-02-01/sec-03"
+    },
+    {
+      "questionId": "q009",
+      "type": "mcq",
+      "prompt": {
+        "en": "Which setting determines where the network part ends and the host part begins?",
+        "ar": "أي إعداد يحدد أين ينتهي جزء الشبكة ويبدأ جزء المضيف؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "The subnet mask",
+            "ar": "قناع الشبكة الفرعية"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "The web browser",
+            "ar": "متصفح الويب"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "The email protocol",
+            "ar": "بروتوكول البريد الإلكتروني"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "The subnet mask determines the boundary between the network and host parts.",
+        "ar": "يحدد قناع الشبكة الفرعية الحد الفاصل بين جزأي الشبكة والمضيف."
+      },
+      "difficulty": "medium",
+      "sourceRef": "lesson-02-01/sec-03"
+    },
+    {
+      "questionId": "q010",
+      "type": "mcq",
+      "prompt": {
+        "en": "A learner sees an IPv4 address containing five dot-separated decimal values. What is wrong with this representation?",
+        "ar": "لاحظ متعلم عنوان IPv4 يحتوي على خمس قيم عشرية تفصل بينها نقاط. ما الخطأ في هذا التمثيل؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "An IPv4 address uses four octets, not five",
+            "ar": "يستخدم عنوان IPv4 أربع ثمانيات وليس خمسًا"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "An IPv4 address must contain only two octets",
+            "ar": "يجب أن يحتوي عنوان IPv4 على ثمانيتين فقط"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "IPv4 addresses cannot contain dots",
+            "ar": "لا يمكن أن تحتوي عناوين IPv4 على نقاط"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "The dotted-decimal form of IPv4 contains exactly four octets.",
+        "ar": "تحتوي الصيغة العشرية المنقطة لـ IPv4 على أربع ثمانيات بالضبط."
+      },
+      "difficulty": "medium",
+      "sourceRef": "lesson-02-01/sec-01"
+    },
+    {
+      "questionId": "q011",
+      "type": "mcq",
+      "prompt": {
+        "en": "Which statement correctly describes the relationship between an IPv4 address and its subnet mask?",
+        "ar": "أي عبارة تصف بشكل صحيح العلاقة بين عنوان IPv4 وقناع الشبكة الفرعية؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "The subnet mask determines the network/host boundary",
+            "ar": "يحدد قناع الشبكة الفرعية الحد بين الشبكة والمضيف"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "The subnet mask changes IPv4 into a domain name",
+            "ar": "يحوّل قناع الشبكة الفرعية IPv4 إلى اسم نطاق"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "The subnet mask determines the email server",
+            "ar": "يحدد قناع الشبكة الفرعية خادم البريد الإلكتروني"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "The lesson states that the subnet mask decides where the network and host parts are divided.",
+        "ar": "يوضح الدرس أن قناع الشبكة الفرعية يحدد موضع الفصل بين جزأي الشبكة والمضيف."
+      },
+      "difficulty": "medium",
+      "sourceRef": "lesson-02-01/sec-03"
+    },
+    {
+      "questionId": "q012",
+      "type": "mcq",
+      "prompt": {
+        "en": "An address is written as four decimal octets. Which additional fact about IPv4 is also correct?",
+        "ar": "كُتب عنوان على شكل أربع ثمانيات عشرية. أي معلومة إضافية عن IPv4 صحيحة أيضًا؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "Its total length is 32 bits",
+            "ar": "طوله الإجمالي 32 بت"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "Every octet must be greater than 255",
+            "ar": "يجب أن تكون كل ثمانية أكبر من 255"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "It contains eight decimal octets",
+            "ar": "يحتوي على ثماني ثمانيات عشرية"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "IPv4 has 32 bits grouped into four decimal octets.",
+        "ar": "يتكون IPv4 من 32 بت مقسمة إلى أربع ثمانيات عشرية."
+      },
+      "difficulty": "hard",
+      "sourceRef": "lesson-02-01/sec-01"
+    },
+    {
+      "questionId": "q013",
+      "type": "mcq",
+      "prompt": {
+        "en": "Why are private IPv4 ranges used inside local networks?",
+        "ar": "لماذا تُستخدم نطاقات IPv4 الخاصة داخل الشبكات المحلية؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "They can be reused in local networks",
+            "ar": "يمكن إعادة استخدامها في الشبكات المحلية"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "They must be globally unique",
+            "ar": "يجب أن تكون فريدة عالميًا"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "They replace all subnet masks",
+            "ar": "تحل محل جميع أقنعة الشبكات الفرعية"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "Private IPv4 ranges are reusable inside local networks and are not routed on the internet.",
+        "ar": "يمكن إعادة استخدام نطاقات IPv4 الخاصة داخل الشبكات المحلية، ولا يتم توجيهها على الإنترنت."
+      },
+      "difficulty": "easy",
+      "sourceRef": "lesson-02-02/sec-01"
+    },
+    {
+      "questionId": "q014",
+      "type": "mcq",
+      "prompt": {
+        "en": "Which list contains the three private IPv4 ranges taught in the lesson?",
+        "ar": "أي قائمة تحتوي على نطاقات IPv4 الخاصة الثلاثة التي تناولها الدرس؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16",
+            "ar": "10.0.0.0/8 و172.16.0.0/12 و192.168.0.0/16"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "8.8.8.0/24, 1.1.1.0/24, 203.0.113.0/24",
+            "ar": "8.8.8.0/24 و1.1.1.0/24 و203.0.113.0/24"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "192.0.2.0/24, 198.51.100.0/24, 203.0.113.0/24",
+            "ar": "192.0.2.0/24 و198.51.100.0/24 و203.0.113.0/24"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "The lesson identifies 10/8, 172.16/12, and 192.168/16 as private IPv4 ranges.",
+        "ar": "يحدد الدرس النطاقات 10/8 و172.16/12 و192.168/16 باعتبارها نطاقات IPv4 خاصة."
+      },
+      "difficulty": "medium",
+      "sourceRef": "lesson-02-02/sec-01"
+    },
+    {
+      "questionId": "q015",
+      "type": "mcq",
+      "prompt": {
+        "en": "What happens to private IPv4 addresses with respect to internet routing?",
+        "ar": "ماذا يحدث لعناوين IPv4 الخاصة فيما يتعلق بالتوجيه عبر الإنترنت؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "They are routed directly across the public internet",
+            "ar": "يتم توجيهها مباشرة عبر الإنترنت العام"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "They are not routed on the internet",
+            "ar": "لا يتم توجيهها على الإنترنت"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "They are converted into domain names",
+            "ar": "يتم تحويلها إلى أسماء نطاقات"
+          }
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": {
+        "en": "Private IPv4 ranges are used locally and are not routed on the internet.",
+        "ar": "تُستخدم نطاقات IPv4 الخاصة محليًا ولا يتم توجيهها على الإنترنت."
+      },
+      "difficulty": "easy",
+      "sourceRef": "lesson-02-02/sec-01"
+    },
+    {
+      "questionId": "q016",
+      "type": "mcq",
+      "prompt": {
+        "en": "In the home-network example, which private address is assigned to the laptop?",
+        "ar": "في مثال الشبكة المنزلية، ما العنوان الخاص الذي يُمنح للحاسوب المحمول؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "192.168.1.50",
+            "ar": "192.168.1.50"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "10.0.0.0/8",
+            "ar": "10.0.0.0/8"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "0.0.0.0/0",
+            "ar": "0.0.0.0/0"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "The example says the home router gives the laptop 192.168.1.50.",
+        "ar": "يذكر المثال أن موجه المنزل يمنح الحاسوب المحمول العنوان 192.168.1.50."
+      },
+      "difficulty": "easy",
+      "sourceRef": "lesson-02-02/sec-02"
+    },
+    {
+      "questionId": "q017",
+      "type": "mcq",
+      "prompt": {
+        "en": "Which technology translates the laptop's private address to a public address in the home-router example?",
+        "ar": "ما التقنية التي تترجم عنوان الحاسوب المحمول الخاص إلى عنوان عام في مثال موجه المنزل؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "DNS",
+            "ar": "DNS"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "NAT",
+            "ar": "NAT"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "DHCP",
+            "ar": "DHCP"
+          }
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": {
+        "en": "The home router uses NAT to translate the laptop's private address to one public address.",
+        "ar": "يستخدم موجه المنزل تقنية NAT لترجمة عنوان الحاسوب المحمول الخاص إلى عنوان عام واحد."
+      },
+      "difficulty": "easy",
+      "sourceRef": "lesson-02-02/sec-02"
+    },
+    {
+      "questionId": "q018",
+      "type": "mcq",
+      "prompt": {
+        "en": "What is an important requirement for public IPv4 addresses?",
+        "ar": "ما أحد المتطلبات المهمة لعناوين IPv4 العامة؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "They must be globally unique",
+            "ar": "يجب أن تكون فريدة عالميًا"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "They must be reused by every local network",
+            "ar": "يجب إعادة استخدامها في كل شبكة محلية"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "They must always start with 192.168",
+            "ar": "يجب أن تبدأ دائمًا بـ 192.168"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "The lesson states that public addresses must be globally unique.",
+        "ar": "يوضح الدرس أن العناوين العامة يجب أن تكون فريدة عالميًا."
+      },
+      "difficulty": "easy",
+      "sourceRef": "lesson-02-02/sec-03"
+    },
+    {
+      "questionId": "q019",
+      "type": "mcq",
+      "prompt": {
+        "en": "How do private IPv4 addresses help conserve addressing resources?",
+        "ar": "كيف تساعد عناوين IPv4 الخاصة في الحفاظ على موارد العنونة؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "They reduce the need for public address space",
+            "ar": "تقلل الحاجة إلى مساحة العناوين العامة"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "They make every device globally unique",
+            "ar": "تجعل كل جهاز فريدًا عالميًا"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "They increase the number of public addresses automatically",
+            "ar": "تزيد عدد العناوين العامة تلقائيًا"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "Private addresses save public address space by being reused inside local networks.",
+        "ar": "توفر العناوين الخاصة مساحة العناوين العامة من خلال إعادة استخدامها داخل الشبكات المحلية."
+      },
+      "difficulty": "medium",
+      "sourceRef": "lesson-02-02/sec-03"
+    },
+    {
+      "questionId": "q020",
+      "type": "mcq",
+      "prompt": {
+        "en": "In the lesson's example, which device assigns the private address to the laptop?",
+        "ar": "في مثال الدرس، أي جهاز يمنح الحاسوب المحمول العنوان الخاص؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "The home router",
+            "ar": "موجه المنزل"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "A public website",
+            "ar": "موقع ويب عام"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "The laptop's browser",
+            "ar": "متصفح الحاسوب المحمول"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "The example states that the home router gives the laptop its private address.",
+        "ar": "يذكر المثال أن موجه المنزل يمنح الحاسوب المحمول عنوانه الخاص."
+      },
+      "difficulty": "easy",
+      "sourceRef": "lesson-02-02/sec-02"
+    },
+    {
+      "questionId": "q021",
+      "type": "mcq",
+      "prompt": {
+        "en": "Which statement correctly compares public and private IPv4 addressing?",
+        "ar": "أي عبارة تقارن بشكل صحيح بين عنونة IPv4 العامة والخاصة؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "Public addresses are globally unique; private ranges can be reused locally",
+            "ar": "العناوين العامة فريدة عالميًا، ويمكن إعادة استخدام النطاقات الخاصة محليًا"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "Both types must be globally unique",
+            "ar": "يجب أن يكون كلا النوعين فريدًا عالميًا"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "Private addresses are intended only for public websites",
+            "ar": "العناوين الخاصة مخصصة للمواقع العامة فقط"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "Public addresses require global uniqueness, while private ranges are reusable inside local networks.",
+        "ar": "تتطلب العناوين العامة التفرد عالميًا، بينما يمكن إعادة استخدام النطاقات الخاصة داخل الشبكات المحلية."
+      },
+      "difficulty": "medium",
+      "sourceRef": "lesson-02-02/sec-01"
+    },
+    {
+      "questionId": "q022",
+      "type": "mcq",
+      "prompt": {
+        "en": "A laptop uses 192.168.1.50 at home. According to the lesson, what does the router do when translating this address with NAT?",
+        "ar": "يستخدم حاسوب محمول العنوان 192.168.1.50 في المنزل. وفقًا للدرس، ماذا يفعل الموجه عند ترجمة هذا العنوان باستخدام NAT؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "Translates it to one public address",
+            "ar": "يترجمه إلى عنوان عام واحد"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "Changes it into four separate private networks",
+            "ar": "يحوّله إلى أربع شبكات خاصة منفصلة"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "Converts it into a domain name",
+            "ar": "يحوّله إلى اسم نطاق"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "The example describes NAT translating the laptop's private address to one public address.",
+        "ar": "يصف المثال قيام NAT بترجمة عنوان الحاسوب المحمول الخاص إلى عنوان عام واحد."
+      },
+      "difficulty": "medium",
+      "sourceRef": "lesson-02-02/sec-02"
+    },
+    {
+      "questionId": "q023",
+      "type": "mcq",
+      "prompt": {
+        "en": "Which of these is one of the private ranges specified in the lesson?",
+        "ar": "أي مما يلي أحد النطاقات الخاصة المحددة في الدرس؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "172.16.0.0/12",
+            "ar": "172.16.0.0/12"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "8.8.8.0/24",
+            "ar": "8.8.8.0/24"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "1.1.1.0/24",
+            "ar": "1.1.1.0/24"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "172.16.0.0/12 is one of the three private ranges listed in the lesson.",
+        "ar": "يُعد 172.16.0.0/12 أحد النطاقات الخاصة الثلاثة المذكورة في الدرس."
+      },
+      "difficulty": "medium",
+      "sourceRef": "lesson-02-02/sec-01"
+    },
+    {
+      "questionId": "q024",
+      "type": "mcq",
+      "prompt": {
+        "en": "What boundary do private addresses add according to the lesson?",
+        "ar": "ما الحد الفاصل الذي تضيفه العناوين الخاصة وفقًا للدرس؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "A small boundary between the local network and the internet",
+            "ar": "حد فاصل بسيط بين الشبكة المحلية والإنترنت"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "A boundary between two email protocols",
+            "ar": "حد فاصل بين بروتوكولي بريد إلكتروني"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "A boundary between two IPv4 octets",
+            "ar": "حد فاصل بين ثمانيتين في IPv4"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "The lesson says private addresses add a small boundary between the local network and the internet.",
+        "ar": "يذكر الدرس أن العناوين الخاصة تضيف حدًا فاصلًا بسيطًا بين الشبكة المحلية والإنترنت."
+      },
+      "difficulty": "medium",
+      "sourceRef": "lesson-02-02/sec-03"
+    },
+    {
+      "questionId": "q025",
+      "type": "mcq",
+      "prompt": {
+        "en": "A local network needs addresses that can be reused internally and are not routed on the internet. Which addressing type matches this requirement?",
+        "ar": "تحتاج شبكة محلية إلى عناوين يمكن إعادة استخدامها داخليًا ولا يتم توجيهها على الإنترنت. أي نوع من العنونة يناسب هذا المتطلب؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "Private IPv4 addressing",
+            "ar": "عنونة IPv4 الخاصة"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "Globally unique public addressing only",
+            "ar": "العنونة العامة الفريدة عالميًا فقط"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "Domain-name addressing",
+            "ar": "العنونة باستخدام أسماء النطاقات"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "Private IPv4 ranges are designed for reuse inside local networks and are not routed on the internet.",
+        "ar": "صُممت نطاقات IPv4 الخاصة لإعادة استخدامها داخل الشبكات المحلية ولا يتم توجيهها على الإنترنت."
+      },
+      "difficulty": "hard",
+      "sourceRef": "lesson-02-02/sec-01"
+    },
+    {
+      "questionId": "q026",
+      "type": "mcq",
+      "prompt": {
+        "en": "A home router gives a laptop a private IPv4 address and uses NAT. Which result matches the lesson's example?",
+        "ar": "يمنح موجه منزلي حاسوبًا محمولًا عنوان IPv4 خاصًا ويستخدم NAT. أي نتيجة تتوافق مع مثال الدرس؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "The private address is translated to one public address",
+            "ar": "يُترجم العنوان الخاص إلى عنوان عام واحد"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "The private address becomes a subnet mask",
+            "ar": "يتحول العنوان الخاص إلى قناع شبكة فرعية"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "The private address becomes globally unique without translation",
+            "ar": "يصبح العنوان الخاص فريدًا عالميًا دون ترجمة"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "NAT translates the laptop's private address to one public address in the home-router example.",
+        "ar": "تترجم NAT عنوان الحاسوب المحمول الخاص إلى عنوان عام واحد في مثال موجه المنزل."
+      },
+      "difficulty": "hard",
+      "sourceRef": "lesson-02-02/sec-02"
+    },
+    {
+      "questionId": "q027",
+      "type": "mcq",
+      "prompt": {
+        "en": "Which address range from the lesson is written with the /8 prefix?",
+        "ar": "أي نطاق عناوين من الدرس مكتوب بالبادئة /8؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "10.0.0.0/8",
+            "ar": "10.0.0.0/8"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "172.16.0.0/12",
+            "ar": "172.16.0.0/12"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "192.168.0.0/16",
+            "ar": "192.168.0.0/16"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "The lesson lists 10.0.0.0/8 as one of the private IPv4 ranges.",
+        "ar": "يذكر الدرس 10.0.0.0/8 باعتباره أحد نطاقات IPv4 الخاصة."
+      },
+      "difficulty": "medium",
+      "sourceRef": "lesson-02-02/sec-01"
+    },
+    {
+      "questionId": "q028",
+      "type": "mcq",
+      "prompt": {
+        "en": "A public IPv4 address is assigned for use beyond a local network. Which property must it satisfy according to the lesson?",
+        "ar": "تم تخصيص عنوان IPv4 عام للاستخدام خارج الشبكة المحلية. ما الخاصية التي يجب أن يحققها وفقًا للدرس؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "It must be globally unique",
+            "ar": "يجب أن يكون فريدًا عالميًا"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "It must be reusable by every local network",
+            "ar": "يجب أن يكون قابلًا لإعادة الاستخدام في كل شبكة محلية"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "It must belong to 192.168.0.0/16",
+            "ar": "يجب أن ينتمي إلى 192.168.0.0/16"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "Public addresses must be globally unique, unlike reusable private addresses.",
+        "ar": "يجب أن تكون العناوين العامة فريدة عالميًا، بخلاف العناوين الخاصة القابلة لإعادة الاستخدام."
+      },
+      "difficulty": "medium",
+      "sourceRef": "lesson-02-02/sec-03"
+    },
+    {
+      "questionId": "q029",
+      "type": "mcq",
+      "prompt": {
+        "en": "Which statement about private IPv4 ranges is fully consistent with the lesson?",
+        "ar": "أي عبارة عن نطاقات IPv4 الخاصة تتوافق تمامًا مع الدرس؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "They are reused locally, are not routed on the internet, and help save public address space",
+            "ar": "يُعاد استخدامها محليًا، ولا يتم توجيهها على الإنترنت، وتساعد في توفير مساحة العناوين العامة"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "They must be globally unique and are routed directly on the internet",
+            "ar": "يجب أن تكون فريدة عالميًا ويتم توجيهها مباشرة على الإنترنت"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "They are used only to identify domain names",
+            "ar": "تُستخدم فقط لتحديد أسماء النطاقات"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "The lesson describes local reuse, no internet routing, and conservation of public address space as properties or benefits of private addressing.",
+        "ar": "يصف الدرس إعادة الاستخدام محليًا وعدم التوجيه على الإنترنت وتوفير مساحة العناوين العامة كخصائص أو فوائد للعنونة الخاصة."
+      },
+      "difficulty": "hard",
+      "sourceRef": "lesson-02-02/sec-01"
+    },
+    {
+      "questionId": "q030",
+      "type": "mcq",
+      "prompt": {
+        "en": "A learner compares the two lessons. Which statement correctly combines the IPv4 structure and private-addressing concepts?",
+        "ar": "يقارن متعلم بين الدرسين. أي عبارة تجمع بشكل صحيح بين بنية IPv4 ومفاهيم العنونة الخاصة؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "IPv4 is 32 bits in four octets; private ranges can be reused locally and NAT can translate a private address to a public one",
+            "ar": "يتكون IPv4 من 32 بت في أربع ثمانيات؛ ويمكن إعادة استخدام النطاقات الخاصة محليًا، كما يمكن لـ NAT ترجمة عنوان خاص إلى عنوان عام"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "IPv4 is 128 bits in eight octets; private addresses must be globally unique",
+            "ar": "يتكون IPv4 من 128 بت في ثماني ثمانيات؛ ويجب أن تكون العناوين الخاصة فريدة عالميًا"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "IPv4 has no network or host parts; NAT assigns subnet masks",
+            "ar": "لا يحتوي IPv4 على جزأي شبكة ومضيف؛ وتقوم NAT بتعيين أقنعة الشبكات الفرعية"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "The first lesson describes IPv4 as 32 bits in four octets, and the second explains private ranges and NAT translation.",
+        "ar": "يصف الدرس الأول IPv4 بأنه 32 بت في أربع ثمانيات، بينما يشرح الدرس الثاني النطاقات الخاصة وترجمة NAT."
+      },
+      "difficulty": "hard",
+      "sourceRef": "lesson-02-01/sec-01"
+    }
+  ]
+}

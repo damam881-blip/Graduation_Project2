@@ -43,6 +43,39 @@ test("errorResponse returns exactly the error envelope", () => {
   assert.deepEqual(Object.keys(body.error), ["code", "message"]);
 });
 
+test("errorResponse includes optional details only when supplied", () => {
+  const details = {
+    currentAnswer: {
+      selectedOptionId: "a",
+      answerRevision: 1,
+      savedAt: "2026-01-01T00:00:00.000Z",
+    },
+    currentRevision: 1,
+  };
+  const body = errorResponse(
+    "ANSWER_REVISION_CONFLICT",
+    "The answer changed; reload the acknowledged answer.",
+    details
+  );
+
+  assert.deepEqual(body, {
+    success: false,
+    error: {
+      code: "ANSWER_REVISION_CONFLICT",
+      message: "The answer changed; reload the acknowledged answer.",
+      details,
+    },
+  });
+  assert.deepEqual(Object.keys(body), ["success", "error"]);
+  assert.deepEqual(Object.keys(body.error), ["code", "message", "details"]);
+});
+
+test("errorResponse omits details when undefined", () => {
+  const body = errorResponse("STATE_CONFLICT", "Conflict.", undefined);
+
+  assert.equal("details" in body.error, false);
+});
+
 test("error envelope exposes no undocumented top-level fields", () => {
   const body = errorResponse("INVALID_TOKEN", "Bad token.");
 
@@ -84,6 +117,34 @@ test("every API error code has the documented status and message", () => {
     DELETION_UNAVAILABLE: {
       status: 503,
       message: "The account deletion service is temporarily unavailable.",
+    },
+    INVALID_REQUEST: {
+      status: 400,
+      message: "The request is invalid.",
+    },
+    NOT_FOUND: {
+      status: 404,
+      message: "The requested resource was not found.",
+    },
+    STATE_CONFLICT: {
+      status: 409,
+      message: "The requested operation conflicts with current state.",
+    },
+    COOLDOWN_ACTIVE: {
+      status: 409,
+      message: "This quiz is temporarily unavailable.",
+    },
+    IDEMPOTENCY_KEY_CONFLICT: {
+      status: 409,
+      message: "The idempotency key was used for a different request.",
+    },
+    ANSWER_REVISION_CONFLICT: {
+      status: 409,
+      message: "The answer changed; reload the acknowledged answer.",
+    },
+    SERVICE_UNAVAILABLE: {
+      status: 503,
+      message: "The service is temporarily unavailable.",
     },
   };
 

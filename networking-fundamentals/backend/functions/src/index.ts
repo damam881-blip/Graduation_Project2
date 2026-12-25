@@ -8,6 +8,15 @@ import {authenticate} from "./auth";
 import {authorize} from "./authorization";
 import {ensureProfile} from "./profile";
 import {deleteAccountForUser} from "./delete-account";
+import {
+  submitCheckpointAnswer as submitCheckpointAnswerService,
+  startQuiz as startQuizService,
+  getQuizStatus as getQuizStatusService,
+  saveQuizAnswer as saveQuizAnswerService,
+  finishQuiz as finishQuizService,
+  getStudentProgress as getStudentProgressService,
+} from "./assessment";
+import {invokeAi as invokeAiService} from "./ai";
 
 setGlobalOptions({maxInstances: 10});
 
@@ -16,13 +25,20 @@ setGlobalOptions({maxInstances: 10});
  *
  * @param {Response} response - HTTP response.
  * @param {ApiErrorCode} code - Stable error identifier.
+ * @param {unknown} [details] - Optional conflict metadata.
  * @return {void} Nothing.
  */
-function sendApiError(response: Response, code: ApiErrorCode): void {
+function sendApiError(
+  response: Response,
+  code: ApiErrorCode,
+  details?: unknown
+): void {
   const definition = apiError(code);
 
   response.status(definition.status).json(
-    errorResponse(code, definition.message)
+    details === undefined ?
+      errorResponse(code, definition.message) :
+      errorResponse(code, definition.message, details)
   );
 }
 
@@ -193,4 +209,185 @@ export const adminAccess = onRequest(async (request, response) => {
       role: result.role,
     })
   );
+});
+
+// -------------------------------------------
+// N4 Assessment Endpoints
+// -------------------------------------------
+
+export const submitCheckpointAnswer = onRequest(
+  async (request, response) => {
+    response.set("Cache-Control", "no-store");
+
+    if (request.method !== "POST") {
+      response.set("Allow", "POST");
+      sendApiError(response, "METHOD_NOT_SUPPORTED");
+      return;
+    }
+
+    const auth = await authorize(request, "student");
+    if (!auth.ok) {
+      sendApiError(response, auth.code);
+      return;
+    }
+
+    const result = await submitCheckpointAnswerService(
+      auth.uid,
+      request.body
+    );
+    if (!result.ok) {
+      sendApiError(response, result.code, result.details);
+      return;
+    }
+
+    response.status(200).json(successResponse(result.data));
+  }
+);
+
+export const startQuiz = onRequest(async (request, response) => {
+  response.set("Cache-Control", "no-store");
+
+  if (request.method !== "POST") {
+    response.set("Allow", "POST");
+    sendApiError(response, "METHOD_NOT_SUPPORTED");
+    return;
+  }
+
+  const auth = await authorize(request, "student");
+  if (!auth.ok) {
+    sendApiError(response, auth.code);
+    return;
+  }
+
+  const result = await startQuizService(auth.uid, request.body);
+  if (!result.ok) {
+    sendApiError(response, result.code, result.details);
+    return;
+  }
+
+  response.status(200).json(successResponse(result.data));
+});
+
+export const getQuizStatus = onRequest(async (request, response) => {
+  response.set("Cache-Control", "no-store");
+
+  if (request.method !== "GET") {
+    response.set("Allow", "GET");
+    sendApiError(response, "METHOD_NOT_ALLOWED");
+    return;
+  }
+
+  const auth = await authorize(request, "student");
+  if (!auth.ok) {
+    sendApiError(response, auth.code);
+    return;
+  }
+
+  const result = await getQuizStatusService(auth.uid, request.query);
+  if (!result.ok) {
+    sendApiError(response, result.code, result.details);
+    return;
+  }
+
+  response.status(200).json(successResponse(result.data));
+});
+
+export const saveQuizAnswer = onRequest(async (request, response) => {
+  response.set("Cache-Control", "no-store");
+
+  if (request.method !== "POST") {
+    response.set("Allow", "POST");
+    sendApiError(response, "METHOD_NOT_SUPPORTED");
+    return;
+  }
+
+  const auth = await authorize(request, "student");
+  if (!auth.ok) {
+    sendApiError(response, auth.code);
+    return;
+  }
+
+  const result = await saveQuizAnswerService(auth.uid, request.body);
+  if (!result.ok) {
+    sendApiError(response, result.code, result.details);
+    return;
+  }
+
+  response.status(200).json(successResponse(result.data));
+});
+
+export const finishQuiz = onRequest(async (request, response) => {
+  response.set("Cache-Control", "no-store");
+
+  if (request.method !== "POST") {
+    response.set("Allow", "POST");
+    sendApiError(response, "METHOD_NOT_SUPPORTED");
+    return;
+  }
+
+  const auth = await authorize(request, "student");
+  if (!auth.ok) {
+    sendApiError(response, auth.code);
+    return;
+  }
+
+  const result = await finishQuizService(auth.uid, request.body);
+  if (!result.ok) {
+    sendApiError(response, result.code, result.details);
+    return;
+  }
+
+  response.status(200).json(successResponse(result.data));
+});
+
+export const getStudentProgress = onRequest(async (request, response) => {
+  response.set("Cache-Control", "no-store");
+
+  if (request.method !== "GET") {
+    response.set("Allow", "GET");
+    sendApiError(response, "METHOD_NOT_ALLOWED");
+    return;
+  }
+
+  const auth = await authorize(request, "student");
+  if (!auth.ok) {
+    sendApiError(response, auth.code);
+    return;
+  }
+
+  const result = await getStudentProgressService(auth.uid);
+  if (!result.ok) {
+    sendApiError(response, result.code, result.details);
+    return;
+  }
+
+  response.status(200).json(successResponse(result.data));
+});
+
+// -------------------------------------------
+// N5 Trusted AI Tutor Proxy
+// -------------------------------------------
+
+export const invokeAi = onRequest(async (request, response) => {
+  response.set("Cache-Control", "no-store");
+
+  if (request.method !== "POST") {
+    response.set("Allow", "POST");
+    sendApiError(response, "METHOD_NOT_SUPPORTED");
+    return;
+  }
+
+  const auth = await authorize(request, "student");
+  if (!auth.ok) {
+    sendApiError(response, auth.code);
+    return;
+  }
+
+  const result = await invokeAiService(auth.uid, request.body);
+  if (!result.ok) {
+    sendApiError(response, result.code, result.details);
+    return;
+  }
+
+  response.status(200).json(successResponse(result.data));
 });

@@ -78,8 +78,7 @@ abstract class AppLocalizations {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
-  /// and GlobalWidgetsLocalizations.delegate.
+  /// GlobalMaterialLocalizations.delegates.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -87,9 +86,7 @@ abstract class AppLocalizations {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
         delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
+        ...GlobalMaterialLocalizations.delegates,
       ];
 
   /// A list of this localizations delegate's supported locales.
@@ -1400,6 +1397,138 @@ abstract class AppLocalizations {
   /// **'REQUIRED CHECKPOINT'**
   String get requiredCheckpoint;
 
+  /// No description provided for @checkpointTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'CHECKPOINT'**
+  String get checkpointTitle;
+
+  /// No description provided for @checkpointUnsaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Selected locally — not submitted yet.'**
+  String get checkpointUnsaved;
+
+  /// No description provided for @checkpointSubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit answer'**
+  String get checkpointSubmit;
+
+  /// No description provided for @checkpointSubmitting.
+  ///
+  /// In en, this message translates to:
+  /// **'Submitting answer...'**
+  String get checkpointSubmitting;
+
+  /// No description provided for @checkpointSavedCorrect.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved — correct'**
+  String get checkpointSavedCorrect;
+
+  /// No description provided for @checkpointSavedIncorrect.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved — incorrect'**
+  String get checkpointSavedIncorrect;
+
+  /// No description provided for @checkpointPassed.
+  ///
+  /// In en, this message translates to:
+  /// **'Checkpoint passed'**
+  String get checkpointPassed;
+
+  /// No description provided for @checkpointNotPassed.
+  ///
+  /// In en, this message translates to:
+  /// **'Checkpoint not passed'**
+  String get checkpointNotPassed;
+
+  /// No description provided for @checkpointAlreadyPassed.
+  ///
+  /// In en, this message translates to:
+  /// **'This checkpoint was already passed.'**
+  String get checkpointAlreadyPassed;
+
+  /// No description provided for @checkpointTryAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get checkpointTryAgain;
+
+  /// No description provided for @checkpointExplanation.
+  ///
+  /// In en, this message translates to:
+  /// **'Explanation'**
+  String get checkpointExplanation;
+
+  /// No description provided for @checkpointUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'This checkpoint is missing required identifiers and cannot be submitted.'**
+  String get checkpointUnavailable;
+
+  /// No description provided for @checkpointErrorNetwork.
+  ///
+  /// In en, this message translates to:
+  /// **'Cannot reach the server. Your answer was not saved. Check your connection and try again.'**
+  String get checkpointErrorNetwork;
+
+  /// No description provided for @checkpointErrorTimeout.
+  ///
+  /// In en, this message translates to:
+  /// **'The server did not respond in time. Your answer was not saved. Try again.'**
+  String get checkpointErrorTimeout;
+
+  /// No description provided for @checkpointErrorUnauthenticated.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to submit your answer. Your answer was not saved.'**
+  String get checkpointErrorUnauthenticated;
+
+  /// No description provided for @checkpointErrorInvalidToken.
+  ///
+  /// In en, this message translates to:
+  /// **'Your session has expired. Sign in again to submit your answer. Your answer was not saved.'**
+  String get checkpointErrorInvalidToken;
+
+  /// No description provided for @checkpointErrorServiceUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'The assessment service is temporarily unavailable. Your answer was not saved. Try again.'**
+  String get checkpointErrorServiceUnavailable;
+
+  /// No description provided for @checkpointErrorInvalidRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'This answer could not be submitted. Check your selection and try again. Your answer was not saved.'**
+  String get checkpointErrorInvalidRequest;
+
+  /// No description provided for @checkpointErrorNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'This checkpoint is no longer available in the active lesson content. Reload the lesson and try again.'**
+  String get checkpointErrorNotFound;
+
+  /// No description provided for @checkpointErrorIdempotencyConflict.
+  ///
+  /// In en, this message translates to:
+  /// **'This submission conflicted with an earlier request. Select your answer again or reload the lesson.'**
+  String get checkpointErrorIdempotencyConflict;
+
+  /// No description provided for @checkpointErrorUnexpectedResponse.
+  ///
+  /// In en, this message translates to:
+  /// **'The server returned an unexpected response. Your answer was not saved. Try again.'**
+  String get checkpointErrorUnexpectedResponse;
+
+  /// No description provided for @checkpointErrorGeneric.
+  ///
+  /// In en, this message translates to:
+  /// **'Your answer could not be submitted and was not saved. Try again.'**
+  String get checkpointErrorGeneric;
+
   /// No description provided for @lessonCouldNotBeLoaded.
   ///
   /// In en, this message translates to:
@@ -1495,6 +1624,684 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{lessons} lessons · {minutes} min'**
   String lessonsAndMinutes(int lessons, int minutes);
+
+  /// No description provided for @lessonQuizTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Lesson quiz'**
+  String get lessonQuizTitle;
+
+  /// No description provided for @finalQuizTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Final quiz'**
+  String get finalQuizTitle;
+
+  /// No description provided for @lessonQuizCardBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Answer the lesson quiz before the timer ends. Only saved answers count.'**
+  String get lessonQuizCardBody;
+
+  /// No description provided for @finalQuizCardBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Take the course final quiz before the timer ends. Only saved answers count.'**
+  String get finalQuizCardBody;
+
+  /// No description provided for @quizStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start quiz'**
+  String get quizStart;
+
+  /// No description provided for @quizUnavailableIdentifier.
+  ///
+  /// In en, this message translates to:
+  /// **'This quiz isn\'t available because its identifier is missing.'**
+  String get quizUnavailableIdentifier;
+
+  /// No description provided for @quizLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading quiz...'**
+  String get quizLoading;
+
+  /// No description provided for @quizLoadingQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading question...'**
+  String get quizLoadingQuestion;
+
+  /// No description provided for @quizQuestionProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Question {current} of {total}'**
+  String quizQuestionProgress(int current, int total);
+
+  /// No description provided for @quizTimeRemaining.
+  ///
+  /// In en, this message translates to:
+  /// **'Time left: {time}'**
+  String quizTimeRemaining(String time);
+
+  /// No description provided for @quizTypeMultipleChoice.
+  ///
+  /// In en, this message translates to:
+  /// **'MULTIPLE CHOICE'**
+  String get quizTypeMultipleChoice;
+
+  /// No description provided for @quizTypeTrueFalse.
+  ///
+  /// In en, this message translates to:
+  /// **'TRUE / FALSE'**
+  String get quizTypeTrueFalse;
+
+  /// No description provided for @quizChooseAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'Select an answer, then save it.'**
+  String get quizChooseAnswer;
+
+  /// No description provided for @quizUnsavedSelection.
+  ///
+  /// In en, this message translates to:
+  /// **'Selected locally — not saved yet.'**
+  String get quizUnsavedSelection;
+
+  /// No description provided for @quizSaveAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'Save answer'**
+  String get quizSaveAnswer;
+
+  /// No description provided for @quizSavingAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving answer...'**
+  String get quizSavingAnswer;
+
+  /// No description provided for @quizAnswerSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Answer saved'**
+  String get quizAnswerSaved;
+
+  /// No description provided for @quizPrevious.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous'**
+  String get quizPrevious;
+
+  /// No description provided for @quizNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get quizNext;
+
+  /// No description provided for @quizFinish.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish quiz'**
+  String get quizFinish;
+
+  /// No description provided for @quizFinishing.
+  ///
+  /// In en, this message translates to:
+  /// **'Finishing...'**
+  String get quizFinishing;
+
+  /// No description provided for @quizBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get quizBack;
+
+  /// No description provided for @quizRefreshStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh status'**
+  String get quizRefreshStatus;
+
+  /// No description provided for @quizStay.
+  ///
+  /// In en, this message translates to:
+  /// **'Stay'**
+  String get quizStay;
+
+  /// No description provided for @quizDiscard.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard'**
+  String get quizDiscard;
+
+  /// No description provided for @quizDiscardSelectionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard unsaved selection?'**
+  String get quizDiscardSelectionTitle;
+
+  /// No description provided for @quizDiscardSelectionBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your selected answer hasn\'t been saved yet. If you leave this question, the selection will be lost.'**
+  String get quizDiscardSelectionBody;
+
+  /// No description provided for @quizFinishUnsavedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish without saving?'**
+  String get quizFinishUnsavedTitle;
+
+  /// No description provided for @quizFinishUnsavedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You have an unsaved selection on this question. Finishing now grades only answers the server has saved.'**
+  String get quizFinishUnsavedBody;
+
+  /// No description provided for @quizFinishWithoutSaving.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish without saving'**
+  String get quizFinishWithoutSaving;
+
+  /// No description provided for @quizVerifyingStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking your quiz status with the server...'**
+  String get quizVerifyingStatus;
+
+  /// No description provided for @quizConnectionRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Connection required'**
+  String get quizConnectionRequired;
+
+  /// No description provided for @quizTerminalTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Quiz submitted'**
+  String get quizTerminalTitle;
+
+  /// No description provided for @quizTerminalBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your answers were submitted and graded by the server.'**
+  String get quizTerminalBody;
+
+  /// No description provided for @quizTerminalExpiredTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Time expired'**
+  String get quizTerminalExpiredTitle;
+
+  /// No description provided for @quizTerminalExpiredBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Time ran out. The server finalized your attempt using the answers already saved.'**
+  String get quizTerminalExpiredBody;
+
+  /// No description provided for @quizErrorNetwork.
+  ///
+  /// In en, this message translates to:
+  /// **'Cannot reach the server. Check your connection and try again.'**
+  String get quizErrorNetwork;
+
+  /// No description provided for @quizErrorTimeout.
+  ///
+  /// In en, this message translates to:
+  /// **'The server took too long to respond. Try again.'**
+  String get quizErrorTimeout;
+
+  /// No description provided for @quizErrorUnauthenticated.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to take a quiz.'**
+  String get quizErrorUnauthenticated;
+
+  /// No description provided for @quizErrorInvalidToken.
+  ///
+  /// In en, this message translates to:
+  /// **'Your session expired. Sign in again to continue.'**
+  String get quizErrorInvalidToken;
+
+  /// No description provided for @quizErrorForbidden.
+  ///
+  /// In en, this message translates to:
+  /// **'You don\'t have access to this quiz right now.'**
+  String get quizErrorForbidden;
+
+  /// No description provided for @quizErrorNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'This quiz isn\'t available in the active content.'**
+  String get quizErrorNotFound;
+
+  /// No description provided for @quizErrorConflict.
+  ///
+  /// In en, this message translates to:
+  /// **'The quiz state changed. Refresh or try again.'**
+  String get quizErrorConflict;
+
+  /// No description provided for @quizErrorCooldown.
+  ///
+  /// In en, this message translates to:
+  /// **'This quiz is temporarily unavailable. Try again after the cooldown.'**
+  String get quizErrorCooldown;
+
+  /// No description provided for @quizErrorRevisionConflict.
+  ///
+  /// In en, this message translates to:
+  /// **'Your answer changed on the server. The question was refreshed; choose your answer again.'**
+  String get quizErrorRevisionConflict;
+
+  /// No description provided for @quizErrorIdempotencyConflict.
+  ///
+  /// In en, this message translates to:
+  /// **'This request conflicted with a previous attempt. Choose your answer again.'**
+  String get quizErrorIdempotencyConflict;
+
+  /// No description provided for @quizErrorServiceUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'The assessment service is temporarily unavailable. Try again.'**
+  String get quizErrorServiceUnavailable;
+
+  /// No description provided for @quizErrorInvalidRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'This request couldn\'t be completed. Check the quiz and try again.'**
+  String get quizErrorInvalidRequest;
+
+  /// No description provided for @quizErrorUnexpectedResponse.
+  ///
+  /// In en, this message translates to:
+  /// **'The server returned an unexpected response. Try again.'**
+  String get quizErrorUnexpectedResponse;
+
+  /// No description provided for @quizErrorGeneric.
+  ///
+  /// In en, this message translates to:
+  /// **'The quiz request couldn\'t be completed. Try again.'**
+  String get quizErrorGeneric;
+
+  /// No description provided for @quizResultTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Quiz result'**
+  String get quizResultTitle;
+
+  /// No description provided for @quizResultPassed.
+  ///
+  /// In en, this message translates to:
+  /// **'Passed'**
+  String get quizResultPassed;
+
+  /// No description provided for @quizResultFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Not passed'**
+  String get quizResultFailed;
+
+  /// No description provided for @quizResultScoreLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Score'**
+  String get quizResultScoreLabel;
+
+  /// No description provided for @quizResultCorrectCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{correct} of {total} correct'**
+  String quizResultCorrectCount(int correct, int total);
+
+  /// No description provided for @quizResultFinalizedAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Finalized at'**
+  String get quizResultFinalizedAt;
+
+  /// No description provided for @quizResultReviewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Answer review'**
+  String get quizResultReviewTitle;
+
+  /// No description provided for @quizResultQuestionLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Question {number}'**
+  String quizResultQuestionLabel(int number);
+
+  /// No description provided for @quizResultYourAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'Your answer'**
+  String get quizResultYourAnswer;
+
+  /// No description provided for @quizResultCorrectAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'Correct answer'**
+  String get quizResultCorrectAnswer;
+
+  /// No description provided for @quizResultNoAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'Not answered'**
+  String get quizResultNoAnswer;
+
+  /// No description provided for @quizResultCorrect.
+  ///
+  /// In en, this message translates to:
+  /// **'Correct'**
+  String get quizResultCorrect;
+
+  /// No description provided for @quizResultIncorrect.
+  ///
+  /// In en, this message translates to:
+  /// **'Incorrect'**
+  String get quizResultIncorrect;
+
+  /// No description provided for @quizResultExplanation.
+  ///
+  /// In en, this message translates to:
+  /// **'Explanation'**
+  String get quizResultExplanation;
+
+  /// No description provided for @quizResultNoExplanation.
+  ///
+  /// In en, this message translates to:
+  /// **'No explanation available.'**
+  String get quizResultNoExplanation;
+
+  /// No description provided for @quizResultNoReview.
+  ///
+  /// In en, this message translates to:
+  /// **'No review items were returned.'**
+  String get quizResultNoReview;
+
+  /// No description provided for @progressTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your progress'**
+  String get progressTitle;
+
+  /// No description provided for @progressLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading progress...'**
+  String get progressLoading;
+
+  /// No description provided for @progressUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Progress isn\'t available right now. Try again.'**
+  String get progressUnavailable;
+
+  /// No description provided for @progressEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No progress has been recorded yet.'**
+  String get progressEmpty;
+
+  /// No description provided for @progressCompletedLessonsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed lessons: {count}'**
+  String progressCompletedLessonsCount(int count);
+
+  /// No description provided for @progressPassedQuizzesCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Passed quizzes: {count}'**
+  String progressPassedQuizzesCount(int count);
+
+  /// No description provided for @progressSummaryLessons.
+  ///
+  /// In en, this message translates to:
+  /// **'{completed} of {total} lessons completed'**
+  String progressSummaryLessons(int completed, int total);
+
+  /// No description provided for @progressStatusInProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'In progress'**
+  String get progressStatusInProgress;
+
+  /// No description provided for @progressStatusCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get progressStatusCompleted;
+
+  /// No description provided for @progressLessonCheckpointPassed.
+  ///
+  /// In en, this message translates to:
+  /// **'Checkpoint passed'**
+  String get progressLessonCheckpointPassed;
+
+  /// No description provided for @progressLessonCheckpointPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Checkpoint not passed'**
+  String get progressLessonCheckpointPending;
+
+  /// No description provided for @progressLessonQuizPassed.
+  ///
+  /// In en, this message translates to:
+  /// **'Lesson quiz passed'**
+  String get progressLessonQuizPassed;
+
+  /// No description provided for @progressLessonQuizPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Lesson quiz not passed'**
+  String get progressLessonQuizPending;
+
+  /// No description provided for @progressLessonCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Lesson completed'**
+  String get progressLessonCompleted;
+
+  /// No description provided for @progressFinalBestScore.
+  ///
+  /// In en, this message translates to:
+  /// **'Best final score: {correct} of {total}'**
+  String progressFinalBestScore(int correct, int total);
+
+  /// No description provided for @progressQuizBestPercent.
+  ///
+  /// In en, this message translates to:
+  /// **'Best score: {percent}%'**
+  String progressQuizBestPercent(int percent);
+
+  /// No description provided for @progressQuizAttemptsUsed.
+  ///
+  /// In en, this message translates to:
+  /// **'Attempts used this cycle: {used}'**
+  String progressQuizAttemptsUsed(int used);
+
+  /// No description provided for @progressQuizCooldownUntil.
+  ///
+  /// In en, this message translates to:
+  /// **'Next attempt after {time}'**
+  String progressQuizCooldownUntil(String time);
+
+  /// No description provided for @progressQuizPassed.
+  ///
+  /// In en, this message translates to:
+  /// **'Final quiz passed'**
+  String get progressQuizPassed;
+
+  /// No description provided for @progressQuizNotPassed.
+  ///
+  /// In en, this message translates to:
+  /// **'Final quiz not passed'**
+  String get progressQuizNotPassed;
+
+  /// No description provided for @aiTutorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Networking Tutor'**
+  String get aiTutorTitle;
+
+  /// No description provided for @aiTutorSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Local tutor grounded in approved course content'**
+  String get aiTutorSubtitle;
+
+  /// No description provided for @aiTutorGeneralMode.
+  ///
+  /// In en, this message translates to:
+  /// **'General'**
+  String get aiTutorGeneralMode;
+
+  /// No description provided for @aiTutorCourseMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Course'**
+  String get aiTutorCourseMode;
+
+  /// No description provided for @aiTutorInputHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask about networking...'**
+  String get aiTutorInputHint;
+
+  /// No description provided for @aiTutorSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get aiTutorSend;
+
+  /// No description provided for @aiTutorThinking.
+  ///
+  /// In en, this message translates to:
+  /// **'Thinking...'**
+  String get aiTutorThinking;
+
+  /// No description provided for @aiTutorBlockedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tutor paused during quizzes'**
+  String get aiTutorBlockedTitle;
+
+  /// No description provided for @aiTutorBlockedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'AI chat is hidden while a quiz is in progress. Finish or leave the quiz to continue.'**
+  String get aiTutorBlockedBody;
+
+  /// No description provided for @aiTutorErrorNetwork.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t reach the tutor. Check connectivity and try again.'**
+  String get aiTutorErrorNetwork;
+
+  /// No description provided for @aiTutorErrorUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'The tutor is temporarily unavailable. Try again later.'**
+  String get aiTutorErrorUnavailable;
+
+  /// No description provided for @aiTutorErrorBusy.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re sending messages too quickly. Wait a moment and try again.'**
+  String get aiTutorErrorBusy;
+
+  /// No description provided for @aiTutorErrorAuth.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to use the AI tutor.'**
+  String get aiTutorErrorAuth;
+
+  /// No description provided for @aiTutorErrorGeneric.
+  ///
+  /// In en, this message translates to:
+  /// **'The tutor couldn\'t answer that request.'**
+  String get aiTutorErrorGeneric;
+
+  /// No description provided for @aiTutorRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get aiTutorRetry;
+
+  /// No description provided for @aiTutorSources.
+  ///
+  /// In en, this message translates to:
+  /// **'Sources'**
+  String get aiTutorSources;
+
+  /// No description provided for @aiTutorNotGrounded.
+  ///
+  /// In en, this message translates to:
+  /// **'Not found in approved course content'**
+  String get aiTutorNotGrounded;
+
+  /// No description provided for @aiTutorEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask your first question'**
+  String get aiTutorEmptyTitle;
+
+  /// No description provided for @aiTutorEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Answers come only from approved lessons and show their source sections.'**
+  String get aiTutorEmptyBody;
+
+  /// No description provided for @aiTutorSuggestion1.
+  ///
+  /// In en, this message translates to:
+  /// **'What are the private IPv4 address ranges?'**
+  String get aiTutorSuggestion1;
+
+  /// No description provided for @aiTutorSuggestion2.
+  ///
+  /// In en, this message translates to:
+  /// **'How does DHCP work?'**
+  String get aiTutorSuggestion2;
+
+  /// No description provided for @aiTutorSuggestion3.
+  ///
+  /// In en, this message translates to:
+  /// **'What is the difference between a switch and a router?'**
+  String get aiTutorSuggestion3;
+
+  /// No description provided for @aiTutorPrivacyUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat history is kept in memory only for this session and is cleared on sign-out.'**
+  String get aiTutorPrivacyUpdated;
+
+  /// No description provided for @aiTutorClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear chat'**
+  String get aiTutorClear;
+
+  /// No description provided for @aiTutorYou.
+  ///
+  /// In en, this message translates to:
+  /// **'You'**
+  String get aiTutorYou;
+
+  /// No description provided for @aiTutorAssistant.
+  ///
+  /// In en, this message translates to:
+  /// **'Tutor'**
+  String get aiTutorAssistant;
+
+  /// No description provided for @aiTutorModelGrounded.
+  ///
+  /// In en, this message translates to:
+  /// **'Grounded answer from approved lessons'**
+  String get aiTutorModelGrounded;
 }
 
 class _AppLocalizationsDelegate

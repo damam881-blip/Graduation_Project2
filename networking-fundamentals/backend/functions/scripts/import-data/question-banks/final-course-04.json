@@ -1,0 +1,1355 @@
+{
+  "quizId": "quiz-c04-final",
+  "questions": [
+    {
+      "questionId": "q001",
+      "type": "mcq",
+      "prompt": {
+        "en": "What is the primary role of a switch in a LAN?",
+        "ar": "ما الدور الأساسي للمحول داخل الشبكة المحلية؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "Forward frames using MAC addresses",
+            "ar": "إعادة توجيه الإطارات باستخدام عناوين MAC"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "Assign IP addresses automatically",
+            "ar": "تعيين عناوين IP تلقائيًا"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "Resolve domain names",
+            "ar": "ترجمة أسماء النطاقات"
+          }
+        },
+        {
+          "optionId": "d",
+          "text": {
+            "en": "Encrypt all network traffic",
+            "ar": "تشفير كل حركة مرور الشبكة"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "A switch forwards frames inside a LAN using MAC addresses.",
+        "ar": "يعيد المحول توجيه الإطارات داخل الشبكة المحلية باستخدام عناوين MAC."
+      },
+      "difficulty": "easy",
+      "sourceRef": "lesson-04-01/sec-01"
+    },
+    {
+      "questionId": "q002",
+      "type": "mcq",
+      "prompt": {
+        "en": "What information does a switch learn about connected devices?",
+        "ar": "ما المعلومات التي يتعلمها المحول عن الأجهزة المتصلة؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "Which MAC address is reachable on which port",
+            "ar": "عنوان MAC الذي يمكن الوصول إليه عبر كل منفذ"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "The user's email address",
+            "ar": "عنوان البريد الإلكتروني للمستخدم"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "The device's installed applications",
+            "ar": "التطبيقات المثبتة على الجهاز"
+          }
+        },
+        {
+          "optionId": "d",
+          "text": {
+            "en": "The device's screen resolution",
+            "ar": "دقة شاشة الجهاز"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "The switch learns the port through which each MAC address can be reached.",
+        "ar": "يتعلم المحول المنفذ الذي يمكن من خلاله الوصول إلى كل عنوان MAC."
+      },
+      "difficulty": "easy",
+      "sourceRef": "lesson-04-01/sec-01"
+    },
+    {
+      "questionId": "q003",
+      "type": "mcq",
+      "prompt": {
+        "en": "Which type of data unit does a switch forward according to the lesson?",
+        "ar": "ما نوع وحدة البيانات التي يعيد المحول توجيهها وفقًا للدرس؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "Frames",
+            "ar": "الإطارات"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "Packets only",
+            "ar": "الحزم فقط"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "Emails",
+            "ar": "رسائل البريد الإلكتروني"
+          }
+        },
+        {
+          "optionId": "d",
+          "text": {
+            "en": "Domain names",
+            "ar": "أسماء النطاقات"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "The lesson states that a switch forwards frames inside a LAN.",
+        "ar": "يوضح الدرس أن المحول يعيد توجيه الإطارات داخل الشبكة المحلية."
+      },
+      "difficulty": "easy",
+      "sourceRef": "lesson-04-01/sec-01"
+    },
+    {
+      "questionId": "q004",
+      "type": "mcq",
+      "prompt": {
+        "en": "What happens when a switch receives a frame with an unknown destination MAC address?",
+        "ar": "ماذا يحدث عندما يستقبل المحول إطارًا بعنوان MAC وجهة غير معروف؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "It floods the frame out of all ports except the incoming port",
+            "ar": "يبث الإطار عبر جميع المنافذ باستثناء منفذ الوصول"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "It deletes the frame immediately",
+            "ar": "يحذف الإطار فورًا"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "It sends the frame only to the incoming port",
+            "ar": "يرسل الإطار إلى منفذ الوصول فقط"
+          }
+        },
+        {
+          "optionId": "d",
+          "text": {
+            "en": "It converts the frame into an email",
+            "ar": "يحول الإطار إلى رسالة بريد إلكتروني"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "For an unknown destination MAC, the switch floods the frame through every port except the one it arrived on.",
+        "ar": "عندما يكون عنوان MAC الوجهة غير معروف، يبث المحول الإطار عبر كل المنافذ باستثناء المنفذ الذي وصل منه."
+      },
+      "difficulty": "easy",
+      "sourceRef": "lesson-04-01/sec-02"
+    },
+    {
+      "questionId": "q005",
+      "type": "mcq",
+      "prompt": {
+        "en": "Which port is excluded when a switch floods a frame?",
+        "ar": "أي منفذ يستثنيه المحول عند بث الإطار؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "The port on which the frame arrived",
+            "ar": "المنفذ الذي وصل الإطار من خلاله"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "Every port connected to a computer",
+            "ar": "كل منفذ متصل بجهاز كمبيوتر"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "The port with the highest number",
+            "ar": "المنفذ صاحب الرقم الأكبر"
+          }
+        },
+        {
+          "optionId": "d",
+          "text": {
+            "en": "All ports except the first port",
+            "ar": "كل المنافذ باستثناء المنفذ الأول"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "The switch floods through all ports except the incoming port.",
+        "ar": "يبث المحول الإطار عبر جميع المنافذ باستثناء منفذ الوصول."
+      },
+      "difficulty": "medium",
+      "sourceRef": "lesson-04-01/sec-02"
+    },
+    {
+      "questionId": "q006",
+      "type": "mcq",
+      "prompt": {
+        "en": "How can a switch learn the location of a previously unknown destination MAC address?",
+        "ar": "كيف يمكن للمحول تعلم موقع عنوان MAC للوجهة الذي لم يكن معروفًا سابقًا؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "By receiving the reply",
+            "ar": "من خلال استقبال الرد"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "By restarting the network",
+            "ar": "من خلال إعادة تشغيل الشبكة"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "By changing the IP address",
+            "ar": "من خلال تغيير عنوان IP"
+          }
+        },
+        {
+          "optionId": "d",
+          "text": {
+            "en": "By disabling all ports",
+            "ar": "من خلال تعطيل جميع المنافذ"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "The reply teaches the switch where the destination MAC address is reachable.",
+        "ar": "يساعد الرد المحول على معرفة المنفذ الذي يمكن الوصول من خلاله إلى عنوان MAC."
+      },
+      "difficulty": "medium",
+      "sourceRef": "lesson-04-01/sec-02"
+    },
+    {
+      "questionId": "q007",
+      "type": "mcq",
+      "prompt": {
+        "en": "What does VLAN technology do to one physical switch?",
+        "ar": "ماذا تفعل تقنية VLAN بمحول فيزيائي واحد؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "Splits it into isolated broadcast domains",
+            "ar": "تقسمه إلى نطاقات بث معزولة"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "Turns it into a wireless router",
+            "ar": "تحوله إلى موجه لاسلكي"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "Removes all MAC addresses",
+            "ar": "تزيل جميع عناوين MAC"
+          }
+        },
+        {
+          "optionId": "d",
+          "text": {
+            "en": "Combines all networks into one broadcast domain",
+            "ar": "تدمج كل الشبكات في نطاق بث واحد"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "VLANs divide one physical switch into isolated broadcast domains.",
+        "ar": "تقسم VLANs المحول الفيزيائي الواحد إلى نطاقات بث معزولة."
+      },
+      "difficulty": "easy",
+      "sourceRef": "lesson-04-01/sec-03"
+    },
+    {
+      "questionId": "q008",
+      "type": "mcq",
+      "prompt": {
+        "en": "Which two benefits of VLANs are explicitly mentioned in the lesson?",
+        "ar": "ما فائدتا VLAN المذكورتان صراحة في الدرس؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "Improved performance and security",
+            "ar": "تحسين الأداء والأمان"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "Faster processors and larger storage",
+            "ar": "معالجات أسرع ومساحة تخزين أكبر"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "Automatic backups and encryption",
+            "ar": "النسخ الاحتياطي التلقائي والتشفير"
+          }
+        },
+        {
+          "optionId": "d",
+          "text": {
+            "en": "More internet bandwidth and free hosting",
+            "ar": "زيادة سرعة الإنترنت والاستضافة المجانية"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "Isolated broadcast domains created by VLANs improve performance and security.",
+        "ar": "تساعد نطاقات البث المعزولة التي تنشئها VLANs على تحسين الأداء والأمان."
+      },
+      "difficulty": "easy",
+      "sourceRef": "lesson-04-01/sec-03"
+    },
+    {
+      "questionId": "q009",
+      "type": "mcq",
+      "prompt": {
+        "en": "Which statement correctly distinguishes the forwarding roles of a switch and a router as described in the lessons?",
+        "ar": "أي عبارة تميز بشكل صحيح بين دور المحول ودور الموجه في إعادة التوجيه وفقًا للدرسين؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "A switch forwards frames inside a LAN using MAC addresses, while a router forwards packets between networks using a routing table",
+            "ar": "يعيد المحول توجيه الإطارات داخل الشبكة المحلية باستخدام عناوين MAC، بينما يعيد الموجه توجيه الحزم بين الشبكات باستخدام جدول التوجيه"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "A switch forwards packets between networks, while a router learns MAC addresses on switch ports",
+            "ar": "يعيد المحول توجيه الحزم بين الشبكات، بينما يتعلم الموجه عناوين MAC على منافذ المحول"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "Both devices use only VLAN names to forward data",
+            "ar": "يستخدم الجهازان أسماء VLAN فقط لإعادة توجيه البيانات"
+          }
+        },
+        {
+          "optionId": "d",
+          "text": {
+            "en": "A router forwards frames inside a LAN, while a switch selects the longest matching route",
+            "ar": "يعيد الموجه توجيه الإطارات داخل الشبكة المحلية، بينما يختار المحول أطول مسار مطابق"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "The switching lesson describes frame forwarding using MAC addresses. The routing lesson describes packet forwarding between networks using a routing table.",
+        "ar": "يوضح درس التبديل إعادة توجيه الإطارات باستخدام عناوين MAC، بينما يوضح درس التوجيه إعادة توجيه الحزم بين الشبكات باستخدام جدول التوجيه."
+      },
+      "difficulty": "medium",
+      "sourceRef": "lesson-04-01/sec-01"
+    },
+    {
+      "questionId": "q010",
+      "type": "mcq",
+      "prompt": {
+        "en": "Which statement correctly describes the relationship between a MAC address and a switch port?",
+        "ar": "أي عبارة تصف بشكل صحيح العلاقة بين عنوان MAC ومنفذ المحول؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "The switch learns which port can reach a MAC address",
+            "ar": "يتعلم المحول المنفذ الذي يمكنه الوصول إلى عنوان MAC"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "Every MAC address must use every switch port",
+            "ar": "يجب أن يستخدم كل عنوان MAC جميع منافذ المحول"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "A MAC address identifies the switch's physical size",
+            "ar": "يحدد عنوان MAC الحجم الفيزيائي للمحول"
+          }
+        },
+        {
+          "optionId": "d",
+          "text": {
+            "en": "A port assigns a domain name to each MAC address",
+            "ar": "يخصص المنفذ اسم نطاق لكل عنوان MAC"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "A switch learns the port associated with each reachable MAC address.",
+        "ar": "يتعلم المحول المنفذ المرتبط بكل عنوان MAC يمكن الوصول إليه."
+      },
+      "difficulty": "medium",
+      "sourceRef": "lesson-04-01/sec-01"
+    },
+    {
+      "questionId": "q011",
+      "type": "mcq",
+      "prompt": {
+        "en": "A reply arrives after a switch flooded a frame. What does this reply help the switch learn?",
+        "ar": "وصل رد بعد أن بث المحول إطارًا. ما الذي يساعد هذا الرد المحول على تعلمه؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "The location of the destination MAC address",
+            "ar": "موقع عنوان MAC الخاص بالوجهة"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "The internet service subscription",
+            "ar": "اشتراك خدمة الإنترنت"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "The router's operating system",
+            "ar": "نظام تشغيل الموجه"
+          }
+        },
+        {
+          "optionId": "d",
+          "text": {
+            "en": "The device's user password",
+            "ar": "كلمة مرور مستخدم الجهاز"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "The reply teaches the switch the port through which the destination can be reached.",
+        "ar": "يعلم الرد المحول المنفذ الذي يمكن من خلاله الوصول إلى الوجهة."
+      },
+      "difficulty": "medium",
+      "sourceRef": "lesson-04-01/sec-02"
+    },
+    {
+      "questionId": "q012",
+      "type": "mcq",
+      "prompt": {
+        "en": "Which technology creates isolated broadcast domains on a single physical switch?",
+        "ar": "ما التقنية التي تنشئ نطاقات بث معزولة على محول فيزيائي واحد؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "VLAN",
+            "ar": "VLAN"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "Routing table",
+            "ar": "جدول التوجيه"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "Default route",
+            "ar": "المسار الافتراضي"
+          }
+        },
+        {
+          "optionId": "d",
+          "text": {
+            "en": "Next hop",
+            "ar": "القفزة التالية"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "VLANs logically divide a physical switch into isolated broadcast domains.",
+        "ar": "تقسم VLANs المحول الفيزيائي منطقيًا إلى نطاقات بث معزولة."
+      },
+      "difficulty": "easy",
+      "sourceRef": "lesson-04-01/sec-03"
+    },
+    {
+      "questionId": "q013",
+      "type": "mcq",
+      "prompt": {
+        "en": "After flooding a frame with an unknown destination MAC, what does the switch learn when the reply arrives?",
+        "ar": "بعد بث إطار بعنوان MAC للوجهة غير معروف، ماذا يتعلم المحول عند وصول الرد؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "Where the destination MAC address can be reached",
+            "ar": "المكان أو المنفذ الذي يمكن الوصول من خلاله إلى عنوان MAC الخاص بالوجهة"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "Which internet gateway the router uses",
+            "ar": "بوابة الإنترنت التي يستخدمها الموجه"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "Which routing protocol is enabled",
+            "ar": "بروتوكول التوجيه الذي تم تفعيله"
+          }
+        },
+        {
+          "optionId": "d",
+          "text": {
+            "en": "The IP address of every device in the LAN",
+            "ar": "عنوان IP لكل جهاز في الشبكة المحلية"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "The lesson explains that the reply teaches the switch the location of the previously unknown destination MAC.",
+        "ar": "يوضح الدرس أن الرد يعلم المحول موقع عنوان MAC الخاص بالوجهة الذي لم يكن معروفًا من قبل."
+      },
+      "difficulty": "medium",
+      "sourceRef": "lesson-04-01/sec-02"
+    },
+    {
+      "questionId": "q014",
+      "type": "mcq",
+      "prompt": {
+        "en": "An organization wants to divide one physical switch into separate broadcast domains. Which technology from the lesson provides this capability?",
+        "ar": "تريد مؤسسة تقسيم محول فيزيائي واحد إلى نطاقات بث منفصلة. ما التقنية المذكورة في الدرس التي توفر هذه الإمكانية؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "VLANs",
+            "ar": "شبكات VLAN"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "Static routes",
+            "ar": "مسارات التوجيه الثابت"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "Default routes",
+            "ar": "المسارات الافتراضية"
+          }
+        },
+        {
+          "optionId": "d",
+          "text": {
+            "en": "Routing table entries",
+            "ar": "إدخالات جدول التوجيه"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "VLANs split one physical switch into isolated broadcast domains, improving performance and security.",
+        "ar": "تقسم VLANs المحول الفيزيائي الواحد إلى نطاقات بث معزولة، مما يحسن الأداء والأمان."
+      },
+      "difficulty": "medium",
+      "sourceRef": "lesson-04-01/sec-03"
+    },
+    {
+      "questionId": "q015",
+      "type": "mcq",
+      "prompt": {
+        "en": "Which pairing is correct according to the switching lesson?",
+        "ar": "أي اقتران صحيح وفقًا لدرس التبديل؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "Switch — forwards frames using MAC addresses",
+            "ar": "المحول — يعيد توجيه الإطارات باستخدام عناوين MAC"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "Switch — assigns domain names",
+            "ar": "المحول — يخصص أسماء النطاقات"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "VLAN — selects the longest matching route",
+            "ar": "VLAN — تختار أطول مسار مطابق"
+          }
+        },
+        {
+          "optionId": "d",
+          "text": {
+            "en": "MAC address — identifies a routing protocol",
+            "ar": "عنوان MAC — يحدد بروتوكول توجيه"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "The lesson directly connects switch forwarding with frames and MAC addresses.",
+        "ar": "يربط الدرس مباشرة بين إعادة توجيه المحول للإطارات واستخدام عناوين MAC."
+      },
+      "difficulty": "easy",
+      "sourceRef": "lesson-04-01/sec-01"
+    },
+    {
+      "questionId": "q016",
+      "type": "mcq",
+      "prompt": {
+        "en": "What does a router use to forward packets between networks?",
+        "ar": "ماذا يستخدم الموجه لإعادة توجيه الحزم بين الشبكات؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "A routing table",
+            "ar": "جدول التوجيه"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "A list of email addresses",
+            "ar": "قائمة بعناوين البريد الإلكتروني"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "A VLAN name only",
+            "ar": "اسم VLAN فقط"
+          }
+        },
+        {
+          "optionId": "d",
+          "text": {
+            "en": "A switch's MAC learning reply",
+            "ar": "رد تعلم عناوين MAC الخاص بالمحول"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "A router forwards packets between networks using its routing table.",
+        "ar": "يعيد الموجه توجيه الحزم بين الشبكات باستخدام جدول التوجيه."
+      },
+      "difficulty": "easy",
+      "sourceRef": "lesson-04-02/sec-01"
+    },
+    {
+      "questionId": "q017",
+      "type": "mcq",
+      "prompt": {
+        "en": "What does each routing table entry map?",
+        "ar": "ماذا يربط كل إدخال في جدول التوجيه؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "A destination prefix to a next hop or interface",
+            "ar": "بادئة وجهة بقفزة تالية أو واجهة"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "A MAC address to an email account",
+            "ar": "عنوان MAC بحساب بريد إلكتروني"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "A VLAN to a domain name",
+            "ar": "شبكة VLAN باسم نطاق"
+          }
+        },
+        {
+          "optionId": "d",
+          "text": {
+            "en": "A frame to a screen resolution",
+            "ar": "إطارًا بدقة شاشة"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "Each routing entry associates a destination prefix with a next hop or interface.",
+        "ar": "يربط كل إدخال في جدول التوجيه بادئة وجهة بقفزة تالية أو واجهة."
+      },
+      "difficulty": "easy",
+      "sourceRef": "lesson-04-02/sec-01"
+    },
+    {
+      "questionId": "q018",
+      "type": "mcq",
+      "prompt": {
+        "en": "What is the default route mentioned in the lesson?",
+        "ar": "ما المسار الافتراضي المذكور في الدرس؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "0.0.0.0/0",
+            "ar": "0.0.0.0/0"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "192.168.1.1/24",
+            "ar": "192.168.1.1/24"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "255.255.255.0/24",
+            "ar": "255.255.255.0/24"
+          }
+        },
+        {
+          "optionId": "d",
+          "text": {
+            "en": "10.0.0.0/8",
+            "ar": "10.0.0.0/8"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "The lesson identifies 0.0.0.0/0 as the default route.",
+        "ar": "يحدد الدرس 0.0.0.0/0 باعتباره المسار الافتراضي."
+      },
+      "difficulty": "easy",
+      "sourceRef": "lesson-04-02/sec-02"
+    },
+    {
+      "questionId": "q019",
+      "type": "mcq",
+      "prompt": {
+        "en": "When does the default route match a destination?",
+        "ar": "متى يطابق المسار الافتراضي وجهة ما؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "When no more specific route exists",
+            "ar": "عندما لا يوجد مسار أكثر تحديدًا"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "Only when the destination is a MAC address",
+            "ar": "فقط عندما تكون الوجهة عنوان MAC"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "Only when the router is switched off",
+            "ar": "فقط عندما يكون الموجه مغلقًا"
+          }
+        },
+        {
+          "optionId": "d",
+          "text": {
+            "en": "Whenever a VLAN is created",
+            "ar": "كلما تم إنشاء VLAN"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "The default route is used when no more specific route matches the destination.",
+        "ar": "يُستخدم المسار الافتراضي عندما لا يوجد مسار أكثر تحديدًا يطابق الوجهة."
+      },
+      "difficulty": "medium",
+      "sourceRef": "lesson-04-02/sec-02"
+    },
+    {
+      "questionId": "q020",
+      "type": "mcq",
+      "prompt": {
+        "en": "Where does a default route usually point according to the lesson?",
+        "ar": "إلى أين يشير المسار الافتراضي عادةً وفقًا للدرس؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "The internet gateway",
+            "ar": "بوابة الإنترنت"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "A printer",
+            "ar": "طابعة"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "A VLAN identifier",
+            "ar": "معرّف VLAN"
+          }
+        },
+        {
+          "optionId": "d",
+          "text": {
+            "en": "The incoming switch port",
+            "ar": "منفذ الوصول في المحول"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "The default route usually points to the internet gateway.",
+        "ar": "يشير المسار الافتراضي عادةً إلى بوابة الإنترنت."
+      },
+      "difficulty": "easy",
+      "sourceRef": "lesson-04-02/sec-02"
+    },
+    {
+      "questionId": "q021",
+      "type": "mcq",
+      "prompt": {
+        "en": "How are static routes configured?",
+        "ar": "كيف يتم إعداد مسارات التوجيه الثابت؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "Manually",
+            "ar": "يدويًا"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "Automatically by OSPF",
+            "ar": "تلقائيًا بواسطة OSPF"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "By receiving an email",
+            "ar": "عن طريق استقبال بريد إلكتروني"
+          }
+        },
+        {
+          "optionId": "d",
+          "text": {
+            "en": "By flooding frames",
+            "ar": "عن طريق بث الإطارات"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "Static routes are configured by hand.",
+        "ar": "يتم إعداد مسارات التوجيه الثابت يدويًا."
+      },
+      "difficulty": "easy",
+      "sourceRef": "lesson-04-02/sec-03"
+    },
+    {
+      "questionId": "q022",
+      "type": "mcq",
+      "prompt": {
+        "en": "How do dynamic routing protocols learn routes?",
+        "ar": "كيف تتعلم بروتوكولات التوجيه الديناميكي المسارات؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "Automatically",
+            "ar": "تلقائيًا"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "Only through manual entry",
+            "ar": "من خلال الإدخال اليدوي فقط"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "By changing MAC addresses",
+            "ar": "عن طريق تغيير عناوين MAC"
+          }
+        },
+        {
+          "optionId": "d",
+          "text": {
+            "en": "By creating email accounts",
+            "ar": "عن طريق إنشاء حسابات بريد إلكتروني"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "Dynamic routing protocols learn routes automatically.",
+        "ar": "تتعلم بروتوكولات التوجيه الديناميكي المسارات تلقائيًا."
+      },
+      "difficulty": "easy",
+      "sourceRef": "lesson-04-02/sec-03"
+    },
+    {
+      "questionId": "q023",
+      "type": "mcq",
+      "prompt": {
+        "en": "Which protocol is given as an example of a dynamic routing protocol?",
+        "ar": "أي بروتوكول ورد كمثال على بروتوكولات التوجيه الديناميكي؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "OSPF",
+            "ar": "OSPF"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "HTTP",
+            "ar": "HTTP"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "SMTP",
+            "ar": "SMTP"
+          }
+        },
+        {
+          "optionId": "d",
+          "text": {
+            "en": "DHCP",
+            "ar": "DHCP"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "OSPF is specifically mentioned as an example of a dynamic routing protocol.",
+        "ar": "ذُكر OSPF تحديدًا كمثال على بروتوكول توجيه ديناميكي."
+      },
+      "difficulty": "easy",
+      "sourceRef": "lesson-04-02/sec-03"
+    },
+    {
+      "questionId": "q024",
+      "type": "mcq",
+      "prompt": {
+        "en": "When several route prefixes match a destination, which one does the router choose?",
+        "ar": "عندما تطابق عدة بادئات مسارات وجهة ما، أي مسار يختار الموجه؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "The longest matching prefix",
+            "ar": "أطول بادئة مطابقة"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "The shortest matching prefix",
+            "ar": "أقصر بادئة مطابقة"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "A random matching prefix",
+            "ar": "بادئة مطابقة عشوائية"
+          }
+        },
+        {
+          "optionId": "d",
+          "text": {
+            "en": "The first route alphabetically",
+            "ar": "أول مسار حسب الترتيب الأبجدي"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "Routers choose the longest matching prefix.",
+        "ar": "تختار الموجهات أطول بادئة مطابقة."
+      },
+      "difficulty": "easy",
+      "sourceRef": "lesson-04-02/sec-03"
+    },
+    {
+      "questionId": "q025",
+      "type": "mcq",
+      "prompt": {
+        "en": "A router has no more specific route for a destination. Which route can provide the matching entry?",
+        "ar": "لا يمتلك الموجه مسارًا أكثر تحديدًا لوجهة معينة. أي مسار يمكن أن يوفر الإدخال المطابق؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "The default route",
+            "ar": "المسار الافتراضي"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "A VLAN",
+            "ar": "شبكة VLAN"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "An unknown MAC address",
+            "ar": "عنوان MAC غير معروف"
+          }
+        },
+        {
+          "optionId": "d",
+          "text": {
+            "en": "A switch reply",
+            "ar": "رد المحول"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "The default route matches destinations when no more specific route exists.",
+        "ar": "يطابق المسار الافتراضي الوجهات عندما لا يوجد مسار أكثر تحديدًا."
+      },
+      "difficulty": "medium",
+      "sourceRef": "lesson-04-02/sec-02"
+    },
+    {
+      "questionId": "q026",
+      "type": "mcq",
+      "prompt": {
+        "en": "Which statement correctly compares static and dynamic routes?",
+        "ar": "أي عبارة تقارن بشكل صحيح بين المسارات الثابتة والديناميكية؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "Static routes are configured manually; dynamic protocols learn routes automatically",
+            "ar": "تُعد المسارات الثابتة يدويًا، بينما تتعلم البروتوكولات الديناميكية المسارات تلقائيًا"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "Static routes use VLANs; dynamic routes use MAC addresses only",
+            "ar": "تستخدم المسارات الثابتة VLANs، بينما تستخدم الديناميكية عناوين MAC فقط"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "Both types are always learned automatically",
+            "ar": "يتم تعلم كلا النوعين تلقائيًا دائمًا"
+          }
+        },
+        {
+          "optionId": "d",
+          "text": {
+            "en": "Both types are configured only by email",
+            "ar": "يتم إعداد كلا النوعين عن طريق البريد الإلكتروني فقط"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "The lesson distinguishes manually configured static routes from automatically learned dynamic routes.",
+        "ar": "يميز الدرس بين المسارات الثابتة التي تُعد يدويًا والمسارات الديناميكية التي تُتعلم تلقائيًا."
+      },
+      "difficulty": "medium",
+      "sourceRef": "lesson-04-02/sec-03"
+    },
+    {
+      "questionId": "q027",
+      "type": "mcq",
+      "prompt": {
+        "en": "A router checks its routing table for a destination but finds no more specific matching route. Which entry can it use?",
+        "ar": "يفحص الموجه جدول التوجيه بحثًا عن وجهة معينة، لكنه لا يجد مسارًا مطابقًا أكثر تحديدًا. أي إدخال يمكنه استخدامه؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "The default route, 0.0.0.0/0",
+            "ar": "المسار الافتراضي 0.0.0.0/0"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "A VLAN identifier",
+            "ar": "معرّف VLAN"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "The incoming switch port",
+            "ar": "منفذ الوصول في المحول"
+          }
+        },
+        {
+          "optionId": "d",
+          "text": {
+            "en": "An unknown destination MAC address",
+            "ar": "عنوان MAC للوجهة غير المعروف"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "The default route matches any destination when no more specific route exists and usually points to the internet gateway.",
+        "ar": "يطابق المسار الافتراضي أي وجهة عند عدم وجود مسار أكثر تحديدًا، ويشير عادةً إلى بوابة الإنترنت."
+      },
+      "difficulty": "medium",
+      "sourceRef": "lesson-04-02/sec-02"
+    },
+    {
+      "questionId": "q028",
+      "type": "mcq",
+      "prompt": {
+        "en": "A routing table entry identifies a destination prefix and what else?",
+        "ar": "يحدد إدخال جدول التوجيه بادئة الوجهة، وماذا أيضًا؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "A next hop or interface",
+            "ar": "قفزة تالية أو واجهة"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "A user's password",
+            "ar": "كلمة مرور المستخدم"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "A frame's color",
+            "ar": "لون الإطار"
+          }
+        },
+        {
+          "optionId": "d",
+          "text": {
+            "en": "A device's screen size",
+            "ar": "حجم شاشة الجهاز"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "Each entry maps a destination prefix to a next hop or interface.",
+        "ar": "يربط كل إدخال بادئة الوجهة بقفزة تالية أو واجهة."
+      },
+      "difficulty": "medium",
+      "sourceRef": "lesson-04-02/sec-01"
+    },
+    {
+      "questionId": "q029",
+      "type": "mcq",
+      "prompt": {
+        "en": "Which device is responsible for forwarding packets between networks in the lesson?",
+        "ar": "أي جهاز مسؤول عن إعادة توجيه الحزم بين الشبكات وفقًا للدرس؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "Router",
+            "ar": "الموجه"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "Switch",
+            "ar": "المحول"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "Printer",
+            "ar": "الطابعة"
+          }
+        },
+        {
+          "optionId": "d",
+          "text": {
+            "en": "Email client",
+            "ar": "برنامج البريد الإلكتروني"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "The routing lesson states that a router forwards packets between networks.",
+        "ar": "يوضح درس التوجيه أن الموجه يعيد توجيه الحزم بين الشبكات."
+      },
+      "difficulty": "easy",
+      "sourceRef": "lesson-04-02/sec-01"
+    },
+    {
+      "questionId": "q030",
+      "type": "mcq",
+      "prompt": {
+        "en": "A network administrator enters a route manually, while another router learns routes automatically through OSPF. How should these two routing methods be classified?",
+        "ar": "أدخل مسؤول الشبكة مسارًا يدويًا، بينما يتعلم موجه آخر المسارات تلقائيًا باستخدام OSPF. كيف يتم تصنيف طريقتي التوجيه؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "The first is static routing; the second is dynamic routing",
+            "ar": "الأولى توجيه ثابت، والثانية توجيه ديناميكي"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "The first is dynamic routing; the second is static routing",
+            "ar": "الأولى توجيه ديناميكي، والثانية توجيه ثابت"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "Both are static routing",
+            "ar": "كلاهما توجيه ثابت"
+          }
+        },
+        {
+          "optionId": "d",
+          "text": {
+            "en": "Both are dynamic routing",
+            "ar": "كلاهما توجيه ديناميكي"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "Static routes are configured manually. Dynamic routing protocols such as OSPF learn routes automatically.",
+        "ar": "تُعد مسارات التوجيه الثابت يدويًا، بينما تتعلم بروتوكولات التوجيه الديناميكي مثل OSPF المسارات تلقائيًا."
+      },
+      "difficulty": "medium",
+      "sourceRef": "lesson-04-02/sec-03"
+    }
+  ]
+}

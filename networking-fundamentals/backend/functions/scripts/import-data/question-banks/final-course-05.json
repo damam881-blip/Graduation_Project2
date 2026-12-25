@@ -1,0 +1,1355 @@
+{
+  "quizId": "quiz-c05-final",
+  "questions": [
+    {
+      "questionId": "q001",
+      "type": "mcq",
+      "prompt": {
+        "en": "Which service resolves a name such as example.com into an IP address?",
+        "ar": "?? ???? ????? ????? ??? example.com ??? ????? IP?"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "DNS",
+            "ar": "DNS"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "DHCP",
+            "ar": "DHCP"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "HTTP",
+            "ar": "HTTP"
+          }
+        },
+        {
+          "optionId": "d",
+          "text": {
+            "en": "DORA",
+            "ar": "DORA"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "DNS resolves names such as example.com to IP addresses.",
+        "ar": "????? DNS ????? ??? example.com ??? ?????? IP."
+      },
+      "difficulty": "easy",
+      "sourceRef": "lesson-05-01/sec-01"
+    },
+    {
+      "questionId": "q002",
+      "type": "mcq",
+      "prompt": {
+        "en": "Which service automatically assigns a device an address, mask, gateway, and DNS server?",
+        "ar": "?? ???? ????? ?????? ??????? ??????? ?????? ????? DNS ?????????"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "DNS",
+            "ar": "DNS"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "DHCP",
+            "ar": "DHCP"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "HTTP",
+            "ar": "HTTP"
+          }
+        },
+        {
+          "optionId": "d",
+          "text": {
+            "en": "SMTP",
+            "ar": "SMTP"
+          }
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": {
+        "en": "DHCP automatically assigns the listed network configuration.",
+        "ar": "????? DHCP ??????? ?????? ???????? ????????."
+      },
+      "difficulty": "easy",
+      "sourceRef": "lesson-05-01/sec-01"
+    },
+    {
+      "questionId": "q003",
+      "type": "mcq",
+      "prompt": {
+        "en": "Which statement correctly distinguishes DNS from DHCP?",
+        "ar": "?? ????? ???? ???? ???? ??? DNS ?DHCP?"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "DNS resolves names; DHCP assigns network settings.",
+            "ar": "????? DNS ???????? ?????? DHCP ??????? ??????."
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "DNS assigns addresses; DHCP resolves names.",
+            "ar": "????? DNS ????????? ?????? DHCP ???????."
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "Both services only assign masks.",
+            "ar": "????? ???????? ??? ????? ??????? ???."
+          }
+        },
+        {
+          "optionId": "d",
+          "text": {
+            "en": "Both services only resolve website names.",
+            "ar": "????? ???????? ??? ????? ????? ??????? ???."
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "DNS performs name resolution, while DHCP provides automatic network configuration.",
+        "ar": "????? DNS ????? ???????? ????? ???? DHCP ??????? ?????? ????????."
+      },
+      "difficulty": "medium",
+      "sourceRef": "lesson-05-01/sec-01"
+    },
+    {
+      "questionId": "q004",
+      "type": "mcq",
+      "prompt": {
+        "en": "A laptop joins Wi-Fi and receives 192.168.1.50/24 and DNS 192.168.1.1 automatically. Which service supplied these settings?",
+        "ar": "???? ????? ????? ????? Wi-Fi ?????? ???????? 192.168.1.50/24 ?DNS 192.168.1.1. ?? ???? ???? ??? ??????????"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "DNS",
+            "ar": "DNS"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "DHCP",
+            "ar": "DHCP"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "HTTP",
+            "ar": "HTTP"
+          }
+        },
+        {
+          "optionId": "d",
+          "text": {
+            "en": "DORA only",
+            "ar": "DORA ???"
+          }
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": {
+        "en": "The lesson example says DHCP supplies the laptop address and DNS server.",
+        "ar": "???? ???? ????? ?? DHCP ???? ????? ??????? ????? DNS."
+      },
+      "difficulty": "medium",
+      "sourceRef": "lesson-05-01/sec-02"
+    },
+    {
+      "questionId": "q005",
+      "type": "mcq",
+      "prompt": {
+        "en": "After the laptop receives its network settings, what does the browser ask DNS for?",
+        "ar": "??? ?? ????? ??????? ??????? ??????? ???? ???? ??????? ?? DNS?"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "The website address",
+            "ar": "????? ??????"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "A new subnet mask",
+            "ar": "???? ???? ????? ????"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "A DHCP Offer",
+            "ar": "??? DHCP"
+          }
+        },
+        {
+          "optionId": "d",
+          "text": {
+            "en": "A TLS password",
+            "ar": "???? ???? TLS"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "The browser asks DNS for the site address after receiving network configuration.",
+        "ar": "???? ??????? ?? DNS ????? ?????? ??? ?????? ??????? ??????."
+      },
+      "difficulty": "medium",
+      "sourceRef": "lesson-05-01/sec-02"
+    },
+    {
+      "questionId": "q006",
+      "type": "mcq",
+      "prompt": {
+        "en": "Which sequence describes the two services in the Wi-Fi example?",
+        "ar": "?? ????? ??? ???????? ?? ???? Wi-Fi?"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "DHCP supplies settings, then DNS resolves the site name.",
+            "ar": "???? DHCP ?????????? ?? ????? DNS ??? ??????."
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "DNS supplies settings, then DHCP resolves the site name.",
+            "ar": "???? DNS ?????????? ?? ????? DHCP ??? ??????."
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "HTTP supplies settings, then DORA resolves the name.",
+            "ar": "???? HTTP ?????????? ?? ????? DORA ?????."
+          }
+        },
+        {
+          "optionId": "d",
+          "text": {
+            "en": "DNS supplies settings, then HTTP assigns the address.",
+            "ar": "???? DNS ?????????? ?? ????? HTTP ???????."
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "DHCP supplies network settings first, and DNS then resolves the website name.",
+        "ar": "???? DHCP ??????? ?????? ?????? ?? ????? DNS ??? ??????."
+      },
+      "difficulty": "hard",
+      "sourceRef": "lesson-05-01/sec-02"
+    },
+    {
+      "questionId": "q007",
+      "type": "mcq",
+      "prompt": {
+        "en": "What does DORA represent in DHCP?",
+        "ar": "??? ???? ???? ???????? DORA ?? DHCP?"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "Discover, Offer, Request, Acknowledge",
+            "ar": "??????? ???? ???? ?????"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "Download, Open, Read, Accept",
+            "ar": "?????? ???? ?????? ????"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "Discover, Observe, Route, Assign",
+            "ar": "??????? ??????? ?????? ?????"
+          }
+        },
+        {
+          "optionId": "d",
+          "text": {
+            "en": "Deliver, Offer, Resolve, Apply",
+            "ar": "?????? ???? ?????? ?????"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "DORA names the DHCP exchange: Discover, Offer, Request, and Acknowledge.",
+        "ar": "???? DORA ????? DHCP: ??????? ???? ???? ??????."
+      },
+      "difficulty": "easy",
+      "sourceRef": "lesson-05-01/sec-03"
+    },
+    {
+      "questionId": "q008",
+      "type": "mcq",
+      "prompt": {
+        "en": "Which DORA step immediately follows Discover?",
+        "ar": "?? ???? ?? DORA ???? ?????? ??? Discover?"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "Request",
+            "ar": "Request"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "Offer",
+            "ar": "Offer"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "Acknowledge",
+            "ar": "Acknowledge"
+          }
+        },
+        {
+          "optionId": "d",
+          "text": {
+            "en": "Resolve",
+            "ar": "Resolve"
+          }
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": {
+        "en": "The DORA order begins Discover, then Offer.",
+        "ar": "???? ????? DORA ?? Discover ?? Offer."
+      },
+      "difficulty": "easy",
+      "sourceRef": "lesson-05-01/sec-03"
+    },
+    {
+      "questionId": "q009",
+      "type": "mcq",
+      "prompt": {
+        "en": "Which DORA order is correct?",
+        "ar": "?? ????? DORA ???????"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "Discover, Offer, Request, Acknowledge",
+            "ar": "Discover ?? Offer ?? Request ?? Acknowledge"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "Offer, Discover, Acknowledge, Request",
+            "ar": "Offer ?? Discover ?? Acknowledge ?? Request"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "Request, Discover, Offer, Acknowledge",
+            "ar": "Request ?? Discover ?? Offer ?? Acknowledge"
+          }
+        },
+        {
+          "optionId": "d",
+          "text": {
+            "en": "Acknowledge, Request, Offer, Discover",
+            "ar": "Acknowledge ?? Request ?? Offer ?? Discover"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "The lesson gives the order Discover, Offer, Request, Acknowledge.",
+        "ar": "???? ????? ??????? Discover ?? Offer ?? Request ?? Acknowledge."
+      },
+      "difficulty": "medium",
+      "sourceRef": "lesson-05-01/sec-03"
+    },
+    {
+      "questionId": "q010",
+      "type": "mcq",
+      "prompt": {
+        "en": "What would users need to remember if DNS were unavailable?",
+        "ar": "???? ????? ?????????? ??? ????? ??? ?? ????? DNS?"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "Numeric addresses",
+            "ar": "???????? ???????"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "Only email passwords",
+            "ar": "????? ???? ?????? ???"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "DORA step names",
+            "ar": "????? ????? DORA"
+          }
+        },
+        {
+          "optionId": "d",
+          "text": {
+            "en": "HTTP status codes only",
+            "ar": "???? ???? HTTP ???"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "Without DNS, users would have to remember numeric addresses.",
+        "ar": "???? DNS ????? ?????????? ??? ???? ???????? ???????."
+      },
+      "difficulty": "easy",
+      "sourceRef": "lesson-05-01/sec-03"
+    },
+    {
+      "questionId": "q011",
+      "type": "mcq",
+      "prompt": {
+        "en": "Which item is not listed as DHCP-provided configuration in the lesson?",
+        "ar": "?? ???? ??? ??????? ??? ??????? DHCP ???? ?????? ??????"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "An address",
+            "ar": "?????"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "A mask",
+            "ar": "????"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "A gateway",
+            "ar": "?????"
+          }
+        },
+        {
+          "optionId": "d",
+          "text": {
+            "en": "A website page body",
+            "ar": "????? ???? ????"
+          }
+        }
+      ],
+      "correctOptionId": "d",
+      "explanation": {
+        "en": "The lesson lists an address, mask, gateway, and DNS server, not a web page body.",
+        "ar": "???? ????? ??????? ??????? ?????? ????? DNS? ???? ????? ???? ???."
+      },
+      "difficulty": "medium",
+      "sourceRef": "lesson-05-01/sec-01"
+    },
+    {
+      "questionId": "q012",
+      "type": "mcq",
+      "prompt": {
+        "en": "A device has received an address and DNS server from DHCP. Which service is used when a browser resolves a site name?",
+        "ar": "????? ???? ??????? ????? DNS ?? DHCP. ?? ???? ??????? ????? ????? ??????? ??? ?????"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "DNS",
+            "ar": "DNS"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "DHCP",
+            "ar": "DHCP"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "DORA",
+            "ar": "DORA"
+          }
+        },
+        {
+          "optionId": "d",
+          "text": {
+            "en": "The address mask",
+            "ar": "???? ???????"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "DNS resolves the site name after DHCP has provided configuration.",
+        "ar": "????? DNS ??? ?????? ??? ?? ???? DHCP ?????????."
+      },
+      "difficulty": "medium",
+      "sourceRef": "lesson-05-01/sec-02"
+    },
+    {
+      "questionId": "q013",
+      "type": "mcq",
+      "prompt": {
+        "en": "Which DHCP exchange step comes after Request?",
+        "ar": "?? ???? ?? ????? DHCP ???? ??? Request?"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "Discover",
+            "ar": "Discover"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "Offer",
+            "ar": "Offer"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "Acknowledge",
+            "ar": "Acknowledge"
+          }
+        },
+        {
+          "optionId": "d",
+          "text": {
+            "en": "Resolve",
+            "ar": "Resolve"
+          }
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": {
+        "en": "The stated DORA sequence places Acknowledge after Request.",
+        "ar": "??? ????? DORA ??????? ???? Acknowledge ??? Request."
+      },
+      "difficulty": "easy",
+      "sourceRef": "lesson-05-01/sec-03"
+    },
+    {
+      "questionId": "q014",
+      "type": "mcq",
+      "prompt": {
+        "en": "Which pairing matches the lesson?",
+        "ar": "?? ?????? ????? ??????"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "DNS?name resolution; DHCP?automatic network configuration",
+            "ar": "DNS?????? ???????? DHCP?????? ?????? ????????"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "DNS?DORA exchange; DHCP?website responses",
+            "ar": "DNS?????? DORA? DHCP????????? ???????"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "DNS?assigns masks only; DHCP?resolves names",
+            "ar": "DNS?????? ??????? ???? DHCP?????? ???????"
+          }
+        },
+        {
+          "optionId": "d",
+          "text": {
+            "en": "DNS?sends email; DHCP?retrieves email",
+            "ar": "DNS????? ??????? DHCP??????? ??????"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "The lesson assigns name resolution to DNS and automatic configuration to DHCP.",
+        "ar": "???? ????? ????? ??????? ??? DNS ???????? ????????? ??? DHCP."
+      },
+      "difficulty": "medium",
+      "sourceRef": "lesson-05-01/sec-01"
+    },
+    {
+      "questionId": "q015",
+      "type": "mcq",
+      "prompt": {
+        "en": "A browser needs a site address after a laptop joins Wi-Fi. Which order is supported by the example?",
+        "ar": "????? ??????? ??? ????? ???? ??? ????? ??????? ????? Wi-Fi. ?? ??????? ???? ????? ???????"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "DHCP configuration, then DNS name resolution",
+            "ar": "????? DHCP? ?? ????? ??? ?????? ?????? DNS"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "DNS configuration, then DHCP name resolution",
+            "ar": "????? DNS? ?? ????? ????? ?????? DHCP"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "HTTP configuration, then DORA name resolution",
+            "ar": "????? HTTP? ?? ????? ????? ?????? DORA"
+          }
+        },
+        {
+          "optionId": "d",
+          "text": {
+            "en": "DORA configuration, then HTTP name resolution",
+            "ar": "????? DORA? ?? ????? ????? ?????? HTTP"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "The example shows DHCP providing settings before the browser asks DNS for the site address.",
+        "ar": "???? ?????? ?? DHCP ???? ????????? ??? ?? ???? ??????? ?? DNS ????? ??????."
+      },
+      "difficulty": "hard",
+      "sourceRef": "lesson-05-01/sec-02"
+    },
+    {
+      "questionId": "q016",
+      "type": "mcq",
+      "prompt": {
+        "en": "What does HTTP carry according to the lesson?",
+        "ar": "???? ???? HTTP ????? ??????"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "Web requests and responses over TCP",
+            "ar": "????? ????????? ????? ??? TCP"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "DHCP address assignments",
+            "ar": "??????? ?????? DHCP"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "Email retrieval only",
+            "ar": "??????? ?????? ???"
+          }
+        },
+        {
+          "optionId": "d",
+          "text": {
+            "en": "DNS records only",
+            "ar": "????? DNS ???"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "HTTP carries web requests and responses over TCP.",
+        "ar": "???? HTTP ????? ????????? ????? ??? TCP."
+      },
+      "difficulty": "easy",
+      "sourceRef": "lesson-05-02/sec-01"
+    },
+    {
+      "questionId": "q017",
+      "type": "mcq",
+      "prompt": {
+        "en": "What does HTTP status code 200 mean in the lesson?",
+        "ar": "???? ???? ??? ???? HTTP 200 ?? ??????"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "Success",
+            "ar": "????"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "The resource was not found",
+            "ar": "?????? ??? ?????"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "Email retrieval",
+            "ar": "??????? ??????"
+          }
+        },
+        {
+          "optionId": "d",
+          "text": {
+            "en": "A DNS request",
+            "ar": "??? DNS"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "The lesson states that 200 means success.",
+        "ar": "???? ????? ?? 200 ???? ??????."
+      },
+      "difficulty": "easy",
+      "sourceRef": "lesson-05-02/sec-01"
+    },
+    {
+      "questionId": "q018",
+      "type": "mcq",
+      "prompt": {
+        "en": "What does HTTP status code 404 indicate?",
+        "ar": "???? ???? ???? ??? ???? HTTP 404?"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "The resource was not found",
+            "ar": "?????? ??? ?????"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "The request succeeded",
+            "ar": "??? ?????"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "DHCP acknowledged the device",
+            "ar": "??? DHCP ??????"
+          }
+        },
+        {
+          "optionId": "d",
+          "text": {
+            "en": "SMTP sent the message",
+            "ar": "???? SMTP ???????"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "The lesson states that 404 means the resource was not found.",
+        "ar": "???? ????? ?? 404 ???? ?? ?????? ??? ?????."
+      },
+      "difficulty": "easy",
+      "sourceRef": "lesson-05-02/sec-01"
+    },
+    {
+      "questionId": "q019",
+      "type": "mcq",
+      "prompt": {
+        "en": "Which request does the browser send in the lesson example?",
+        "ar": "?? ??? ????? ??????? ?? ???? ??????"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "GET /lesson",
+            "ar": "GET /lesson"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "POST /mail",
+            "ar": "POST /mail"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "DNS /lesson",
+            "ar": "DNS /lesson"
+          }
+        },
+        {
+          "optionId": "d",
+          "text": {
+            "en": "SMTP /lesson",
+            "ar": "SMTP /lesson"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "The example says the browser sends GET /lesson to the server.",
+        "ar": "???? ?????? ?? ??????? ???? GET /lesson ??? ??????."
+      },
+      "difficulty": "easy",
+      "sourceRef": "lesson-05-02/sec-02"
+    },
+    {
+      "questionId": "q020",
+      "type": "mcq",
+      "prompt": {
+        "en": "What can the server return when the path in GET /lesson is wrong?",
+        "ar": "???? ???? ?? ???? ?????? ????? ???? ?????? ?? GET /lesson ???????"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "404",
+            "ar": "404"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "200 OK",
+            "ar": "200 OK"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "DORA",
+            "ar": "DORA"
+          }
+        },
+        {
+          "optionId": "d",
+          "text": {
+            "en": "IMAP",
+            "ar": "IMAP"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "The example says the server returns 404 when the path is wrong.",
+        "ar": "???? ?????? ?? ?????? ???? 404 ????? ???? ?????? ??????."
+      },
+      "difficulty": "easy",
+      "sourceRef": "lesson-05-02/sec-02"
+    },
+    {
+      "questionId": "q021",
+      "type": "mcq",
+      "prompt": {
+        "en": "Which response matches a successful web request in the example?",
+        "ar": "?? ??????? ????? ??? ??? ?????? ?? ???????"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "200 OK and the page body",
+            "ar": "200 OK ?????? ??????"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "404 and no resource",
+            "ar": "404 ???? ???? ??????"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "SMTP and an email message",
+            "ar": "SMTP ?????? ????"
+          }
+        },
+        {
+          "optionId": "d",
+          "text": {
+            "en": "POP3 and a mailbox",
+            "ar": "POP3 ?????? ????"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "The server replies with 200 OK and the page body for a successful path.",
+        "ar": "??? ?????? ?? 200 OK ?????? ?????? ?????? ??????."
+      },
+      "difficulty": "medium",
+      "sourceRef": "lesson-05-02/sec-02"
+    },
+    {
+      "questionId": "q022",
+      "type": "mcq",
+      "prompt": {
+        "en": "Which protocol is used to send email?",
+        "ar": "?? ???????? ??????? ?????? ?????? ???????????"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "SMTP",
+            "ar": "SMTP"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "IMAP",
+            "ar": "IMAP"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "POP3",
+            "ar": "POP3"
+          }
+        },
+        {
+          "optionId": "d",
+          "text": {
+            "en": "HTTP",
+            "ar": "HTTP"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "The lesson states that SMTP is used to send email.",
+        "ar": "???? ????? ?? SMTP ??????? ?????? ?????? ??????????."
+      },
+      "difficulty": "easy",
+      "sourceRef": "lesson-05-02/sec-03"
+    },
+    {
+      "questionId": "q023",
+      "type": "mcq",
+      "prompt": {
+        "en": "Which protocols does the lesson identify for retrieving email?",
+        "ar": "?? ???????????? ???? ?????? ????? ???????? ???????"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "IMAP or POP3",
+            "ar": "IMAP ?? POP3"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "SMTP or HTTP",
+            "ar": "SMTP ?? HTTP"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "DNS or DHCP",
+            "ar": "DNS ?? DHCP"
+          }
+        },
+        {
+          "optionId": "d",
+          "text": {
+            "en": "TCP or 404",
+            "ar": "TCP ?? 404"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "The lesson identifies IMAP and POP3 for retrieval.",
+        "ar": "???? ????? IMAP ?POP3 ???????? ??????."
+      },
+      "difficulty": "medium",
+      "sourceRef": "lesson-05-02/sec-03"
+    },
+    {
+      "questionId": "q024",
+      "type": "mcq",
+      "prompt": {
+        "en": "Which pairing is correct for email delivery roles?",
+        "ar": "?? ?????? ???? ?????? ?????? ???????????"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "SMTP sends; IMAP or POP3 retrieves",
+            "ar": "SMTP ????? IMAP ?? POP3 ??????"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "IMAP sends; SMTP retrieves",
+            "ar": "IMAP ????? SMTP ??????"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "HTTP sends; DHCP retrieves",
+            "ar": "HTTP ????? DHCP ??????"
+          }
+        },
+        {
+          "optionId": "d",
+          "text": {
+            "en": "POP3 sends; DNS retrieves",
+            "ar": "POP3 ????? DNS ??????"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "SMTP is for sending, while IMAP or POP3 is for retrieval.",
+        "ar": "??????? SMTP ???????? ????? ??????? IMAP ?? POP3 ?????????."
+      },
+      "difficulty": "medium",
+      "sourceRef": "lesson-05-02/sec-03"
+    },
+    {
+      "questionId": "q025",
+      "type": "mcq",
+      "prompt": {
+        "en": "Why should web and mail traffic use TLS according to the lesson?",
+        "ar": "????? ????? ?? ?????? ???? ????? ??????? TLS ????? ??????"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "To keep credentials and content private",
+            "ar": "?????? ?????? ???????? ???????? ?????"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "To assign IP addresses",
+            "ar": "?????? ?????? IP"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "To resolve domain names",
+            "ar": "?????? ????? ????????"
+          }
+        },
+        {
+          "optionId": "d",
+          "text": {
+            "en": "To turn 404 into 200",
+            "ar": "?????? 404 ??? 200"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "The lesson says TLS keeps credentials and content private.",
+        "ar": "???? ????? ?? TLS ???? ?????? ???????? ???????? ?????."
+      },
+      "difficulty": "easy",
+      "sourceRef": "lesson-05-02/sec-03"
+    },
+    {
+      "questionId": "q026",
+      "type": "mcq",
+      "prompt": {
+        "en": "A browser requests a valid lesson path. Which result agrees with the HTTP example?",
+        "ar": "???? ????? ???? ??? ??????. ?? ????? ????? ???? HTTP?"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "The server returns 200 OK and the page body",
+            "ar": "???? ?????? 200 OK ?????? ??????"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "The server returns 404 because every path is invalid",
+            "ar": "???? ?????? 404 ??? ?? ???????? ??? ?????"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "The server sends the message with SMTP",
+            "ar": "???? ?????? ??????? ???????? SMTP"
+          }
+        },
+        {
+          "optionId": "d",
+          "text": {
+            "en": "The server retrieves mail with IMAP",
+            "ar": "?????? ?????? ?????? ???????? IMAP"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "The example associates a valid path with 200 OK and the page body.",
+        "ar": "???? ?????? ?????? ?????? ?? 200 OK ?????? ??????."
+      },
+      "difficulty": "medium",
+      "sourceRef": "lesson-05-02/sec-02"
+    },
+    {
+      "questionId": "q027",
+      "type": "mcq",
+      "prompt": {
+        "en": "A user wants to retrieve email rather than send it. Which choice is supported by the lesson?",
+        "ar": "???? ?????? ??????? ?????? ????? ?? ??????. ?? ?????? ????? ??????"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "IMAP or POP3",
+            "ar": "IMAP ?? POP3"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "SMTP only",
+            "ar": "SMTP ???"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "HTTP 404",
+            "ar": "HTTP 404"
+          }
+        },
+        {
+          "optionId": "d",
+          "text": {
+            "en": "DHCP DORA",
+            "ar": "DORA ?? DHCP"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "The lesson assigns email retrieval to IMAP or POP3.",
+        "ar": "???? ????? ??????? ?????? ??? IMAP ?? POP3."
+      },
+      "difficulty": "easy",
+      "sourceRef": "lesson-05-02/sec-03"
+    },
+    {
+      "questionId": "q028",
+      "type": "mcq",
+      "prompt": {
+        "en": "Which status-code pairing is correct?",
+        "ar": "?? ?????? ????? ?????? ?????"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "200 means success; 404 means resource not found",
+            "ar": "200 ???? ??????? 404 ???? ?? ?????? ??? ?????"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "200 means not found; 404 means success",
+            "ar": "200 ???? ??? ???? ??????? 404 ???? ??????"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "Both codes send email",
+            "ar": "??? ??????? ?????? ??????"
+          }
+        },
+        {
+          "optionId": "d",
+          "text": {
+            "en": "Both codes retrieve email",
+            "ar": "??? ??????? ???????? ??????"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "The lesson gives 200 as success and 404 as resource not found.",
+        "ar": "???? ????? ?? 200 ???? ?????? ?404 ???? ?? ?????? ??? ?????."
+      },
+      "difficulty": "medium",
+      "sourceRef": "lesson-05-02/sec-01"
+    },
+    {
+      "questionId": "q029",
+      "type": "mcq",
+      "prompt": {
+        "en": "Which set contains only protocols explicitly associated with email in the lesson?",
+        "ar": "?? ?????? ????? ??? ??? ?????????? ?????? ??????? ?? ??????"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "SMTP, IMAP, and POP3",
+            "ar": "SMTP ?IMAP ?POP3"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "HTTP, DHCP, and DNS",
+            "ar": "HTTP ?DHCP ?DNS"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "DORA, TCP, and 404",
+            "ar": "DORA ?TCP ?404"
+          }
+        },
+        {
+          "optionId": "d",
+          "text": {
+            "en": "GET, 200, and TLS",
+            "ar": "GET ?200 ?TLS"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "The lesson names SMTP for sending and IMAP or POP3 for retrieving email.",
+        "ar": "???? ????? SMTP ?????? ?????? ?IMAP ?? POP3 ?????????."
+      },
+      "difficulty": "medium",
+      "sourceRef": "lesson-05-02/sec-03"
+    },
+    {
+      "questionId": "q030",
+      "type": "mcq",
+      "prompt": {
+        "en": "Which complete statement matches the HTTP lesson?",
+        "ar": "?? ????? ????? ????? ??? HTTP?"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "HTTP carries web requests and responses over TCP; 200 means success and 404 means not found",
+            "ar": "???? HTTP ????? ????????? ????? ??? TCP? ????? 200 ?????? ?404 ??? ???? ??????"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "HTTP assigns addresses through DORA and 404 means success",
+            "ar": "????? HTTP ???????? ??? DORA ????? 404 ??????"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "HTTP retrieves email with IMAP and 200 means the resource was not found",
+            "ar": "?????? HTTP ?????? ???????? IMAP ????? 200 ?? ?????? ??? ?????"
+          }
+        },
+        {
+          "optionId": "d",
+          "text": {
+            "en": "HTTP sends email with SMTP and every path returns 404",
+            "ar": "???? HTTP ?????? ???????? SMTP ????? ?? ???????? 404"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "The lesson states that HTTP carries web requests and responses over TCP, 200 means success, and 404 means the resource was not found.",
+        "ar": "???? ????? ?? HTTP ???? ????? ????????? ????? ??? TCP? ??? 200 ???? ?????? ?404 ???? ?? ?????? ??? ?????."
+      },
+      "difficulty": "hard",
+      "sourceRef": "lesson-05-02/sec-01"
+    }
+  ]
+}
