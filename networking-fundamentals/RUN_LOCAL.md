@@ -194,6 +194,39 @@ failed; re-run both commands if that happens.
 
 ### Terminal 3 - Local AI service (required for AI tutor chat)
 
+Use this worktree path for the feature branch:
+```powershell
+cd E:\gp2-local-rag-sqlite\networking-fundamentals\ai_service
+$env:AI_REQUIRED_CONTENT_VERSION="v004"
+$env:AI_CONTENT_FILE=".local/ai-sections-v004.json"
+$env:AI_INTERNAL_TOKEN="local-dev-internal-token"
+$env:AI_DB_PATH="data/ai_tutor.db"   # local SQLite (gitignored)
+$env:AI_KNOWLEDGE_DIR="reference"
+# Optional real local LLM (leave commented for deterministic fallback):
+# $env:LOCAL_LLM_URL="http://127.0.0.1:8088"
+# $env:LOCAL_LLM_MODEL="Qwen3-0.6B-Instruct-Q4_K_M.gguf"
+# $env:LOCAL_LLM_TIMEOUT_SECONDS="60"
+# $env:LOCAL_LLM_MAX_TOKENS="256"
+# $env:LOCAL_LLM_TEMPERATURE="0.2"
+# $env:AI_MIN_EVIDENCE_SCORE="0.0"
+python -m uvicorn main:app --host 127.0.0.1 --port 8090
+```
+
+Deterministic fallback (default): if `LOCAL_LLM_URL` is unset/unavailable, the service uses the existing grounded deterministic retrieval path (`grounded-retrieval-v1`) and still stores conversations in SQLite.
+
+Optional real local LLM (CPU-only, separate terminal):
+1. Download a trusted GGUF (recommended start: Qwen3-0.6B-Instruct Q4_K_M) into an ignored folder like `ai_service\models\`.
+2. Download a Windows `llama.cpp` release with `llama-server.exe`.
+3. Start server (conservative for i7-7600U/8GB):
+```powershell
+cd D:\path\to\llama.cpp
+.\llama-server.exe -m "E:\gp2-local-rag-sqlite\networking-fundamentals\ai_service\models\Qwen3-0.6B-Instruct-Q4_K_M.gguf" -c 2048 -t 4 -ngl 0 --host 127.0.0.1 --port 8088
+```
+4. Verify: `Invoke-RestMethod http://127.0.0.1:8088/health`
+5. Set `LOCAL_LLM_URL`/`LOCAL_LLM_MODEL` and restart AI service.
+6. Benchmark: `cd E:\gp2-local-rag-sqlite\networking-fundamentals\ai_service; python scripts/benchmark_local_llm.py`
+
+
 ```powershell
 cd E:\Graduation_Project2_GitHub\networking-fundamentals\ai_service
 python -m uvicorn main:app --host 127.0.0.1 --port 8090

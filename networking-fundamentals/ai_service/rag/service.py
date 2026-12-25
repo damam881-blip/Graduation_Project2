@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import os
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -189,22 +190,39 @@ class RagService:
             warning = None
             used_fallback = True
         else:
-            try:
-                result = adapter.generate(question=question, context=context, language=language, history=used_history)
-            except Exception:
-                result = self.fallback.generate(question=question, context=context, language=language, history=used_history)
-                result.used_fallback = True
-                result.warning = "Primary model unavailable; deterministic fallback used."
-            citations = [c.as_citation() for c in chunks]
-            grounded = bool(chunks) and result.grounded
-            if not chunks:
-                result = self.fallback.generate(question=question, context="", language=language, history=used_history)
+            # LLM path: only use retrieval citations, and only claim grounded when evidence is sufficient.
+            min_score = float(os.environ.get("AI_MIN_EVIDENCE_SCORE", "0.0"))
+            strong_chunks = [c for c in chunks if float(c.score) >= min_score]
+            evidence_ok = len(strong_chunks) > 0
+            citations = [c.as_citation() for c in strong_chunks] if evidence_ok else []
+            context_for_llm = self._assemble_context(strong_chunks) if evidence_ok else ""
+            if not evidence_ok:
+                result_text = (
+                    "I could not find enough relevant local knowledge to answer this question reliably. "
+                    "Please ask about a topic covered by the available course or local reference material."
+                    if language == "en"
+                    else "?? ??? ????? ????? ??? ??? ????? ??????? ?? ??? ?????? ???? ?????. "
+                         "???? ?????? ?? ????? ????? ??? ?????? ???????? ?? ??????? ??????? ???????."
+                )
                 grounded = False
-                citations = []
-            result_text = result.text
-            model_name = result.model
-            warning = result.warning
-            used_fallback = result.used_fallback
+                model_name = adapter.name
+                warning = "Insufficient retrieved evidence; no grounded answer generated."
+                used_fallback = False
+            else:
+                try:
+                    result = adapter.generate(question=question, context=context_for_llm, language=language, history=used_history)
+                    result_text = result.text
+                    model_name = result.model
+                    warning = result.warning
+                    used_fallback = result.used_fallback
+                    grounded = True  # grounded in retrieved context; citations come from retrieval only
+                except Exception:
+                    result = self.fallback.generate(question=question, context=context_for_llm, language=language, history=used_history)
+                    result_text = result.text
+                    model_name = self.fallback.name
+                    warning = "Primary model unavailable; deterministic fallback used."
+                    used_fallback = True
+                    grounded = True
 
         msg = self.store.add_message(
             user_uid=user_uid,

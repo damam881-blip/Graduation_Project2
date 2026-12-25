@@ -49,12 +49,13 @@ class ChatStore:
 
     def delete_session(self, user_uid: str, session_id: str) -> bool:
         with self.db.session() as conn:
+            # Hard delete so FK cascades remove messages/sources.
             cur = conn.execute(
                 """
-                UPDATE chat_sessions SET is_deleted = 1, updated_at = ?
+                DELETE FROM chat_sessions
                 WHERE id = ? AND user_uid = ? AND is_deleted = 0
                 """,
-                (utc_now(), session_id, user_uid),
+                (session_id, user_uid),
             )
             return cur.rowcount > 0
 

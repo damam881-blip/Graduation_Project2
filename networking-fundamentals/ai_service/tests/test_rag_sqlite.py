@@ -90,3 +90,57 @@ def test_fts_search_returns_relevant_chunk(tmp_path: Path):
     results = idx.search("encrypted tunnel VPN", limit=3)
     assert results
     assert results[0].source_id == "s1"
+
+class _FakeLLM:
+    name = "fake-llm"
+
+    def __init__(self, text="Answer from model."):
+        self.text = text
+        self.calls = []
+
+    def is_available(self):
+        return True
+
+    def generate(self, *, question, context, language, history):
+        self.calls.append({"question": question, "context": context, "language": language, "history": history})
+        from rag.llm import GenerationResult
+        return GenerationResult(text=self.text, model=self.name, grounded=False, used_fallback=False)
+
+
+def test_llm_path_uses_retrieval_citations_and_not_model_citations(tmp_path: Path):
+    svc = RagService(RagConfig(db_path=tmp_path / "ai_tutor.db", snapshot_path=_snapshot(tmp_path / "snap.json")), adapter=_FakeLLM("Model answer"))
+    svc.initialize()
+    out = svc.answer_question(user_uid="u1", question="What is a LAN?", language="en")
+    assert out["model"] == "fake-llm"
+    assert out["grounded"] is True
+    assert out["citations"]
+    # citations come from retrieval metadata
+    assert all(c["sourceId"] for c in out["citations"])
+    assert all(c.get("courseId") == "course-01" for c in out["citations"])
+    # model saw context
+    assert svc.adapter.calls and "Retrieved context" not in svc.adapter.calls[0]["context"]  # raw context passed
+    assert "A network connects devices" in svc.adapter.calls[0]["context"]
+
+
+def test_llm_path_returns_unsupported_when_no_relevant_evidence(tmp_path: Path):
+    svc = RagService(RagConfig(db_path=tmp_path / "ai_tutor.db", snapshot_path=_snapshot(tmp_path / "snap.json")), adapter=_FakeLLM("Should not be used"))
+    svc.initialize()
+    out = svc.answer_question(user_uid="u1", question="quantum blockchain gardening", language="en")
+    assert out["grounded"] is False
+    assert out["citations"] == []
+    assert "could not find enough relevant local knowledge" in out["answer"].lower()
+    # model must not be called when evidence is insufficient
+    assert svc.adapter.calls == []
+
+
+def test_delete_session_cascades_messages_and_sources(tmp_path: Path):
+    svc = RagService(RagConfig(db_path=tmp_path / "ai_tutor.db", snapshot_path=_snapshot(tmp_path / "snap.json")), adapter=DeterministicFallbackAdapter())
+    svc.initialize()
+    out = svc.answer_question(user_uid="u1", question="What is a LAN?", language="en")
+    sid = out["sessionId"]
+    # sources exist
+    rows = svc.db.query_all("SELECT id FROM message_sources WHERE session_id = ? AND user_uid = ?", (sid, "u1"))
+    assert rows
+    assert svc.store.delete_session("u1", sid) is True
+    assert svc.db.query_all("SELECT id FROM chat_messages WHERE session_id = ?", (sid,)) == []
+    assert svc.db.query_all("SELECT id FROM message_sources WHERE session_id = ?", (sid,)) == []
