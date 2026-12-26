@@ -160,6 +160,7 @@ def create_app(
         else env_content_file
     )
     expected_token = internal_token or env_token
+    knowledge_base_was_injected = knowledge_base is not None
     rag_service: RagService | None = None
     rag_error: str | None = None
 
@@ -206,18 +207,26 @@ def create_app(
             load_error = load_error or "The content snapshot is not verified."
 
     # Optional RAG service (SQLite + FTS5 + local LLM adapter with deterministic fallback).
-    # Disabled when tests inject a knowledge_base/load_error to preserve existing behavior.
+    # Disabled when callers inject a knowledge_base or load_error to preserve existing behavior.
     rag_enabled = os.environ.get("AI_DISABLE_RAG", "").strip() != "1"
-    if rag_enabled and knowledge_base is None and load_error is None:
+    if rag_enabled and not knowledge_base_was_injected and load_error is None:
         try:
             db_path = Path(os.environ.get("AI_DB_PATH", str(SERVICE_ROOT / "data" / "ai_tutor.db")))
             knowledge_dir = Path(os.environ.get("AI_KNOWLEDGE_DIR", str(SERVICE_ROOT / "reference")))
+            curated_dir_raw = os.environ.get(
+                "AI_CURATED_KNOWLEDGE_DIR",
+                str(SERVICE_ROOT / "knowledge_sources" / "networking"),
+            )
+            curated_dir = Path(curated_dir_raw)
+            if not curated_dir.is_absolute():
+                curated_dir = SERVICE_ROOT / curated_dir
             rag_service = RagService(
                 RagConfig(
                     db_path=db_path,
                     snapshot_path=resolved_content_file,
                     required_content_version=resolved_required,
                     knowledge_dir=knowledge_dir,
+                    curated_dir=curated_dir,
                 )
             )
             rag_service.initialize()
@@ -242,6 +251,10 @@ def create_app(
                     resolved_required, resolved_content_file
                 )
 
+    # Readiness means the validated content snapshot is loaded. RAG availability
+    # is reported separately (ragEnabled/indexedSources/ragError) so a RAG
+    # initialization failure degrades to the legacy knowledge base instead of
+    # turning a content-ready service into 503.
     is_ready = (
         knowledge_base is not None
         and load_error is None

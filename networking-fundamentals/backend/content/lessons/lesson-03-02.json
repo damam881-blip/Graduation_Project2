@@ -38,6 +38,20 @@
         "en": "Allocate the largest subnets first, keep them aligned, and document the plan so routes and firewall rules stay predictable.",
         "ar": "خصص الشبكات الفرعية الأكبر أولا، وحافظ على محاذاتها، ووثق الخطة لتبقى المسارات وقواعد الجدار الناري متوقعة."
       }
+    },
+    {
+      "order": 4,
+      "sectionId": "sec-04",
+      "type": "image",
+      "asset": "media/vlsm-plan.svg",
+      "alt": {
+        "en": "A /24 block split with VLSM into a /26 for 50 hosts and a /28 for 10 hosts",
+        "ar": "كتلة /24 مقسمة باستخدام VLSM إلى /26 لخمسين مضيفًا و/28 لعشرة مضيفين"
+      },
+      "caption": {
+        "en": "VLSM allocation example from 192.168.1.0/24",
+        "ar": "مثال تخصيص VLSM من 192.168.1.0/24"
+      }
     }
   ],
   "checkpoint": {

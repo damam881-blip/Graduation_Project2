@@ -1,0 +1,352 @@
+{
+  "schemaVersion": 1,
+  "description": "Sixteen bilingual concept pairs used for the real local Qwen3 direct-vs-RAG comparison. Each pair has the same concept asked in English and Arabic and hand-written lexical key points for automated review alongside the raw answers.",
+  "scoringNote": "Key-point matching is lexical and indicative only. Raw answers, citations, and timings are stored for human review; this is not a substitute for expert semantic grading.",
+  "pairs": [
+    {
+      "conceptId": "lan-vs-wan",
+      "domainId": "01_networking_fundamentals",
+      "questions": {
+        "en": "What is the difference between a LAN and a WAN?",
+        "ar": "ما الفرق بين الشبكة المحلية والشبكة الواسعة؟"
+      },
+      "keyPoints": [
+        {
+          "label": "LAN covers a local or limited geographic area",
+          "en": ["local", "small geographic", "limited area", "single site", "building", "office"],
+          "ar": ["محلية", "منطقة صغيرة", "نطاق محدود", "مبنى", "مكتب"]
+        },
+        {
+          "label": "WAN covers a wide or large geographic area and connects distant sites",
+          "en": ["wide", "large geographic", "multiple sites", "cities", "countries", "long distance"],
+          "ar": ["واسعة", "مساحة كبيرة", "جغرافي", "مدن", "دول", "مسافات"]
+        }
+      ]
+    },
+    {
+      "conceptId": "star-topology",
+      "domainId": "02_network_topologies",
+      "questions": {
+        "en": "Which topology connects every device to a central switch?",
+        "ar": "ما هي الطوبولوجيا النجمية؟"
+      },
+      "keyPoints": [
+        {
+          "label": "Identifies the star topology",
+          "en": ["star"],
+          "ar": ["النجمية", "النجمة", "نجمية", "star"]
+        },
+        {
+          "label": "Devices connect through a central switch or hub",
+          "en": ["central", "switch", "hub"],
+          "ar": ["مركزي", "مبدل", "موزع", "مركزية"]
+        }
+      ]
+    },
+    {
+      "conceptId": "router-vs-switch",
+      "domainId": "04_network_devices",
+      "questions": {
+        "en": "What is the difference between a router and a switch?",
+        "ar": "ما الفرق بين المبدل والموجه؟"
+      },
+      "keyPoints": [
+        {
+          "label": "Switch forwards frames by MAC address at Layer 2 within a LAN",
+          "en": ["layer 2", "mac", "local network", "within a lan", "frames"],
+          "ar": ["الطبقة الثانية", "عنوان mac", "mac", "الشبكة المحلية", "إطارات"]
+        },
+        {
+          "label": "Router forwards IP packets at Layer 3 between different networks",
+          "en": ["layer 3", "ip address", "ip packet", "between networks", "different networks"],
+          "ar": ["الطبقة الثالثة", "حزمة ip", "حزم ip", "عناوين ip", "بين الشبكات", "شبكات مختلفة"]
+        }
+      ]
+    },
+    {
+      "conceptId": "switch-mac-learning",
+      "domainId": "06_ethernet_mac",
+      "questions": {
+        "en": "How does a switch learn MAC addresses?",
+        "ar": "كيف يتعلم المبدل عناوين MAC؟"
+      },
+      "keyPoints": [
+        {
+          "label": "Records the source MAC address and incoming port",
+          "en": ["source mac", "source address", "incoming port", "ingress port", "source"],
+          "ar": ["عنوان المصدر", "عنوان mac المصدر", "المنفذ القادم", "منفذ الدخول", "المصدر"]
+        },
+        {
+          "label": "Floods unknown destinations and uses the MAC table for known unicast",
+          "en": ["flood", "unknown unicast", "broadcast", "mac address table", "forwarding table", "mac table"],
+          "ar": ["الفيضان", "البث", "العنوان غير المعروف", "جدول mac", "جدول العناوين"]
+        }
+      ]
+    },
+    {
+      "conceptId": "arp-resolution",
+      "domainId": "07_address_resolution",
+      "questions": {
+        "en": "How does ARP resolve an IPv4 address to a MAC address?",
+        "ar": "كيف يعمل بروتوكول تحليل العنوان ARP؟"
+      },
+      "keyPoints": [
+        {
+          "label": "Broadcasts an ARP request on the local network asking who has the target IP",
+          "en": ["broadcast", "request", "who has"],
+          "ar": ["بث", "طلب", "broadcast", "من يملك"]
+        },
+        {
+          "label": "The target replies with its MAC address and the mapping is cached",
+          "en": ["reply", "response", "mac address", "cache"],
+          "ar": ["رد", "استجابة", "عنوان mac", "ذاكرة", "تخزين مؤقت"]
+        }
+      ]
+    },
+    {
+      "conceptId": "rfc1918-private-ipv4",
+      "domainId": "08_ipv4_addressing",
+      "questions": {
+        "en": "What are the RFC 1918 private IPv4 address ranges?",
+        "ar": "ما هي عناوين IPv4 الخاصة؟"
+      },
+      "keyPoints": [
+        {
+          "label": "10.0.0.0/8",
+          "en": ["10.0.0.0/8", "10.0.0.0", "10/8", "10.0.0"],
+          "ar": ["10.0.0.0/8", "10.0.0.0", "10/8", "10.0.0"]
+        },
+        {
+          "label": "172.16.0.0/12",
+          "en": ["172.16.0.0/12", "172.16.0.0", "172.16", "172.16.0"],
+          "ar": ["172.16.0.0/12", "172.16.0.0", "172.16", "172.16.0"]
+        },
+        {
+          "label": "192.168.0.0/16",
+          "en": ["192.168.0.0/16", "192.168.0.0", "192.168", "192.168.0"],
+          "ar": ["192.168.0.0/16", "192.168.0.0", "192.168", "192.168.0"]
+        },
+        {
+          "label": "Private addresses are not routed on the public internet and typically use NAT",
+          "en": ["not routed", "not globally routable", "non-routable", "nat", "private"],
+          "ar": ["غير قابلة للتوجيه", "لا يتم توجيهها", "الإنترنت العام", "nat", "خاصة"]
+        }
+      ]
+    },
+    {
+      "conceptId": "subnet-27-usable-hosts",
+      "domainId": "09_subnetting",
+      "questions": {
+        "en": "How many usable hosts are in a /27 subnet?",
+        "ar": "كم عدد المضيفات القابلة للاستخدام في /27؟"
+      },
+      "keyPoints": [
+        {
+          "label": "A /27 contains 32 total IPv4 addresses or 5 host bits",
+          "en": ["32", "5 host bits", "five host bits"],
+          "ar": ["32", "5 بتات", "خمس بتات"]
+        },
+        {
+          "label": "Subtracting network and broadcast addresses leaves 30 usable hosts",
+          "en": ["30", "network and broadcast", "subtract 2", "two addresses"],
+          "ar": ["30", "عنوانين", "عنوان الشبكة والبث", "طرح 2"]
+        }
+      ]
+    },
+    {
+      "conceptId": "ipv6-slaac",
+      "domainId": "10_ipv6",
+      "questions": {
+        "en": "How does SLAAC configure an IPv6 address?",
+        "ar": "كيف يعمل التكوين التلقائي للعنوان SLAAC؟"
+      },
+      "keyPoints": [
+        {
+          "label": "The host receives a prefix from router advertisements",
+          "en": ["router advertisement", "router advertisements", "prefix", "ra "],
+          "ar": ["إعلان الموجه", "إعلانات الموجه", "البادئة", "ra"]
+        },
+        {
+          "label": "The host forms an interface identifier autonomously and checks uniqueness with DAD",
+          "en": ["interface identifier", "interface id", "64-bit", "dad", "duplicate address detection", "autonomously"],
+          "ar": ["معرف الواجهة", "64 بت", "كشف العناوين المكررة", "dad", "تلقائي"]
+        }
+      ]
+    },
+    {
+      "conceptId": "vlan-trunk-8021q",
+      "domainId": "12_switching_lan",
+      "questions": {
+        "en": "What is the purpose of an 802.1Q trunk tag?",
+        "ar": "ما وظيفة وسم 802.1Q على منفذ الجذع trunk؟"
+      },
+      "keyPoints": [
+        {
+          "label": "The tag identifies which VLAN a frame belongs to",
+          "en": ["vlan id", "vlan identifier", "which vlan", "vlan tag", "vlan number"],
+          "ar": ["معرف vlan", "رقم vlan", "أي vlan", "وسم vlan", "معرف الشبكة"]
+        },
+        {
+          "label": "A trunk carries multiple VLANs between switches",
+          "en": ["multiple vlans", "several vlans", "trunk", "between switches"],
+          "ar": ["عدة شبكات", "شبكات vlan متعددة", "الجذع", "بين المبدلات", "trunk"]
+        }
+      ]
+    },
+    {
+      "conceptId": "tcp-vs-udp",
+      "domainId": "13_transport_layer",
+      "questions": {
+        "en": "What is the difference between TCP and UDP?",
+        "ar": "ما الفرق بين TCP و UDP؟"
+      },
+      "keyPoints": [
+        {
+          "label": "TCP is reliable and connection-oriented with ordering and retransmission",
+          "en": ["reliable", "connection-oriented", "retransmit", "ordered", "ordering"],
+          "ar": ["موثوق", "اتصال", "إعادة الإرسال", "ترتيب"]
+        },
+        {
+          "label": "UDP is connectionless and unreliable with lower overhead or latency",
+          "en": ["connectionless", "unreliable", "low latency", "low overhead", "no handshake", "faster"],
+          "ar": ["بدون اتصال", "غير موثوق", "زمن منخفض", "حمل منخفض", "أسرع", "بدون مصافحة"]
+        }
+      ]
+    },
+    {
+      "conceptId": "http-https-ports",
+      "domainId": "14_application_protocols",
+      "questions": {
+        "en": "Which ports do HTTP and HTTPS use?",
+        "ar": "ما هي منافذ HTTP و HTTPS؟"
+      },
+      "keyPoints": [
+        {
+          "label": "HTTP uses TCP port 80",
+          "en": ["80"],
+          "ar": ["80"]
+        },
+        {
+          "label": "HTTPS uses TCP port 443",
+          "en": ["443"],
+          "ar": ["443"]
+        },
+        {
+          "label": "HTTPS is protected by TLS/SSL encryption",
+          "en": ["tls", "ssl", "encrypt"],
+          "ar": ["tls", "ssl", "تشفير"]
+        }
+      ]
+    },
+    {
+      "conceptId": "dhcp-dora",
+      "domainId": "15_network_services",
+      "questions": {
+        "en": "What are the four DHCP messages in DORA?",
+        "ar": "ما هي رسائل عملية DORA في DHCP؟"
+      },
+      "keyPoints": [
+        {
+          "label": "Discover",
+          "en": ["discover"],
+          "ar": ["discover", "اكتشاف"]
+        },
+        {
+          "label": "Offer",
+          "en": ["offer"],
+          "ar": ["offer", "عرض"]
+        },
+        {
+          "label": "Request",
+          "en": ["request"],
+          "ar": ["request", "طلب"]
+        },
+        {
+          "label": "Acknowledge",
+          "en": ["acknowledge", "ack"],
+          "ar": ["acknowledge", "ack", "إقرار", "تأكيد"]
+        }
+      ]
+    },
+    {
+      "conceptId": "ids-vs-ips",
+      "domainId": "17_network_security",
+      "questions": {
+        "en": "What is the difference between an IDS and an IPS?",
+        "ar": "ما الفرق بين نظام كشف التسلل ونظام منع التسلل؟"
+      },
+      "keyPoints": [
+        {
+          "label": "IDS detects and alerts on suspicious traffic passively",
+          "en": ["detect", "alert", "monitor", "passive"],
+          "ar": ["يكتشف", "كشف", "تنبيه", "سلبي", "مراقبة"]
+        },
+        {
+          "label": "IPS blocks or drops malicious traffic inline",
+          "en": ["block", "prevent", "inline", "drop"],
+          "ar": ["يمنع", "منع", "حجب", "ضمن المسار", "inline"]
+        }
+      ]
+    },
+    {
+      "conceptId": "troubleshoot-dns-after-gateway",
+      "domainId": "18_troubleshooting",
+      "questions": {
+        "en": "Ping to the gateway works but ping to example.com fails; what is the likely issue?",
+        "ar": "ما سبب فشل DNS رغم نجاح ping إلى البوابة؟"
+      },
+      "keyPoints": [
+        {
+          "label": "The likely problem is DNS name resolution",
+          "en": ["dns", "name resolution", "resolve"],
+          "ar": ["dns", "تحليل الأسماء", "ترجمة الأسماء", "حل الأسماء"]
+        },
+        {
+          "label": "Check the DNS server/configuration or upstream routing beyond the gateway",
+          "en": ["dns server", "dns configuration", "resolver", "upstream", "routing", "internet"],
+          "ar": ["خادم dns", "إعدادات dns", "المحلل", "المسار", "التوجيه", "الإنترنت"]
+        }
+      ]
+    },
+    {
+      "conceptId": "vm-vs-container",
+      "domainId": "19_cloud_virtual_networking",
+      "questions": {
+        "en": "What is the difference between a virtual machine and a container?",
+        "ar": "ما الفرق بين الآلة الافتراضية والحاوية؟"
+      },
+      "keyPoints": [
+        {
+          "label": "A virtual machine runs its own guest operating system on a hypervisor",
+          "en": ["guest os", "full operating system", "hypervisor", "own os"],
+          "ar": ["نظام تشغيل كامل", "نظام ضيف", "نظام تشغيل خاص", "hypervisor", "المراقب"]
+        },
+        {
+          "label": "A container shares the host operating system kernel and is lightweight",
+          "en": ["share", "host kernel", "host os", "lightweight", "process"],
+          "ar": ["نواة", "نواة المضيف", "kernel", "خفيف", "مشاركة"]
+        }
+      ]
+    },
+    {
+      "conceptId": "mqtt-broker",
+      "domainId": "22_iot_edge_converged",
+      "questions": {
+        "en": "What is the role of an MQTT broker?",
+        "ar": "ما هو دور وسيط الرسائل في MQTT؟"
+      },
+      "keyPoints": [
+        {
+          "label": "Mediates publish/subscribe messaging",
+          "en": ["publish", "subscribe", "pub/sub"],
+          "ar": ["نشر", "اشتراك", "publish", "subscribe"]
+        },
+        {
+          "label": "Routes messages between publishing and subscribing clients",
+          "en": ["route", "forward", "distribut", "relay", "between clients", "decoupl"],
+          "ar": ["توجيه", "تمرير", "توزيع", "وسيط", "بين العملاء", "فصل"]
+        }
+      ]
+    }
+  ]
+}

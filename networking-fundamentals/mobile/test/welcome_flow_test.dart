@@ -130,4 +130,66 @@ void main() {
     expect(find.text('Please enter your email.'), findsOneWidget);
     expect(find.text('Please enter your password.'), findsOneWidget);
   });
+
+  group('welcome screen responsive layout', () {
+    const widths = <double>[320, 360, 375, 393, 412];
+
+    for (final width in widths) {
+      testWidgets('renders without overflow at ${width}dp (English)',
+          (tester) async {
+        tester.view.physicalSize = Size(width, 800);
+        tester.view.devicePixelRatio = 1.0;
+        addTearDown(tester.view.resetPhysicalSize);
+        addTearDown(tester.view.resetDevicePixelRatio);
+
+        await tester.pumpWidget(const ProviderScope(child: MyApp()));
+        await tester.pumpAndSettle();
+
+        expect(tester.takeException(), isNull);
+        expect(find.text('Sign in to continue'), findsOneWidget);
+        expect(find.text('Create a free account'), findsOneWidget);
+        expect(find.text('Explore as a guest'), findsOneWidget);
+        expect(find.byIcon(Icons.hub_outlined), findsOneWidget);
+        expect(find.byIcon(Icons.brightness_6), findsOneWidget);
+
+        // Controls remain functional.
+        await tester.tap(find.byIcon(Icons.brightness_6));
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull);
+
+        // Language toggle is tappable (label depends on locale).
+        final enToggle = find.text('English');
+        final arToggle = find.text('عربي');
+        expect(
+          enToggle.evaluate().isNotEmpty || arToggle.evaluate().isNotEmpty,
+          isTrue,
+        );
+      });
+
+      testWidgets('renders without overflow at ${width}dp (Arabic)',
+          (tester) async {
+        tester.view.physicalSize = Size(width, 800);
+        tester.view.devicePixelRatio = 1.0;
+        addTearDown(tester.view.resetPhysicalSize);
+        addTearDown(tester.view.resetDevicePixelRatio);
+
+        await tester.pumpWidget(const ProviderScope(child: MyApp()));
+        await tester.pumpAndSettle();
+
+        // Switch to Arabic.
+        await tester.tap(find.text('عربي'));
+        await tester.pumpAndSettle();
+
+        expect(tester.takeException(), isNull);
+        expect(find.text('English'), findsOneWidget);
+        // Core controls still visible/functional after locale switch.
+        expect(find.byIcon(Icons.hub_outlined), findsOneWidget);
+        expect(find.byIcon(Icons.brightness_6), findsOneWidget);
+
+        await tester.tap(find.byIcon(Icons.brightness_6));
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull);
+      });
+    }
+  });
 }

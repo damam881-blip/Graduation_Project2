@@ -4,6 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_markdown_plus/flutter_markdown_plus.dart';
 import 'package:networking_fundamentals/l10n/app_localizations.dart';
+import 'package:url_launcher/url_launcher.dart';
+import 'package:youtube_player_iframe/youtube_player_iframe.dart';
 
 import '../../../core/api/api_client.dart';
 import '../../../core/api/assessment_api.dart';
@@ -451,12 +453,61 @@ class _LessonReaderScreenState extends State<LessonReaderScreen> {
 
       case LessonSectionType.image:
         final alt = section.alt?.resolve(languageCode) ?? '';
-        final imageUrl = section.imageUrl ?? '';
-        final isSvg =
-            Uri.tryParse(imageUrl)?.path.toLowerCase().endsWith('.svg') ??
-            false;
-        final imageUri = Uri.tryParse(imageUrl);
+        final raw = (section.imageUrl ?? '').trim();
+        final isSvg = Uri.tryParse(raw)?.path.toLowerCase().endsWith('.svg') ?? raw.toLowerCase().endsWith('.svg');
+        final imageUri = Uri.tryParse(raw);
         final isLocalFile = imageUri?.scheme == 'file';
+        final isNetwork = imageUri?.scheme == 'http' || imageUri?.scheme == 'https';
+        final isLoopbackNetwork = isNetwork && (imageUri?.host == '127.0.0.1' || imageUri?.host == 'localhost' || imageUri?.host == '10.0.2.2');
+        final assetPath = resolveLessonMediaAssetPath(raw);
+        final bundledAssetPath = (assetPath != null && (!isNetwork || isLoopbackNetwork)) ? assetPath : null;
+
+        Widget imageWidget;
+        if (isSvg) {
+          if (isLocalFile) {
+            imageWidget = SvgPicture.file(File.fromUri(imageUri!), fit: BoxFit.contain,
+              placeholderBuilder: (context) => const Center(child: CircularProgressIndicator(color: Color(0xFF0284C7), strokeWidth: 2)),
+              errorBuilder: (context, error, stackTrace) => _buildImageFallback(alt));
+          } else if (bundledAssetPath != null) {
+            imageWidget = SvgPicture.asset(bundledAssetPath, fit: BoxFit.contain,
+              placeholderBuilder: (context) => const Center(child: CircularProgressIndicator(color: Color(0xFF0284C7), strokeWidth: 2)),
+              errorBuilder: (context, error, stackTrace) => isNetwork
+                  ? SvgPicture.network(raw, fit: BoxFit.contain, errorBuilder: (c, e, st) => _buildImageFallback(alt))
+                  : _buildImageFallback(alt));
+          } else if (isNetwork) {
+            imageWidget = SvgPicture.network(raw, fit: BoxFit.contain,
+              placeholderBuilder: (context) => const Center(child: CircularProgressIndicator(color: Color(0xFF0284C7), strokeWidth: 2)),
+              errorBuilder: (context, error, stackTrace) => assetPath != null
+                  ? SvgPicture.asset(assetPath, fit: BoxFit.contain, errorBuilder: (c, e, st) => _buildImageFallback(alt))
+                  : _buildImageFallback(alt));
+          } else if (assetPath != null) {
+            imageWidget = SvgPicture.asset(assetPath, fit: BoxFit.contain,
+              errorBuilder: (context, error, stackTrace) => _buildImageFallback(alt));
+          } else {
+            imageWidget = _buildImageFallback(alt);
+          }
+        } else {
+          if (isLocalFile) {
+            imageWidget = Image.file(File.fromUri(imageUri!), fit: BoxFit.contain,
+              errorBuilder: (context, error, stackTrace) => _buildImageFallback(alt));
+          } else if (bundledAssetPath != null) {
+            imageWidget = Image.asset(bundledAssetPath, fit: BoxFit.contain,
+              errorBuilder: (context, error, stackTrace) => isNetwork
+                  ? Image.network(raw, fit: BoxFit.contain, errorBuilder: (c, e, st) => _buildImageFallback(alt))
+                  : _buildImageFallback(alt));
+          } else if (isNetwork) {
+            imageWidget = Image.network(raw, fit: BoxFit.contain,
+              loadingBuilder: (context, child, progress) => progress == null ? child : const Center(child: CircularProgressIndicator(color: Color(0xFF0284C7), strokeWidth: 2)),
+              errorBuilder: (context, error, stackTrace) => assetPath != null
+                  ? Image.asset(assetPath, fit: BoxFit.contain, errorBuilder: (c, e, st) => _buildImageFallback(alt))
+                  : _buildImageFallback(alt));
+          } else if (assetPath != null) {
+            imageWidget = Image.asset(assetPath, fit: BoxFit.contain,
+              errorBuilder: (context, error, stackTrace) => _buildImageFallback(alt));
+          } else {
+            imageWidget = _buildImageFallback(alt);
+          }
+        }
 
         return Container(
           width: double.infinity,
@@ -469,78 +520,31 @@ class _LessonReaderScreenState extends State<LessonReaderScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               ClipRRect(
-                borderRadius: const BorderRadius.vertical(
-                  top: Radius.circular(14),
-                ),
-                child: SizedBox(
-                  height: 160,
-                  width: double.infinity,
-                  child: isSvg
-                      ? isLocalFile
-                            ? SvgPicture.file(
-                                File.fromUri(imageUri!),
-                                fit: BoxFit.contain,
-                                placeholderBuilder: (context) => const Center(
-                                  child: CircularProgressIndicator(
-                                    color: Color(0xFF0284C7),
-                                    strokeWidth: 2,
-                                  ),
-                                ),
-                                errorBuilder: (context, error, stackTrace) =>
-                                    _buildImageFallback(alt),
-                              )
-                            : SvgPicture.network(
-                                imageUrl,
-                                fit: BoxFit.contain,
-                                placeholderBuilder: (context) => const Center(
-                                  child: CircularProgressIndicator(
-                                    color: Color(0xFF0284C7),
-                                    strokeWidth: 2,
-                                  ),
-                                ),
-                                errorBuilder: (context, error, stackTrace) =>
-                                    _buildImageFallback(alt),
-                              )
-                      : isLocalFile
-                      ? Image.file(
-                          File.fromUri(imageUri!),
-                          fit: BoxFit.cover,
-                          errorBuilder: (context, error, stackTrace) =>
-                              _buildImageFallback(alt),
-                        )
-                      : Image.network(
-                          imageUrl,
-                          fit: BoxFit.cover,
-                          loadingBuilder: (context, child, progress) {
-                            if (progress == null) {
-                              return child;
-                            }
-
-                            return const Center(
-                              child: CircularProgressIndicator(
-                                color: Color(0xFF0284C7),
-                                strokeWidth: 2,
-                              ),
-                            );
-                          },
-                          errorBuilder: (context, error, stackTrace) =>
-                              _buildImageFallback(alt),
-                        ),
+                borderRadius: const BorderRadius.vertical(top: Radius.circular(14)),
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(minHeight: 160, maxHeight: 320),
+                  child: SizedBox(width: double.infinity, child: imageWidget),
                 ),
               ),
               if (section.caption != null && !section.caption!.isEmpty)
                 Padding(
                   padding: const EdgeInsets.all(10),
-                  child: Text(
-                    section.caption!.resolve(languageCode),
-                    style: const TextStyle(fontSize: 10, color: Colors.grey),
-                  ),
+                  child: Text(section.caption!.resolve(languageCode), style: const TextStyle(fontSize: 10, color: Colors.grey)),
+                ),
+              if (alt.isNotEmpty)
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(10, 0, 10, 10),
+                  child: Text(alt, style: const TextStyle(fontSize: 9, color: Color(0xFF94A3B8))),
                 ),
             ],
           ),
         );
 
       case LessonSectionType.video:
+        final videoId = section.videoId;
+        final provider = (section.videoProvider ?? '').toLowerCase();
+        final fallbackText = section.videoFallback?.resolve(languageCode) ?? section.text.resolve(languageCode);
+        final watchUrl = section.videoUrl ?? (provider == 'youtube' && videoId != null ? 'https://www.youtube.com/watch?v=$videoId' : null);
         return Container(
           width: double.infinity,
           padding: const EdgeInsets.all(14),
@@ -554,32 +558,34 @@ class _LessonReaderScreenState extends State<LessonReaderScreen> {
             children: [
               Row(
                 children: [
-                  const Icon(
-                    Icons.play_circle_outline,
-                    color: Color(0xFF0284C7),
-                    size: 18,
-                  ),
+                  const Icon(Icons.play_circle_outline, color: Color(0xFF0284C7), size: 18),
                   const SizedBox(width: 8),
-                  Text(
-                    l10n.videoLesson,
-                    style: const TextStyle(
-                      fontSize: 9,
-                      color: Color(0xFF0284C7),
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
+                  Text(l10n.videoLesson, style: const TextStyle(fontSize: 9, color: Color(0xFF0284C7), fontWeight: FontWeight.bold)),
                 ],
               ),
+              const SizedBox(height: 10),
+              if (provider == 'youtube' && videoId != null && videoId.isNotEmpty)
+                _YoutubeLessonPlayer(videoId: videoId)
+              else
+                Container(height: 180, alignment: Alignment.center,
+                  decoration: BoxDecoration(color: const Color(0xFF0B1220), borderRadius: BorderRadius.circular(10)),
+                  child: const Icon(Icons.ondemand_video, color: Colors.grey, size: 36)),
               const SizedBox(height: 8),
-              Text(
-                section.videoFallback?.resolve(languageCode) ??
-                    section.text.resolve(languageCode),
-                style: const TextStyle(
-                  fontSize: 12,
-                  color: Colors.grey,
-                  height: 1.5,
+              Text(fallbackText, style: const TextStyle(fontSize: 12, color: Colors.grey, height: 1.5)),
+              if (watchUrl != null) ...[
+                const SizedBox(height: 8),
+                Align(
+                  alignment: Alignment.centerLeft,
+                  child: TextButton.icon(
+                    onPressed: () async {
+                      final uri = Uri.parse(watchUrl);
+                      await launchUrl(uri, mode: LaunchMode.externalApplication);
+                    },
+                    icon: const Icon(Icons.open_in_new, size: 14, color: Color(0xFF7DD3FC)),
+                    label: const Text('Open external video', style: TextStyle(fontSize: 11, color: Color(0xFF7DD3FC))),
+                  ),
                 ),
-              ),
+              ],
             ],
           ),
         );
@@ -1324,6 +1330,76 @@ class _LessonReaderScreenState extends State<LessonReaderScreen> {
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+
+/// Resolves a lesson image reference to a bundled Flutter asset path.
+/// Supports direct asset paths (`assets/...`), content asset paths (`media/...`),
+/// and full URLs that contain a `/media/<file>` segment (e.g. emulator asset URLs).
+String? resolveLessonMediaAssetPath(String raw) {
+  final trimmed = raw.trim();
+  if (trimmed.isEmpty) return null;
+  if (trimmed.startsWith('assets/')) return trimmed;
+  if (trimmed.startsWith('media/')) return 'assets/$trimmed';
+  final idx = trimmed.indexOf('/media/');
+  if (idx != -1) {
+    final tail = trimmed.substring(idx + 1); // media/...
+    if (tail.startsWith('media/')) return 'assets/$tail';
+  }
+  final uri = Uri.tryParse(trimmed);
+  final segs = uri?.pathSegments ?? const <String>[];
+  final mediaIndex = segs.indexOf('media');
+  if (mediaIndex != -1 && mediaIndex < segs.length - 1) {
+    return 'assets/media/${segs.sublist(mediaIndex + 1).join('/')}';
+  }
+  return null;
+}
+
+class _YoutubeLessonPlayer extends StatefulWidget {
+  const _YoutubeLessonPlayer({required this.videoId});
+  final String videoId;
+
+  @override
+  State<_YoutubeLessonPlayer> createState() => _YoutubeLessonPlayerState();
+}
+
+class _YoutubeLessonPlayerState extends State<_YoutubeLessonPlayer> {
+  late final YoutubePlayerController _controller;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = YoutubePlayerController.fromVideoId(
+      videoId: widget.videoId,
+      autoPlay: false,
+      params: const YoutubePlayerParams(
+        showControls: true,
+        showFullscreenButton: true,
+        playsInline: true,
+        enableCaption: true,
+      ),
+    );
+  }
+
+  @override
+  void dispose() {
+    _controller.close();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(10),
+      child: AspectRatio(
+        aspectRatio: 16 / 9,
+        child: YoutubePlayer(
+          controller: _controller,
+          aspectRatio: 16 / 9,
+        ),
       ),
     );
   }

@@ -196,9 +196,9 @@ Singleton document. Path: `system/publishedContentVersion`.
 | `order` | int | yes | 1-based |
 | `type` | string | yes | `"text"` \| `"image"` \| `"video"` \| `"example"` |
 | `text` | map `{en, ar}` | for text/example | |
-| `imageUrl` | string | for image | HTTPS URL; no image bytes in Firestore |
+| `imageUrl` | string | for image | served asset URL (local emulator HTTP or HTTPS); no image bytes in Firestore or SQLite. Published content has 12 local SVG assets, one per lesson |
 | `alt` | map `{en, ar}` | for image | accessibility |
-| `videoUrl` | string | for video | unlisted YouTube or optional fallback URL |
+| `videoUrl` | string | for video | guarded optional schema; currently zero video sections are published because no verified/licensed video exists |
 | `caption` | map `{en, ar}` | no | |
 
 **`checkpoint` map (public projection)**

@@ -17,7 +17,7 @@ content/
   catalog.json             compact course/lesson catalog (single catalog source)
   courses/course-0N.json   course metadata (6 files)
   lessons/lesson-0N-0M.json  lesson content (12 files)
-  media/*.svg              public image assets
+  media/*.svg              12 original public SVG diagrams (one per lesson)
   README.md                this document (not imported)
 ```
 
@@ -68,10 +68,15 @@ those tokens appears. Do not add an exclusion; move the data instead.
 4. **No protected data.** See section 2.
 5. **Media is declared.** Every `image` section's `asset` must exist under
    `media\` and be listed in `manifest.json`. Use relative POSIX paths.
-6. **Video needs a fallback.** `provider` is `youtube`, `videoId` is exactly
-   11 characters, and `fallback` is a bilingual sentence shown when the video
-   cannot play (FR-08). The placeholder ID here is intentionally unavailable,
-   which exercises the fallback path.
+6. **No unverified video is published; any future video needs a fallback.**
+   The current published tree has zero video sections. No external video with a
+   verified source, license, and transcript has been supplied, and the Flutter
+   lesson reader currently renders only the fallback text for video sections.
+   The video schema remains supported: `provider` is `youtube`, `videoId` is
+   exactly 11 characters, and `fallback` is a bilingual sentence shown when the
+   video cannot play (FR-08). Do not publish a placeholder or unverified video
+   ID. The importer test uses a synthetic fixture to preserve `videoId` to
+   `videoUrl` mapping and fallback coverage.
 7. **Markdown is inline.** Lesson bodies are Markdown strings inside `text`
    and `example` sections; there are no separate `.md` lesson files. Keep
    links absolute or project-relative and never embed HTML.
@@ -108,8 +113,25 @@ node --test .\tests\content.n3.test.mjs
 
 The suite checks the manifest, counts, UTF-8/no-BOM, ID grammars, uniqueness,
 reference integrity, section shapes, bilingual fields, media existence and
-manifest agreement, video fallback, the checkpoint projection, the protected
-token scan, size caps, catalog agreement, and the `catalog.cjs` loader.
+manifest agreement, exactly one original SVG per lesson, the guarded video
+schema (no unverified video published), the checkpoint projection, the
+protected token scan, size caps, catalog agreement, and the `catalog.cjs`
+loader.
+
+## 5.1 Multimedia audit status (2026-12-26)
+
+- All 12 lessons contain exactly one original local SVG diagram under
+  `media\`, declared in `manifest.media` and referenced by an `image` section
+  with bilingual alt text and caption.
+- Existing original diagrams `network-diagram.svg` (`lesson-01-01`) and
+  `ipv4-octets.svg` (`lesson-02-01`) were preserved. Ten additional original
+  diagrams were authored for the remaining lessons.
+- The previously published unavailable placeholder YouTube section in
+  `lesson-01-02` was replaced by `topologies-comparison.svg`; it was not a
+  real video.
+- Published external video count is **0**. No video URL, ID, license, or
+  transcript was invented. Video mapping and fallback compatibility remain
+  covered by a synthetic importer test and mobile fallback widget tests.
 
 Any new content file must be added to `manifest.json` (and to `catalog.json`
 when it is a course or lesson) or the suite fails on the orphan/shortfall

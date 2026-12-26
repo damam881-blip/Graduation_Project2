@@ -144,3 +144,28 @@ def test_delete_session_cascades_messages_and_sources(tmp_path: Path):
     assert svc.store.delete_session("u1", sid) is True
     assert svc.db.query_all("SELECT id FROM chat_messages WHERE session_id = ?", (sid,)) == []
     assert svc.db.query_all("SELECT id FROM message_sources WHERE session_id = ?", (sid,)) == []
+
+
+def test_deterministic_fallback_uses_indexed_local_reference_sources(tmp_path: Path):
+    # Use a snapshot with unrelated content so snapshot-only KB won't answer the question.
+    snap = _snapshot(tmp_path / "snap.json")
+    ref_dir = tmp_path / "ref"
+    ref_dir.mkdir()
+    (ref_dir / "tcp_udp.md").write_text(
+        "# TCP vs UDP\n"
+        "TCP provides reliable, ordered delivery with retransmission and acknowledgments. "
+        "UDP is connectionless and does not guarantee delivery or retransmission.\n",
+        encoding="utf-8",
+    )
+    svc = RagService(
+        RagConfig(db_path=tmp_path / "ai_tutor.db", snapshot_path=snap, knowledge_dir=ref_dir),
+        adapter=DeterministicFallbackAdapter(),
+    )
+    svc.initialize()
+    out = svc.answer_question(user_uid="u1", question="Does UDP guarantee delivery or retransmission?", language="en")
+    assert out["grounded"] is True
+    assert out["citations"]
+    # Citation should come from the indexed local reference file, not invented.
+    source_ids = {c["sourceId"] for c in out["citations"]}
+    assert any("tcp_udp" in str(s).lower() or "file:" in str(s).lower() for s in source_ids)
+    assert "UDP" in out["answer"] or "udp" in out["answer"].lower()

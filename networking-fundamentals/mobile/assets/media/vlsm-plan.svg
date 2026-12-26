@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="340" viewBox="0 0 640 340" role="img" aria-label="A slash 24 block split with VLSM into a slash 26 block for 50 hosts and a slash 28 block for 10 hosts">
+  <rect width="640" height="340" fill="#f7f9fc"/>
+  <g font-family="Arial, sans-serif">
+    <text x="320" y="34" font-size="16" font-weight="bold" text-anchor="middle" fill="#334155">VLSM example: allocating from 192.168.1.0/24</text>
+    <text x="320" y="58" font-size="12" text-anchor="middle" fill="#475569">Base block: 192.168.1.0/24 (256 addresses)</text>
+
+    <rect x="64" y="115" width="144" height="56" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+    <text x="136" y="138" font-size="14" font-weight="bold" text-anchor="middle" fill="#1e3a8a">/26</text>
+    <text x="136" y="157" font-size="11" text-anchor="middle" fill="#1e3a8a">50 hosts</text>
+
+    <rect x="208" y="115" width="36" height="56" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+    <text x="226" y="147" font-size="10" text-anchor="middle" fill="#166534">/28</text>
+
+    <rect x="244" y="115" width="396" height="56" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="2"/>
+    <text x="442" y="147" font-size="13" text-anchor="middle" fill="#64748b">unallocated (176 addresses)</text>
+
+    <text x="136" y="190" font-size="11" text-anchor="middle" fill="#1d4ed8">192.168.1.0/26</text>
+    <text x="136" y="206" font-size="11" text-anchor="middle" fill="#1d4ed8">64 addresses, 62 usable</text>
+    <text x="226" y="190" font-size="11" text-anchor="middle" fill="#166534">192.168.1.64/28</text>
+    <text x="226" y="206" font-size="11" text-anchor="middle" fill="#166534">16 addresses, 14 usable</text>
+    <text x="442" y="190" font-size="11" text-anchor="middle" fill="#64748b">starts at 192.168.1.80</text>
+
+    <rect x="40" y="238" width="560" height="82" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <text x="60" y="262" font-size="12" fill="#334155">1. Allocate the largest subnet first: 50 hosts needs a /26 (62 usable addresses).</text>
+    <text x="60" y="284" font-size="12" fill="#334155">2. Allocate the smaller subnet next: 10 hosts fits in a /28 (14 usable addresses).</text>
+    <text x="60" y="306" font-size="11" fill="#64748b">Keep each block aligned and document the plan for predictable routes and rules.</text>
+  </g>
+</svg>

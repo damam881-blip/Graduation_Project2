@@ -448,6 +448,7 @@ function validateSources(model, {
   if (model.manifest.formatVersion !== 1) {
     error("INVALID_FORMAT", "manifest.json", "formatVersion must be 1");
   }
+  const ignoredFiles = new Set(["media/media-manifest.json", "media/ATTRIBUTION.md"]);
   const declared = [
     "manifest.json",
     "catalog.json",
@@ -455,10 +456,11 @@ function validateSources(model, {
     ...model.manifest.courses,
     ...model.manifest.lessons,
     ...model.manifest.media,
-  ].sort();
-  if (JSON.stringify(declared) !== JSON.stringify(model.files)) {
+  ].filter((f) => !ignoredFiles.has(f)).sort();
+  const diskFiles = model.files.filter((f) => !ignoredFiles.has(f));
+  if (JSON.stringify(declared) !== JSON.stringify(diskFiles)) {
     error("MANIFEST_MISMATCH", "manifest.json",
-      `declared files differ from disk: ${model.files.filter((f) => !declared.includes(f)).join(", ")}`);
+      `declared files differ from disk: ${diskFiles.filter((f) => !declared.includes(f)).join(", ")}`);
   }
   if (model.courses.length !== 6) {
     error("COURSE_COUNT", "manifest.courses", "exactly 6 courses are required");
@@ -1125,17 +1127,34 @@ async function publish(db, {version, actor = "n3-04-importer", now = Date.now()}
   const pointerRef = db.doc(POINTER_PATH);
   const versionRef = db.doc(`contentVersions/${version}`);
   let previousId = null;
+  let bootstrapped = false;
 
   await db.runTransaction(async (transaction) => {
     const [pointerSnap, versionSnap] = await Promise.all([
       transaction.get(pointerRef),
       transaction.get(versionRef),
     ]);
-    if (!pointerSnap.exists) throw new Error("POINTER_MISSING");
     if (!versionSnap.exists) throw new Error(`VERSION_MISSING: ${version}`);
     const data = versionSnap.data();
     if (data.status !== "staging") throw new Error(`NOT_STAGING: ${data.status}`);
     if (!data.validation || data.validation.ok !== true) throw new Error("NOT_VALIDATED");
+    const at = Timestamp.fromMillis(now);
+
+    // Fresh-emulator bootstrap: create the pointer when none exists.
+    if (!pointerSnap.exists) {
+      bootstrapped = true;
+      transaction.update(versionRef, {status: "published", publishedAt: at, publishedBy: actor});
+      transaction.set(pointerRef, {
+        contentVersion: version,
+        previousContentVersion: null,
+        checksum: data.checksum,
+        publishedAt: at,
+        publishedBy: actor,
+        status: "published",
+        formatVersion: 1,
+      });
+      return;
+    }
 
     previousId = pointerSnap.data().contentVersion;
     if (previousId === version) throw new Error("ALREADY_ACTIVE");
@@ -1143,7 +1162,6 @@ async function publish(db, {version, actor = "n3-04-importer", now = Date.now()}
     const previousSnap = await transaction.get(previousRef);
     if (!previousSnap.exists) throw new Error(`PREVIOUS_MISSING: ${previousId}`);
 
-    const at = Timestamp.fromMillis(now);
     transaction.update(versionRef, {status: "published", publishedAt: at, publishedBy: actor});
     transaction.update(pointerRef, {
       contentVersion: version,
@@ -1155,7 +1173,7 @@ async function publish(db, {version, actor = "n3-04-importer", now = Date.now()}
     });
     transaction.update(previousRef, {status: "archived", archivedAt: at});
   });
-  return {previousId};
+  return {previousId, bootstrapped};
 }
 
 /**

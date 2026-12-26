@@ -97,7 +97,11 @@ export type AiDependencies = {
 
 const DEFAULT_SERVICE_URL = "http://127.0.0.1:8090";
 const DEFAULT_INTERNAL_TOKEN = "local-dev-internal-token";
-const DEFAULT_TIMEOUT_MS = 8000;
+const DEFAULT_TIMEOUT_MS = (() => {
+  const raw = process.env.AI_TIMEOUT_MS;
+  const parsed = raw ? Number(raw) : NaN;
+  return Number.isFinite(parsed) && parsed > 0 ? parsed : 45000;
+})();
 const DEFAULT_RATE_LIMIT = 20;
 const RATE_WINDOW_MS = 60 * 1000;
 const MAX_QUESTION_CHARS = 1000;

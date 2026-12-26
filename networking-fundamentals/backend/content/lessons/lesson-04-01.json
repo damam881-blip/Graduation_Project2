@@ -38,6 +38,90 @@
         "en": "**VLANs** split one physical switch into isolated broadcast domains, which improves both performance and security.",
         "ar": "تقسم **VLANs** المحول الفيزيائي الواحد إلى نطاقات بث معزولة، مما يحسن الأداء والأمان معا."
       }
+    },
+    {
+      "order": 4,
+      "sectionId": "sec-04",
+      "type": "image",
+      "asset": "media/switch-mac-learning.svg",
+      "alt": {
+        "en": "A switch learning source MAC addresses and flooding a frame with an unknown destination MAC",
+        "ar": "مبدل يتعلم عناوين MAC المصدرية ويبث إطارًا بعنوان MAC وجهة غير معروف"
+      },
+      "caption": {
+        "en": "MAC learning and unknown-destination flooding",
+        "ar": "تعلم عناوين MAC وبث الإطار إلى وجهة غير معروفة"
+      }
+    },
+    {
+      "order": 5,
+      "sectionId": "sec-05",
+      "type": "image",
+      "asset": "media/network-switches.jpg",
+      "alt": {
+        "en": "Two network switches connected with CAT5 cables",
+        "ar": "مبدلتان للشبكة مرتبطتان بكابلات CAT5"
+      },
+      "caption": {
+        "en": "Two network switches connected with CAT5 cables",
+        "ar": "مبدلتان للشبكة مرتبطتان بكابلات CAT5"
+      }
+    },
+    {
+      "order": 6,
+      "sectionId": "sec-06",
+      "type": "image",
+      "asset": "media/network-cables-and-switch.jpg",
+      "alt": {
+        "en": "Network cables connected to a switch",
+        "ar": "كابلات شبكة مرتبطة بمبدل"
+      },
+      "caption": {
+        "en": "Network cables connected to a switch",
+        "ar": "كابلات شبكة مرتبطة بمبدل"
+      }
+    },
+    {
+      "order": 7,
+      "sectionId": "sec-07",
+      "type": "image",
+      "asset": "media/network-switch-in-panel.jpg",
+      "alt": {
+        "en": "A network switch in a network panel",
+        "ar": "مبدل شبكة في لوحة شبكة"
+      },
+      "caption": {
+        "en": "A network switch in a network panel",
+        "ar": "مبدل شبكة في لوحة شبكة"
+      }
+    },
+    {
+      "order": 8,
+      "sectionId": "sec-08",
+      "type": "image",
+      "asset": "media/cat7-cable-markings.jpg",
+      "alt": {
+        "en": "Cat 7 network cable with visible markings",
+        "ar": "كابل شبكة من فئة Cat 7 مع علامات مرئية"
+      },
+      "caption": {
+        "en": "Cat 7 network cable with visible markings",
+        "ar": "كابل شبكة من فئة Cat 7 مع علامات مرئية"
+      }
+    },
+    {
+      "order": 9,
+      "sectionId": "sec-09",
+      "type": "image",
+      "asset": "media/ethernet-connector.webp",
+      "alt": {
+        "en": "Ethernet connector",
+        "ar": "محول إي نت"
+      },
+      "caption": {
+        "en": "Ethernet connector",
+        "ar": "محول إي نت"
+      }
     }
   ],
   "checkpoint": {

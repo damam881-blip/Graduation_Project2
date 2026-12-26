@@ -414,7 +414,7 @@ def run(
             "sample": _human_audit_sample(results),
         },
         "limitations": [
-            "The current adapter is deterministic extractive retrieval, not an open-weight generative model; N5-01/N5-08 model benchmarking remains open.",
+            "This corpus evaluates the deterministic extractive path only; the optional local Qwen3 result is evaluated separately by scripts/evaluate_direct_vs_rag.py, and laptop+phone concurrency benchmarking remains open.",
             "Queries are predominantly English/Arabic with some code-switching; paraphrase robustness beyond lexical overlap is not claimed.",
             "Timeout, offline/outage, rate-limit and active-quiz blocking are covered by the FastAPI tests and the backend proxy tests, not by this corpus runner.",
             "The human audit sample is pending; this report must not be read as a completed human audit.",

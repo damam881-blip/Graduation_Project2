@@ -29,8 +29,27 @@
     "lessons/lesson-06-02.json"
   ],
   "media": [
+    "media/defense-in-depth.svg",
+    "media/dns-dhcp-flow.svg",
+    "media/http-email-flow.svg",
+    "media/ipv4-octets.svg",
+    "media/nat-private-public.svg",
     "media/network-diagram.svg",
-    "media/ipv4-octets.svg"
+    "media/routing-longest-prefix.svg",
+    "media/subnet-mask.svg",
+    "media/switch-mac-learning.svg",
+    "media/topologies-comparison.svg",
+    "media/troubleshooting-flow.svg",
+    "media/vlsm-plan.svg",
+    "media/access-point-wireless.jpg",
+    "media/biconic-fiber-optic-connector.jpg",
+    "media/network-switches.jpg",
+    "media/network-cables-and-switch.jpg",
+    "media/network-switch-in-panel.jpg",
+    "media/cat7-cable-markings.jpg",
+    "media/ethernet-connector.webp",
+    "media/rackmount-ethernet-switches.jpg",
+    "media/servers-in-a-rack.jpg"
   ],
   "note": "Public approved content only. Assessment answers and keys are not stored here."
 }

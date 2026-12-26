@@ -38,6 +38,20 @@
         "en": "**Defense in depth** combines patching, multi-factor authentication, least privilege, segmentation, monitoring, and tested backups so one failure is not enough.",
         "ar": "يجمع **الدفاع متعدد الطبقات** بين التحديثات والمصادقة متعددة العوامل وأقل صلاحية والتقسيم والمراقبة والنسخ الاحتياطي المختبر، حتى لا يكفي فشل واحد."
       }
+    },
+    {
+      "order": 4,
+      "sectionId": "sec-04",
+      "type": "image",
+      "asset": "media/defense-in-depth.svg",
+      "alt": {
+        "en": "Layered defense in depth around confidentiality, integrity and availability",
+        "ar": "دفاعات متعددة الطبقات حول السرية والسلامة والتوافر"
+      },
+      "caption": {
+        "en": "Defense in depth: one control failure is not enough to expose the assets",
+        "ar": "الدفاع متعدد الطبقات: فشل ضابط واحد لا يكفي لكشف الأصول"
+      }
     }
   ],
   "checkpoint": {

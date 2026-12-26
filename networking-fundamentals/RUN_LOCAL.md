@@ -1,6 +1,9 @@
 # RUN_LOCAL.md - run and verify the networking-fundamentals MVP on Windows
 
-Audit/verification date: **2026-12-15** (baseline commit `c20dc0c`).
+Audit/verification date: **2026-12-15** (baseline commit `c20dc0c`),
+refreshed **2026-12-26** on branch `feature/local-rag-sqlite` (all work
+uncommitted). Commands marked verified below were actually executed in this
+worktree; physical Android re-verification was not repeated on 2026-12-26.
 
 This is the beginner-friendly PowerShell runbook for running the whole local
 MVP on a Windows laptop plus a USB-connected Android phone:
@@ -8,12 +11,14 @@ MVP on a Windows laptop plus a USB-connected Android phone:
 - Firebase Emulators (Auth, Firestore, Functions) for project
   `demo-networking-p1`
 - Flutter Android app
-- Local Python/FastAPI AI service (offline deterministic retrieval over the
-  validated server-only `v004` snapshot, exposed to the app only through the
-  `invokeAi` backend proxy)
+- Local Python/FastAPI AI service (SQLite/FTS5 retrieval over the validated
+  server-only `v004` snapshot plus the 22-domain curated networking knowledge
+  base, optional local CPU-only Qwen3 via `llama-server`, exposed to the app
+  only through the `invokeAi` backend proxy)
 - Local SVG asset server for imported `v004` content (optional)
-- Flutter lesson reader renders SVG images (`flutter_svg`) and inline Markdown
-  (`flutter_markdown_plus`) from lesson text/example sections
+- Flutter lesson reader renders inline Markdown (`flutter_markdown_plus`) and
+  local SVG images (`flutter_svg`) from lesson sections; it has no video player
+  and renders the bilingual fallback text for any video section
 - Backend/Flutter/AI verification commands
 
 **Safety rules**
@@ -35,12 +40,18 @@ MVP on a Windows laptop plus a USB-connected Android phone:
 - The AI service accepts only the validated `v004` snapshot generated from
   the published server-only `aiSections/**` (`ai_service\.local\ai-sections-v004.json`,
   ignored by git). There is no silent fallback to `v003`.
-- Local optional extension: after exporting the base snapshot, run
-  `python ai_service/build_merged_snapshot.py` to merge the vetted local
-  reference pack (`ai_service/reference/networking_reference_v004.json`) into
-  the git-ignored v004 snapshot. The merged snapshot remains v004-validated
-  (checksums recomputed) and gives grounded/cited answers for common networking
-  topics beyond the 6 in-app courses.
+- Local knowledge base: the AI service indexes the validated v004 snapshot and
+  also indexes the git-managed 22-domain curated networking knowledge base in
+  `ai_service\knowledge_sources\networking` by default (`AI_CURATED_KNOWLEDGE_DIR`).
+  The curated pack contains section-level Markdown sources, 175 bilingual
+  glossary entries, a source registry/verification file, and SHA-256 manifests.
+  It is stored in SQLite/FTS5 at runtime; no binary media is stored in SQLite or
+  Firestore. The older optional local reference-pack merge
+  (`python ai_service/build_merged_snapshot.py`) remains available but is not
+  required for the curated knowledge base.
+- Local optional Qwen3: `D:\LocalAI\llama.cpp\llama-server.exe` with
+  `D:\LocalAI\models\Qwen3-0.6B-Q4_K_M.gguf` runs CPU-only on port 8088. When
+  unreachable, the service keeps its deterministic grounded fallback path.
 - `networking-fundamentals\.env.example` documents local-only settings and a
   local dev token placeholder; never put real secrets there or in Flutter/APK.
 
@@ -50,8 +61,8 @@ MVP on a Windows laptop plus a USB-connected Android phone:
 
 | Item | Value |
 |---|---|
-| Repo root | `E:\Graduation_Project2_GitHub` |
-| Project root | `E:\Graduation_Project2_GitHub\networking-fundamentals` |
+| Repo root | `E:\gp2-local-rag-sqlite` |
+| Project root | `E:\gp2-local-rag-sqlite\networking-fundamentals` |
 | Backend / Firebase root | `...\networking-fundamentals\backend` |
 | Functions package | `...\backend\functions` |
 | Flutter app | `...\networking-fundamentals\mobile` |
@@ -111,18 +122,22 @@ backend root (`@firebase/rules-unit-testing`, from `backend\package.json`
 devDependencies).
 
 ```powershell
-cd networking-fundamentals\backend
-npm install
+cd E:\gp2-local-rag-sqlite\networking-fundamentals\backend
+npm ci --no-audit --no-fund
 
 cd functions
 npm install
 npm run build
 ```
 
+The backend-root `npm ci` was executed on 2026-12-26 to install the test
+dependencies (`@firebase/rules-unit-testing` and `firebase`) before running the
+emulator-backed tests.
+
 Install Flutter packages:
 
 ```powershell
-cd E:\Graduation_Project2_GitHub\networking-fundamentals\mobile
+cd E:\gp2-local-rag-sqlite\networking-fundamentals\mobile
 flutter pub get
 ```
 
@@ -153,7 +168,7 @@ Keep each long-running command in its own PowerShell window.
 ### Terminal 1 - Firebase Emulators
 
 ```powershell
-cd E:\Graduation_Project2_GitHub\networking-fundamentals\backend
+cd E:\gp2-local-rag-sqlite\networking-fundamentals\backend
 firebase emulators:start --only auth,firestore,functions --project demo-networking-p1
 ```
 
@@ -181,7 +196,7 @@ Emulator UI: <http://127.0.0.1:4000>.
 ### Terminal 2 - Seed the demo data (after Terminal 1 is ready)
 
 ```powershell
-cd E:\Graduation_Project2_GitHub\networking-fundamentals\backend\functions
+cd E:\gp2-local-rag-sqlite\networking-fundamentals\backend\functions
 npm run fixtures:seed
 npm run fixtures:verify
 ```
@@ -202,33 +217,40 @@ $env:AI_CONTENT_FILE=".local/ai-sections-v004.json"
 $env:AI_INTERNAL_TOKEN="local-dev-internal-token"
 $env:AI_DB_PATH="data/ai_tutor.db"   # local SQLite (gitignored)
 $env:AI_KNOWLEDGE_DIR="reference"
-# Optional real local LLM (leave commented for deterministic fallback):
+$env:AI_CURATED_KNOWLEDGE_DIR="knowledge_sources/networking"
+# Optional real local Qwen3 (leave commented/absent for deterministic fallback):
 # $env:LOCAL_LLM_URL="http://127.0.0.1:8088"
-# $env:LOCAL_LLM_MODEL="Qwen3-0.6B-Instruct-Q4_K_M.gguf"
+# $env:LOCAL_LLM_MODEL="Qwen3-0.6B-Q4_K_M.gguf"
 # $env:LOCAL_LLM_TIMEOUT_SECONDS="60"
 # $env:LOCAL_LLM_MAX_TOKENS="256"
-# $env:LOCAL_LLM_TEMPERATURE="0.2"
+# $env:LOCAL_LLM_TEMPERATURE="0.7"
 # $env:AI_MIN_EVIDENCE_SCORE="0.0"
 python -m uvicorn main:app --host 127.0.0.1 --port 8090
 ```
 
-Deterministic fallback (default): if `LOCAL_LLM_URL` is unset/unavailable, the service uses the existing grounded deterministic retrieval path (`grounded-retrieval-v1`) and still stores conversations in SQLite.
+Deterministic fallback: if `LOCAL_LLM_URL` is unset/unavailable, the service uses the grounded deterministic retrieval path (`grounded-retrieval-fallback`) over SQLite/FTS5 and still stores conversations and citations in SQLite.
 
-Optional real local LLM (CPU-only, separate terminal):
-1. Download a trusted GGUF (recommended start: Qwen3-0.6B-Instruct Q4_K_M) into an ignored folder like `ai_service\models\`.
-2. Download a Windows `llama.cpp` release with `llama-server.exe`.
-3. Start server (conservative for i7-7600U/8GB):
+Verified local Qwen3 configuration (CPU-only, separate terminal; no new
+download needed on this laptop):
 ```powershell
-cd D:\path\to\llama.cpp
-.\llama-server.exe -m "E:\gp2-local-rag-sqlite\networking-fundamentals\ai_service\models\Qwen3-0.6B-Instruct-Q4_K_M.gguf" -c 2048 -t 4 -ngl 0 --host 127.0.0.1 --port 8088
+cd D:\LocalAI\llama.cpp
+.\llama-server.exe `
+  --model D:\LocalAI\models\Qwen3-0.6B-Q4_K_M.gguf `
+  --host 127.0.0.1 --port 8088 `
+  --ctx-size 2048 --threads 2 --threads-batch 2 `
+  --batch-size 128 --ubatch-size 128 `
+  --n-gpu-layers 0 --jinja
+Invoke-RestMethod http://127.0.0.1:8088/health
+# Observed: status=ok
 ```
-4. Verify: `Invoke-RestMethod http://127.0.0.1:8088/health`
-5. Set `LOCAL_LLM_URL`/`LOCAL_LLM_MODEL` and restart AI service.
-6. Benchmark: `cd E:\gp2-local-rag-sqlite\networking-fundamentals\ai_service; python scripts/benchmark_local_llm.py`
+Use only one `llama-server` on port 8088 and keep `--n-gpu-layers 0` for CPU-only
+inference. Set `LOCAL_LLM_URL`/`LOCAL_LLM_MODEL` before starting the AI service.
+Full AI service runbook (including evaluation commands/results and stop
+verification): `ai_service\RUN_LOCAL.md`.
 
 
 ```powershell
-cd E:\Graduation_Project2_GitHub\networking-fundamentals\ai_service
+cd E:\gp2-local-rag-sqlite\networking-fundamentals\ai_service
 python -m uvicorn main:app --host 127.0.0.1 --port 8090
 ```
 
@@ -236,10 +258,10 @@ Check from another PowerShell window:
 
 ```powershell
 Invoke-RestMethod http://127.0.0.1:8090/health/live
-# Expected fields: status=ok, model=grounded-retrieval-v1,
-# requiredContentVersion=v004, loadedContentVersion=v004,
-# sectionCount=38, snapshotChecksum=<64-hex>, snapshotValidation=verified,
-# ready=true
+# Expected fields: status=ok, model is either llama.cpp:Qwen3-... (when the local
+# server is reachable) or grounded-retrieval-fallback, requiredContentVersion=v004,
+# loadedContentVersion=v004, sectionCount=38, snapshotChecksum=<64-hex>,
+# snapshotValidation=verified, ready=true
 Invoke-RestMethod http://127.0.0.1:8090/health/ready
 # Expected: status=ok, ready=true for the verified v004 snapshot;
 # 503 when v004 is missing/invalid or a different version is loaded
@@ -257,17 +279,23 @@ them. See `networking-fundamentals\.env.example` for the local-only example
 including `FIRESTORE_EMULATOR_HOST=127.0.0.1:8080` and
 `GCLOUD_PROJECT=demo-networking-p1`.
 
-What the current AI adapter is: a deterministic, offline, extractive retrieval
-engine over the approved bilingual lesson prose (`model=grounded-retrieval-v1`).
-It returns quoted approved sections with real structured citations, or an
-honest "not covered in approved content" reply with no citations. It is **not**
-a generative open-weight LLM; N5-01/N5-08 local-model benchmarking remains open.
+What the current AI adapter is: SQLite/FTS5 BM25 retrieval over the validated
+v004 snapshot plus the 22-domain curated knowledge base, answered either by a
+verified local CPU-only Qwen3 (`Qwen3-0.6B-Q4_K_M.gguf` via `llama-server`) or
+by the deterministic extractive fallback (`grounded-retrieval-fallback`) when
+the local server is unavailable. Citations always come from retrieval metadata
+(section-level source refs), never from model text. Arabic queries are expanded
+through the bilingual glossary and searched cross-language against the curated
+knowledge base. This is not an external/hosted model; human review of raw
+answers and a laptop+phone concurrency benchmark remain open.
 
 Verification commands (from `networking-fundamentals\ai_service`):
 
 ```powershell
-python -m pytest tests -q          # 36 passed
-python evaluate.py                 # 200/200 corpus cases + 8 HTTP contract checks
+python -m pytest tests -q
+python evaluate.py
+python -X utf8 scripts\evaluate_retrieval.py
+python -X utf8 scripts\evaluate_direct_vs_rag.py --base-url http://127.0.0.1:8088 --model Qwen3-0.6B-Q4_K_M.gguf
 ```
 
 If the AI service is stopped or times out, `invokeAi` returns 503
@@ -280,7 +308,7 @@ rest of the app keeps working. While a quiz is active the backend rejects
 Start it only if you published imported content containing local SVG assets:
 
 ```powershell
-cd E:\Graduation_Project2_GitHub\networking-fundamentals\backend\functions
+cd E:\gp2-local-rag-sqlite\networking-fundamentals\backend\functions
 npm run content:assets:serve
 # Serves ...\functions\.local\content-assets on http://0.0.0.0:8081
 ```
@@ -344,7 +372,7 @@ Then use `127.0.0.1` as `FIREBASE_EMULATOR_HOST` (no LAN address needed).
 
 ```powershell
 $adb = "C:\Users\HP\AppData\Local\Android\Sdk\platform-tools\adb.exe"
-cd E:\Graduation_Project2_GitHub\networking-fundamentals\mobile
+cd E:\gp2-local-rag-sqlite\networking-fundamentals\mobile
 
 # Physical phone over Wi-Fi. Discover a fresh laptop IP each session.
 flutter build apk --debug `
@@ -353,7 +381,7 @@ flutter build apk --debug `
   --dart-define=CONTENT_ASSET_BASE_URL=http://$laptopIp`:8081
 
 # Install/update on the connected phone
-& $adb -s RKGYC042G6T install -r "E:\Graduation_Project2_GitHub\networking-fundamentals\mobile\build\app\outputs\flutter-apk\app-debug.apk"
+& $adb -s RKGYC042G6T install -r "E:\gp2-local-rag-sqlite\networking-fundamentals\mobile\build\app\outputs\flutter-apk\app-debug.apk"
 
 # Launch
 & $adb -s RKGYC042G6T shell am start -n com.example.networking_fundamentals/.MainActivity
@@ -406,7 +434,7 @@ checked after `flutter build apk --release --dart-define=...` with:
 
 ```powershell
 & "C:\Users\HP\AppData\Local\Android\Sdk\build-tools\36.0.0\aapt2.exe" dump permissions `
-  "E:\Graduation_Project2_GitHub\networking-fundamentals\mobile\build\app\outputs\flutter-apk\app-release.apk"
+  "E:\gp2-local-rag-sqlite\networking-fundamentals\mobile\build\app\outputs\flutter-apk\app-release.apk"
 # Expected to include: uses-permission: name='android.permission.INTERNET'
 ```
 
@@ -444,9 +472,13 @@ After `flutter build apk ...` and install, verify in this order:
  9. **Content media/example (with CLI `v004` published):** if you published
     `v004` (section 8) and started the asset server, lesson-01-01 shows the
     diagram image section and lesson-02-02 shows the styled example block.
-    Lesson-01-02's placeholder video shows its fallback text. SVGs are rendered
-    with `flutter_svg`; inline Markdown in lesson `text` and `example` content
-    is rendered with `flutter_markdown_plus`.
+    Every lesson now has one original local SVG diagram (12 total) and there
+    are zero published external video sections. Lesson-01-02's previously
+    unavailable placeholder video was replaced with
+    `topologies-comparison.svg`; the lesson reader has no video player and
+    renders fallback text for any video section (covered by a synthetic widget
+    test). SVGs are rendered with `flutter_svg`; inline Markdown in lesson
+    `text` and `example` content is rendered with `flutter_markdown_plus`.
 10. **Registration:** use a new disposable `@example.test` address, complete
     the form, and confirm the success message. Check Emulator UI
     Authentication and Firestore or inspect through the Admin SDK to confirm
@@ -511,9 +543,9 @@ flutter run -d <developer-device-serial> `
   --dart-define=CONTENT_ASSET_BASE_URL=http://127.0.0.1:8081
 ```
 
-Do not hardcode a DHCP address into source or content. Verify both SVGs from
-the phone, verify the active pointer is approved `v004`, and record the device
-serial/model. A second developer's physical device is not accepted until that
+Do not hardcode a DHCP address into source or content. Verify the lesson SVGs
+from the phone (12 declared assets; one per lesson), verify the active pointer
+is approved `v004`, and record the device serial/model. A second developer's physical device is not accepted until that
 manual run is actually completed.
 
 ---
@@ -523,7 +555,7 @@ manual run is actually completed.
 ### 7.1 Backend build, lint, focused suites
 
 ```powershell
-cd E:\Graduation_Project2_GitHub\networking-fundamentals\backend\functions
+cd E:\gp2-local-rag-sqlite\networking-fundamentals\backend\functions
 npm run build
 npm run lint
 npm run fixtures:test      # seeds + verifies fixtures
@@ -543,12 +575,12 @@ first; do not run after manually publishing extra documents into the same
 demo project).
 
 ```powershell
-cd E:\Graduation_Project2_GitHub\networking-fundamentals\backend
+cd E:\gp2-local-rag-sqlite\networking-fundamentals\backend
 $files = @(Get-ChildItem tests -Filter *.test.mjs | ForEach-Object { "tests\$($_.Name)" }) +
          @(Get-ChildItem functions\tests -Filter *.test.cjs | ForEach-Object { "functions\tests\$($_.Name)" })
 Write-Output "Test files: $($files.Count)"   # 22
 node --test @files
-# Verified 2026-12-25: tests 355, pass 355, fail 0 (exit 0)
+# Verified 2026-12-26: 22 files, tests 355, pass 355, fail 0 (exit 0)
 ```
 
 Isolated suites use their own Firestore namespaces
@@ -561,17 +593,19 @@ the phone.
 ### 7.3 Flutter checks
 
 ```powershell
-cd E:\Graduation_Project2_GitHub\networking-fundamentals\mobile
-flutter analyze        # verified: No issues found!
-flutter test           # verified: 215/215 passed (2026-12-25)
+cd E:\gp2-local-rag-sqlite\networking-fundamentals\mobile
+flutter analyze        # verified 2026-12-26: No issues found!
+flutter test           # verified 2026-12-26: 225/225 passed
+flutter test test\welcome_flow_test.dart  # verified 2026-12-26: 15 passed
 ```
 
-### 7.4 AI service check (RAG/SQLite/LLM)
+### 7.4 AI service check (RAG/SQLite/FTS5 + optional Qwen3)
 
 - The service auto-creates `ai_service/data/ai_tutor.db` (gitignored) and applies migrations on startup.
-- Default mode needs no model download and uses deterministic grounded retrieval fallback.
-- Optional local LLM: run a local `llama.cpp` server with a small GGUF (e.g. Qwen3-0.6B-Instruct Q4_K_M, CPU-first, `-ngl 0`) and set `LOCAL_LLM_URL` before starting the AI service. If unavailable, fallback remains active.
+- The 22-domain curated knowledge pack (`ai_service\knowledge_sources\networking`) is indexed by default via `AI_CURATED_KNOWLEDGE_DIR`; only text is stored in SQLite/FTS5.
+- Verified local CPU-only Qwen3 is optional: `D:\LocalAI\llama.cpp\llama-server.exe` with `D:\LocalAI\models\Qwen3-0.6B-Q4_K_M.gguf`, `--n-gpu-layers 0` on `127.0.0.1:8088`. If unavailable, deterministic fallback remains active.
 - Conversation endpoints are backend-proxied (`invokeAi` + `aiSessions`); mobile never calls Python directly.
+- Full runbook and measured results: `ai_service\RUN_LOCAL.md`.
 
 ### 7.4a AI service check
 
@@ -579,10 +613,9 @@ flutter test           # verified: 215/215 passed (2026-12-25)
 Invoke-RestMethod http://127.0.0.1:8090/health/live
 # status : ok
 # service : networking-ai
-# model : grounded-retrieval-v1
 # requiredContentVersion : v004
 # loadedContentVersion : v004
-# sectionCount : 38 (24 course + 14 local reference, after merge)
+# sectionCount : 38 (validated v004 snapshot)
 # snapshotChecksum : <64-hex>
 # snapshotValidation : verified
 # ready : True
@@ -590,12 +623,32 @@ Invoke-RestMethod http://127.0.0.1:8090/health/ready
 # status : ok ; ready : True  (503 with the same fields if v004 is not ready)
 ```
 
-From `ai_service`:
+From `ai_service` (executed 2026-12-26):
 
 ```powershell
-python -m pytest tests -q     # 36 passed
-python evaluate.py            # 200/200 + 8 HTTP checks, exit 0
+python -m pytest tests -q          # 59 passed
+python evaluate.py                 # 200/200 cases + 8 HTTP checks, exit 0
+python -X utf8 scripts\evaluate_retrieval.py
+python -X utf8 scripts\evaluate_direct_vs_rag.py --base-url http://127.0.0.1:8088 --model Qwen3-0.6B-Q4_K_M.gguf
 ```
+
+Measured retrieval evaluation (88 bilingual queries, 2026-12-26):
+overall domain@1 89.77%, evidence@1 87.50%, domain@4/evidence@4 100%;
+English domain@1 90.91% / evidence@1 86.36%; Arabic domain@1 88.64% /
+evidence@1 88.64%; 9 queries listed for human review.
+
+Measured real-Qwen3 direct-vs-RAG evaluation (16 bilingual concept pairs,
+32 queries per mode, 64 calls, 2026-12-26): overall lexical key-point
+coverage direct 39.58% -> RAG 73.44% (+33.86pp); English 52.60% -> 91.67%
+(+39.07pp); Arabic 26.56% -> 55.21% (+28.65pp). All 32 RAG responses were
+Qwen3-produced, grounded, cited, and matched the expected citation domain.
+Arabic answer quality from the 0.6B CPU model remains weak and raw answers need
+human review. See `ai_service\eval\retrieval_report.json`,
+`ai_service\eval\direct_vs_rag_report.json`, and
+`ai_service\RUN_LOCAL.md` for commands, tables, and caveats.
+
+Full AI service tests executed 2026-12-26: `python -m pytest tests -q`
+= **59 passed**; `python evaluate.py` = **200/200 + 8 HTTP checks**.
 
 The evaluation report is written to `ai_service\eval\report.json`; its
 `humanAudit.status` stays `pending` until a reviewer scores the stratified
@@ -604,7 +657,7 @@ sample. `humanAudit` is not complete merely because the automated corpus passes.
 ### 7.5 Optional security audit snapshot (do not auto-fix)
 
 ```powershell
-cd E:\Graduation_Project2_GitHub\networking-fundamentals\backend
+cd E:\gp2-local-rag-sqlite\networking-fundamentals\backend
 npm audit --omit=dev --audit-level=low       # verified: 0 vulnerabilities
 cd functions
 npm audit --omit=dev --audit-level=low       # verified: 0 production vulnerabilities
@@ -624,7 +677,7 @@ The Git content tree under `backend\content` is the source of truth (manifest
 seeding always restores active pointer `v001`.
 
 ```powershell
-cd E:\Graduation_Project2_GitHub\networking-fundamentals\backend\functions
+cd E:\gp2-local-rag-sqlite\networking-fundamentals\backend\functions
 $laptopIp = (Get-NetIPAddress -AddressFamily IPv4 -InterfaceAlias "Wi-Fi" |
   Where-Object { $_.IPAddress -notlike "169.254.*" } |
   Select-Object -First 1 -ExpandProperty IPAddress)
@@ -643,7 +696,8 @@ node scripts/export-ai.cjs preview --version v004 --project demo-networking-p1
 # Local v004 snapshot consumed only by ai_service (writes ai_service\.local\ai-sections-v004.json)
 node scripts/export-ai-snapshot.cjs --version v004
 
-# Merge local curated reference pack into the git-ignored v004 snapshot (optional but recommended)
+# Optional legacy merge of the local reference pack into the v004 snapshot
+# (the curated 22-domain knowledge base is now loaded separately by default)
 cd ..\..\ai_service
 python build_merged_snapshot.py
 cd ..\backend\functions
@@ -655,7 +709,7 @@ npm run fixtures:verify
 ```
 
 Start the asset server (Terminal 4) before testing images on the phone. The
-`stage` command copies the two SVG assets to
+`stage` command copies the 12 original SVG assets to
 `backend\functions\.local\content-assets\v004\media\`. The snapshot exporter
 requires local emulator environment (`FIRESTORE_EMULATOR_HOST=127.0.0.1:8080`,
 `GCLOUD_PROJECT=demo-networking-p1`), the active pointer `v004`, a published/
@@ -677,8 +731,8 @@ $adb = "C:\Users\HP\AppData\Local\Android\Sdk\platform-tools\adb.exe"
 & $adb -s RKGYC042G6T reverse --remove-all
 & $adb -s RKGYC042G6T shell am force-stop com.example.networking_fundamentals
 
-# Confirm emulator ports are released
-Get-NetTCPConnection -LocalPort 9099,8080,5001,8090,8081 -State Listen -ErrorAction SilentlyContinue
+# Confirm local service ports are released (include the optional Qwen server on 8088)
+Get-NetTCPConnection -LocalPort 9099,8080,5001,8090,8081,8088 -State Listen -ErrorAction SilentlyContinue
 ```
 
 Emulator state is in memory, so stopping emulators discards seeded data.

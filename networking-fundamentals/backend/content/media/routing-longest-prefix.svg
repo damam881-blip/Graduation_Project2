@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360" role="img" aria-label="A router choosing the longest matching prefix from its routing table">
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L6,3 L0,6 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect width="640" height="360" fill="#f7f9fc"/>
+  <g font-family="Arial, sans-serif">
+    <text x="320" y="30" font-size="15" font-weight="bold" text-anchor="middle" fill="#334155">Longest prefix match selects the route</text>
+
+    <rect x="25" y="135" width="135" height="66" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+    <text x="92" y="158" font-size="14" font-weight="bold" text-anchor="middle" fill="#1e3a8a">PC</text>
+    <text x="92" y="176" font-size="11" text-anchor="middle" fill="#1e3a8a">192.168.1.50</text>
+    <text x="92" y="192" font-size="10" text-anchor="middle" fill="#1e3a8a">via 192.168.1.1</text>
+
+    <line x1="160" y1="168" x2="200" y2="168" stroke="#475569" stroke-width="3" marker-end="url(#arrow)"/>
+
+    <rect x="205" y="75" width="235" height="195" rx="14" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+    <text x="322" y="102" font-size="15" font-weight="bold" text-anchor="middle" fill="#166534">Router R1</text>
+    <text x="222" y="126" font-size="11" font-weight="bold" fill="#166534">Routing table</text>
+    <text x="222" y="147" font-size="11" fill="#166534">192.168.1.0/24    direct</text>
+    <text x="222" y="166" font-size="11" fill="#166534">10.0.0.0/8        via R2</text>
+    <text x="222" y="185" font-size="11" fill="#166534">0.0.0.0/0         via ISP</text>
+    <line x1="222" y1="196" x2="423" y2="196" stroke="#86efac" stroke-width="1.5"/>
+    <text x="322" y="218" font-size="11" text-anchor="middle" fill="#1e293b">Packet destination: 10.1.2.3</text>
+    <text x="322" y="238" font-size="11" text-anchor="middle" fill="#475569">matches /8 and /0</text>
+    <text x="322" y="257" font-size="11" font-weight="bold" text-anchor="middle" fill="#166534">longest /8 wins -&gt; R2</text>
+
+    <line x1="440" y1="120" x2="480" y2="120" stroke="#475569" stroke-width="3" marker-end="url(#arrow)"/>
+    <text x="460" y="108" font-size="10" text-anchor="middle" fill="#475569">10.1.2.3</text>
+    <rect x="485" y="90" width="130" height="62" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+    <text x="550" y="115" font-size="14" font-weight="bold" text-anchor="middle" fill="#5b21b6">Router R2</text>
+    <text x="550" y="135" font-size="11" text-anchor="middle" fill="#5b21b6">10.0.0.0/8</text>
+
+    <line x1="440" y1="230" x2="474" y2="242" stroke="#475569" stroke-width="3" marker-end="url(#arrow)"/>
+    <text x="455" y="220" font-size="10" text-anchor="middle" fill="#475569">0.0.0.0/0</text>
+    <ellipse cx="550" cy="245" rx="70" ry="42" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+    <text x="550" y="241" font-size="13" font-weight="bold" text-anchor="middle" fill="#92400e">ISP / Internet</text>
+    <text x="550" y="260" font-size="10" text-anchor="middle" fill="#92400e">default route</text>
+
+    <text x="320" y="322" font-size="13" text-anchor="middle" fill="#475569">A more specific prefix always beats the default route.</text>
+  </g>
+</svg>

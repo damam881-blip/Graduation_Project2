@@ -195,7 +195,7 @@ test("N3-04 validated importer and lifecycle", async (t) => {
       checkpointKeys: 12,
       questions: 324,
       documents: 391,
-      assets: 2,
+      assets: 21,
     });
   });
 
@@ -384,18 +384,54 @@ test("N3-04 validated importer and lifecycle", async (t) => {
   });
 
   await t.test("media, video, and protected paths are mapped correctly", () => {
-    const result = validateCopy(cloneSources());
-    const lesson = result.entries.find(([path]) =>
+    const published = validateCopy(cloneSources());
+    const lesson = published.entries.find(([path]) =>
       path.endsWith("lessons/lesson-01-01"))[1];
     const image = lesson.sections.find((section) => section.type === "image");
     assert.equal(image.imageUrl, `${BASE_URL}/${VERSION}/media/network-diagram.svg`);
     assert.equal("asset" in image, false);
 
+    const publishedLesson = published.entries.find(([path]) =>
+      path.endsWith("lessons/lesson-01-02"))[1];
+    assert.equal(publishedLesson.sections.some((section) => section.type === "video"), false);
+    const topologyImage = publishedLesson.sections.find((section) => section.type === "image");
+    assert.equal(
+      topologyImage.imageUrl,
+      `${BASE_URL}/${VERSION}/media/topologies-comparison.svg`
+    );
+
+    // Synthetic video fixture preserves importer mapping coverage even though
+    // the published tree currently contains no verified external video.
+    const sources = cloneSources();
+    editJson(sources, "lessons/lesson-01-02.json", (lessonDoc) => {
+      lessonDoc.sections[1] = {
+        order: 2,
+        sectionId: "sec-02",
+        type: "video",
+        provider: "youtube",
+        videoId: "abcDEF12345",
+        unlisted: true,
+        caption: {
+          en: "Synthetic video mapping check",
+          ar: "فحص ربط الفيديو الاصطناعي",
+        },
+        fallback: {
+          en: "Synthetic fallback check",
+          ar: "فحص البديل الاصطناعي",
+        },
+      };
+    });
+    const result = validateCopy(sources);
+    assert.equal(result.ok, true, JSON.stringify(result.errors));
     const videoLesson = result.entries.find(([path]) =>
       path.endsWith("lessons/lesson-01-02"))[1];
     const video = videoLesson.sections.find((section) => section.type === "video");
-    assert.equal(video.videoUrl, "https://www.youtube.com/watch?v=00000000000");
+    assert.equal(video.videoUrl, "https://www.youtube.com/watch?v=abcDEF12345");
     assert.equal("videoId" in video, false);
+    assert.deepEqual(video.fallback, {
+      en: "Synthetic fallback check",
+      ar: "فحص البديل الاصطناعي",
+    });
 
     const publicPaths = result.entries
       .map(([path]) => path)
@@ -422,7 +458,7 @@ test("N3-04 validated importer and lifecycle", async (t) => {
       version: VERSION,
       destDir,
     });
-    assert.equal(uploaded.length, 2);
+    assert.equal(uploaded.length, 21);
     for (const asset of uploaded) {
       const bytes = readFileSync(asset.destination);
       assert.ok(bytes.length > 0);

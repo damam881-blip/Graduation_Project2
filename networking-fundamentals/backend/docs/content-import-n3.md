@@ -25,7 +25,7 @@ The default project is `demo-networking-p1` and the default version is `v004`.
 
 | Source | Visibility | Contents |
 |---|---|---|
-| `backend/content/*.json` | public, Git-managed | manifest, catalog, 6 courses, 12 lessons, 2 SVGs |
+| `backend/content/*.json` and `media/*.svg` | public, Git-managed | manifest, catalog, 6 courses, 12 lessons, 12 original SVGs; zero published video sections |
 | `functions/scripts/import-data/checkpoint-keys.csv` | server-only | `lessonId,correctOptionId,explanationEn,explanationAr` (12 rows) |
 | `functions/scripts/import-data/quiz-answers.csv` | server-only, legacy compatibility | `quizId,correctOptionId,bankSize` (18 rows); retained during migration |
 | `functions/scripts/import-data/question-banks-manifest.json` | server-only | 18 authored-bank records, counts, checksums, and update timestamps |
@@ -52,7 +52,9 @@ complete question records, not only IDs or counts.
 - at least 12 approved lessons, at least 2 per course, contiguous order,
   matching ID prefixes, and exact `lessonIds` agreement;
 - every localized field is a non-empty `{en, ar}` pair; sections are ordered
-  and unique, image assets exist, and video IDs are 11-character YouTube IDs;
+  and unique, image assets exist (currently one original SVG per lesson), no
+  unverified video is published, and any video section schema uses 11-character
+  YouTube IDs with bilingual fallback;
 - every `finalQuizId` and `quizId` resolves to the derived lesson/final quiz;
 - each of the 18 quizzes has a corresponding authored bank with the expected
   mapping and bank size (12 available questions for lessons, 30 for finals),
@@ -80,8 +82,10 @@ questions, and 12 checkpoint keys.
 
 - `courses/{id}.json` -> `contentVersions/{v}/courses/{id}`
 - `lessons/{id}.json` -> `contentVersions/{v}/courses/{courseId}/lessons/{id}`
-- section `asset` -> `imageUrl`; `videoId` -> `videoUrl`
-  (`https://www.youtube.com/watch?v={videoId}`), with `fallback` preserved;
+- section `asset` -> `imageUrl`; the guarded video mapping `videoId` ->
+  `videoUrl` (`https://www.youtube.com/watch?v={videoId}`) with `fallback`
+  preserved remains supported but is exercised by a synthetic test fixture
+  because the published tree currently has no video sections;
 - checkpoint public question/options stay on the lesson; the answer is written
   only to `.../lessons/{id}/private/checkpointKey`;
 - authored quiz banks and every question are written only under
@@ -116,7 +120,7 @@ server-only `aiSections/**` documents from the published version; see
 
 ```powershell
 cd networking-fundamentals\backend
-npm run content:import:test     # 14 tests, own namespace demo-networking-contentimport
+npm run content:import:test     # 21 tests, own namespace demo-networking-contentimport
 node --test .\tests\content.n3.test.mjs
 cd functions
 npm run build
@@ -130,11 +134,16 @@ references, bilingual/schema defects, canonical checksum changes, protected
 paths, staging invisibility, atomic publish, failed publish, atomic rollback,
 and failed rollback.
 
-Executed evidence: the focused suite passed 21/21 tests. CLI validation for
-`v004` reported 6 courses / 12 lessons / 18 quizzes / 324 questions / 391
-documents with checksum
-`37d8aeeac4110d9b7d3ab16bd46160e6760adb8ecef75f8ddca8dd1c9bcdaaaa`.
-The legacy CSV files remain in place and are not deleted by this migration.
+Executed evidence (2026-12-26): the focused suite passed 21/21 tests,
+`tests/content.n3.test.mjs` passed 19/19, and `tests/content-read.n3.test.mjs`
+passed 34/34 against the local Firestore emulator. CLI validation for `v004`
+reported 6 courses / 12 lessons / 18 quizzes / 12 checkpoint keys / 324 questions
+/ 391 documents / 12 assets with checksum
+`3780df059b726240ac056253069ea7672e2d4a03e483e3010b9f3c9d6dd0ffe7`.
+The importer test suite uses a synthetic video section fixture to keep
+`videoId` -> `videoUrl` and fallback mapping covered while the published tree
+contains 12 original SVGs and zero external videos. The legacy CSV files remain
+in place and are not deleted by this migration.
 
 Course 04 remains structurally imported with its previously documented
 educational limitation: its concise lessons create repeated objectives, and

@@ -38,6 +38,20 @@
         "en": "Change one variable at a time and record what you observed. Escalate with evidence rather than guesses, and close by confirming the user's original symptom is gone.",
         "ar": "غيّر متغيرا واحدا في كل مرة وسجل ما لاحظته. صعّد المشكلة مع الأدلة بدلا من التخمين، واختم بالتأكد من زوال العَرَض الأصلي للمستخدم."
       }
+    },
+    {
+      "order": 4,
+      "sectionId": "sec-04",
+      "type": "image",
+      "asset": "media/troubleshooting-flow.svg",
+      "alt": {
+        "en": "Six-step troubleshooting method from defining the problem to documenting the result",
+        "ar": "منهجية استكشاف أخطاء من ست خطوات تبدأ بتحديد المشكلة وتنتهي بتوثيق النتيجة"
+      },
+      "caption": {
+        "en": "Six troubleshooting steps with a no-internet example",
+        "ar": "ست خطوات لاكتشاف الأخطاء مع مثال انقطاع الإنترنت"
+      }
     }
   ],
   "checkpoint": {

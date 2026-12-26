@@ -5,15 +5,28 @@ validated server-only **v004 snapshot** exported from the published approved
 content. It never reads the git-managed `backend/content` v003 tree directly
 and never falls back to v003.
 
-## Snapshot-first flow
+## Snapshot-first flow and curated knowledge base
 
-The only accepted runtime source is `ai_service/.local/ai-sections-v004.json`
+The approved course runtime source is `ai_service/.local/ai-sections-v004.json`
 (or the path in `AI_CONTENT_FILE`). The base snapshot is generated on the local
 emulator from the published `v004` `contentVersions/v004/aiSections/**`
-documents. After that, `python build_merged_snapshot.py` can merge the vetted
-local reference pack (`reference/networking_reference_v004.json`) into the
-same git-ignored v004 snapshot so the tutor can answer common networking
-questions beyond the 6 in-app courses while staying grounded and cited.
+documents. `python build_merged_snapshot.py` can still merge the older local
+reference pack (`reference/networking_reference_v004.json`) into the same
+git-ignored v004 snapshot, but the curated knowledge base below is loaded
+separately and is the default broad-answer source.
+
+The git-managed curated knowledge base lives in
+`ai_service/knowledge_sources/networking/` and is loaded by default through
+`AI_CURATED_KNOWLEDGE_DIR`. It contains 22 original English networking domain
+files with section-level references, a 175-entry English-Arabic glossary for
+query expansion, a 53-source registry, observed URL verification (52/53
+reachable; `cisa-home` HTTP 403), and SHA-256 manifests/checksums. At runtime
+the service indexes its learner sections into SQLite/FTS5 (157 sections / 173
+chunks) and merges retrieved contexts with the v004 snapshot. Arabic questions
+are expanded through the glossary to English curated sections and searched
+cross-language, so Arabic answers cite the curated knowledge base instead of
+only the smaller Arabic course snapshot. Only text is stored in SQLite; no
+binary media is stored in SQLite or Firestore.
 
 ```powershell
 cd networking-fundamentals\backend\functions
@@ -55,20 +68,25 @@ source-section references. It is ignored by git (`.local/`).
   schema/checksums) so common out-of-course networking questions can be answered
   with citations. Each lesson keeps its English and Arabic approved prose plus
   real `lesson-XX-YY#sec-NN` source references.
-- **Retrieval**: pure-Python BM25 over English and Arabic tokens with light
-  Arabic prefix/suffix normalization, English plural normalization, and
-  bilingual indexing so code-switched questions can still find the matching
-  approved section. Only the requested language's text is returned.
-- **Grounded answers**: `KnowledgeBase.answer` returns quoted approved section
-  text with structured citations (`sourceId`, `courseId`, `lessonId`,
-  `sectionId`, `lessonTitle`, `courseTitle`). It requires sufficient query
-  coverage (at least 60% of unique tokens, and three matching tokens when part
-  of the query is outside the approved vocabulary) so unrelated questions are
-  rejected. When no single section meets that threshold but the best-ranked
-  sections together cover every query token, it may assemble a cross-section
-  answer from those sections. Out-of-scope questions and unknown uppercase
-  acronyms return `grounded: false`, no citations, and a localized
-  "not covered" reply. It never invents text or citations.
+- **Retrieval**: SQLite/FTS5 BM25 over the v004 snapshot, optional local
+  reference files, and the 22-domain curated knowledge pack, with light Arabic
+  normalization, English plural variants, glossary term/domain expansion, and
+  cross-language merging for Arabic questions. Retrieval returns section-level
+  `sourceRef` citations (`kb:<domain>#<anchor>` for curated sections,
+  `lesson-XX-YY#sec-NN` for snapshot sections).
+- **RAG service + optional Qwen3**: `rag/service.py` stores chat sessions,
+  messages, and citations in SQLite; when `LOCAL_LLM_URL` points at a running
+  local `llama-server` it generates answers from retrieved context, otherwise
+  it falls back to the deterministic grounded adapter. `rag/llm.py` also
+  provides `generate_direct` (no retrieved context, same Qwen3 payload
+  settings) for the direct-vs-RAG baseline. Citations always come from
+  retrieval metadata, never from model-generated text.
+- **Grounded fallback answers**: the legacy `KnowledgeBase.answer` extractive
+  path remains available when RAG is disabled/injected off; it returns quoted
+  approved section text with structured citations (`sourceId`, `courseId`,
+  `lessonId`, `sectionId`, `lessonTitle`, `courseTitle`), rejects out-of-scope
+  questions with `grounded: false` and no citations, and never invents text or
+  citations.
 - **N5-03 HTTP adapter**: `main.py` exposes `GET /health/live`,
   `GET /health/ready`, and `POST /v1/chat` with Pydantic request/response
   validation, `X-Internal-Token` caller authentication, `contentVersion`
@@ -97,15 +115,18 @@ source-section references. It is ignored by git (`.local/`).
 
 ## What is NOT implemented
 
-- **N5-01 / N5-08**: no local open-weight generative model is benchmarked or
-  bundled. The installed environment has no model weights/runtime, and no
-  external or hosted inference is used. `model` is `grounded-retrieval-v1`, a
-  deterministic extractive fallback.
+- **Model bundling**: no GGUF model or `llama-server` binary is committed to
+  the repository. This laptop has verified local paths
+  `D:\LocalAI\models\Qwen3-0.6B-Q4_K_M.gguf` and
+  `D:\LocalAI\llama.cpp\llama-server.exe`; without them the service runs the
+  deterministic fallback. No external or hosted inference is used.
 - **Human audit**: `eval/report.json` marks the 20-answer audit sample
-  `pending`; the automated corpus is a regression baseline, not a completed
-  human audit.
+  `pending`; the automated corpus and the new retrieval/direct-vs-RAG reports
+  include raw outputs for human review but are not completed expert audits.
 - **N5-08 laptop + Emulators + phone concurrency benchmark**: not measured in
   this environment.
+- **Multimedia**: zero verified external videos are published; the lesson
+  reader has no video player and shows fallback text for video sections.
 
 ## Configuration
 
@@ -114,6 +135,11 @@ Copy/load the local values documented in `../.env.example` (no real secrets):
 - `AI_REQUIRED_CONTENT_VERSION=v004`
 - `AI_CONTENT_FILE=.local/ai-sections-v004.json` (relative to `ai_service/`)
 - `AI_INTERNAL_TOKEN=local-dev-internal-token` (must match the Functions proxy)
+- `AI_DB_PATH=data/ai_tutor.db` (local SQLite, git-ignored)
+- `AI_CURATED_KNOWLEDGE_DIR=knowledge_sources/networking` (22-domain pack)
+- `LOCAL_LLM_URL=http://127.0.0.1:8088` and
+  `LOCAL_LLM_MODEL=Qwen3-0.6B-Q4_K_M.gguf` (optional local Qwen3; unset to
+  force deterministic fallback)
 - Backend/Functions: `AI_SERVICE_URL=http://127.0.0.1:8090`,
   `FIRESTORE_EMULATOR_HOST=127.0.0.1:8080`,
   `GCLOUD_PROJECT=demo-networking-p1`
@@ -126,10 +152,15 @@ the authenticated Functions `invokeAi` endpoint.
 From `networking-fundamentals/ai_service`:
 
 ```powershell
-python -m pytest tests -q      # 36 passed
-python evaluate.py             # 200/200 cases + 8 HTTP checks, exit 0
+python -m pytest tests -q
+python evaluate.py
+python -X utf8 scripts\evaluate_retrieval.py
+python -X utf8 scripts\evaluate_direct_vs_rag.py --base-url http://127.0.0.1:8088 --model Qwen3-0.6B-Q4_K_M.gguf
 python -m uvicorn main:app --host 127.0.0.1 --port 8090
 ```
+
+See `RUN_LOCAL.md` in this folder for the exact CPU-only Qwen3 server command,
+environment variables, executed verification results, and known limitations.
 
 `python eval/build_corpus.py` regenerates `eval/corpus.json` only when the
 corpus itself is intentionally changed.

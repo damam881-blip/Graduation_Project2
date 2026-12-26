@@ -51,7 +51,7 @@ final class ApiFailure extends ApiResult<Never> {
 class ApiClient {
   ApiClient({http.Client? httpClient}) : _http = httpClient ?? http.Client();
 
-  static const Duration _timeout = Duration(seconds: 10);
+  static const Duration _timeout = Duration(seconds: 60);
 
   final http.Client _http;
 

@@ -50,6 +50,8 @@ dependencies:
   path_provider: ^2.1.6
   crypto: ^3.0.8
   path: ^1.9.1
+  youtube_player_iframe: ^6.0.4
+  url_launcher: ^6.3.3
 dev_dependencies:
   flutter_test:
     sdk: flutter
@@ -67,6 +69,9 @@ dev_dependencies:
 # The following section is specific to Flutter packages.
 flutter:
   generate: true
+
+  assets:
+    - assets/media/
 
   # The following line ensures that the Material Icons font is
   # included with your application, so that you can use the icons in

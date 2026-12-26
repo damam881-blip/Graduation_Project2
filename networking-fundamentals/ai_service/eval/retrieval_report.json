@@ -1,0 +1,4438 @@
+{
+  "schemaVersion": 1,
+  "evaluation": "retrieval-v1",
+  "generatedAt": "2026-12-26T02:02:17.185112Z",
+  "corpusFile": "eval/retrieval_queries.json",
+  "knowledgeBase": {
+    "domains": 22,
+    "indexedSections": 157,
+    "indexedChunks": 173,
+    "glossaryEntries": 175,
+    "database": "SQLite FTS5 (bm25), fresh temporary database",
+    "llmUsed": false
+  },
+  "scoring": {
+    "domainAt1": "share of queries whose top-1 result comes from the expected domain",
+    "domainAt4": "share of queries with at least one top-4 result from the expected domain",
+    "evidenceAt1": "share of queries whose top-1 result is in the expected domain and contains at least one expected keyword",
+    "evidenceAt4": "share of queries with an expected-domain result in the top 4 whose text contains at least one expected keyword",
+    "note": "Keywords are hand-written checks for expected concept evidence, not full semantic grading. Raw per-query results are included below for human review."
+  },
+  "overall": {
+    "count": 88,
+    "domainAt1": 89.77,
+    "domainAt4": 100.0,
+    "evidenceAt1": 87.5,
+    "evidenceAt4": 100.0
+  },
+  "byLanguage": {
+    "ar": {
+      "count": 44,
+      "domainAt1": 88.64,
+      "domainAt4": 100.0,
+      "evidenceAt1": 88.64,
+      "evidenceAt4": 100.0
+    },
+    "en": {
+      "count": 44,
+      "domainAt1": 90.91,
+      "domainAt4": 100.0,
+      "evidenceAt1": 86.36,
+      "evidenceAt4": 100.0
+    }
+  },
+  "byDomain": {
+    "01_networking_fundamentals": {
+      "count": 4,
+      "domainAt1": 75.0,
+      "domainAt4": 100.0,
+      "evidenceAt1": 75.0,
+      "evidenceAt4": 100.0,
+      "byLanguage": {
+        "ar": {
+          "count": 2,
+          "domainAt1": 100.0,
+          "domainAt4": 100.0,
+          "evidenceAt1": 100.0,
+          "evidenceAt4": 100.0
+        },
+        "en": {
+          "count": 2,
+          "domainAt1": 50.0,
+          "domainAt4": 100.0,
+          "evidenceAt1": 50.0,
+          "evidenceAt4": 100.0
+        }
+      }
+    },
+    "02_network_topologies": {
+      "count": 4,
+      "domainAt1": 100.0,
+      "domainAt4": 100.0,
+      "evidenceAt1": 100.0,
+      "evidenceAt4": 100.0,
+      "byLanguage": {
+        "ar": {
+          "count": 2,
+          "domainAt1": 100.0,
+          "domainAt4": 100.0,
+          "evidenceAt1": 100.0,
+          "evidenceAt4": 100.0
+        },
+        "en": {
+          "count": 2,
+          "domainAt1": 100.0,
+          "domainAt4": 100.0,
+          "evidenceAt1": 100.0,
+          "evidenceAt4": 100.0
+        }
+      }
+    },
+    "03_networking_models": {
+      "count": 4,
+      "domainAt1": 100.0,
+      "domainAt4": 100.0,
+      "evidenceAt1": 75.0,
+      "evidenceAt4": 100.0,
+      "byLanguage": {
+        "ar": {
+          "count": 2,
+          "domainAt1": 100.0,
+          "domainAt4": 100.0,
+          "evidenceAt1": 100.0,
+          "evidenceAt4": 100.0
+        },
+        "en": {
+          "count": 2,
+          "domainAt1": 100.0,
+          "domainAt4": 100.0,
+          "evidenceAt1": 50.0,
+          "evidenceAt4": 100.0
+        }
+      }
+    },
+    "04_network_devices": {
+      "count": 4,
+      "domainAt1": 100.0,
+      "domainAt4": 100.0,
+      "evidenceAt1": 100.0,
+      "evidenceAt4": 100.0,
+      "byLanguage": {
+        "ar": {
+          "count": 2,
+          "domainAt1": 100.0,
+          "domainAt4": 100.0,
+          "evidenceAt1": 100.0,
+          "evidenceAt4": 100.0
+        },
+        "en": {
+          "count": 2,
+          "domainAt1": 100.0,
+          "domainAt4": 100.0,
+          "evidenceAt1": 100.0,
+          "evidenceAt4": 100.0
+        }
+      }
+    },
+    "05_transmission_media": {
+      "count": 4,
+      "domainAt1": 100.0,
+      "domainAt4": 100.0,
+      "evidenceAt1": 100.0,
+      "evidenceAt4": 100.0,
+      "byLanguage": {
+        "ar": {
+          "count": 2,
+          "domainAt1": 100.0,
+          "domainAt4": 100.0,
+          "evidenceAt1": 100.0,
+          "evidenceAt4": 100.0
+        },
+        "en": {
+          "count": 2,
+          "domainAt1": 100.0,
+          "domainAt4": 100.0,
+          "evidenceAt1": 100.0,
+          "evidenceAt4": 100.0
+        }
+      }
+    },
+    "06_ethernet_mac": {
+      "count": 4,
+      "domainAt1": 100.0,
+      "domainAt4": 100.0,
+      "evidenceAt1": 75.0,
+      "evidenceAt4": 100.0,
+      "byLanguage": {
+        "ar": {
+          "count": 2,
+          "domainAt1": 100.0,
+          "domainAt4": 100.0,
+          "evidenceAt1": 100.0,
+          "evidenceAt4": 100.0
+        },
+        "en": {
+          "count": 2,
+          "domainAt1": 100.0,
+          "domainAt4": 100.0,
+          "evidenceAt1": 50.0,
+          "evidenceAt4": 100.0
+        }
+      }
+    },
+    "07_address_resolution": {
+      "count": 4,
+      "domainAt1": 100.0,
+      "domainAt4": 100.0,
+      "evidenceAt1": 100.0,
+      "evidenceAt4": 100.0,
+      "byLanguage": {
+        "ar": {
+          "count": 2,
+          "domainAt1": 100.0,
+          "domainAt4": 100.0,
+          "evidenceAt1": 100.0,
+          "evidenceAt4": 100.0
+        },
+        "en": {
+          "count": 2,
+          "domainAt1": 100.0,
+          "domainAt4": 100.0,
+          "evidenceAt1": 100.0,
+          "evidenceAt4": 100.0
+        }
+      }
+    },
+    "08_ipv4_addressing": {
+      "count": 4,
+      "domainAt1": 100.0,
+      "domainAt4": 100.0,
+      "evidenceAt1": 100.0,
+      "evidenceAt4": 100.0,
+      "byLanguage": {
+        "ar": {
+          "count": 2,
+          "domainAt1": 100.0,
+          "domainAt4": 100.0,
+          "evidenceAt1": 100.0,
+          "evidenceAt4": 100.0
+        },
+        "en": {
+          "count": 2,
+          "domainAt1": 100.0,
+          "domainAt4": 100.0,
+          "evidenceAt1": 100.0,
+          "evidenceAt4": 100.0
+        }
+      }
+    },
+    "09_subnetting": {
+      "count": 4,
+      "domainAt1": 50.0,
+      "domainAt4": 100.0,
+      "evidenceAt1": 50.0,
+      "evidenceAt4": 100.0,
+      "byLanguage": {
+        "ar": {
+          "count": 2,
+          "domainAt1": 50.0,
+          "domainAt4": 100.0,
+          "evidenceAt1": 50.0,
+          "evidenceAt4": 100.0
+        },
+        "en": {
+          "count": 2,
+          "domainAt1": 50.0,
+          "domainAt4": 100.0,
+          "evidenceAt1": 50.0,
+          "evidenceAt4": 100.0
+        }
+      }
+    },
+    "10_ipv6": {
+      "count": 4,
+      "domainAt1": 100.0,
+      "domainAt4": 100.0,
+      "evidenceAt1": 100.0,
+      "evidenceAt4": 100.0,
+      "byLanguage": {
+        "ar": {
+          "count": 2,
+          "domainAt1": 100.0,
+          "domainAt4": 100.0,
+          "evidenceAt1": 100.0,
+          "evidenceAt4": 100.0
+        },
+        "en": {
+          "count": 2,
+          "domainAt1": 100.0,
+          "domainAt4": 100.0,
+          "evidenceAt1": 100.0,
+          "evidenceAt4": 100.0
+        }
+      }
+    },
+    "11_routing": {
+      "count": 4,
+      "domainAt1": 75.0,
+      "domainAt4": 100.0,
+      "evidenceAt1": 75.0,
+      "evidenceAt4": 100.0,
+      "byLanguage": {
+        "ar": {
+          "count": 2,
+          "domainAt1": 100.0,
+          "domainAt4": 100.0,
+          "evidenceAt1": 100.0,
+          "evidenceAt4": 100.0
+        },
+        "en": {
+          "count": 2,
+          "domainAt1": 50.0,
+          "domainAt4": 100.0,
+          "evidenceAt1": 50.0,
+          "evidenceAt4": 100.0
+        }
+      }
+    },
+    "12_switching_lan": {
+      "count": 4,
+      "domainAt1": 100.0,
+      "domainAt4": 100.0,
+      "evidenceAt1": 100.0,
+      "evidenceAt4": 100.0,
+      "byLanguage": {
+        "ar": {
+          "count": 2,
+          "domainAt1": 100.0,
+          "domainAt4": 100.0,
+          "evidenceAt1": 100.0,
+          "evidenceAt4": 100.0
+        },
+        "en": {
+          "count": 2,
+          "domainAt1": 100.0,
+          "domainAt4": 100.0,
+          "evidenceAt1": 100.0,
+          "evidenceAt4": 100.0
+        }
+      }
+    },
+    "13_transport_layer": {
+      "count": 4,
+      "domainAt1": 100.0,
+      "domainAt4": 100.0,
+      "evidenceAt1": 100.0,
+      "evidenceAt4": 100.0,
+      "byLanguage": {
+        "ar": {
+          "count": 2,
+          "domainAt1": 100.0,
+          "domainAt4": 100.0,
+          "evidenceAt1": 100.0,
+          "evidenceAt4": 100.0
+        },
+        "en": {
+          "count": 2,
+          "domainAt1": 100.0,
+          "domainAt4": 100.0,
+          "evidenceAt1": 100.0,
+          "evidenceAt4": 100.0
+        }
+      }
+    },
+    "14_application_protocols": {
+      "count": 4,
+      "domainAt1": 100.0,
+      "domainAt4": 100.0,
+      "evidenceAt1": 100.0,
+      "evidenceAt4": 100.0,
+      "byLanguage": {
+        "ar": {
+          "count": 2,
+          "domainAt1": 100.0,
+          "domainAt4": 100.0,
+          "evidenceAt1": 100.0,
+          "evidenceAt4": 100.0
+        },
+        "en": {
+          "count": 2,
+          "domainAt1": 100.0,
+          "domainAt4": 100.0,
+          "evidenceAt1": 100.0,
+          "evidenceAt4": 100.0
+        }
+      }
+    },
+    "15_network_services": {
+      "count": 4,
+      "domainAt1": 50.0,
+      "domainAt4": 100.0,
+      "evidenceAt1": 50.0,
+      "evidenceAt4": 100.0,
+      "byLanguage": {
+        "ar": {
+          "count": 2,
+          "domainAt1": 50.0,
+          "domainAt4": 100.0,
+          "evidenceAt1": 50.0,
+          "evidenceAt4": 100.0
+        },
+        "en": {
+          "count": 2,
+          "domainAt1": 50.0,
+          "domainAt4": 100.0,
+          "evidenceAt1": 50.0,
+          "evidenceAt4": 100.0
+        }
+      }
+    },
+    "16_wireless_networking": {
+      "count": 4,
+      "domainAt1": 100.0,
+      "domainAt4": 100.0,
+      "evidenceAt1": 100.0,
+      "evidenceAt4": 100.0,
+      "byLanguage": {
+        "ar": {
+          "count": 2,
+          "domainAt1": 100.0,
+          "domainAt4": 100.0,
+          "evidenceAt1": 100.0,
+          "evidenceAt4": 100.0
+        },
+        "en": {
+          "count": 2,
+          "domainAt1": 100.0,
+          "domainAt4": 100.0,
+          "evidenceAt1": 100.0,
+          "evidenceAt4": 100.0
+        }
+      }
+    },
+    "17_network_security": {
+      "count": 4,
+      "domainAt1": 75.0,
+      "domainAt4": 100.0,
+      "evidenceAt1": 75.0,
+      "evidenceAt4": 100.0,
+      "byLanguage": {
+        "ar": {
+          "count": 2,
+          "domainAt1": 50.0,
+          "domainAt4": 100.0,
+          "evidenceAt1": 50.0,
+          "evidenceAt4": 100.0
+        },
+        "en": {
+          "count": 2,
+          "domainAt1": 100.0,
+          "domainAt4": 100.0,
+          "evidenceAt1": 100.0,
+          "evidenceAt4": 100.0
+        }
+      }
+    },
+    "18_troubleshooting": {
+      "count": 4,
+      "domainAt1": 50.0,
+      "domainAt4": 100.0,
+      "evidenceAt1": 50.0,
+      "evidenceAt4": 100.0,
+      "byLanguage": {
+        "ar": {
+          "count": 2,
+          "domainAt1": 0.0,
+          "domainAt4": 100.0,
+          "evidenceAt1": 0.0,
+          "evidenceAt4": 100.0
+        },
+        "en": {
+          "count": 2,
+          "domainAt1": 100.0,
+          "domainAt4": 100.0,
+          "evidenceAt1": 100.0,
+          "evidenceAt4": 100.0
+        }
+      }
+    },
+    "19_cloud_virtual_networking": {
+      "count": 4,
+      "domainAt1": 100.0,
+      "domainAt4": 100.0,
+      "evidenceAt1": 100.0,
+      "evidenceAt4": 100.0,
+      "byLanguage": {
+        "ar": {
+          "count": 2,
+          "domainAt1": 100.0,
+          "domainAt4": 100.0,
+          "evidenceAt1": 100.0,
+          "evidenceAt4": 100.0
+        },
+        "en": {
+          "count": 2,
+          "domainAt1": 100.0,
+          "domainAt4": 100.0,
+          "evidenceAt1": 100.0,
+          "evidenceAt4": 100.0
+        }
+      }
+    },
+    "20_network_automation": {
+      "count": 4,
+      "domainAt1": 100.0,
+      "domainAt4": 100.0,
+      "evidenceAt1": 100.0,
+      "evidenceAt4": 100.0,
+      "byLanguage": {
+        "ar": {
+          "count": 2,
+          "domainAt1": 100.0,
+          "domainAt4": 100.0,
+          "evidenceAt1": 100.0,
+          "evidenceAt4": 100.0
+        },
+        "en": {
+          "count": 2,
+          "domainAt1": 100.0,
+          "domainAt4": 100.0,
+          "evidenceAt1": 100.0,
+          "evidenceAt4": 100.0
+        }
+      }
+    },
+    "21_monitoring_performance_qos": {
+      "count": 4,
+      "domainAt1": 100.0,
+      "domainAt4": 100.0,
+      "evidenceAt1": 100.0,
+      "evidenceAt4": 100.0,
+      "byLanguage": {
+        "ar": {
+          "count": 2,
+          "domainAt1": 100.0,
+          "domainAt4": 100.0,
+          "evidenceAt1": 100.0,
+          "evidenceAt4": 100.0
+        },
+        "en": {
+          "count": 2,
+          "domainAt1": 100.0,
+          "domainAt4": 100.0,
+          "evidenceAt1": 100.0,
+          "evidenceAt4": 100.0
+        }
+      }
+    },
+    "22_iot_edge_converged": {
+      "count": 4,
+      "domainAt1": 100.0,
+      "domainAt4": 100.0,
+      "evidenceAt1": 100.0,
+      "evidenceAt4": 100.0,
+      "byLanguage": {
+        "ar": {
+          "count": 2,
+          "domainAt1": 100.0,
+          "domainAt4": 100.0,
+          "evidenceAt1": 100.0,
+          "evidenceAt4": 100.0
+        },
+        "en": {
+          "count": 2,
+          "domainAt1": 100.0,
+          "domainAt4": 100.0,
+          "evidenceAt1": 100.0,
+          "evidenceAt4": 100.0
+        }
+      }
+    }
+  },
+  "failureCount": 9,
+  "failures": [
+    {
+      "id": "D01-EN1",
+      "domainId": "01_networking_fundamentals",
+      "language": "en",
+      "question": "What is the difference between a LAN and a WAN?",
+      "domainHitAt1": false,
+      "domainHitAt4": true,
+      "evidenceHitAt1": false,
+      "evidenceHitAt4": true,
+      "results": [
+        {
+          "sourceRef": "kb:22_iot_edge_converged#sd-wan-and-modern-wan",
+          "domainId": "22_iot_edge_converged",
+          "sectionTitle": "SD-WAN and modern WAN",
+          "score": 51.0796
+        },
+        {
+          "sourceRef": "kb:01_networking_fundamentals#network-sizes-pan-lan-man-wan",
+          "domainId": "01_networking_fundamentals",
+          "sectionTitle": "Network sizes: PAN, LAN, MAN, WAN",
+          "score": 37.6856
+        },
+        {
+          "sourceRef": "kb:01_networking_fundamentals#practice-questions",
+          "domainId": "01_networking_fundamentals",
+          "sectionTitle": "Practice questions",
+          "score": 21.0125
+        },
+        {
+          "sourceRef": "kb:22_iot_edge_converged#iot-protocols",
+          "domainId": "22_iot_edge_converged",
+          "sectionTitle": "IoT protocols",
+          "score": 19.493
+        }
+      ]
+    },
+    {
+      "id": "D09-EN1",
+      "domainId": "09_subnetting",
+      "language": "en",
+      "question": "How many usable hosts are in a /27 subnet?",
+      "domainHitAt1": false,
+      "domainHitAt4": true,
+      "evidenceHitAt1": false,
+      "evidenceHitAt4": true,
+      "results": [
+        {
+          "sourceRef": "kb:19_cloud_virtual_networking#virtual-networks-subnets-and-routing",
+          "domainId": "19_cloud_virtual_networking",
+          "sectionTitle": "Virtual networks, subnets, and routing",
+          "score": 49.8757
+        },
+        {
+          "sourceRef": "kb:09_subnetting#vlsm-variable-length-subnet-masking",
+          "domainId": "09_subnetting",
+          "sectionTitle": "VLSM (Variable Length Subnet Masking)",
+          "score": 41.5672
+        },
+        {
+          "sourceRef": "kb:09_subnetting#practice-questions",
+          "domainId": "09_subnetting",
+          "sectionTitle": "Practice questions",
+          "score": 33.0896
+        },
+        {
+          "sourceRef": "kb:19_cloud_virtual_networking#cloud-troubleshooting-checklist",
+          "domainId": "19_cloud_virtual_networking",
+          "sectionTitle": "Cloud troubleshooting checklist",
+          "score": 31.4464
+        }
+      ]
+    },
+    {
+      "id": "D09-AR2",
+      "domainId": "09_subnetting",
+      "language": "ar",
+      "question": "ما هو حجم الكتلة في الشبكة الفرعية /26؟",
+      "domainHitAt1": false,
+      "domainHitAt4": true,
+      "evidenceHitAt1": false,
+      "evidenceHitAt4": true,
+      "results": [
+        {
+          "sourceRef": "kb:19_cloud_virtual_networking#virtual-networks-subnets-and-routing",
+          "domainId": "19_cloud_virtual_networking",
+          "sectionTitle": "Virtual networks, subnets, and routing",
+          "score": 54.0256
+        },
+        {
+          "sourceRef": "kb:09_subnetting#finding-the-subnet-for-an-address",
+          "domainId": "09_subnetting",
+          "sectionTitle": "Finding the subnet for an address",
+          "score": 40.1541
+        },
+        {
+          "sourceRef": "kb:19_cloud_virtual_networking#cloud-troubleshooting-checklist",
+          "domainId": "19_cloud_virtual_networking",
+          "sectionTitle": "Cloud troubleshooting checklist",
+          "score": 35.7611
+        },
+        {
+          "sourceRef": "kb:09_subnetting#vlsm-variable-length-subnet-masking",
+          "domainId": "09_subnetting",
+          "sectionTitle": "VLSM (Variable Length Subnet Masking)",
+          "score": 32.0765
+        }
+      ]
+    },
+    {
+      "id": "D11-EN2",
+      "domainId": "11_routing",
+      "language": "en",
+      "question": "Which routing protocol uses TCP port 179?",
+      "domainHitAt1": false,
+      "domainHitAt4": true,
+      "evidenceHitAt1": false,
+      "evidenceHitAt4": true,
+      "results": [
+        {
+          "sourceRef": "kb:13_transport_layer#tcp-transmission-control-protocol-rfc-9293",
+          "domainId": "13_transport_layer",
+          "sectionTitle": "TCP (Transmission Control Protocol, RFC 9293)",
+          "score": 35.4928
+        },
+        {
+          "sourceRef": "kb:11_routing#practice-questions",
+          "domainId": "11_routing",
+          "sectionTitle": "Practice questions",
+          "score": 34.1725
+        },
+        {
+          "sourceRef": "kb:11_routing#static-vs-dynamic-routing",
+          "domainId": "11_routing",
+          "sectionTitle": "Static vs dynamic routing",
+          "score": 27.8703
+        },
+        {
+          "sourceRef": "kb:11_routing#routing-troubleshooting",
+          "domainId": "11_routing",
+          "sectionTitle": "Routing troubleshooting",
+          "score": 25.7384
+        }
+      ]
+    },
+    {
+      "id": "D15-EN1",
+      "domainId": "15_network_services",
+      "language": "en",
+      "question": "What are the four DHCP messages in DORA?",
+      "domainHitAt1": false,
+      "domainHitAt4": true,
+      "evidenceHitAt1": false,
+      "evidenceHitAt4": true,
+      "results": [
+        {
+          "sourceRef": "kb:14_application_protocols#dhcp",
+          "domainId": "14_application_protocols",
+          "sectionTitle": "DHCP",
+          "score": 49.9124
+        },
+        {
+          "sourceRef": "kb:15_network_services#practice-questions",
+          "domainId": "15_network_services",
+          "sectionTitle": "Practice questions",
+          "score": 40.381
+        },
+        {
+          "sourceRef": "kb:15_network_services#dhcp-address-allocation",
+          "domainId": "15_network_services",
+          "sectionTitle": "DHCP address allocation",
+          "score": 35.8424
+        },
+        {
+          "sourceRef": "kb:14_application_protocols#email-protocols",
+          "domainId": "14_application_protocols",
+          "sectionTitle": "Email protocols",
+          "score": 17.5045
+        }
+      ]
+    },
+    {
+      "id": "D15-AR1",
+      "domainId": "15_network_services",
+      "language": "ar",
+      "question": "ما هي رسائل عملية DORA في DHCP؟",
+      "domainHitAt1": false,
+      "domainHitAt4": true,
+      "evidenceHitAt1": false,
+      "evidenceHitAt4": true,
+      "results": [
+        {
+          "sourceRef": "kb:14_application_protocols#dhcp",
+          "domainId": "14_application_protocols",
+          "sectionTitle": "DHCP",
+          "score": 49.9124
+        },
+        {
+          "sourceRef": "kb:15_network_services#dhcp-address-allocation",
+          "domainId": "15_network_services",
+          "sectionTitle": "DHCP address allocation",
+          "score": 35.8424
+        },
+        {
+          "sourceRef": "kb:15_network_services#practice-questions",
+          "domainId": "15_network_services",
+          "sectionTitle": "Practice questions",
+          "score": 32.0049
+        },
+        {
+          "sourceRef": "kb:14_application_protocols#http-and-https",
+          "domainId": "14_application_protocols",
+          "sectionTitle": "HTTP and HTTPS",
+          "score": 16.6675
+        }
+      ]
+    },
+    {
+      "id": "D17-AR2",
+      "domainId": "17_network_security",
+      "language": "ar",
+      "question": "ما هي أهداف أمان TLS 1.3؟",
+      "domainHitAt1": false,
+      "domainHitAt4": true,
+      "evidenceHitAt1": false,
+      "evidenceHitAt4": true,
+      "results": [
+        {
+          "sourceRef": "kb:14_application_protocols#http-and-https",
+          "domainId": "14_application_protocols",
+          "sectionTitle": "HTTP and HTTPS",
+          "score": 18.928
+        },
+        {
+          "sourceRef": "kb:17_network_security#encryption-and-tls",
+          "domainId": "17_network_security",
+          "sectionTitle": "Encryption and TLS",
+          "score": 15.7861
+        },
+        {
+          "sourceRef": "kb:17_network_security#secure-networking-practices",
+          "domainId": "17_network_security",
+          "sectionTitle": "Secure networking practices",
+          "score": 13.8088
+        },
+        {
+          "sourceRef": "kb:17_network_security#practice-questions",
+          "domainId": "17_network_security",
+          "sectionTitle": "Practice questions",
+          "score": 10.9531
+        }
+      ]
+    },
+    {
+      "id": "D18-AR1",
+      "domainId": "18_troubleshooting",
+      "language": "ar",
+      "question": "كيف أتتبع المسار إلى موقع باستخدام traceroute؟",
+      "domainHitAt1": false,
+      "domainHitAt4": true,
+      "evidenceHitAt1": false,
+      "evidenceHitAt4": true,
+      "results": [
+        {
+          "sourceRef": "kb:11_routing#routing-troubleshooting",
+          "domainId": "11_routing",
+          "sectionTitle": "Routing troubleshooting",
+          "score": 27.77
+        },
+        {
+          "sourceRef": "kb:18_troubleshooting#command-reference-windows-vs-linux-macos",
+          "domainId": "18_troubleshooting",
+          "sectionTitle": "Command reference (Windows vs Linux/macOS)",
+          "score": 21.2752
+        },
+        {
+          "sourceRef": "kb:11_routing#packet-forwarding-and-routing-tables",
+          "domainId": "11_routing",
+          "sectionTitle": "Packet forwarding and routing tables",
+          "score": 19.5891
+        },
+        {
+          "sourceRef": "kb:18_troubleshooting#practice-questions",
+          "domainId": "18_troubleshooting",
+          "sectionTitle": "Practice questions",
+          "score": 19.0941
+        }
+      ]
+    },
+    {
+      "id": "D18-AR2",
+      "domainId": "18_troubleshooting",
+      "language": "ar",
+      "question": "ما سبب فشل DNS رغم نجاح ping إلى البوابة؟",
+      "domainHitAt1": false,
+      "domainHitAt4": true,
+      "evidenceHitAt1": false,
+      "evidenceHitAt4": true,
+      "results": [
+        {
+          "sourceRef": "kb:22_iot_edge_converged#edge-and-fog-computing",
+          "domainId": "22_iot_edge_converged",
+          "sectionTitle": "Edge and fog computing",
+          "score": 37.77
+        },
+        {
+          "sourceRef": "kb:18_troubleshooting#command-reference-windows-vs-linux-macos",
+          "domainId": "18_troubleshooting",
+          "sectionTitle": "Command reference (Windows vs Linux/macOS)",
+          "score": 28.7699
+        },
+        {
+          "sourceRef": "kb:14_application_protocols#dns",
+          "domainId": "14_application_protocols",
+          "sectionTitle": "DNS",
+          "score": 23.3806
+        },
+        {
+          "sourceRef": "kb:18_troubleshooting#practice-questions",
+          "domainId": "18_troubleshooting",
+          "sectionTitle": "Practice questions",
+          "score": 22.026
+        }
+      ]
+    }
+  ],
+  "queries": [
+    {
+      "id": "D01-EN1",
+      "domainId": "01_networking_fundamentals",
+      "language": "en",
+      "question": "What is the difference between a LAN and a WAN?",
+      "expectedKeywords": [
+        "LAN",
+        "WAN",
+        "local",
+        "wide"
+      ],
+      "results": [
+        {
+          "sourceRef": "kb:22_iot_edge_converged#sd-wan-and-modern-wan",
+          "domainId": "22_iot_edge_converged",
+          "sectionTitle": "SD-WAN and modern WAN",
+          "score": 51.0796
+        },
+        {
+          "sourceRef": "kb:01_networking_fundamentals#network-sizes-pan-lan-man-wan",
+          "domainId": "01_networking_fundamentals",
+          "sectionTitle": "Network sizes: PAN, LAN, MAN, WAN",
+          "score": 37.6856
+        },
+        {
+          "sourceRef": "kb:01_networking_fundamentals#practice-questions",
+          "domainId": "01_networking_fundamentals",
+          "sectionTitle": "Practice questions",
+          "score": 21.0125
+        },
+        {
+          "sourceRef": "kb:22_iot_edge_converged#iot-protocols",
+          "domainId": "22_iot_edge_converged",
+          "sectionTitle": "IoT protocols",
+          "score": 19.493
+        }
+      ],
+      "domainHitAt1": false,
+      "domainHitAt4": true,
+      "evidenceHitAt1": false,
+      "evidenceHitAt4": true
+    },
+    {
+      "id": "D01-EN2",
+      "domainId": "01_networking_fundamentals",
+      "language": "en",
+      "question": "Compare client-server and peer-to-peer network architectures.",
+      "expectedKeywords": [
+        "client",
+        "server",
+        "peer"
+      ],
+      "results": [
+        {
+          "sourceRef": "kb:01_networking_fundamentals#network-architectures",
+          "domainId": "01_networking_fundamentals",
+          "sectionTitle": "Network architectures",
+          "score": 51.0393
+        },
+        {
+          "sourceRef": "kb:01_networking_fundamentals#practice-questions",
+          "domainId": "01_networking_fundamentals",
+          "sectionTitle": "Practice questions",
+          "score": 19.7658
+        },
+        {
+          "sourceRef": "kb:01_networking_fundamentals#what-is-a-computer-network",
+          "domainId": "01_networking_fundamentals",
+          "sectionTitle": "What is a computer network?",
+          "score": 18.1039
+        },
+        {
+          "sourceRef": "kb:01_networking_fundamentals#common-misconceptions",
+          "domainId": "01_networking_fundamentals",
+          "sectionTitle": "Common misconceptions",
+          "score": 15.9755
+        }
+      ],
+      "domainHitAt1": true,
+      "domainHitAt4": true,
+      "evidenceHitAt1": true,
+      "evidenceHitAt4": true
+    },
+    {
+      "id": "D01-AR1",
+      "domainId": "01_networking_fundamentals",
+      "language": "ar",
+      "question": "ما الفرق بين الشبكة المحلية والشبكة الواسعة؟",
+      "expectedKeywords": [
+        "LAN",
+        "WAN"
+      ],
+      "results": [
+        {
+          "sourceRef": "kb:01_networking_fundamentals#network-sizes-pan-lan-man-wan",
+          "domainId": "01_networking_fundamentals",
+          "sectionTitle": "Network sizes: PAN, LAN, MAN, WAN",
+          "score": 30.1157
+        },
+        {
+          "sourceRef": "kb:01_networking_fundamentals#practice-questions",
+          "domainId": "01_networking_fundamentals",
+          "sectionTitle": "Practice questions",
+          "score": 21.2376
+        },
+        {
+          "sourceRef": "kb:01_networking_fundamentals#common-misconceptions",
+          "domainId": "01_networking_fundamentals",
+          "sectionTitle": "Common misconceptions",
+          "score": 14.7058
+        },
+        {
+          "sourceRef": "kb:12_switching_lan#broadcast-containment-and-lan-segmentation",
+          "domainId": "12_switching_lan",
+          "sectionTitle": "Broadcast containment and LAN segmentation",
+          "score": 7.4093
+        }
+      ],
+      "domainHitAt1": true,
+      "domainHitAt4": true,
+      "evidenceHitAt1": true,
+      "evidenceHitAt4": true
+    },
+    {
+      "id": "D01-AR2",
+      "domainId": "01_networking_fundamentals",
+      "language": "ar",
+      "question": "ما الفرق بين الشبكة الداخلية والشبكة الموسعة؟",
+      "expectedKeywords": [
+        "intranet",
+        "extranet"
+      ],
+      "results": [
+        {
+          "sourceRef": "kb:01_networking_fundamentals#internet-vs-intranet-vs-extranet",
+          "domainId": "01_networking_fundamentals",
+          "sectionTitle": "Internet vs intranet vs extranet",
+          "score": 23.7725
+        },
+        {
+          "sourceRef": "kb:01_networking_fundamentals#what-is-a-computer-network",
+          "domainId": "01_networking_fundamentals",
+          "sectionTitle": "What is a computer network?",
+          "score": 15.8031
+        },
+        {
+          "sourceRef": "kb:01_networking_fundamentals#network-components-and-basic-communication",
+          "domainId": "01_networking_fundamentals",
+          "sectionTitle": "Network components and basic communication",
+          "score": 15.7946
+        },
+        {
+          "sourceRef": "kb:01_networking_fundamentals#network-architectures",
+          "domainId": "01_networking_fundamentals",
+          "sectionTitle": "Network architectures",
+          "score": 15.7918
+        }
+      ],
+      "domainHitAt1": true,
+      "domainHitAt4": true,
+      "evidenceHitAt1": true,
+      "evidenceHitAt4": true
+    },
+    {
+      "id": "D02-EN1",
+      "domainId": "02_network_topologies",
+      "language": "en",
+      "question": "Which topology connects every device to a central switch?",
+      "expectedKeywords": [
+        "star",
+        "central switch"
+      ],
+      "results": [
+        {
+          "sourceRef": "kb:02_network_topologies#star-topology",
+          "domainId": "02_network_topologies",
+          "sectionTitle": "Star topology",
+          "score": 34.4271
+        },
+        {
+          "sourceRef": "kb:02_network_topologies#practice-questions",
+          "domainId": "02_network_topologies",
+          "sectionTitle": "Practice questions",
+          "score": 28.0642
+        },
+        {
+          "sourceRef": "kb:02_network_topologies#mesh-topology",
+          "domainId": "02_network_topologies",
+          "sectionTitle": "Mesh topology",
+          "score": 24.2685
+        },
+        {
+          "sourceRef": "kb:04_network_devices#comparison-router-vs-switch-vs-hub",
+          "domainId": "04_network_devices",
+          "sectionTitle": "Comparison: router vs switch vs hub",
+          "score": 22.3192
+        }
+      ],
+      "domainHitAt1": true,
+      "domainHitAt4": true,
+      "evidenceHitAt1": true,
+      "evidenceHitAt4": true
+    },
+    {
+      "id": "D02-EN2",
+      "domainId": "02_network_topologies",
+      "language": "en",
+      "question": "Why is a full mesh topology expensive?",
+      "expectedKeywords": [
+        "mesh",
+        "link"
+      ],
+      "results": [
+        {
+          "sourceRef": "kb:02_network_topologies#mesh-topology",
+          "domainId": "02_network_topologies",
+          "sectionTitle": "Mesh topology",
+          "score": 34.05
+        },
+        {
+          "sourceRef": "kb:02_network_topologies#practice-questions",
+          "domainId": "02_network_topologies",
+          "sectionTitle": "Practice questions",
+          "score": 28.7619
+        },
+        {
+          "sourceRef": "kb:22_iot_edge_converged#iot-protocols",
+          "domainId": "22_iot_edge_converged",
+          "sectionTitle": "IoT protocols",
+          "score": 28.2268
+        },
+        {
+          "sourceRef": "kb:02_network_topologies#hybrid-and-point-to-point",
+          "domainId": "02_network_topologies",
+          "sectionTitle": "Hybrid and point-to-point",
+          "score": 19.9423
+        }
+      ],
+      "domainHitAt1": true,
+      "domainHitAt4": true,
+      "evidenceHitAt1": true,
+      "evidenceHitAt4": true
+    },
+    {
+      "id": "D02-AR1",
+      "domainId": "02_network_topologies",
+      "language": "ar",
+      "question": "ما هي الطوبولوجيا النجمية؟",
+      "expectedKeywords": [
+        "star",
+        "central"
+      ],
+      "results": [
+        {
+          "sourceRef": "kb:02_network_topologies#star-topology",
+          "domainId": "02_network_topologies",
+          "sectionTitle": "Star topology",
+          "score": 25.2835
+        },
+        {
+          "sourceRef": "kb:02_network_topologies#hybrid-and-point-to-point",
+          "domainId": "02_network_topologies",
+          "sectionTitle": "Hybrid and point-to-point",
+          "score": 20.4919
+        },
+        {
+          "sourceRef": "kb:02_network_topologies#practice-questions",
+          "domainId": "02_network_topologies",
+          "sectionTitle": "Practice questions",
+          "score": 19.9784
+        },
+        {
+          "sourceRef": "kb:02_network_topologies#what-is-a-topology",
+          "domainId": "02_network_topologies",
+          "sectionTitle": "What is a topology?",
+          "score": 17.0424
+        }
+      ],
+      "domainHitAt1": true,
+      "domainHitAt4": true,
+      "evidenceHitAt1": true,
+      "evidenceHitAt4": true
+    },
+    {
+      "id": "D02-AR2",
+      "domainId": "02_network_topologies",
+      "language": "ar",
+      "question": "ما عيوب الطوبولوجيا الحلقية؟",
+      "expectedKeywords": [
+        "ring",
+        "break"
+      ],
+      "results": [
+        {
+          "sourceRef": "kb:02_network_topologies#ring-topology",
+          "domainId": "02_network_topologies",
+          "sectionTitle": "Ring topology",
+          "score": 27.1962
+        },
+        {
+          "sourceRef": "kb:02_network_topologies#failure-scenarios",
+          "domainId": "02_network_topologies",
+          "sectionTitle": "Failure scenarios",
+          "score": 18.0121
+        },
+        {
+          "sourceRef": "kb:02_network_topologies#what-is-a-topology",
+          "domainId": "02_network_topologies",
+          "sectionTitle": "What is a topology?",
+          "score": 17.0424
+        },
+        {
+          "sourceRef": "kb:02_network_topologies#hybrid-and-point-to-point",
+          "domainId": "02_network_topologies",
+          "sectionTitle": "Hybrid and point-to-point",
+          "score": 16.0309
+        }
+      ],
+      "domainHitAt1": true,
+      "domainHitAt4": true,
+      "evidenceHitAt1": true,
+      "evidenceHitAt4": true
+    },
+    {
+      "id": "D03-EN1",
+      "domainId": "03_networking_models",
+      "language": "en",
+      "question": "Which OSI layer is responsible for IP routing?",
+      "expectedKeywords": [
+        "network layer",
+        "Layer 3",
+        "routing"
+      ],
+      "results": [
+        {
+          "sourceRef": "kb:03_networking_models#the-osi-seven-layer-model-iso-iec-7498-1",
+          "domainId": "03_networking_models",
+          "sectionTitle": "The OSI seven-layer model (ISO/IEC 7498-1)",
+          "score": 42.2408
+        },
+        {
+          "sourceRef": "kb:03_networking_models#osi-vs-tcp-ip",
+          "domainId": "03_networking_models",
+          "sectionTitle": "OSI vs TCP/IP",
+          "score": 37.2989
+        },
+        {
+          "sourceRef": "kb:03_networking_models#the-tcp-ip-model",
+          "domainId": "03_networking_models",
+          "sectionTitle": "The TCP/IP model",
+          "score": 29.8921
+        },
+        {
+          "sourceRef": "kb:03_networking_models#practice-questions",
+          "domainId": "03_networking_models",
+          "sectionTitle": "Practice questions",
+          "score": 23.6271
+        }
+      ],
+      "domainHitAt1": true,
+      "domainHitAt4": true,
+      "evidenceHitAt1": false,
+      "evidenceHitAt4": true
+    },
+    {
+      "id": "D03-EN2",
+      "domainId": "03_networking_models",
+      "language": "en",
+      "question": "What is encapsulation and decapsulation?",
+      "expectedKeywords": [
+        "encapsulation",
+        "decapsulation",
+        "header"
+      ],
+      "results": [
+        {
+          "sourceRef": "kb:03_networking_models#encapsulation-and-decapsulation",
+          "domainId": "03_networking_models",
+          "sectionTitle": "Encapsulation and decapsulation",
+          "score": 27.8085
+        }
+      ],
+      "domainHitAt1": true,
+      "domainHitAt4": true,
+      "evidenceHitAt1": true,
+      "evidenceHitAt4": true
+    },
+    {
+      "id": "D03-AR1",
+      "domainId": "03_networking_models",
+      "language": "ar",
+      "question": "ما هي طبقات نموذج OSI السبع؟",
+      "expectedKeywords": [
+        "OSI",
+        "seven",
+        "layer"
+      ],
+      "results": [
+        {
+          "sourceRef": "kb:03_networking_models#the-osi-seven-layer-model-iso-iec-7498-1",
+          "domainId": "03_networking_models",
+          "sectionTitle": "The OSI seven-layer model (ISO/IEC 7498-1)",
+          "score": 42.2408
+        },
+        {
+          "sourceRef": "kb:03_networking_models#osi-vs-tcp-ip",
+          "domainId": "03_networking_models",
+          "sectionTitle": "OSI vs TCP/IP",
+          "score": 31.2264
+        },
+        {
+          "sourceRef": "kb:03_networking_models#the-tcp-ip-model",
+          "domainId": "03_networking_models",
+          "sectionTitle": "The TCP/IP model",
+          "score": 23.7236
+        },
+        {
+          "sourceRef": "kb:03_networking_models#practice-questions",
+          "domainId": "03_networking_models",
+          "sectionTitle": "Practice questions",
+          "score": 13.6704
+        }
+      ],
+      "domainHitAt1": true,
+      "domainHitAt4": true,
+      "evidenceHitAt1": true,
+      "evidenceHitAt4": true
+    },
+    {
+      "id": "D03-AR2",
+      "domainId": "03_networking_models",
+      "language": "ar",
+      "question": "كيف يتم التغليف في نموذج TCP/IP؟",
+      "expectedKeywords": [
+        "encapsulation",
+        "TCP/IP"
+      ],
+      "results": [
+        {
+          "sourceRef": "kb:03_networking_models#encapsulation-and-decapsulation",
+          "domainId": "03_networking_models",
+          "sectionTitle": "Encapsulation and decapsulation",
+          "score": 35.6843
+        },
+        {
+          "sourceRef": "kb:13_transport_layer#tcp-transmission-control-protocol-rfc-9293",
+          "domainId": "13_transport_layer",
+          "sectionTitle": "TCP (Transmission Control Protocol, RFC 9293)",
+          "score": 33.3187
+        },
+        {
+          "sourceRef": "kb:03_networking_models#the-tcp-ip-model",
+          "domainId": "03_networking_models",
+          "sectionTitle": "The TCP/IP model",
+          "score": 29.6033
+        },
+        {
+          "sourceRef": "kb:03_networking_models#osi-vs-tcp-ip",
+          "domainId": "03_networking_models",
+          "sectionTitle": "OSI vs TCP/IP",
+          "score": 27.5809
+        }
+      ],
+      "domainHitAt1": true,
+      "domainHitAt4": true,
+      "evidenceHitAt1": true,
+      "evidenceHitAt4": true
+    },
+    {
+      "id": "D04-EN1",
+      "domainId": "04_network_devices",
+      "language": "en",
+      "question": "What is the difference between a router and a switch?",
+      "expectedKeywords": [
+        "router",
+        "switch",
+        "broadcast domain"
+      ],
+      "results": [
+        {
+          "sourceRef": "kb:04_network_devices#comparison-router-vs-switch-vs-hub",
+          "domainId": "04_network_devices",
+          "sectionTitle": "Comparison: router vs switch vs hub",
+          "score": 22.6983
+        },
+        {
+          "sourceRef": "kb:12_switching_lan#inter-vlan-routing",
+          "domainId": "12_switching_lan",
+          "sectionTitle": "Inter-VLAN routing",
+          "score": 20.7396
+        },
+        {
+          "sourceRef": "kb:04_network_devices#router",
+          "domainId": "04_network_devices",
+          "sectionTitle": "Router",
+          "score": 17.721
+        },
+        {
+          "sourceRef": "kb:04_network_devices#switch",
+          "domainId": "04_network_devices",
+          "sectionTitle": "Switch",
+          "score": 15.8662
+        }
+      ],
+      "domainHitAt1": true,
+      "domainHitAt4": true,
+      "evidenceHitAt1": true,
+      "evidenceHitAt4": true
+    },
+    {
+      "id": "D04-EN2",
+      "domainId": "04_network_devices",
+      "language": "en",
+      "question": "Which device regenerates signals at the physical layer?",
+      "expectedKeywords": [
+        "repeater",
+        "physical"
+      ],
+      "results": [
+        {
+          "sourceRef": "kb:04_network_devices#repeater",
+          "domainId": "04_network_devices",
+          "sectionTitle": "Repeater",
+          "score": 20.6003
+        },
+        {
+          "sourceRef": "kb:03_networking_models#the-osi-seven-layer-model-iso-iec-7498-1",
+          "domainId": "03_networking_models",
+          "sectionTitle": "The OSI seven-layer model (ISO/IEC 7498-1)",
+          "score": 18.7834
+        },
+        {
+          "sourceRef": "kb:16_wireless_networking#wireless-troubleshooting",
+          "domainId": "16_wireless_networking",
+          "sectionTitle": "Wireless troubleshooting",
+          "score": 17.188
+        },
+        {
+          "sourceRef": "kb:03_networking_models#encapsulation-and-decapsulation",
+          "domainId": "03_networking_models",
+          "sectionTitle": "Encapsulation and decapsulation",
+          "score": 12.58
+        }
+      ],
+      "domainHitAt1": true,
+      "domainHitAt4": true,
+      "evidenceHitAt1": true,
+      "evidenceHitAt4": true
+    },
+    {
+      "id": "D04-AR1",
+      "domainId": "04_network_devices",
+      "language": "ar",
+      "question": "ما وظيفة الموزع hub؟",
+      "expectedKeywords": [
+        "hub",
+        "collision",
+        "flood"
+      ],
+      "results": [
+        {
+          "sourceRef": "kb:04_network_devices#hub",
+          "domainId": "04_network_devices",
+          "sectionTitle": "Hub",
+          "score": 18.7678
+        },
+        {
+          "sourceRef": "kb:04_network_devices#comparison-router-vs-switch-vs-hub",
+          "domainId": "04_network_devices",
+          "sectionTitle": "Comparison: router vs switch vs hub",
+          "score": 18.4971
+        }
+      ],
+      "domainHitAt1": true,
+      "domainHitAt4": true,
+      "evidenceHitAt1": true,
+      "evidenceHitAt4": true
+    },
+    {
+      "id": "D04-AR2",
+      "domainId": "04_network_devices",
+      "language": "ar",
+      "question": "ما الفرق بين المبدل والموجه؟",
+      "expectedKeywords": [
+        "switch",
+        "router"
+      ],
+      "results": [
+        {
+          "sourceRef": "kb:04_network_devices#comparison-router-vs-switch-vs-hub",
+          "domainId": "04_network_devices",
+          "sectionTitle": "Comparison: router vs switch vs hub",
+          "score": 22.6983
+        },
+        {
+          "sourceRef": "kb:12_switching_lan#inter-vlan-routing",
+          "domainId": "12_switching_lan",
+          "sectionTitle": "Inter-VLAN routing",
+          "score": 20.7396
+        },
+        {
+          "sourceRef": "kb:04_network_devices#router",
+          "domainId": "04_network_devices",
+          "sectionTitle": "Router",
+          "score": 17.721
+        },
+        {
+          "sourceRef": "kb:04_network_devices#switch",
+          "domainId": "04_network_devices",
+          "sectionTitle": "Switch",
+          "score": 15.8662
+        }
+      ],
+      "domainHitAt1": true,
+      "domainHitAt4": true,
+      "evidenceHitAt1": true,
+      "evidenceHitAt4": true
+    },
+    {
+      "id": "D05-EN1",
+      "domainId": "05_transmission_media",
+      "language": "en",
+      "question": "Why is fiber optic cable immune to electromagnetic interference?",
+      "expectedKeywords": [
+        "fiber",
+        "light",
+        "interference"
+      ],
+      "results": [
+        {
+          "sourceRef": "kb:05_transmission_media#fiber-optic-cable",
+          "domainId": "05_transmission_media",
+          "sectionTitle": "Fiber optic cable",
+          "score": 41.4826
+        },
+        {
+          "sourceRef": "kb:16_wireless_networking#frequency-bands-and-channels",
+          "domainId": "16_wireless_networking",
+          "sectionTitle": "Frequency bands and channels",
+          "score": 35.7798
+        },
+        {
+          "sourceRef": "kb:05_transmission_media#practice-questions",
+          "domainId": "05_transmission_media",
+          "sectionTitle": "Practice questions",
+          "score": 35.471
+        },
+        {
+          "sourceRef": "kb:05_transmission_media#coaxial-cable",
+          "domainId": "05_transmission_media",
+          "sectionTitle": "Coaxial cable",
+          "score": 19.9593
+        }
+      ],
+      "domainHitAt1": true,
+      "domainHitAt4": true,
+      "evidenceHitAt1": true,
+      "evidenceHitAt4": true
+    },
+    {
+      "id": "D05-EN2",
+      "domainId": "05_transmission_media",
+      "language": "en",
+      "question": "What is the difference between bandwidth and throughput?",
+      "expectedKeywords": [
+        "bandwidth",
+        "throughput"
+      ],
+      "results": [
+        {
+          "sourceRef": "kb:05_transmission_media#practice-questions",
+          "domainId": "05_transmission_media",
+          "sectionTitle": "Practice questions",
+          "score": 24.8361
+        },
+        {
+          "sourceRef": "kb:05_transmission_media#performance-metrics",
+          "domainId": "05_transmission_media",
+          "sectionTitle": "Performance metrics",
+          "score": 23.9639
+        },
+        {
+          "sourceRef": "kb:21_monitoring_performance_qos#performance-metrics",
+          "domainId": "21_monitoring_performance_qos",
+          "sectionTitle": "Performance metrics",
+          "score": 18.0814
+        },
+        {
+          "sourceRef": "kb:05_transmission_media#fiber-optic-cable",
+          "domainId": "05_transmission_media",
+          "sectionTitle": "Fiber optic cable",
+          "score": 12.4389
+        }
+      ],
+      "domainHitAt1": true,
+      "domainHitAt4": true,
+      "evidenceHitAt1": true,
+      "evidenceHitAt4": true
+    },
+    {
+      "id": "D05-AR1",
+      "domainId": "05_transmission_media",
+      "language": "ar",
+      "question": "ما الفرق بين عرض النطاق ومعدل النقل؟",
+      "expectedKeywords": [
+        "bandwidth",
+        "throughput"
+      ],
+      "results": [
+        {
+          "sourceRef": "kb:05_transmission_media#practice-questions",
+          "domainId": "05_transmission_media",
+          "sectionTitle": "Practice questions",
+          "score": 16.1213
+        },
+        {
+          "sourceRef": "kb:05_transmission_media#performance-metrics",
+          "domainId": "05_transmission_media",
+          "sectionTitle": "Performance metrics",
+          "score": 15.0156
+        },
+        {
+          "sourceRef": "kb:05_transmission_media#fiber-optic-cable",
+          "domainId": "05_transmission_media",
+          "sectionTitle": "Fiber optic cable",
+          "score": 10.7813
+        },
+        {
+          "sourceRef": "kb:21_monitoring_performance_qos#performance-metrics",
+          "domainId": "21_monitoring_performance_qos",
+          "sectionTitle": "Performance metrics",
+          "score": 7.5526
+        }
+      ],
+      "domainHitAt1": true,
+      "domainHitAt4": true,
+      "evidenceHitAt1": true,
+      "evidenceHitAt4": true
+    },
+    {
+      "id": "D05-AR2",
+      "domainId": "05_transmission_media",
+      "language": "ar",
+      "question": "ما هو تذبذب التأخير jitter؟",
+      "expectedKeywords": [
+        "jitter",
+        "delay",
+        "variation"
+      ],
+      "results": [
+        {
+          "sourceRef": "kb:05_transmission_media#performance-metrics",
+          "domainId": "05_transmission_media",
+          "sectionTitle": "Performance metrics",
+          "score": 32.6706
+        },
+        {
+          "sourceRef": "kb:21_monitoring_performance_qos#performance-metrics",
+          "domainId": "21_monitoring_performance_qos",
+          "sectionTitle": "Performance metrics",
+          "score": 27.9425
+        },
+        {
+          "sourceRef": "kb:05_transmission_media#duplex-modes",
+          "domainId": "05_transmission_media",
+          "sectionTitle": "Duplex modes",
+          "score": 10.9191
+        },
+        {
+          "sourceRef": "kb:13_transport_layer#tcp-vs-udp",
+          "domainId": "13_transport_layer",
+          "sectionTitle": "TCP vs UDP",
+          "score": 10.5249
+        }
+      ],
+      "domainHitAt1": true,
+      "domainHitAt4": true,
+      "evidenceHitAt1": true,
+      "evidenceHitAt4": true
+    },
+    {
+      "id": "D06-EN1",
+      "domainId": "06_ethernet_mac",
+      "language": "en",
+      "question": "How does a switch learn MAC addresses?",
+      "expectedKeywords": [
+        "switch",
+        "MAC address table",
+        "learn"
+      ],
+      "results": [
+        {
+          "sourceRef": "kb:06_ethernet_mac#mac-addresses",
+          "domainId": "06_ethernet_mac",
+          "sectionTitle": "MAC addresses",
+          "score": 32.3102
+        },
+        {
+          "sourceRef": "kb:06_ethernet_mac#switch-mac-learning-and-forwarding",
+          "domainId": "06_ethernet_mac",
+          "sectionTitle": "Switch MAC learning and forwarding",
+          "score": 25.476
+        },
+        {
+          "sourceRef": "kb:12_switching_lan#switch-operation",
+          "domainId": "12_switching_lan",
+          "sectionTitle": "Switch operation",
+          "score": 23.8556
+        },
+        {
+          "sourceRef": "kb:04_network_devices#switch",
+          "domainId": "04_network_devices",
+          "sectionTitle": "Switch",
+          "score": 23.783
+        }
+      ],
+      "domainHitAt1": true,
+      "domainHitAt4": true,
+      "evidenceHitAt1": false,
+      "evidenceHitAt4": true
+    },
+    {
+      "id": "D06-EN2",
+      "domainId": "06_ethernet_mac",
+      "language": "en",
+      "question": "What is the purpose of the FCS field in an Ethernet frame?",
+      "expectedKeywords": [
+        "FCS",
+        "CRC",
+        "error"
+      ],
+      "results": [
+        {
+          "sourceRef": "kb:06_ethernet_mac#ethernet-ii-frame-structure",
+          "domainId": "06_ethernet_mac",
+          "sectionTitle": "Ethernet II frame structure",
+          "score": 39.0061
+        },
+        {
+          "sourceRef": "kb:06_ethernet_mac#practice-questions",
+          "domainId": "06_ethernet_mac",
+          "sectionTitle": "Practice questions",
+          "score": 37.5004
+        },
+        {
+          "sourceRef": "kb:06_ethernet_mac#basic-ethernet-troubleshooting",
+          "domainId": "06_ethernet_mac",
+          "sectionTitle": "Basic Ethernet troubleshooting",
+          "score": 23.1914
+        },
+        {
+          "sourceRef": "kb:06_ethernet_mac#ethernet-overview",
+          "domainId": "06_ethernet_mac",
+          "sectionTitle": "Ethernet overview",
+          "score": 21.2637
+        }
+      ],
+      "domainHitAt1": true,
+      "domainHitAt4": true,
+      "evidenceHitAt1": true,
+      "evidenceHitAt4": true
+    },
+    {
+      "id": "D06-AR1",
+      "domainId": "06_ethernet_mac",
+      "language": "ar",
+      "question": "ما هو مجال التصادم ومجال البث؟",
+      "expectedKeywords": [
+        "collision domain",
+        "broadcast domain"
+      ],
+      "results": [
+        {
+          "sourceRef": "kb:06_ethernet_mac#collision-and-broadcast-domains",
+          "domainId": "06_ethernet_mac",
+          "sectionTitle": "Collision and broadcast domains",
+          "score": 30.3157
+        },
+        {
+          "sourceRef": "kb:06_ethernet_mac#unicast-multicast-broadcast",
+          "domainId": "06_ethernet_mac",
+          "sectionTitle": "Unicast, multicast, broadcast",
+          "score": 16.2112
+        },
+        {
+          "sourceRef": "kb:06_ethernet_mac#ethernet-overview",
+          "domainId": "06_ethernet_mac",
+          "sectionTitle": "Ethernet overview",
+          "score": 11.784
+        },
+        {
+          "sourceRef": "kb:06_ethernet_mac#mac-addresses",
+          "domainId": "06_ethernet_mac",
+          "sectionTitle": "MAC addresses",
+          "score": 9.8646
+        }
+      ],
+      "domainHitAt1": true,
+      "domainHitAt4": true,
+      "evidenceHitAt1": true,
+      "evidenceHitAt4": true
+    },
+    {
+      "id": "D06-AR2",
+      "domainId": "06_ethernet_mac",
+      "language": "ar",
+      "question": "كيف يتعلم المبدل عناوين MAC؟",
+      "expectedKeywords": [
+        "switch",
+        "MAC",
+        "learn"
+      ],
+      "results": [
+        {
+          "sourceRef": "kb:06_ethernet_mac#switch-mac-learning-and-forwarding",
+          "domainId": "06_ethernet_mac",
+          "sectionTitle": "Switch MAC learning and forwarding",
+          "score": 23.3641
+        },
+        {
+          "sourceRef": "kb:07_address_resolution#link-layer-address-resolution",
+          "domainId": "07_address_resolution",
+          "sectionTitle": "Link-layer address resolution",
+          "score": 22.9166
+        },
+        {
+          "sourceRef": "kb:06_ethernet_mac#mac-addresses",
+          "domainId": "06_ethernet_mac",
+          "sectionTitle": "MAC addresses",
+          "score": 22.3466
+        },
+        {
+          "sourceRef": "kb:04_network_devices#comparison-router-vs-switch-vs-hub",
+          "domainId": "04_network_devices",
+          "sectionTitle": "Comparison: router vs switch vs hub",
+          "score": 21.296
+        }
+      ],
+      "domainHitAt1": true,
+      "domainHitAt4": true,
+      "evidenceHitAt1": true,
+      "evidenceHitAt4": true
+    },
+    {
+      "id": "D07-EN1",
+      "domainId": "07_address_resolution",
+      "language": "en",
+      "question": "How does ARP resolve an IPv4 address to a MAC address?",
+      "expectedKeywords": [
+        "ARP",
+        "broadcast",
+        "MAC"
+      ],
+      "results": [
+        {
+          "sourceRef": "kb:07_address_resolution#arp-address-resolution-protocol-rfc-826",
+          "domainId": "07_address_resolution",
+          "sectionTitle": "ARP (Address Resolution Protocol, RFC 826)",
+          "score": 44.0619
+        },
+        {
+          "sourceRef": "kb:07_address_resolution#link-layer-address-resolution",
+          "domainId": "07_address_resolution",
+          "sectionTitle": "Link-layer address resolution",
+          "score": 42.53
+        },
+        {
+          "sourceRef": "kb:07_address_resolution#why-address-resolution",
+          "domainId": "07_address_resolution",
+          "sectionTitle": "Why address resolution?",
+          "score": 34.8807
+        },
+        {
+          "sourceRef": "kb:07_address_resolution#common-arp-problems",
+          "domainId": "07_address_resolution",
+          "sectionTitle": "Common ARP problems",
+          "score": 34.211
+        }
+      ],
+      "domainHitAt1": true,
+      "domainHitAt4": true,
+      "evidenceHitAt1": true,
+      "evidenceHitAt4": true
+    },
+    {
+      "id": "D07-EN2",
+      "domainId": "07_address_resolution",
+      "language": "en",
+      "question": "What replaces ARP in IPv6?",
+      "expectedKeywords": [
+        "Neighbor Discovery",
+        "ICMPv6"
+      ],
+      "results": [
+        {
+          "sourceRef": "kb:07_address_resolution#practice-questions",
+          "domainId": "07_address_resolution",
+          "sectionTitle": "Practice questions",
+          "score": 39.1482
+        },
+        {
+          "sourceRef": "kb:07_address_resolution#arp-address-resolution-protocol-rfc-826",
+          "domainId": "07_address_resolution",
+          "sectionTitle": "ARP (Address Resolution Protocol, RFC 826)",
+          "score": 37.5398
+        },
+        {
+          "sourceRef": "kb:07_address_resolution#ipv6-neighbor-discovery-rfc-4861",
+          "domainId": "07_address_resolution",
+          "sectionTitle": "IPv6 Neighbor Discovery (RFC 4861)",
+          "score": 35.9108
+        },
+        {
+          "sourceRef": "kb:07_address_resolution#common-arp-problems",
+          "domainId": "07_address_resolution",
+          "sectionTitle": "Common ARP problems",
+          "score": 31.782
+        }
+      ],
+      "domainHitAt1": true,
+      "domainHitAt4": true,
+      "evidenceHitAt1": true,
+      "evidenceHitAt4": true
+    },
+    {
+      "id": "D07-AR1",
+      "domainId": "07_address_resolution",
+      "language": "ar",
+      "question": "كيف يعمل بروتوكول تحليل العنوان ARP؟",
+      "expectedKeywords": [
+        "ARP",
+        "MAC",
+        "broadcast"
+      ],
+      "results": [
+        {
+          "sourceRef": "kb:07_address_resolution#arp-address-resolution-protocol-rfc-826",
+          "domainId": "07_address_resolution",
+          "sectionTitle": "ARP (Address Resolution Protocol, RFC 826)",
+          "score": 37.5398
+        },
+        {
+          "sourceRef": "kb:07_address_resolution#common-arp-problems",
+          "domainId": "07_address_resolution",
+          "sectionTitle": "Common ARP problems",
+          "score": 31.782
+        },
+        {
+          "sourceRef": "kb:07_address_resolution#practice-questions",
+          "domainId": "07_address_resolution",
+          "sectionTitle": "Practice questions",
+          "score": 31.0704
+        },
+        {
+          "sourceRef": "kb:07_address_resolution#link-layer-address-resolution",
+          "domainId": "07_address_resolution",
+          "sectionTitle": "Link-layer address resolution",
+          "score": 28.6929
+        }
+      ],
+      "domainHitAt1": true,
+      "domainHitAt4": true,
+      "evidenceHitAt1": true,
+      "evidenceHitAt4": true
+    },
+    {
+      "id": "D07-AR2",
+      "domainId": "07_address_resolution",
+      "language": "ar",
+      "question": "ما هو بروتوكول اكتشاف الجيران في IPv6؟",
+      "expectedKeywords": [
+        "Neighbor Discovery",
+        "ICMPv6",
+        "NDP"
+      ],
+      "results": [
+        {
+          "sourceRef": "kb:07_address_resolution#ipv6-neighbor-discovery-rfc-4861",
+          "domainId": "07_address_resolution",
+          "sectionTitle": "IPv6 Neighbor Discovery (RFC 4861)",
+          "score": 51.4696
+        },
+        {
+          "sourceRef": "kb:10_ipv6#slaac-and-neighbor-discovery",
+          "domainId": "10_ipv6",
+          "sectionTitle": "SLAAC and Neighbor Discovery",
+          "score": 43.2864
+        },
+        {
+          "sourceRef": "kb:07_address_resolution#practice-questions",
+          "domainId": "07_address_resolution",
+          "sectionTitle": "Practice questions",
+          "score": 33.8075
+        },
+        {
+          "sourceRef": "kb:10_ipv6#ipv6-vs-ipv4",
+          "domainId": "10_ipv6",
+          "sectionTitle": "IPv6 vs IPv4",
+          "score": 20.5956
+        }
+      ],
+      "domainHitAt1": true,
+      "domainHitAt4": true,
+      "evidenceHitAt1": true,
+      "evidenceHitAt4": true
+    },
+    {
+      "id": "D08-EN1",
+      "domainId": "08_ipv4_addressing",
+      "language": "en",
+      "question": "What are the RFC 1918 private IPv4 address ranges?",
+      "expectedKeywords": [
+        "10.0.0.0/8",
+        "172.16.0.0/12",
+        "192.168.0.0/16"
+      ],
+      "results": [
+        {
+          "sourceRef": "kb:08_ipv4_addressing#public-and-private-addresses-rfc-1918",
+          "domainId": "08_ipv4_addressing",
+          "sectionTitle": "Public and private addresses (RFC 1918)",
+          "score": 45.9059
+        },
+        {
+          "sourceRef": "kb:08_ipv4_addressing#basic-address-configuration",
+          "domainId": "08_ipv4_addressing",
+          "sectionTitle": "Basic address configuration",
+          "score": 26.3961
+        },
+        {
+          "sourceRef": "kb:08_ipv4_addressing#ipv4-address-structure",
+          "domainId": "08_ipv4_addressing",
+          "sectionTitle": "IPv4 address structure",
+          "score": 24.8174
+        },
+        {
+          "sourceRef": "kb:08_ipv4_addressing#special-use-addresses",
+          "domainId": "08_ipv4_addressing",
+          "sectionTitle": "Special-use addresses",
+          "score": 23.2183
+        }
+      ],
+      "domainHitAt1": true,
+      "domainHitAt4": true,
+      "evidenceHitAt1": true,
+      "evidenceHitAt4": true
+    },
+    {
+      "id": "D08-EN2",
+      "domainId": "08_ipv4_addressing",
+      "language": "en",
+      "question": "What does a 169.254 address indicate?",
+      "expectedKeywords": [
+        "APIPA",
+        "link-local",
+        "DHCP"
+      ],
+      "results": [
+        {
+          "sourceRef": "kb:08_ipv4_addressing#apipa-diagnosis",
+          "domainId": "08_ipv4_addressing",
+          "sectionTitle": "APIPA diagnosis",
+          "score": 46.7614
+        },
+        {
+          "sourceRef": "kb:18_troubleshooting#ad-hoc-diagnostics-by-symptom",
+          "domainId": "18_troubleshooting",
+          "sectionTitle": "Ad-hoc diagnostics by symptom",
+          "score": 33.7595
+        },
+        {
+          "sourceRef": "kb:08_ipv4_addressing#practice-questions",
+          "domainId": "08_ipv4_addressing",
+          "sectionTitle": "Practice questions",
+          "score": 31.8575
+        },
+        {
+          "sourceRef": "kb:08_ipv4_addressing#special-use-addresses",
+          "domainId": "08_ipv4_addressing",
+          "sectionTitle": "Special-use addresses",
+          "score": 27.9563
+        }
+      ],
+      "domainHitAt1": true,
+      "domainHitAt4": true,
+      "evidenceHitAt1": true,
+      "evidenceHitAt4": true
+    },
+    {
+      "id": "D08-AR1",
+      "domainId": "08_ipv4_addressing",
+      "language": "ar",
+      "question": "ما هي عناوين IPv4 الخاصة؟",
+      "expectedKeywords": [
+        "10.0.0.0/8",
+        "172.16.0.0/12",
+        "192.168.0.0/16"
+      ],
+      "results": [
+        {
+          "sourceRef": "kb:08_ipv4_addressing#public-and-private-addresses-rfc-1918",
+          "domainId": "08_ipv4_addressing",
+          "sectionTitle": "Public and private addresses (RFC 1918)",
+          "score": 41.815
+        },
+        {
+          "sourceRef": "kb:08_ipv4_addressing#basic-address-configuration",
+          "domainId": "08_ipv4_addressing",
+          "sectionTitle": "Basic address configuration",
+          "score": 26.3961
+        },
+        {
+          "sourceRef": "kb:08_ipv4_addressing#ipv4-address-structure",
+          "domainId": "08_ipv4_addressing",
+          "sectionTitle": "IPv4 address structure",
+          "score": 24.8174
+        },
+        {
+          "sourceRef": "kb:08_ipv4_addressing#special-use-addresses",
+          "domainId": "08_ipv4_addressing",
+          "sectionTitle": "Special-use addresses",
+          "score": 19.2277
+        }
+      ],
+      "domainHitAt1": true,
+      "domainHitAt4": true,
+      "evidenceHitAt1": true,
+      "evidenceHitAt4": true
+    },
+    {
+      "id": "D08-AR2",
+      "domainId": "08_ipv4_addressing",
+      "language": "ar",
+      "question": "ماذا يعني عنوان 169.254؟",
+      "expectedKeywords": [
+        "APIPA",
+        "link-local",
+        "DHCP"
+      ],
+      "results": [
+        {
+          "sourceRef": "kb:08_ipv4_addressing#apipa-diagnosis",
+          "domainId": "08_ipv4_addressing",
+          "sectionTitle": "APIPA diagnosis",
+          "score": 46.7614
+        },
+        {
+          "sourceRef": "kb:18_troubleshooting#ad-hoc-diagnostics-by-symptom",
+          "domainId": "18_troubleshooting",
+          "sectionTitle": "Ad-hoc diagnostics by symptom",
+          "score": 33.7595
+        },
+        {
+          "sourceRef": "kb:08_ipv4_addressing#special-use-addresses",
+          "domainId": "08_ipv4_addressing",
+          "sectionTitle": "Special-use addresses",
+          "score": 27.9563
+        },
+        {
+          "sourceRef": "kb:08_ipv4_addressing#practice-questions",
+          "domainId": "08_ipv4_addressing",
+          "sectionTitle": "Practice questions",
+          "score": 27.6312
+        }
+      ],
+      "domainHitAt1": true,
+      "domainHitAt4": true,
+      "evidenceHitAt1": true,
+      "evidenceHitAt4": true
+    },
+    {
+      "id": "D09-EN1",
+      "domainId": "09_subnetting",
+      "language": "en",
+      "question": "How many usable hosts are in a /27 subnet?",
+      "expectedKeywords": [
+        "30",
+        "usable",
+        "/27"
+      ],
+      "results": [
+        {
+          "sourceRef": "kb:19_cloud_virtual_networking#virtual-networks-subnets-and-routing",
+          "domainId": "19_cloud_virtual_networking",
+          "sectionTitle": "Virtual networks, subnets, and routing",
+          "score": 49.8757
+        },
+        {
+          "sourceRef": "kb:09_subnetting#vlsm-variable-length-subnet-masking",
+          "domainId": "09_subnetting",
+          "sectionTitle": "VLSM (Variable Length Subnet Masking)",
+          "score": 41.5672
+        },
+        {
+          "sourceRef": "kb:09_subnetting#practice-questions",
+          "domainId": "09_subnetting",
+          "sectionTitle": "Practice questions",
+          "score": 33.0896
+        },
+        {
+          "sourceRef": "kb:19_cloud_virtual_networking#cloud-troubleshooting-checklist",
+          "domainId": "19_cloud_virtual_networking",
+          "sectionTitle": "Cloud troubleshooting checklist",
+          "score": 31.4464
+        }
+      ],
+      "domainHitAt1": false,
+      "domainHitAt4": true,
+      "evidenceHitAt1": false,
+      "evidenceHitAt4": true
+    },
+    {
+      "id": "D09-EN2",
+      "domainId": "09_subnetting",
+      "language": "en",
+      "question": "How do you find the subnet for 192.168.1.70/26?",
+      "expectedKeywords": [
+        "64",
+        "block size",
+        "192.168.1.64/26"
+      ],
+      "results": [
+        {
+          "sourceRef": "kb:09_subnetting#finding-the-subnet-for-an-address",
+          "domainId": "09_subnetting",
+          "sectionTitle": "Finding the subnet for an address",
+          "score": 50.8372
+        },
+        {
+          "sourceRef": "kb:19_cloud_virtual_networking#virtual-networks-subnets-and-routing",
+          "domainId": "19_cloud_virtual_networking",
+          "sectionTitle": "Virtual networks, subnets, and routing",
+          "score": 49.8757
+        },
+        {
+          "sourceRef": "kb:09_subnetting#vlsm-variable-length-subnet-masking",
+          "domainId": "09_subnetting",
+          "sectionTitle": "VLSM (Variable Length Subnet Masking)",
+          "score": 40.1056
+        },
+        {
+          "sourceRef": "kb:19_cloud_virtual_networking#cloud-troubleshooting-checklist",
+          "domainId": "19_cloud_virtual_networking",
+          "sectionTitle": "Cloud troubleshooting checklist",
+          "score": 31.4464
+        }
+      ],
+      "domainHitAt1": true,
+      "domainHitAt4": true,
+      "evidenceHitAt1": true,
+      "evidenceHitAt4": true
+    },
+    {
+      "id": "D09-AR1",
+      "domainId": "09_subnetting",
+      "language": "ar",
+      "question": "كم عدد المضيفات القابلة للاستخدام في /27؟",
+      "expectedKeywords": [
+        "30",
+        "usable",
+        "/27"
+      ],
+      "results": [
+        {
+          "sourceRef": "kb:09_subnetting#vlsm-variable-length-subnet-masking",
+          "domainId": "09_subnetting",
+          "sectionTitle": "VLSM (Variable Length Subnet Masking)",
+          "score": 24.9256
+        },
+        {
+          "sourceRef": "kb:09_subnetting#verified-worked-examples",
+          "domainId": "09_subnetting",
+          "sectionTitle": "Verified worked examples",
+          "score": 22.324
+        },
+        {
+          "sourceRef": "kb:09_subnetting#practice-questions",
+          "domainId": "09_subnetting",
+          "sectionTitle": "Practice questions",
+          "score": 20.6286
+        },
+        {
+          "sourceRef": "kb:09_subnetting#formulas",
+          "domainId": "09_subnetting",
+          "sectionTitle": "Formulas",
+          "score": 14.4673
+        }
+      ],
+      "domainHitAt1": true,
+      "domainHitAt4": true,
+      "evidenceHitAt1": true,
+      "evidenceHitAt4": true
+    },
+    {
+      "id": "D09-AR2",
+      "domainId": "09_subnetting",
+      "language": "ar",
+      "question": "ما هو حجم الكتلة في الشبكة الفرعية /26؟",
+      "expectedKeywords": [
+        "64",
+        "block size",
+        "/26"
+      ],
+      "results": [
+        {
+          "sourceRef": "kb:19_cloud_virtual_networking#virtual-networks-subnets-and-routing",
+          "domainId": "19_cloud_virtual_networking",
+          "sectionTitle": "Virtual networks, subnets, and routing",
+          "score": 54.0256
+        },
+        {
+          "sourceRef": "kb:09_subnetting#finding-the-subnet-for-an-address",
+          "domainId": "09_subnetting",
+          "sectionTitle": "Finding the subnet for an address",
+          "score": 40.1541
+        },
+        {
+          "sourceRef": "kb:19_cloud_virtual_networking#cloud-troubleshooting-checklist",
+          "domainId": "19_cloud_virtual_networking",
+          "sectionTitle": "Cloud troubleshooting checklist",
+          "score": 35.7611
+        },
+        {
+          "sourceRef": "kb:09_subnetting#vlsm-variable-length-subnet-masking",
+          "domainId": "09_subnetting",
+          "sectionTitle": "VLSM (Variable Length Subnet Masking)",
+          "score": 32.0765
+        }
+      ],
+      "domainHitAt1": false,
+      "domainHitAt4": true,
+      "evidenceHitAt1": false,
+      "evidenceHitAt4": true
+    },
+    {
+      "id": "D10-EN1",
+      "domainId": "10_ipv6",
+      "language": "en",
+      "question": "What is the difference between link-local and global unicast IPv6 addresses?",
+      "expectedKeywords": [
+        "link-local",
+        "global unicast",
+        "fe80"
+      ],
+      "results": [
+        {
+          "sourceRef": "kb:10_ipv6#prefixes-and-common-address-types",
+          "domainId": "10_ipv6",
+          "sectionTitle": "Prefixes and common address types",
+          "score": 47.1168
+        },
+        {
+          "sourceRef": "kb:08_ipv4_addressing#special-use-addresses",
+          "domainId": "08_ipv4_addressing",
+          "sectionTitle": "Special-use addresses",
+          "score": 35.6824
+        },
+        {
+          "sourceRef": "kb:08_ipv4_addressing#apipa-diagnosis",
+          "domainId": "08_ipv4_addressing",
+          "sectionTitle": "APIPA diagnosis",
+          "score": 33.5455
+        },
+        {
+          "sourceRef": "kb:10_ipv6#practice-questions",
+          "domainId": "10_ipv6",
+          "sectionTitle": "Practice questions",
+          "score": 28.6163
+        }
+      ],
+      "domainHitAt1": true,
+      "domainHitAt4": true,
+      "evidenceHitAt1": true,
+      "evidenceHitAt4": true
+    },
+    {
+      "id": "D10-EN2",
+      "domainId": "10_ipv6",
+      "language": "en",
+      "question": "How does SLAAC configure an IPv6 address?",
+      "expectedKeywords": [
+        "SLAAC",
+        "router advertisement",
+        "prefix"
+      ],
+      "results": [
+        {
+          "sourceRef": "kb:10_ipv6#slaac-and-neighbor-discovery",
+          "domainId": "10_ipv6",
+          "sectionTitle": "SLAAC and Neighbor Discovery",
+          "score": 34.9609
+        },
+        {
+          "sourceRef": "kb:10_ipv6#ipv6-vs-ipv4",
+          "domainId": "10_ipv6",
+          "sectionTitle": "IPv6 vs IPv4",
+          "score": 26.0626
+        },
+        {
+          "sourceRef": "kb:10_ipv6#ipv6-address-structure",
+          "domainId": "10_ipv6",
+          "sectionTitle": "IPv6 address structure",
+          "score": 25.1845
+        },
+        {
+          "sourceRef": "kb:10_ipv6#prefixes-and-common-address-types",
+          "domainId": "10_ipv6",
+          "sectionTitle": "Prefixes and common address types",
+          "score": 23.5794
+        }
+      ],
+      "domainHitAt1": true,
+      "domainHitAt4": true,
+      "evidenceHitAt1": true,
+      "evidenceHitAt4": true
+    },
+    {
+      "id": "D10-AR1",
+      "domainId": "10_ipv6",
+      "language": "ar",
+      "question": "ما هو عنوان محلي الرابط في IPv6؟",
+      "expectedKeywords": [
+        "link-local",
+        "fe80"
+      ],
+      "results": [
+        {
+          "sourceRef": "kb:10_ipv6#prefixes-and-common-address-types",
+          "domainId": "10_ipv6",
+          "sectionTitle": "Prefixes and common address types",
+          "score": 34.3674
+        },
+        {
+          "sourceRef": "kb:10_ipv6#practice-questions",
+          "domainId": "10_ipv6",
+          "sectionTitle": "Practice questions",
+          "score": 28.6163
+        },
+        {
+          "sourceRef": "kb:10_ipv6#ipv6-address-structure",
+          "domainId": "10_ipv6",
+          "sectionTitle": "IPv6 address structure",
+          "score": 25.1845
+        },
+        {
+          "sourceRef": "kb:07_address_resolution#ipv6-neighbor-discovery-rfc-4861",
+          "domainId": "07_address_resolution",
+          "sectionTitle": "IPv6 Neighbor Discovery (RFC 4861)",
+          "score": 18.3399
+        }
+      ],
+      "domainHitAt1": true,
+      "domainHitAt4": true,
+      "evidenceHitAt1": true,
+      "evidenceHitAt4": true
+    },
+    {
+      "id": "D10-AR2",
+      "domainId": "10_ipv6",
+      "language": "ar",
+      "question": "كيف يعمل التكوين التلقائي للعنوان SLAAC؟",
+      "expectedKeywords": [
+        "SLAAC",
+        "prefix",
+        "router"
+      ],
+      "results": [
+        {
+          "sourceRef": "kb:10_ipv6#slaac-and-neighbor-discovery",
+          "domainId": "10_ipv6",
+          "sectionTitle": "SLAAC and Neighbor Discovery",
+          "score": 28.0851
+        },
+        {
+          "sourceRef": "kb:10_ipv6#ipv6-vs-ipv4",
+          "domainId": "10_ipv6",
+          "sectionTitle": "IPv6 vs IPv4",
+          "score": 17.6846
+        },
+        {
+          "sourceRef": "kb:10_ipv6#ipv6-address-structure",
+          "domainId": "10_ipv6",
+          "sectionTitle": "IPv6 address structure",
+          "score": 16.922
+        },
+        {
+          "sourceRef": "kb:10_ipv6#prefixes-and-common-address-types",
+          "domainId": "10_ipv6",
+          "sectionTitle": "Prefixes and common address types",
+          "score": 16.8575
+        }
+      ],
+      "domainHitAt1": true,
+      "domainHitAt4": true,
+      "evidenceHitAt1": true,
+      "evidenceHitAt4": true
+    },
+    {
+      "id": "D11-EN1",
+      "domainId": "11_routing",
+      "language": "en",
+      "question": "How does a router use longest prefix match?",
+      "expectedKeywords": [
+        "longest prefix match",
+        "routing table"
+      ],
+      "results": [
+        {
+          "sourceRef": "kb:11_routing#practice-questions",
+          "domainId": "11_routing",
+          "sectionTitle": "Practice questions",
+          "score": 30.3304
+        },
+        {
+          "sourceRef": "kb:11_routing#packet-forwarding-and-routing-tables",
+          "domainId": "11_routing",
+          "sectionTitle": "Packet forwarding and routing tables",
+          "score": 29.1254
+        },
+        {
+          "sourceRef": "kb:09_subnetting#binary-decimal-and-cidr-basics",
+          "domainId": "09_subnetting",
+          "sectionTitle": "Binary, decimal, and CIDR basics",
+          "score": 20.3033
+        },
+        {
+          "sourceRef": "kb:11_routing#purpose-of-routing",
+          "domainId": "11_routing",
+          "sectionTitle": "Purpose of routing",
+          "score": 17.7553
+        }
+      ],
+      "domainHitAt1": true,
+      "domainHitAt4": true,
+      "evidenceHitAt1": true,
+      "evidenceHitAt4": true
+    },
+    {
+      "id": "D11-EN2",
+      "domainId": "11_routing",
+      "language": "en",
+      "question": "Which routing protocol uses TCP port 179?",
+      "expectedKeywords": [
+        "BGP",
+        "TCP",
+        "179"
+      ],
+      "results": [
+        {
+          "sourceRef": "kb:13_transport_layer#tcp-transmission-control-protocol-rfc-9293",
+          "domainId": "13_transport_layer",
+          "sectionTitle": "TCP (Transmission Control Protocol, RFC 9293)",
+          "score": 35.4928
+        },
+        {
+          "sourceRef": "kb:11_routing#practice-questions",
+          "domainId": "11_routing",
+          "sectionTitle": "Practice questions",
+          "score": 34.1725
+        },
+        {
+          "sourceRef": "kb:11_routing#static-vs-dynamic-routing",
+          "domainId": "11_routing",
+          "sectionTitle": "Static vs dynamic routing",
+          "score": 27.8703
+        },
+        {
+          "sourceRef": "kb:11_routing#routing-troubleshooting",
+          "domainId": "11_routing",
+          "sectionTitle": "Routing troubleshooting",
+          "score": 25.7384
+        }
+      ],
+      "domainHitAt1": false,
+      "domainHitAt4": true,
+      "evidenceHitAt1": false,
+      "evidenceHitAt4": true
+    },
+    {
+      "id": "D11-AR1",
+      "domainId": "11_routing",
+      "language": "ar",
+      "question": "ما الفرق بين التوجيه الثابت والتوجيه الديناميكي؟",
+      "expectedKeywords": [
+        "static",
+        "dynamic"
+      ],
+      "results": [
+        {
+          "sourceRef": "kb:11_routing#static-vs-dynamic-routing",
+          "domainId": "11_routing",
+          "sectionTitle": "Static vs dynamic routing",
+          "score": 28.1235
+        },
+        {
+          "sourceRef": "kb:11_routing#routing-troubleshooting",
+          "domainId": "11_routing",
+          "sectionTitle": "Routing troubleshooting",
+          "score": 20.0152
+        },
+        {
+          "sourceRef": "kb:11_routing#packet-forwarding-and-routing-tables",
+          "domainId": "11_routing",
+          "sectionTitle": "Packet forwarding and routing tables",
+          "score": 19.5891
+        },
+        {
+          "sourceRef": "kb:11_routing#purpose-of-routing",
+          "domainId": "11_routing",
+          "sectionTitle": "Purpose of routing",
+          "score": 15.1377
+        }
+      ],
+      "domainHitAt1": true,
+      "domainHitAt4": true,
+      "evidenceHitAt1": true,
+      "evidenceHitAt4": true
+    },
+    {
+      "id": "D11-AR2",
+      "domainId": "11_routing",
+      "language": "ar",
+      "question": "ما هو بروتوكول OSPF؟",
+      "expectedKeywords": [
+        "OSPF",
+        "link-state"
+      ],
+      "results": [
+        {
+          "sourceRef": "kb:11_routing#rip-ospf-bgp",
+          "domainId": "11_routing",
+          "sectionTitle": "RIP, OSPF, BGP",
+          "score": 33.0375
+        },
+        {
+          "sourceRef": "kb:11_routing#purpose-of-routing",
+          "domainId": "11_routing",
+          "sectionTitle": "Purpose of routing",
+          "score": 11.0414
+        },
+        {
+          "sourceRef": "kb:07_address_resolution#link-layer-address-resolution",
+          "domainId": "07_address_resolution",
+          "sectionTitle": "Link-layer address resolution",
+          "score": 6.351
+        },
+        {
+          "sourceRef": "kb:06_ethernet_mac#mac-addresses",
+          "domainId": "06_ethernet_mac",
+          "sectionTitle": "MAC addresses",
+          "score": 5.983
+        }
+      ],
+      "domainHitAt1": true,
+      "domainHitAt4": true,
+      "evidenceHitAt1": true,
+      "evidenceHitAt4": true
+    },
+    {
+      "id": "D12-EN1",
+      "domainId": "12_switching_lan",
+      "language": "en",
+      "question": "What is the purpose of an 802.1Q trunk tag?",
+      "expectedKeywords": [
+        "802.1Q",
+        "VLAN",
+        "trunk"
+      ],
+      "results": [
+        {
+          "sourceRef": "kb:12_switching_lan#access-and-trunk-ports-ieee-802-1q",
+          "domainId": "12_switching_lan",
+          "sectionTitle": "Access and trunk ports (IEEE 802.1Q)",
+          "score": 49.5583
+        },
+        {
+          "sourceRef": "kb:12_switching_lan#practice-questions",
+          "domainId": "12_switching_lan",
+          "sectionTitle": "Practice questions",
+          "score": 28.7481
+        },
+        {
+          "sourceRef": "kb:12_switching_lan#basic-switch-configuration-concepts",
+          "domainId": "12_switching_lan",
+          "sectionTitle": "Basic switch configuration concepts",
+          "score": 13.9421
+        },
+        {
+          "sourceRef": "kb:12_switching_lan#inter-vlan-routing",
+          "domainId": "12_switching_lan",
+          "sectionTitle": "Inter-VLAN routing",
+          "score": 11.9277
+        }
+      ],
+      "domainHitAt1": true,
+      "domainHitAt4": true,
+      "evidenceHitAt1": true,
+      "evidenceHitAt4": true
+    },
+    {
+      "id": "D12-EN2",
+      "domainId": "12_switching_lan",
+      "language": "en",
+      "question": "Why is Spanning Tree Protocol needed?",
+      "expectedKeywords": [
+        "STP",
+        "loop",
+        "broadcast"
+      ],
+      "results": [
+        {
+          "sourceRef": "kb:12_switching_lan#spanning-tree-protocol-stp",
+          "domainId": "12_switching_lan",
+          "sectionTitle": "Spanning Tree Protocol (STP)",
+          "score": 51.1375
+        },
+        {
+          "sourceRef": "kb:12_switching_lan#practice-questions",
+          "domainId": "12_switching_lan",
+          "sectionTitle": "Practice questions",
+          "score": 16.0839
+        },
+        {
+          "sourceRef": "kb:12_switching_lan#basic-switch-configuration-concepts",
+          "domainId": "12_switching_lan",
+          "sectionTitle": "Basic switch configuration concepts",
+          "score": 11.7466
+        },
+        {
+          "sourceRef": "kb:05_transmission_media#copper-cabling-utp-and-stp",
+          "domainId": "05_transmission_media",
+          "sectionTitle": "Copper cabling: UTP and STP",
+          "score": 8.8317
+        }
+      ],
+      "domainHitAt1": true,
+      "domainHitAt4": true,
+      "evidenceHitAt1": true,
+      "evidenceHitAt4": true
+    },
+    {
+      "id": "D12-AR1",
+      "domainId": "12_switching_lan",
+      "language": "ar",
+      "question": "ما هي الشبكة المحلية الافتراضية VLAN؟",
+      "expectedKeywords": [
+        "VLAN",
+        "broadcast domain"
+      ],
+      "results": [
+        {
+          "sourceRef": "kb:12_switching_lan#vlans",
+          "domainId": "12_switching_lan",
+          "sectionTitle": "VLANs",
+          "score": 34.4068
+        },
+        {
+          "sourceRef": "kb:01_networking_fundamentals#network-sizes-pan-lan-man-wan",
+          "domainId": "01_networking_fundamentals",
+          "sectionTitle": "Network sizes: PAN, LAN, MAN, WAN",
+          "score": 30.1157
+        },
+        {
+          "sourceRef": "kb:12_switching_lan#inter-vlan-routing",
+          "domainId": "12_switching_lan",
+          "sectionTitle": "Inter-VLAN routing",
+          "score": 25.758
+        },
+        {
+          "sourceRef": "kb:12_switching_lan#basic-switch-configuration-concepts",
+          "domainId": "12_switching_lan",
+          "sectionTitle": "Basic switch configuration concepts",
+          "score": 22.4473
+        }
+      ],
+      "domainHitAt1": true,
+      "domainHitAt4": true,
+      "evidenceHitAt1": true,
+      "evidenceHitAt4": true
+    },
+    {
+      "id": "D12-AR2",
+      "domainId": "12_switching_lan",
+      "language": "ar",
+      "question": "ما وظيفة منفذ الجذع trunk؟",
+      "expectedKeywords": [
+        "trunk",
+        "VLAN",
+        "tag"
+      ],
+      "results": [
+        {
+          "sourceRef": "kb:12_switching_lan#access-and-trunk-ports-ieee-802-1q",
+          "domainId": "12_switching_lan",
+          "sectionTitle": "Access and trunk ports (IEEE 802.1Q)",
+          "score": 44.9902
+        },
+        {
+          "sourceRef": "kb:12_switching_lan#practice-questions",
+          "domainId": "12_switching_lan",
+          "sectionTitle": "Practice questions",
+          "score": 19.4016
+        },
+        {
+          "sourceRef": "kb:12_switching_lan#basic-switch-configuration-concepts",
+          "domainId": "12_switching_lan",
+          "sectionTitle": "Basic switch configuration concepts",
+          "score": 13.9421
+        },
+        {
+          "sourceRef": "kb:12_switching_lan#inter-vlan-routing",
+          "domainId": "12_switching_lan",
+          "sectionTitle": "Inter-VLAN routing",
+          "score": 11.9277
+        }
+      ],
+      "domainHitAt1": true,
+      "domainHitAt4": true,
+      "evidenceHitAt1": true,
+      "evidenceHitAt4": true
+    },
+    {
+      "id": "D13-EN1",
+      "domainId": "13_transport_layer",
+      "language": "en",
+      "question": "What is the difference between TCP and UDP?",
+      "expectedKeywords": [
+        "TCP",
+        "UDP",
+        "reliable",
+        "connectionless"
+      ],
+      "results": [
+        {
+          "sourceRef": "kb:13_transport_layer#udp-user-datagram-protocol-rfc-768",
+          "domainId": "13_transport_layer",
+          "sectionTitle": "UDP (User Datagram Protocol, RFC 768)",
+          "score": 43.1014
+        },
+        {
+          "sourceRef": "kb:13_transport_layer#tcp-transmission-control-protocol-rfc-9293",
+          "domainId": "13_transport_layer",
+          "sectionTitle": "TCP (Transmission Control Protocol, RFC 9293)",
+          "score": 38.8856
+        },
+        {
+          "sourceRef": "kb:22_iot_edge_converged#iot-protocols",
+          "domainId": "22_iot_edge_converged",
+          "sectionTitle": "IoT protocols",
+          "score": 27.1329
+        },
+        {
+          "sourceRef": "kb:13_transport_layer#practice-questions",
+          "domainId": "13_transport_layer",
+          "sectionTitle": "Practice questions",
+          "score": 25.7951
+        }
+      ],
+      "domainHitAt1": true,
+      "domainHitAt4": true,
+      "evidenceHitAt1": true,
+      "evidenceHitAt4": true
+    },
+    {
+      "id": "D13-EN2",
+      "domainId": "13_transport_layer",
+      "language": "en",
+      "question": "Describe the TCP three-way handshake.",
+      "expectedKeywords": [
+        "SYN",
+        "SYN-ACK",
+        "ACK"
+      ],
+      "results": [
+        {
+          "sourceRef": "kb:13_transport_layer#tcp-transmission-control-protocol-rfc-9293",
+          "domainId": "13_transport_layer",
+          "sectionTitle": "TCP (Transmission Control Protocol, RFC 9293)",
+          "score": 49.4856
+        },
+        {
+          "sourceRef": "kb:13_transport_layer#practice-questions",
+          "domainId": "13_transport_layer",
+          "sectionTitle": "Practice questions",
+          "score": 34.9666
+        },
+        {
+          "sourceRef": "kb:13_transport_layer#tcp-vs-udp",
+          "domainId": "13_transport_layer",
+          "sectionTitle": "TCP vs UDP",
+          "score": 19.43
+        },
+        {
+          "sourceRef": "kb:13_transport_layer#udp-user-datagram-protocol-rfc-768",
+          "domainId": "13_transport_layer",
+          "sectionTitle": "UDP (User Datagram Protocol, RFC 768)",
+          "score": 18.552
+        }
+      ],
+      "domainHitAt1": true,
+      "domainHitAt4": true,
+      "evidenceHitAt1": true,
+      "evidenceHitAt4": true
+    },
+    {
+      "id": "D13-AR1",
+      "domainId": "13_transport_layer",
+      "language": "ar",
+      "question": "ما الفرق بين TCP و UDP؟",
+      "expectedKeywords": [
+        "TCP",
+        "UDP",
+        "reliable",
+        "connectionless"
+      ],
+      "results": [
+        {
+          "sourceRef": "kb:13_transport_layer#udp-user-datagram-protocol-rfc-768",
+          "domainId": "13_transport_layer",
+          "sectionTitle": "UDP (User Datagram Protocol, RFC 768)",
+          "score": 43.1014
+        },
+        {
+          "sourceRef": "kb:13_transport_layer#tcp-transmission-control-protocol-rfc-9293",
+          "domainId": "13_transport_layer",
+          "sectionTitle": "TCP (Transmission Control Protocol, RFC 9293)",
+          "score": 38.8856
+        },
+        {
+          "sourceRef": "kb:22_iot_edge_converged#iot-protocols",
+          "domainId": "22_iot_edge_converged",
+          "sectionTitle": "IoT protocols",
+          "score": 27.1329
+        },
+        {
+          "sourceRef": "kb:13_transport_layer#practice-questions",
+          "domainId": "13_transport_layer",
+          "sectionTitle": "Practice questions",
+          "score": 25.7951
+        }
+      ],
+      "domainHitAt1": true,
+      "domainHitAt4": true,
+      "evidenceHitAt1": true,
+      "evidenceHitAt4": true
+    },
+    {
+      "id": "D13-AR2",
+      "domainId": "13_transport_layer",
+      "language": "ar",
+      "question": "كيف يتم إنشاء اتصال TCP بالمصافحة الثلاثية؟",
+      "expectedKeywords": [
+        "SYN",
+        "SYN-ACK",
+        "ACK"
+      ],
+      "results": [
+        {
+          "sourceRef": "kb:13_transport_layer#tcp-transmission-control-protocol-rfc-9293",
+          "domainId": "13_transport_layer",
+          "sectionTitle": "TCP (Transmission Control Protocol, RFC 9293)",
+          "score": 33.3187
+        },
+        {
+          "sourceRef": "kb:13_transport_layer#udp-user-datagram-protocol-rfc-768",
+          "domainId": "13_transport_layer",
+          "sectionTitle": "UDP (User Datagram Protocol, RFC 768)",
+          "score": 18.552
+        },
+        {
+          "sourceRef": "kb:13_transport_layer#tcp-vs-udp",
+          "domainId": "13_transport_layer",
+          "sectionTitle": "TCP vs UDP",
+          "score": 15.394
+        },
+        {
+          "sourceRef": "kb:13_transport_layer#practice-questions",
+          "domainId": "13_transport_layer",
+          "sectionTitle": "Practice questions",
+          "score": 14.077
+        }
+      ],
+      "domainHitAt1": true,
+      "domainHitAt4": true,
+      "evidenceHitAt1": true,
+      "evidenceHitAt4": true
+    },
+    {
+      "id": "D14-EN1",
+      "domainId": "14_application_protocols",
+      "language": "en",
+      "question": "Which ports do HTTP and HTTPS use?",
+      "expectedKeywords": [
+        "80",
+        "443",
+        "HTTP",
+        "HTTPS"
+      ],
+      "results": [
+        {
+          "sourceRef": "kb:14_application_protocols#http-and-https",
+          "domainId": "14_application_protocols",
+          "sectionTitle": "HTTP and HTTPS",
+          "score": 40.6645
+        },
+        {
+          "sourceRef": "kb:20_network_automation#network-apis-and-data-models",
+          "domainId": "20_network_automation",
+          "sectionTitle": "Network APIs and data models",
+          "score": 33.1277
+        },
+        {
+          "sourceRef": "kb:14_application_protocols#ftp-and-sftp",
+          "domainId": "14_application_protocols",
+          "sectionTitle": "FTP and SFTP",
+          "score": 23.726
+        },
+        {
+          "sourceRef": "kb:14_application_protocols#email-protocols",
+          "domainId": "14_application_protocols",
+          "sectionTitle": "Email protocols",
+          "score": 23.7071
+        }
+      ],
+      "domainHitAt1": true,
+      "domainHitAt4": true,
+      "evidenceHitAt1": true,
+      "evidenceHitAt4": true
+    },
+    {
+      "id": "D14-EN2",
+      "domainId": "14_application_protocols",
+      "language": "en",
+      "question": "Which transport protocol and port does DNS use?",
+      "expectedKeywords": [
+        "UDP",
+        "TCP",
+        "53",
+        "DNS"
+      ],
+      "results": [
+        {
+          "sourceRef": "kb:14_application_protocols#dns",
+          "domainId": "14_application_protocols",
+          "sectionTitle": "DNS",
+          "score": 29.1968
+        },
+        {
+          "sourceRef": "kb:13_transport_layer#udp-user-datagram-protocol-rfc-768",
+          "domainId": "13_transport_layer",
+          "sectionTitle": "UDP (User Datagram Protocol, RFC 768)",
+          "score": 23.968
+        },
+        {
+          "sourceRef": "kb:13_transport_layer#tcp-transmission-control-protocol-rfc-9293",
+          "domainId": "13_transport_layer",
+          "sectionTitle": "TCP (Transmission Control Protocol, RFC 9293)",
+          "score": 22.7006
+        },
+        {
+          "sourceRef": "kb:14_application_protocols#ftp-and-sftp",
+          "domainId": "14_application_protocols",
+          "sectionTitle": "FTP and SFTP",
+          "score": 19.284
+        }
+      ],
+      "domainHitAt1": true,
+      "domainHitAt4": true,
+      "evidenceHitAt1": true,
+      "evidenceHitAt4": true
+    },
+    {
+      "id": "D14-AR1",
+      "domainId": "14_application_protocols",
+      "language": "ar",
+      "question": "ما هي منافذ HTTP و HTTPS؟",
+      "expectedKeywords": [
+        "80",
+        "443",
+        "HTTP",
+        "HTTPS"
+      ],
+      "results": [
+        {
+          "sourceRef": "kb:14_application_protocols#http-and-https",
+          "domainId": "14_application_protocols",
+          "sectionTitle": "HTTP and HTTPS",
+          "score": 38.7297
+        },
+        {
+          "sourceRef": "kb:20_network_automation#network-apis-and-data-models",
+          "domainId": "20_network_automation",
+          "sectionTitle": "Network APIs and data models",
+          "score": 31.7584
+        },
+        {
+          "sourceRef": "kb:14_application_protocols#email-protocols",
+          "domainId": "14_application_protocols",
+          "sectionTitle": "Email protocols",
+          "score": 21.1495
+        },
+        {
+          "sourceRef": "kb:14_application_protocols#ftp-and-sftp",
+          "domainId": "14_application_protocols",
+          "sectionTitle": "FTP and SFTP",
+          "score": 20.9346
+        }
+      ],
+      "domainHitAt1": true,
+      "domainHitAt4": true,
+      "evidenceHitAt1": true,
+      "evidenceHitAt4": true
+    },
+    {
+      "id": "D14-AR2",
+      "domainId": "14_application_protocols",
+      "language": "ar",
+      "question": "ما الفرق بين POP3 و IMAP؟",
+      "expectedKeywords": [
+        "POP3",
+        "IMAP",
+        "server"
+      ],
+      "results": [
+        {
+          "sourceRef": "kb:14_application_protocols#practice-questions",
+          "domainId": "14_application_protocols",
+          "sectionTitle": "Practice questions",
+          "score": 19.2255
+        },
+        {
+          "sourceRef": "kb:14_application_protocols#email-protocols",
+          "domainId": "14_application_protocols",
+          "sectionTitle": "Email protocols",
+          "score": 15.6723
+        }
+      ],
+      "domainHitAt1": true,
+      "domainHitAt4": true,
+      "evidenceHitAt1": true,
+      "evidenceHitAt4": true
+    },
+    {
+      "id": "D15-EN1",
+      "domainId": "15_network_services",
+      "language": "en",
+      "question": "What are the four DHCP messages in DORA?",
+      "expectedKeywords": [
+        "Discover",
+        "Offer",
+        "Request",
+        "Acknowledge"
+      ],
+      "results": [
+        {
+          "sourceRef": "kb:14_application_protocols#dhcp",
+          "domainId": "14_application_protocols",
+          "sectionTitle": "DHCP",
+          "score": 49.9124
+        },
+        {
+          "sourceRef": "kb:15_network_services#practice-questions",
+          "domainId": "15_network_services",
+          "sectionTitle": "Practice questions",
+          "score": 40.381
+        },
+        {
+          "sourceRef": "kb:15_network_services#dhcp-address-allocation",
+          "domainId": "15_network_services",
+          "sectionTitle": "DHCP address allocation",
+          "score": 35.8424
+        },
+        {
+          "sourceRef": "kb:14_application_protocols#email-protocols",
+          "domainId": "14_application_protocols",
+          "sectionTitle": "Email protocols",
+          "score": 17.5045
+        }
+      ],
+      "domainHitAt1": false,
+      "domainHitAt4": true,
+      "evidenceHitAt1": false,
+      "evidenceHitAt4": true
+    },
+    {
+      "id": "D15-EN2",
+      "domainId": "15_network_services",
+      "language": "en",
+      "question": "What is the difference between NAT and PAT?",
+      "expectedKeywords": [
+        "NAT",
+        "PAT",
+        "port",
+        "address"
+      ],
+      "results": [
+        {
+          "sourceRef": "kb:15_network_services#nat-and-pat",
+          "domainId": "15_network_services",
+          "sectionTitle": "NAT and PAT",
+          "score": 45.5091
+        },
+        {
+          "sourceRef": "kb:15_network_services#practice-questions",
+          "domainId": "15_network_services",
+          "sectionTitle": "Practice questions",
+          "score": 22.5109
+        },
+        {
+          "sourceRef": "kb:15_network_services#proxy-servers",
+          "domainId": "15_network_services",
+          "sectionTitle": "Proxy servers",
+          "score": 15.0536
+        },
+        {
+          "sourceRef": "kb:15_network_services#services-working-together",
+          "domainId": "15_network_services",
+          "sectionTitle": "Services working together",
+          "score": 13.3896
+        }
+      ],
+      "domainHitAt1": true,
+      "domainHitAt4": true,
+      "evidenceHitAt1": true,
+      "evidenceHitAt4": true
+    },
+    {
+      "id": "D15-AR1",
+      "domainId": "15_network_services",
+      "language": "ar",
+      "question": "ما هي رسائل عملية DORA في DHCP؟",
+      "expectedKeywords": [
+        "Discover",
+        "Offer",
+        "Request",
+        "Acknowledge"
+      ],
+      "results": [
+        {
+          "sourceRef": "kb:14_application_protocols#dhcp",
+          "domainId": "14_application_protocols",
+          "sectionTitle": "DHCP",
+          "score": 49.9124
+        },
+        {
+          "sourceRef": "kb:15_network_services#dhcp-address-allocation",
+          "domainId": "15_network_services",
+          "sectionTitle": "DHCP address allocation",
+          "score": 35.8424
+        },
+        {
+          "sourceRef": "kb:15_network_services#practice-questions",
+          "domainId": "15_network_services",
+          "sectionTitle": "Practice questions",
+          "score": 32.0049
+        },
+        {
+          "sourceRef": "kb:14_application_protocols#http-and-https",
+          "domainId": "14_application_protocols",
+          "sectionTitle": "HTTP and HTTPS",
+          "score": 16.6675
+        }
+      ],
+      "domainHitAt1": false,
+      "domainHitAt4": true,
+      "evidenceHitAt1": false,
+      "evidenceHitAt4": true
+    },
+    {
+      "id": "D15-AR2",
+      "domainId": "15_network_services",
+      "language": "ar",
+      "question": "ما الفرق بين NAT و PAT؟",
+      "expectedKeywords": [
+        "NAT",
+        "PAT",
+        "port",
+        "address"
+      ],
+      "results": [
+        {
+          "sourceRef": "kb:15_network_services#nat-and-pat",
+          "domainId": "15_network_services",
+          "sectionTitle": "NAT and PAT",
+          "score": 45.5091
+        },
+        {
+          "sourceRef": "kb:15_network_services#practice-questions",
+          "domainId": "15_network_services",
+          "sectionTitle": "Practice questions",
+          "score": 22.5109
+        },
+        {
+          "sourceRef": "kb:15_network_services#proxy-servers",
+          "domainId": "15_network_services",
+          "sectionTitle": "Proxy servers",
+          "score": 15.0536
+        },
+        {
+          "sourceRef": "kb:15_network_services#services-working-together",
+          "domainId": "15_network_services",
+          "sectionTitle": "Services working together",
+          "score": 13.3896
+        }
+      ],
+      "domainHitAt1": true,
+      "domainHitAt4": true,
+      "evidenceHitAt1": true,
+      "evidenceHitAt4": true
+    },
+    {
+      "id": "D16-EN1",
+      "domainId": "16_wireless_networking",
+      "language": "en",
+      "question": "Which Wi-Fi band generally offers longer range but more interference?",
+      "expectedKeywords": [
+        "2.4 GHz",
+        "range",
+        "interference"
+      ],
+      "results": [
+        {
+          "sourceRef": "kb:16_wireless_networking#frequency-bands-and-channels",
+          "domainId": "16_wireless_networking",
+          "sectionTitle": "Frequency bands and channels",
+          "score": 73.2344
+        },
+        {
+          "sourceRef": "kb:16_wireless_networking#wi-fi-fundamentals",
+          "domainId": "16_wireless_networking",
+          "sectionTitle": "Wi-Fi fundamentals",
+          "score": 48.4125
+        },
+        {
+          "sourceRef": "kb:16_wireless_networking#practice-questions",
+          "domainId": "16_wireless_networking",
+          "sectionTitle": "Practice questions",
+          "score": 47.7553
+        },
+        {
+          "sourceRef": "kb:16_wireless_networking#wi-fi-generations",
+          "domainId": "16_wireless_networking",
+          "sectionTitle": "Wi-Fi generations",
+          "score": 46.0033
+        }
+      ],
+      "domainHitAt1": true,
+      "domainHitAt4": true,
+      "evidenceHitAt1": true,
+      "evidenceHitAt4": true
+    },
+    {
+      "id": "D16-EN2",
+      "domainId": "16_wireless_networking",
+      "language": "en",
+      "question": "What handshake does WPA3-Personal use?",
+      "expectedKeywords": [
+        "WPA3",
+        "SAE",
+        "dictionary"
+      ],
+      "results": [
+        {
+          "sourceRef": "kb:16_wireless_networking#security-wpa2-and-wpa3",
+          "domainId": "16_wireless_networking",
+          "sectionTitle": "Security: WPA2 and WPA3",
+          "score": 44.017
+        },
+        {
+          "sourceRef": "kb:16_wireless_networking#practice-questions",
+          "domainId": "16_wireless_networking",
+          "sectionTitle": "Practice questions",
+          "score": 38.9275
+        },
+        {
+          "sourceRef": "kb:13_transport_layer#practice-questions",
+          "domainId": "13_transport_layer",
+          "sectionTitle": "Practice questions",
+          "score": 28.8897
+        },
+        {
+          "sourceRef": "kb:13_transport_layer#tcp-transmission-control-protocol-rfc-9293",
+          "domainId": "13_transport_layer",
+          "sectionTitle": "TCP (Transmission Control Protocol, RFC 9293)",
+          "score": 24.7368
+        }
+      ],
+      "domainHitAt1": true,
+      "domainHitAt4": true,
+      "evidenceHitAt1": true,
+      "evidenceHitAt4": true
+    },
+    {
+      "id": "D16-AR1",
+      "domainId": "16_wireless_networking",
+      "language": "ar",
+      "question": "ما الفرق بين نطاق 2.4 GHz ونطاق 5 GHz؟",
+      "expectedKeywords": [
+        "2.4 GHz",
+        "5 GHz",
+        "range",
+        "channel"
+      ],
+      "results": [
+        {
+          "sourceRef": "kb:16_wireless_networking#wi-fi-generations",
+          "domainId": "16_wireless_networking",
+          "sectionTitle": "Wi-Fi generations",
+          "score": 6.9872
+        },
+        {
+          "sourceRef": "kb:16_wireless_networking#frequency-bands-and-channels",
+          "domainId": "16_wireless_networking",
+          "sectionTitle": "Frequency bands and channels",
+          "score": 6.5913
+        },
+        {
+          "sourceRef": "kb:16_wireless_networking#practice-questions",
+          "domainId": "16_wireless_networking",
+          "sectionTitle": "Practice questions",
+          "score": 5.025
+        }
+      ],
+      "domainHitAt1": true,
+      "domainHitAt4": true,
+      "evidenceHitAt1": true,
+      "evidenceHitAt4": true
+    },
+    {
+      "id": "D16-AR2",
+      "domainId": "16_wireless_networking",
+      "language": "ar",
+      "question": "ما هو بروتوكول WPA3؟",
+      "expectedKeywords": [
+        "WPA3",
+        "SAE"
+      ],
+      "results": [
+        {
+          "sourceRef": "kb:16_wireless_networking#security-wpa2-and-wpa3",
+          "domainId": "16_wireless_networking",
+          "sectionTitle": "Security: WPA2 and WPA3",
+          "score": 36.0297
+        },
+        {
+          "sourceRef": "kb:16_wireless_networking#practice-questions",
+          "domainId": "16_wireless_networking",
+          "sectionTitle": "Practice questions",
+          "score": 30.3041
+        },
+        {
+          "sourceRef": "kb:16_wireless_networking#wireless-troubleshooting",
+          "domainId": "16_wireless_networking",
+          "sectionTitle": "Wireless troubleshooting",
+          "score": 10.3634
+        },
+        {
+          "sourceRef": "kb:17_network_security#authentication-authorization-and-accounting",
+          "domainId": "17_network_security",
+          "sectionTitle": "Authentication, authorization, and accounting",
+          "score": 7.6489
+        }
+      ],
+      "domainHitAt1": true,
+      "domainHitAt4": true,
+      "evidenceHitAt1": true,
+      "evidenceHitAt4": true
+    },
+    {
+      "id": "D17-EN1",
+      "domainId": "17_network_security",
+      "language": "en",
+      "question": "What is the difference between an IDS and an IPS?",
+      "expectedKeywords": [
+        "IDS",
+        "IPS",
+        "block",
+        "alert"
+      ],
+      "results": [
+        {
+          "sourceRef": "kb:17_network_security#ids-and-ips",
+          "domainId": "17_network_security",
+          "sectionTitle": "IDS and IPS",
+          "score": 47.0483
+        },
+        {
+          "sourceRef": "kb:17_network_security#practice-questions",
+          "domainId": "17_network_security",
+          "sectionTitle": "Practice questions",
+          "score": 20.4278
+        },
+        {
+          "sourceRef": "kb:17_network_security#firewalls",
+          "domainId": "17_network_security",
+          "sectionTitle": "Firewalls",
+          "score": 16.5731
+        },
+        {
+          "sourceRef": "kb:19_cloud_virtual_networking#virtualization-and-hypervisors",
+          "domainId": "19_cloud_virtual_networking",
+          "sectionTitle": "Virtualization and hypervisors",
+          "score": 3.5537
+        }
+      ],
+      "domainHitAt1": true,
+      "domainHitAt4": true,
+      "evidenceHitAt1": true,
+      "evidenceHitAt4": true
+    },
+    {
+      "id": "D17-EN2",
+      "domainId": "17_network_security",
+      "language": "en",
+      "question": "What security goals does TLS 1.3 provide?",
+      "expectedKeywords": [
+        "confidentiality",
+        "integrity",
+        "authentication",
+        "forward secrecy"
+      ],
+      "results": [
+        {
+          "sourceRef": "kb:17_network_security#practice-questions",
+          "domainId": "17_network_security",
+          "sectionTitle": "Practice questions",
+          "score": 23.4296
+        },
+        {
+          "sourceRef": "kb:17_network_security#encryption-and-tls",
+          "domainId": "17_network_security",
+          "sectionTitle": "Encryption and TLS",
+          "score": 21.8862
+        },
+        {
+          "sourceRef": "kb:17_network_security#secure-networking-practices",
+          "domainId": "17_network_security",
+          "sectionTitle": "Secure networking practices",
+          "score": 20.0487
+        },
+        {
+          "sourceRef": "kb:14_application_protocols#http-and-https",
+          "domainId": "14_application_protocols",
+          "sectionTitle": "HTTP and HTTPS",
+          "score": 18.928
+        }
+      ],
+      "domainHitAt1": true,
+      "domainHitAt4": true,
+      "evidenceHitAt1": true,
+      "evidenceHitAt4": true
+    },
+    {
+      "id": "D17-AR1",
+      "domainId": "17_network_security",
+      "language": "ar",
+      "question": "ما الفرق بين نظام كشف التسلل ونظام منع التسلل؟",
+      "expectedKeywords": [
+        "IDS",
+        "IPS",
+        "block",
+        "alert"
+      ],
+      "results": [
+        {
+          "sourceRef": "kb:17_network_security#ids-and-ips",
+          "domainId": "17_network_security",
+          "sectionTitle": "IDS and IPS",
+          "score": 47.0483
+        },
+        {
+          "sourceRef": "kb:17_network_security#practice-questions",
+          "domainId": "17_network_security",
+          "sectionTitle": "Practice questions",
+          "score": 20.4278
+        },
+        {
+          "sourceRef": "kb:17_network_security#firewalls",
+          "domainId": "17_network_security",
+          "sectionTitle": "Firewalls",
+          "score": 16.5731
+        },
+        {
+          "sourceRef": "kb:19_cloud_virtual_networking#virtualization-and-hypervisors",
+          "domainId": "19_cloud_virtual_networking",
+          "sectionTitle": "Virtualization and hypervisors",
+          "score": 3.5537
+        }
+      ],
+      "domainHitAt1": true,
+      "domainHitAt4": true,
+      "evidenceHitAt1": true,
+      "evidenceHitAt4": true
+    },
+    {
+      "id": "D17-AR2",
+      "domainId": "17_network_security",
+      "language": "ar",
+      "question": "ما هي أهداف أمان TLS 1.3؟",
+      "expectedKeywords": [
+        "confidentiality",
+        "integrity",
+        "authentication"
+      ],
+      "results": [
+        {
+          "sourceRef": "kb:14_application_protocols#http-and-https",
+          "domainId": "14_application_protocols",
+          "sectionTitle": "HTTP and HTTPS",
+          "score": 18.928
+        },
+        {
+          "sourceRef": "kb:17_network_security#encryption-and-tls",
+          "domainId": "17_network_security",
+          "sectionTitle": "Encryption and TLS",
+          "score": 15.7861
+        },
+        {
+          "sourceRef": "kb:17_network_security#secure-networking-practices",
+          "domainId": "17_network_security",
+          "sectionTitle": "Secure networking practices",
+          "score": 13.8088
+        },
+        {
+          "sourceRef": "kb:17_network_security#practice-questions",
+          "domainId": "17_network_security",
+          "sectionTitle": "Practice questions",
+          "score": 10.9531
+        }
+      ],
+      "domainHitAt1": false,
+      "domainHitAt4": true,
+      "evidenceHitAt1": false,
+      "evidenceHitAt4": true
+    },
+    {
+      "id": "D18-EN1",
+      "domainId": "18_troubleshooting",
+      "language": "en",
+      "question": "Which command shows the path packets take to a destination on Windows?",
+      "expectedKeywords": [
+        "tracert",
+        "traceroute",
+        "hop"
+      ],
+      "results": [
+        {
+          "sourceRef": "kb:18_troubleshooting#command-reference-windows-vs-linux-macos",
+          "domainId": "18_troubleshooting",
+          "sectionTitle": "Command reference (Windows vs Linux/macOS)",
+          "score": 44.4262
+        },
+        {
+          "sourceRef": "kb:18_troubleshooting#practice-questions",
+          "domainId": "18_troubleshooting",
+          "sectionTitle": "Practice questions",
+          "score": 41.6003
+        },
+        {
+          "sourceRef": "kb:13_transport_layer#tcp-transmission-control-protocol-rfc-9293",
+          "domainId": "13_transport_layer",
+          "sectionTitle": "TCP (Transmission Control Protocol, RFC 9293)",
+          "score": 24.5177
+        },
+        {
+          "sourceRef": "kb:11_routing#routing-troubleshooting",
+          "domainId": "11_routing",
+          "sectionTitle": "Routing troubleshooting",
+          "score": 16.3259
+        }
+      ],
+      "domainHitAt1": true,
+      "domainHitAt4": true,
+      "evidenceHitAt1": true,
+      "evidenceHitAt4": true
+    },
+    {
+      "id": "D18-EN2",
+      "domainId": "18_troubleshooting",
+      "language": "en",
+      "question": "Ping to the gateway works but ping to example.com fails; what is the likely issue?",
+      "expectedKeywords": [
+        "DNS",
+        "unknown host",
+        "resolution"
+      ],
+      "results": [
+        {
+          "sourceRef": "kb:18_troubleshooting#command-reference-windows-vs-linux-macos",
+          "domainId": "18_troubleshooting",
+          "sectionTitle": "Command reference (Windows vs Linux/macOS)",
+          "score": 40.2974
+        },
+        {
+          "sourceRef": "kb:22_iot_edge_converged#edge-and-fog-computing",
+          "domainId": "22_iot_edge_converged",
+          "sectionTitle": "Edge and fog computing",
+          "score": 39.8166
+        },
+        {
+          "sourceRef": "kb:18_troubleshooting#practice-questions",
+          "domainId": "18_troubleshooting",
+          "sectionTitle": "Practice questions",
+          "score": 35.9115
+        },
+        {
+          "sourceRef": "kb:18_troubleshooting#ad-hoc-diagnostics-by-symptom",
+          "domainId": "18_troubleshooting",
+          "sectionTitle": "Ad-hoc diagnostics by symptom",
+          "score": 23.6104
+        }
+      ],
+      "domainHitAt1": true,
+      "domainHitAt4": true,
+      "evidenceHitAt1": true,
+      "evidenceHitAt4": true
+    },
+    {
+      "id": "D18-AR1",
+      "domainId": "18_troubleshooting",
+      "language": "ar",
+      "question": "كيف أتتبع المسار إلى موقع باستخدام traceroute؟",
+      "expectedKeywords": [
+        "traceroute",
+        "tracert",
+        "hop"
+      ],
+      "results": [
+        {
+          "sourceRef": "kb:11_routing#routing-troubleshooting",
+          "domainId": "11_routing",
+          "sectionTitle": "Routing troubleshooting",
+          "score": 27.77
+        },
+        {
+          "sourceRef": "kb:18_troubleshooting#command-reference-windows-vs-linux-macos",
+          "domainId": "18_troubleshooting",
+          "sectionTitle": "Command reference (Windows vs Linux/macOS)",
+          "score": 21.2752
+        },
+        {
+          "sourceRef": "kb:11_routing#packet-forwarding-and-routing-tables",
+          "domainId": "11_routing",
+          "sectionTitle": "Packet forwarding and routing tables",
+          "score": 19.5891
+        },
+        {
+          "sourceRef": "kb:18_troubleshooting#practice-questions",
+          "domainId": "18_troubleshooting",
+          "sectionTitle": "Practice questions",
+          "score": 19.0941
+        }
+      ],
+      "domainHitAt1": false,
+      "domainHitAt4": true,
+      "evidenceHitAt1": false,
+      "evidenceHitAt4": true
+    },
+    {
+      "id": "D18-AR2",
+      "domainId": "18_troubleshooting",
+      "language": "ar",
+      "question": "ما سبب فشل DNS رغم نجاح ping إلى البوابة؟",
+      "expectedKeywords": [
+        "DNS",
+        "nslookup",
+        "resolution"
+      ],
+      "results": [
+        {
+          "sourceRef": "kb:22_iot_edge_converged#edge-and-fog-computing",
+          "domainId": "22_iot_edge_converged",
+          "sectionTitle": "Edge and fog computing",
+          "score": 37.77
+        },
+        {
+          "sourceRef": "kb:18_troubleshooting#command-reference-windows-vs-linux-macos",
+          "domainId": "18_troubleshooting",
+          "sectionTitle": "Command reference (Windows vs Linux/macOS)",
+          "score": 28.7699
+        },
+        {
+          "sourceRef": "kb:14_application_protocols#dns",
+          "domainId": "14_application_protocols",
+          "sectionTitle": "DNS",
+          "score": 23.3806
+        },
+        {
+          "sourceRef": "kb:18_troubleshooting#practice-questions",
+          "domainId": "18_troubleshooting",
+          "sectionTitle": "Practice questions",
+          "score": 22.026
+        }
+      ],
+      "domainHitAt1": false,
+      "domainHitAt4": true,
+      "evidenceHitAt1": false,
+      "evidenceHitAt4": true
+    },
+    {
+      "id": "D19-EN1",
+      "domainId": "19_cloud_virtual_networking",
+      "language": "en",
+      "question": "What is the difference between a virtual machine and a container?",
+      "expectedKeywords": [
+        "VM",
+        "container",
+        "kernel"
+      ],
+      "results": [
+        {
+          "sourceRef": "kb:19_cloud_virtual_networking#virtualization-and-hypervisors",
+          "domainId": "19_cloud_virtual_networking",
+          "sectionTitle": "Virtualization and hypervisors",
+          "score": 38.7448
+        },
+        {
+          "sourceRef": "kb:19_cloud_virtual_networking#practice-questions",
+          "domainId": "19_cloud_virtual_networking",
+          "sectionTitle": "Practice questions",
+          "score": 26.6437
+        },
+        {
+          "sourceRef": "kb:19_cloud_virtual_networking#cloud-service-and-deployment-models",
+          "domainId": "19_cloud_virtual_networking",
+          "sectionTitle": "Cloud service and deployment models",
+          "score": 19.1067
+        },
+        {
+          "sourceRef": "kb:19_cloud_virtual_networking#virtual-networks-subnets-and-routing",
+          "domainId": "19_cloud_virtual_networking",
+          "sectionTitle": "Virtual networks, subnets, and routing",
+          "score": 15.6322
+        }
+      ],
+      "domainHitAt1": true,
+      "domainHitAt4": true,
+      "evidenceHitAt1": true,
+      "evidenceHitAt4": true
+    },
+    {
+      "id": "D19-EN2",
+      "domainId": "19_cloud_virtual_networking",
+      "language": "en",
+      "question": "Why does a private cloud subnet need a NAT gateway?",
+      "expectedKeywords": [
+        "NAT gateway",
+        "private subnet",
+        "outbound"
+      ],
+      "results": [
+        {
+          "sourceRef": "kb:19_cloud_virtual_networking#virtual-networks-subnets-and-routing",
+          "domainId": "19_cloud_virtual_networking",
+          "sectionTitle": "Virtual networks, subnets, and routing",
+          "score": 64.5561
+        },
+        {
+          "sourceRef": "kb:22_iot_edge_converged#edge-and-fog-computing",
+          "domainId": "22_iot_edge_converged",
+          "sectionTitle": "Edge and fog computing",
+          "score": 51.7515
+        },
+        {
+          "sourceRef": "kb:19_cloud_virtual_networking#hybrid-connectivity-and-dns",
+          "domainId": "19_cloud_virtual_networking",
+          "sectionTitle": "Hybrid connectivity and DNS",
+          "score": 41.4616
+        },
+        {
+          "sourceRef": "kb:19_cloud_virtual_networking#practice-questions",
+          "domainId": "19_cloud_virtual_networking",
+          "sectionTitle": "Practice questions",
+          "score": 40.7692
+        }
+      ],
+      "domainHitAt1": true,
+      "domainHitAt4": true,
+      "evidenceHitAt1": true,
+      "evidenceHitAt4": true
+    },
+    {
+      "id": "D19-AR1",
+      "domainId": "19_cloud_virtual_networking",
+      "language": "ar",
+      "question": "ما الفرق بين الآلة الافتراضية والحاوية؟",
+      "expectedKeywords": [
+        "VM",
+        "container",
+        "kernel"
+      ],
+      "results": [
+        {
+          "sourceRef": "kb:19_cloud_virtual_networking#virtualization-and-hypervisors",
+          "domainId": "19_cloud_virtual_networking",
+          "sectionTitle": "Virtualization and hypervisors",
+          "score": 38.7448
+        },
+        {
+          "sourceRef": "kb:19_cloud_virtual_networking#practice-questions",
+          "domainId": "19_cloud_virtual_networking",
+          "sectionTitle": "Practice questions",
+          "score": 26.6437
+        },
+        {
+          "sourceRef": "kb:19_cloud_virtual_networking#cloud-service-and-deployment-models",
+          "domainId": "19_cloud_virtual_networking",
+          "sectionTitle": "Cloud service and deployment models",
+          "score": 19.1067
+        },
+        {
+          "sourceRef": "kb:19_cloud_virtual_networking#virtual-networks-subnets-and-routing",
+          "domainId": "19_cloud_virtual_networking",
+          "sectionTitle": "Virtual networks, subnets, and routing",
+          "score": 15.6322
+        }
+      ],
+      "domainHitAt1": true,
+      "domainHitAt4": true,
+      "evidenceHitAt1": true,
+      "evidenceHitAt4": true
+    },
+    {
+      "id": "D19-AR2",
+      "domainId": "19_cloud_virtual_networking",
+      "language": "ar",
+      "question": "ما هي مسؤولية العميل في نموذج المسؤولية المشتركة؟",
+      "expectedKeywords": [
+        "shared responsibility",
+        "customer",
+        "data"
+      ],
+      "results": [
+        {
+          "sourceRef": "kb:19_cloud_virtual_networking#cloud-service-and-deployment-models",
+          "domainId": "19_cloud_virtual_networking",
+          "sectionTitle": "Cloud service and deployment models",
+          "score": 31.4545
+        },
+        {
+          "sourceRef": "kb:19_cloud_virtual_networking#load-balancing-and-high-availability",
+          "domainId": "19_cloud_virtual_networking",
+          "sectionTitle": "Load balancing and high availability",
+          "score": 10.1417
+        },
+        {
+          "sourceRef": "kb:03_networking_models#the-tcp-ip-model",
+          "domainId": "03_networking_models",
+          "sectionTitle": "The TCP/IP model",
+          "score": 8.9765
+        },
+        {
+          "sourceRef": "kb:03_networking_models#the-osi-seven-layer-model-iso-iec-7498-1",
+          "domainId": "03_networking_models",
+          "sectionTitle": "The OSI seven-layer model (ISO/IEC 7498-1)",
+          "score": 8.8098
+        }
+      ],
+      "domainHitAt1": true,
+      "domainHitAt4": true,
+      "evidenceHitAt1": true,
+      "evidenceHitAt4": true
+    },
+    {
+      "id": "D20-EN1",
+      "domainId": "20_network_automation",
+      "language": "en",
+      "question": "What is idempotency in network automation?",
+      "expectedKeywords": [
+        "idempotency",
+        "same",
+        "desired state"
+      ],
+      "results": [
+        {
+          "sourceRef": "kb:20_network_automation#network-apis-and-data-models",
+          "domainId": "20_network_automation",
+          "sectionTitle": "Network APIs and data models",
+          "score": 39.4834
+        },
+        {
+          "sourceRef": "kb:20_network_automation#configuration-management-and-infrastructure-as-code",
+          "domainId": "20_network_automation",
+          "sectionTitle": "Configuration management and infrastructure as code",
+          "score": 36.4182
+        },
+        {
+          "sourceRef": "kb:20_network_automation#practice-questions",
+          "domainId": "20_network_automation",
+          "sectionTitle": "Practice questions",
+          "score": 31.0611
+        },
+        {
+          "sourceRef": "kb:20_network_automation#control-plane-data-plane-and-management-plane",
+          "domainId": "20_network_automation",
+          "sectionTitle": "Control plane, data plane, and management plane",
+          "score": 27.2582
+        }
+      ],
+      "domainHitAt1": true,
+      "domainHitAt4": true,
+      "evidenceHitAt1": true,
+      "evidenceHitAt4": true
+    },
+    {
+      "id": "D20-EN2",
+      "domainId": "20_network_automation",
+      "language": "en",
+      "question": "What are NETCONF, YANG, and RESTCONF used for?",
+      "expectedKeywords": [
+        "NETCONF",
+        "YANG",
+        "RESTCONF"
+      ],
+      "results": [
+        {
+          "sourceRef": "kb:20_network_automation#network-apis-and-data-models",
+          "domainId": "20_network_automation",
+          "sectionTitle": "Network APIs and data models",
+          "score": 53.538
+        },
+        {
+          "sourceRef": "kb:20_network_automation#practice-questions",
+          "domainId": "20_network_automation",
+          "sectionTitle": "Practice questions",
+          "score": 20.8513
+        },
+        {
+          "sourceRef": "kb:20_network_automation#python-and-network-automation-libraries",
+          "domainId": "20_network_automation",
+          "sectionTitle": "Python and network automation libraries",
+          "score": 15.5506
+        },
+        {
+          "sourceRef": "kb:20_network_automation#control-plane-data-plane-and-management-plane",
+          "domainId": "20_network_automation",
+          "sectionTitle": "Control plane, data plane, and management plane",
+          "score": 14.2444
+        }
+      ],
+      "domainHitAt1": true,
+      "domainHitAt4": true,
+      "evidenceHitAt1": true,
+      "evidenceHitAt4": true
+    },
+    {
+      "id": "D20-AR1",
+      "domainId": "20_network_automation",
+      "language": "ar",
+      "question": "ما معنى خاصية عدم التكرار في أتمتة الشبكات؟",
+      "expectedKeywords": [
+        "idempotency",
+        "desired state"
+      ],
+      "results": [
+        {
+          "sourceRef": "kb:20_network_automation#network-apis-and-data-models",
+          "domainId": "20_network_automation",
+          "sectionTitle": "Network APIs and data models",
+          "score": 39.4834
+        },
+        {
+          "sourceRef": "kb:20_network_automation#configuration-management-and-infrastructure-as-code",
+          "domainId": "20_network_automation",
+          "sectionTitle": "Configuration management and infrastructure as code",
+          "score": 36.4182
+        },
+        {
+          "sourceRef": "kb:20_network_automation#practice-questions",
+          "domainId": "20_network_automation",
+          "sectionTitle": "Practice questions",
+          "score": 31.0611
+        },
+        {
+          "sourceRef": "kb:19_cloud_virtual_networking#load-balancing-and-high-availability",
+          "domainId": "19_cloud_virtual_networking",
+          "sectionTitle": "Load balancing and high availability",
+          "score": 29.3004
+        }
+      ],
+      "domainHitAt1": true,
+      "domainHitAt4": true,
+      "evidenceHitAt1": true,
+      "evidenceHitAt4": true
+    },
+    {
+      "id": "D20-AR2",
+      "domainId": "20_network_automation",
+      "language": "ar",
+      "question": "ما هو بروتوكول NETCONF والمنفذ المستخدم؟",
+      "expectedKeywords": [
+        "NETCONF",
+        "830",
+        "SSH"
+      ],
+      "results": [
+        {
+          "sourceRef": "kb:20_network_automation#network-apis-and-data-models",
+          "domainId": "20_network_automation",
+          "sectionTitle": "Network APIs and data models",
+          "score": 30.9405
+        },
+        {
+          "sourceRef": "kb:20_network_automation#practice-questions",
+          "domainId": "20_network_automation",
+          "sectionTitle": "Practice questions",
+          "score": 20.8513
+        },
+        {
+          "sourceRef": "kb:20_network_automation#configuration-management-and-infrastructure-as-code",
+          "domainId": "20_network_automation",
+          "sectionTitle": "Configuration management and infrastructure as code",
+          "score": 11.7865
+        },
+        {
+          "sourceRef": "kb:13_transport_layer#tcp-transmission-control-protocol-rfc-9293",
+          "domainId": "13_transport_layer",
+          "sectionTitle": "TCP (Transmission Control Protocol, RFC 9293)",
+          "score": 11.2334
+        }
+      ],
+      "domainHitAt1": true,
+      "domainHitAt4": true,
+      "evidenceHitAt1": true,
+      "evidenceHitAt4": true
+    },
+    {
+      "id": "D21-EN1",
+      "domainId": "21_monitoring_performance_qos",
+      "language": "en",
+      "question": "What is the bandwidth-delay product?",
+      "expectedKeywords": [
+        "bandwidth-delay product",
+        "RTT",
+        "in flight"
+      ],
+      "results": [
+        {
+          "sourceRef": "kb:21_monitoring_performance_qos#performance-metrics",
+          "domainId": "21_monitoring_performance_qos",
+          "sectionTitle": "Performance metrics",
+          "score": 52.5014
+        },
+        {
+          "sourceRef": "kb:05_transmission_media#performance-metrics",
+          "domainId": "05_transmission_media",
+          "sectionTitle": "Performance metrics",
+          "score": 34.6184
+        },
+        {
+          "sourceRef": "kb:21_monitoring_performance_qos#practice-questions",
+          "domainId": "21_monitoring_performance_qos",
+          "sectionTitle": "Practice questions",
+          "score": 29.9327
+        },
+        {
+          "sourceRef": "kb:13_transport_layer#tcp-vs-udp",
+          "domainId": "13_transport_layer",
+          "sectionTitle": "TCP vs UDP",
+          "score": 16.6958
+        }
+      ],
+      "domainHitAt1": true,
+      "domainHitAt4": true,
+      "evidenceHitAt1": true,
+      "evidenceHitAt4": true
+    },
+    {
+      "id": "D21-EN2",
+      "domainId": "21_monitoring_performance_qos",
+      "language": "en",
+      "question": "What is the difference between policing and shaping in QoS?",
+      "expectedKeywords": [
+        "policing",
+        "shaping",
+        "drop",
+        "delay"
+      ],
+      "results": [
+        {
+          "sourceRef": "kb:21_monitoring_performance_qos#qos-quality-of-service",
+          "domainId": "21_monitoring_performance_qos",
+          "sectionTitle": "QoS (Quality of Service)",
+          "score": 54.7121
+        },
+        {
+          "sourceRef": "kb:21_monitoring_performance_qos#practice-questions",
+          "domainId": "21_monitoring_performance_qos",
+          "sectionTitle": "Practice questions",
+          "score": 26.721
+        },
+        {
+          "sourceRef": "kb:21_monitoring_performance_qos#interface-counters-and-common-bottlenecks",
+          "domainId": "21_monitoring_performance_qos",
+          "sectionTitle": "Interface counters and common bottlenecks",
+          "score": 23.8487
+        },
+        {
+          "sourceRef": "kb:21_monitoring_performance_qos#performance-metrics",
+          "domainId": "21_monitoring_performance_qos",
+          "sectionTitle": "Performance metrics",
+          "score": 21.0553
+        }
+      ],
+      "domainHitAt1": true,
+      "domainHitAt4": true,
+      "evidenceHitAt1": true,
+      "evidenceHitAt4": true
+    },
+    {
+      "id": "D21-AR1",
+      "domainId": "21_monitoring_performance_qos",
+      "language": "ar",
+      "question": "ما هو حاصل ضرب النطاق في التأخير؟",
+      "expectedKeywords": [
+        "bandwidth-delay product",
+        "RTT"
+      ],
+      "results": [
+        {
+          "sourceRef": "kb:21_monitoring_performance_qos#performance-metrics",
+          "domainId": "21_monitoring_performance_qos",
+          "sectionTitle": "Performance metrics",
+          "score": 48.8554
+        },
+        {
+          "sourceRef": "kb:05_transmission_media#performance-metrics",
+          "domainId": "05_transmission_media",
+          "sectionTitle": "Performance metrics",
+          "score": 31.4866
+        },
+        {
+          "sourceRef": "kb:21_monitoring_performance_qos#practice-questions",
+          "domainId": "21_monitoring_performance_qos",
+          "sectionTitle": "Practice questions",
+          "score": 29.9327
+        },
+        {
+          "sourceRef": "kb:13_transport_layer#tcp-vs-udp",
+          "domainId": "13_transport_layer",
+          "sectionTitle": "TCP vs UDP",
+          "score": 16.6958
+        }
+      ],
+      "domainHitAt1": true,
+      "domainHitAt4": true,
+      "evidenceHitAt1": true,
+      "evidenceHitAt4": true
+    },
+    {
+      "id": "D21-AR2",
+      "domainId": "21_monitoring_performance_qos",
+      "language": "ar",
+      "question": "ما الفرق بين الضبط والتشكيل في جودة الخدمة؟",
+      "expectedKeywords": [
+        "policing",
+        "shaping",
+        "drop",
+        "delay"
+      ],
+      "results": [
+        {
+          "sourceRef": "kb:21_monitoring_performance_qos#qos-quality-of-service",
+          "domainId": "21_monitoring_performance_qos",
+          "sectionTitle": "QoS (Quality of Service)",
+          "score": 54.7121
+        },
+        {
+          "sourceRef": "kb:21_monitoring_performance_qos#practice-questions",
+          "domainId": "21_monitoring_performance_qos",
+          "sectionTitle": "Practice questions",
+          "score": 26.721
+        },
+        {
+          "sourceRef": "kb:21_monitoring_performance_qos#interface-counters-and-common-bottlenecks",
+          "domainId": "21_monitoring_performance_qos",
+          "sectionTitle": "Interface counters and common bottlenecks",
+          "score": 23.8487
+        },
+        {
+          "sourceRef": "kb:21_monitoring_performance_qos#performance-metrics",
+          "domainId": "21_monitoring_performance_qos",
+          "sectionTitle": "Performance metrics",
+          "score": 21.0553
+        }
+      ],
+      "domainHitAt1": true,
+      "domainHitAt4": true,
+      "evidenceHitAt1": true,
+      "evidenceHitAt4": true
+    },
+    {
+      "id": "D22-EN1",
+      "domainId": "22_iot_edge_converged",
+      "language": "en",
+      "question": "What is the role of an MQTT broker?",
+      "expectedKeywords": [
+        "MQTT",
+        "broker",
+        "publish",
+        "subscribe"
+      ],
+      "results": [
+        {
+          "sourceRef": "kb:22_iot_edge_converged#iot-protocols",
+          "domainId": "22_iot_edge_converged",
+          "sectionTitle": "IoT protocols",
+          "score": 25.2845
+        },
+        {
+          "sourceRef": "kb:22_iot_edge_converged#practice-questions",
+          "domainId": "22_iot_edge_converged",
+          "sectionTitle": "Practice questions",
+          "score": 20.639
+        },
+        {
+          "sourceRef": "kb:22_iot_edge_converged#edge-and-fog-computing",
+          "domainId": "22_iot_edge_converged",
+          "sectionTitle": "Edge and fog computing",
+          "score": 11.5427
+        },
+        {
+          "sourceRef": "kb:22_iot_edge_converged#securing-iot-deployments",
+          "domainId": "22_iot_edge_converged",
+          "sectionTitle": "Securing IoT deployments",
+          "score": 11.3001
+        }
+      ],
+      "domainHitAt1": true,
+      "domainHitAt4": true,
+      "evidenceHitAt1": true,
+      "evidenceHitAt4": true
+    },
+    {
+      "id": "D22-EN2",
+      "domainId": "22_iot_edge_converged",
+      "language": "en",
+      "question": "Why is network segmentation important for IoT devices?",
+      "expectedKeywords": [
+        "segmentation",
+        "IoT",
+        "lateral"
+      ],
+      "results": [
+        {
+          "sourceRef": "kb:22_iot_edge_converged#it-ot-convergence-and-industrial-networks",
+          "domainId": "22_iot_edge_converged",
+          "sectionTitle": "IT/OT convergence and industrial networks",
+          "score": 69.2098
+        },
+        {
+          "sourceRef": "kb:22_iot_edge_converged#internet-of-things-iot-basics",
+          "domainId": "22_iot_edge_converged",
+          "sectionTitle": "Internet of Things (IoT) basics",
+          "score": 46.3127
+        },
+        {
+          "sourceRef": "kb:22_iot_edge_converged#practice-questions",
+          "domainId": "22_iot_edge_converged",
+          "sectionTitle": "Practice questions",
+          "score": 32.4728
+        },
+        {
+          "sourceRef": "kb:22_iot_edge_converged#5g-and-wireless-convergence",
+          "domainId": "22_iot_edge_converged",
+          "sectionTitle": "5G and wireless convergence",
+          "score": 31.4898
+        }
+      ],
+      "domainHitAt1": true,
+      "domainHitAt4": true,
+      "evidenceHitAt1": true,
+      "evidenceHitAt4": true
+    },
+    {
+      "id": "D22-AR1",
+      "domainId": "22_iot_edge_converged",
+      "language": "ar",
+      "question": "ما هو دور وسيط الرسائل في MQTT؟",
+      "expectedKeywords": [
+        "MQTT",
+        "broker",
+        "publish",
+        "subscribe"
+      ],
+      "results": [
+        {
+          "sourceRef": "kb:22_iot_edge_converged#iot-protocols",
+          "domainId": "22_iot_edge_converged",
+          "sectionTitle": "IoT protocols",
+          "score": 25.2845
+        },
+        {
+          "sourceRef": "kb:22_iot_edge_converged#practice-questions",
+          "domainId": "22_iot_edge_converged",
+          "sectionTitle": "Practice questions",
+          "score": 16.2622
+        },
+        {
+          "sourceRef": "kb:22_iot_edge_converged#edge-and-fog-computing",
+          "domainId": "22_iot_edge_converged",
+          "sectionTitle": "Edge and fog computing",
+          "score": 11.5427
+        },
+        {
+          "sourceRef": "kb:22_iot_edge_converged#securing-iot-deployments",
+          "domainId": "22_iot_edge_converged",
+          "sectionTitle": "Securing IoT deployments",
+          "score": 11.3001
+        }
+      ],
+      "domainHitAt1": true,
+      "domainHitAt4": true,
+      "evidenceHitAt1": true,
+      "evidenceHitAt4": true
+    },
+    {
+      "id": "D22-AR2",
+      "domainId": "22_iot_edge_converged",
+      "language": "ar",
+      "question": "ما هي الحوسبة الطرفية في إنترنت الأشياء؟",
+      "expectedKeywords": [
+        "edge computing",
+        "latency",
+        "IoT"
+      ],
+      "results": [
+        {
+          "sourceRef": "kb:22_iot_edge_converged#internet-of-things-iot-basics",
+          "domainId": "22_iot_edge_converged",
+          "sectionTitle": "Internet of Things (IoT) basics",
+          "score": 48.018
+        },
+        {
+          "sourceRef": "kb:22_iot_edge_converged#edge-and-fog-computing",
+          "domainId": "22_iot_edge_converged",
+          "sectionTitle": "Edge and fog computing",
+          "score": 44.9246
+        },
+        {
+          "sourceRef": "kb:22_iot_edge_converged#iot-protocols",
+          "domainId": "22_iot_edge_converged",
+          "sectionTitle": "IoT protocols",
+          "score": 27.1676
+        },
+        {
+          "sourceRef": "kb:22_iot_edge_converged#securing-iot-deployments",
+          "domainId": "22_iot_edge_converged",
+          "sectionTitle": "Securing IoT deployments",
+          "score": 26.7688
+        }
+      ],
+      "domainHitAt1": true,
+      "domainHitAt4": true,
+      "evidenceHitAt1": true,
+      "evidenceHitAt4": true
+    }
+  ]
+}

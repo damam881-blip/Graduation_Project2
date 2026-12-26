@@ -38,6 +38,20 @@
         "en": "DHCP uses the **DORA** exchange: Discover, Offer, Request, Acknowledge. Without DNS, users would have to remember numeric addresses.",
         "ar": "يستخدم DHCP تبادل **DORA**: اكتشاف، عرض، طلب، تأكيد. بدون DNS سيضطر المستخدمون إلى تذكر العناوين الرقمية."
       }
+    },
+    {
+      "order": 4,
+      "sectionId": "sec-04",
+      "type": "image",
+      "asset": "media/dns-dhcp-flow.svg",
+      "alt": {
+        "en": "DHCP DORA messages and DNS name resolution flow",
+        "ar": "رسائل DHCP من نوع DORA ومسار ترجمة الأسماء عبر DNS"
+      },
+      "caption": {
+        "en": "DHCP assigns the configuration; DNS resolves example.com to an IP address",
+        "ar": "يعين DHCP الإعدادات، ويترجم DNS الاسم example.com إلى عنوان IP"
+      }
     }
   ],
   "checkpoint": {

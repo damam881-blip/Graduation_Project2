@@ -38,6 +38,20 @@
         "en": "The device finds the network by applying a bitwise **AND** between the address and the mask. Hosts in the same subnet share that result.",
         "ar": "يجد الجهاز الشبكة بتطبيق عملية **AND** على مستوى البت بين العنوان والقناع. تشترك المضيفات في الشبكة الفرعية نفسها في الناتج."
       }
+    },
+    {
+      "order": 4,
+      "sectionId": "sec-04",
+      "type": "image",
+      "asset": "media/subnet-mask.svg",
+      "alt": {
+        "en": "A /24 subnet mask splitting an IPv4 address into 24 network bits and 8 host bits",
+        "ar": "قناع شبكة فرعية /24 يقسم عنوان IPv4 إلى 24 بت شبكة و8 بتات مضيف"
+      },
+      "caption": {
+        "en": "The /24 mask boundary and how the network address is found",
+        "ar": "حد القناع /24 وكيفية إيجاد عنوان الشبكة"
+      }
     }
   ],
   "checkpoint": {
