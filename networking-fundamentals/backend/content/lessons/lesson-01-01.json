@@ -52,6 +52,34 @@
         "en": "Why networks exist: to share printers and files, to let applications talk to servers, and to give many users access to the same information. Key terms to remember: **node** (a device), **link** (a connection), **LAN** (local), and **WAN** (wide).",
         "ar": "لماذا توجد الشبكات: لمشاركة الطابعات والملفات، ولجعل التطبيقات تتحدث إلى الخوادم، ولمنح مستخدمين كثيرين الوصول إلى المعلومة نفسها. مصطلحات رئيسية لتتذكرها: **عقدة** (جهاز)، **رابط** (اتصال)، **شبكة محلية** (محلية)، **شبكة واسعة** (واسعة)."
       }
+    },
+    {
+      "order": 5,
+      "sectionId": "sec-05",
+      "type": "image",
+      "asset": "media/access-point-wireless.jpg",
+      "alt": {
+        "en": "A wireless access point mounted on a wall inside a building",
+        "ar": "مثبت نقطة وصول لاسلكي على جدار داخل مبنى"
+      },
+      "caption": {
+        "en": "A wireless access point provides Wi-Fi coverage in a building",
+        "ar": "توفر نقطة وصول لاسلكي تغطية Wi-Fi داخل المبنى"
+      }
+    },
+    {
+      "order": 6,
+      "sectionId": "sec-06",
+      "type": "image",
+      "asset": "media/biconic-fiber-optic-connector.jpg",
+      "alt": {
+        "en": "Biconic fiber optic connectors",
+        "ar": "ملحقات ألياف ضوئية بكونيك"
+      },
+      "caption": {
+        "en": "Biconic fiber optic connectors for high-speed fiber links",
+        "ar": "ملحقات ألياف ضوئية بكونيك لاتصالات سريعة عبر الألياف"
+      }
     }
   ],
   "checkpoint": {

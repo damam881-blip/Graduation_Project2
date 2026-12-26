@@ -1,0 +1,461 @@
+{
+  "quizId": "quiz-c04-l02",
+  "questions": [
+    {
+      "questionId": "q001",
+      "type": "mcq",
+      "prompt": {
+        "en": "What is the primary role of a router?",
+        "ar": "ما الدور الأساسي لجهاز التوجيه Router؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "Forward packets between networks.",
+            "ar": "إعادة توجيه الحزم بين الشبكات."
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "Forward LAN frames using MAC addresses only.",
+            "ar": "إعادة توجيه إطارات LAN باستخدام عناوين MAC فقط."
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "Assign email accounts to users.",
+            "ar": "تعيين حسابات بريد إلكتروني للمستخدمين."
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "A router forwards packets between different networks.",
+        "ar": "يعيد جهاز التوجيه توجيه الحزم بين الشبكات المختلفة."
+      },
+      "difficulty": "easy",
+      "sourceRef": "lesson-04-02/sec-01"
+    },
+    {
+      "questionId": "q002",
+      "type": "mcq",
+      "prompt": {
+        "en": "Which data structure does a router use to decide where to forward packets?",
+        "ar": "ما بنية البيانات التي يستخدمها جهاز التوجيه لتحديد وجهة إعادة توجيه الحزم؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "A routing table.",
+            "ar": "جدول التوجيه."
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "A DNS cache only.",
+            "ar": "ذاكرة DNS المؤقتة فقط."
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "An email address book.",
+            "ar": "دفتر عناوين البريد الإلكتروني."
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "The router consults its routing table when forwarding packets between networks.",
+        "ar": "يراجع جهاز التوجيه جدول التوجيه عند إعادة توجيه الحزم بين الشبكات."
+      },
+      "difficulty": "easy",
+      "sourceRef": "lesson-04-02/sec-01"
+    },
+    {
+      "questionId": "q003",
+      "type": "mcq",
+      "prompt": {
+        "en": "What does each routing table entry associate with a destination prefix?",
+        "ar": "بماذا يربط كل إدخال في جدول التوجيه بادئة الوجهة؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "A next hop or an interface.",
+            "ar": "قفزة تالية أو واجهة."
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "A user's password.",
+            "ar": "كلمة مرور المستخدم."
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "A website's page title.",
+            "ar": "عنوان صفحة موقع إلكتروني."
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "Each routing table entry maps a destination prefix to a next hop or interface.",
+        "ar": "يربط كل إدخال في جدول التوجيه بادئة وجهة بقفزة تالية أو واجهة."
+      },
+      "difficulty": "medium",
+      "sourceRef": "lesson-04-02/sec-01"
+    },
+    {
+      "questionId": "q004",
+      "type": "mcq",
+      "prompt": {
+        "en": "What is the purpose of the default route 0.0.0.0/0?",
+        "ar": "ما الغرض من المسار الافتراضي 0.0.0.0/0؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "To match any destination when no more specific route exists.",
+            "ar": "مطابقة أي وجهة عندما لا يوجد مسار أكثر تحديدًا."
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "To match only one specific host.",
+            "ar": "مطابقة جهاز محدد واحد فقط."
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "To prevent packets from leaving the local network.",
+            "ar": "منع الحزم من مغادرة الشبكة المحلية."
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "The default route is used when no more specific route matches the destination.",
+        "ar": "يُستخدم المسار الافتراضي عندما لا يوجد مسار أكثر تحديدًا يطابق الوجهة."
+      },
+      "difficulty": "easy",
+      "sourceRef": "lesson-04-02/sec-02"
+    },
+    {
+      "questionId": "q005",
+      "type": "mcq",
+      "prompt": {
+        "en": "A router has no more specific route for a destination. Which route can provide a general match?",
+        "ar": "لا يمتلك جهاز التوجيه مسارًا أكثر تحديدًا لوجهة معينة. أي مسار يمكنه توفير تطابق عام؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "The default route 0.0.0.0/0.",
+            "ar": "المسار الافتراضي 0.0.0.0/0."
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "A random destination prefix.",
+            "ar": "بادئة وجهة عشوائية."
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "A route that matches no destinations.",
+            "ar": "مسار لا يطابق أي وجهة."
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "The default route provides a general match when no more specific route exists.",
+        "ar": "يوفر المسار الافتراضي تطابقًا عامًا عندما لا يوجد مسار أكثر تحديدًا."
+      },
+      "difficulty": "medium",
+      "sourceRef": "lesson-04-02/sec-02"
+    },
+    {
+      "questionId": "q006",
+      "type": "mcq",
+      "prompt": {
+        "en": "Where does a default route usually point according to the lesson?",
+        "ar": "إلى أين يشير المسار الافتراضي عادةً وفقًا للدرس؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "The internet gateway.",
+            "ar": "بوابة الإنترنت."
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "A local printer.",
+            "ar": "طابعة محلية."
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "A user's workstation desktop.",
+            "ar": "سطح مكتب جهاز المستخدم."
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "The lesson states that the default route usually points to the internet gateway.",
+        "ar": "يذكر الدرس أن المسار الافتراضي يشير عادةً إلى بوابة الإنترنت."
+      },
+      "difficulty": "easy",
+      "sourceRef": "lesson-04-02/sec-02"
+    },
+    {
+      "questionId": "q007",
+      "type": "mcq",
+      "prompt": {
+        "en": "How are static routes established?",
+        "ar": "كيف يتم إعداد مسارات التوجيه الثابت؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "They are configured manually.",
+            "ar": "يتم إعدادها يدويًا."
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "They are always learned automatically by OSPF.",
+            "ar": "يتم تعلمها دائمًا تلقائيًا بواسطة OSPF."
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "They are selected randomly by the router.",
+            "ar": "يختارها جهاز التوجيه عشوائيًا."
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "Static routes are configured by hand rather than learned automatically.",
+        "ar": "يتم إعداد مسارات التوجيه الثابت يدويًا بدلًا من تعلمها تلقائيًا."
+      },
+      "difficulty": "easy",
+      "sourceRef": "lesson-04-02/sec-03"
+    },
+    {
+      "questionId": "q008",
+      "type": "mcq",
+      "prompt": {
+        "en": "How do dynamic routing protocols obtain routing information?",
+        "ar": "كيف تحصل بروتوكولات التوجيه الديناميكي على معلومات التوجيه؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "They learn routes automatically.",
+            "ar": "تتعلم المسارات تلقائيًا."
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "An administrator must manually enter every route.",
+            "ar": "يجب على المسؤول إدخال كل مسار يدويًا."
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "They replace destination prefixes with MAC addresses.",
+            "ar": "تستبدل بادئات الوجهة بعناوين MAC."
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "Dynamic routing protocols learn routes automatically.",
+        "ar": "تتعلم بروتوكولات التوجيه الديناميكي المسارات تلقائيًا."
+      },
+      "difficulty": "easy",
+      "sourceRef": "lesson-04-02/sec-03"
+    },
+    {
+      "questionId": "q009",
+      "type": "mcq",
+      "prompt": {
+        "en": "Which protocol is given as an example of dynamic routing?",
+        "ar": "أي بروتوكول ورد كمثال على التوجيه الديناميكي؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "OSPF",
+            "ar": "OSPF"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "HTTP",
+            "ar": "HTTP"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "DHCP",
+            "ar": "DHCP"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "OSPF is mentioned in the lesson as an example of a dynamic routing protocol.",
+        "ar": "يذكر الدرس OSPF مثالًا على بروتوكول توجيه ديناميكي."
+      },
+      "difficulty": "easy",
+      "sourceRef": "lesson-04-02/sec-03"
+    },
+    {
+      "questionId": "q010",
+      "type": "mcq",
+      "prompt": {
+        "en": "A router finds multiple routes that match a destination. Which matching rule does it use?",
+        "ar": "وجد جهاز التوجيه عدة مسارات تطابق وجهة معينة. ما قاعدة المطابقة التي يستخدمها؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "Longest matching prefix.",
+            "ar": "أطول بادئة مطابقة."
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "Shortest matching prefix.",
+            "ar": "أقصر بادئة مطابقة."
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "Random prefix selection.",
+            "ar": "اختيار بادئة عشوائي."
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "Routers select the route with the longest matching prefix.",
+        "ar": "تختار أجهزة التوجيه المسار صاحب أطول بادئة مطابقة."
+      },
+      "difficulty": "medium",
+      "sourceRef": "lesson-04-02/sec-03"
+    },
+    {
+      "questionId": "q011",
+      "type": "mcq",
+      "prompt": {
+        "en": "Which statement correctly compares static and dynamic routing?",
+        "ar": "أي عبارة تقارن بشكل صحيح بين التوجيه الثابت والتوجيه الديناميكي؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "Static routes are configured manually, while dynamic protocols learn routes automatically.",
+            "ar": "يتم إعداد المسارات الثابتة يدويًا، بينما تتعلم البروتوكولات الديناميكية المسارات تلقائيًا."
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "Static routes are always automatic, while dynamic routes are always manual.",
+            "ar": "تكون المسارات الثابتة تلقائية دائمًا، بينما تكون الديناميكية يدوية دائمًا."
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "Both types require a router to ignore its routing table.",
+            "ar": "يتطلب النوعان من جهاز التوجيه تجاهل جدول التوجيه."
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "The key difference is that static routes are entered by hand, while dynamic protocols learn routes automatically.",
+        "ar": "الفرق الأساسي هو أن المسارات الثابتة تُدخل يدويًا، بينما تتعلم البروتوكولات الديناميكية المسارات تلقائيًا."
+      },
+      "difficulty": "medium",
+      "sourceRef": "lesson-04-02/sec-03"
+    },
+    {
+      "questionId": "q012",
+      "type": "mcq",
+      "prompt": {
+        "en": "A router has a default route and another more specific route that both match a destination. Which route does the lesson's selection rule favor?",
+        "ar": "يمتلك جهاز التوجيه مسارًا افتراضيًا ومسارًا آخر أكثر تحديدًا، وكلاهما يطابق الوجهة. أي مسار تفضله قاعدة الاختيار في الدرس؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "The more specific route with the longer matching prefix.",
+            "ar": "المسار الأكثر تحديدًا صاحب أطول بادئة مطابقة."
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "The default route in every situation.",
+            "ar": "المسار الافتراضي في جميع الحالات."
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "Whichever route appears first in the question.",
+            "ar": "أي مسار يظهر أولًا في السؤال."
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "The longest matching prefix rule favors the more specific matching route over the default route.",
+        "ar": "تفضل قاعدة أطول بادئة مطابقة المسار الأكثر تحديدًا عند تطابقه، بدلًا من المسار الافتراضي."
+      },
+      "difficulty": "hard",
+      "sourceRef": "lesson-04-02/sec-02"
+    }
+  ]
+}

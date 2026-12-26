@@ -196,9 +196,9 @@ Singleton document. Path: `system/publishedContentVersion`.
 | `order` | int | yes | 1-based |
 | `type` | string | yes | `"text"` \| `"image"` \| `"video"` \| `"example"` |
 | `text` | map `{en, ar}` | for text/example | |
-| `imageUrl` | string | for image | HTTPS URL; no image bytes in Firestore |
+| `imageUrl` | string | for image | served asset URL (local emulator HTTP or HTTPS); no image bytes in Firestore or SQLite. Published content has 12 local SVG assets, one per lesson |
 | `alt` | map `{en, ar}` | for image | accessibility |
-| `videoUrl` | string | for video | unlisted YouTube or optional fallback URL |
+| `videoUrl` | string | for video | guarded optional schema; currently zero video sections are published because no verified/licensed video exists |
 | `caption` | map `{en, ar}` | no | |
 
 **`checkpoint` map (public projection)**
@@ -274,17 +274,18 @@ This document is the `quizDefinition` named in the N1–N7 roadmap. It describes
 | `type` | string | yes | yes | `"mcq"` \| `"true_false"` |
 | `prompt` | map `{en, ar}` | yes | yes | |
 | `options` | array<map> | yes | yes | `{ optionId, text: {en, ar} }`; 2–4 options |
-| `correctOptionIds` | array<string> | yes | yes | exactly 1 for MVP |
-| `explanation` | map `{en, ar}` | yes | yes | released only after finalization |
+| `correctOptionId` | string | yes | yes | singular; identifies exactly one option |
+| `contentVersion` | string | yes | yes | equals the version path; pinned by attempts |
+| `explanation` | map `{en, ar}` | yes | yes | server-only; never returned before final grading |
 | `difficulty` | string | no | yes | `"easy"` \| `"medium"` \| `"hard"` |
 | `tags` | array<string> | no | yes | import/diagnostic only |
 | `sourceRef` | string | no | yes | traceability for content review |
 
 **Leak controls**
 
-- The client never reads this path. Questions are returned by `startQuiz` / `getQuizStatus` **without** `correctOptionIds` and without `explanation`.
-- `finishQuiz` may return the review (correct answer + explanation) only **after** the attempt is `finalized`, and only for questions in that attempt.
-- AI export (§5.9) is built from `aiSections`, never from this collection, and the export validator rejects any document containing `correctOptionIds`.
+- The client never reads this path. `startQuiz` returns the first question only and `getQuizStatus` returns only the requested question; neither response includes `correctOptionId` or `explanation` before `finishQuiz` completes final grading.
+- `finishQuiz` may return correct answers and explanations only after final grading, and only for questions in that attempt.
+- AI export (§5.9) is built from `aiSections`, never from this collection, and the export validator rejects any document containing `correctOptionId`.
 - The API must never include a bank document wholesale in a response; it maps explicit fields.
 
 ### 5.9 `contentVersions/{versionId}/aiSections/{sectionId}` — approved AI source
@@ -369,6 +370,7 @@ A failed attempt never re-locks a course. Content rollback does **not** revoke u
 | `lessonOrder` | int | yes | no | copied from content |
 | `checkpointPassed` | bool | yes | yes | unlimited retries; never consumes an attempt |
 | `checkpointPassedAt` | timestamp \| null | yes | yes | |
+| `checkpointContentVersion` | string \| null | yes | yes | pinned version under which the checkpoint passed; null until passed |
 | `checkpointAnswerCount` | int | yes | yes | analytics only; not a limit |
 | `isCompleted` | bool | yes | yes | see definition below |
 | `completedAt` | timestamp \| null | yes | yes | |
@@ -396,6 +398,7 @@ A failed attempt never re-locks a course. Content rollback does **not** revoke u
 | `lessonId` | string \| null | yes | |
 | `contentVersion` | string | yes | pinned at start; grading uses this version |
 | `attemptNumberInCycle` | int | yes | `1`..`3` |
+| `cycleNumber` | int | yes | one-based cycle recorded immutably on this attempt |
 | `status` | string | yes | `"active"` \| `"finalized"` \| `"expired"` \| `"void"` |
 | `startedAt` | timestamp | yes | server time at acceptance |
 | `deadlineAt` | timestamp | yes | `startedAt + timeLimitMinutes`; server-authoritative |
@@ -403,15 +406,15 @@ A failed attempt never re-locks a course. Content rollback does **not** revoke u
 | `questionCount` | int | yes | `10` or `20` |
 | `passingScore` | int | yes | `7` or `14` |
 | `draw` | map | yes | `{ questionIds: array<string>, optionOrder: map<questionId, array<optionId>> }` |
-| `answers` | map<questionId, array<optionId>> | yes | acknowledged answers only; starts `{}` |
+| `answers` | map<questionId, map> | yes | `{ selectedOptionId, answerRevision, savedAt }`; acknowledged answers only; starts `{}` |
 | `answeredCount` | int | yes | derived from `answers` |
 | `finalizedAt` | timestamp \| null | yes | set once |
 | `gradedAt` | timestamp \| null | yes | may equal `finalizedAt` |
 | `gradingVersion` | string \| null | yes | grading algorithm version, e.g. `"g1"` |
-| `correctCount` | int \| null | yes | released only after finalization |
+| `correctCount` | int \| null | yes | server-only; never returned before final grading |
 | `scorePercent` | int \| null | yes | integer 0–100 |
 | `passed` | bool \| null | yes | |
-| `review` | array<map> \| null | yes | `{ questionId, selectedOptionIds, correctOptionIds, isCorrect, explanation }`; only after finalization |
+| `review` | array<map> \| null | yes | `{ questionId, selectedOptionId: string \| null, correctOptionId, isCorrect, explanation }`; null until terminal grading completes; server/API only after finalization |
 | `startIdempotencyKey` | string | yes | client UUID; stored for audit |
 | `lastSaveIdempotencyKey` | string \| null | yes | most recent accepted save |
 | `finalizeIdempotencyKey` | string \| null | yes | |
@@ -420,15 +423,15 @@ A failed attempt never re-locks a course. Content rollback does **not** revoke u
 | `voidReason` | string \| null | no | admin only |
 | `updatedAt` | timestamp | yes | |
 
-**Stable draw:** `draw.questionIds` is selected once, without replacement, from the pinned bank. `draw.optionOrder` stores the shuffled option order per question. Resuming or retrying a request returns the same draw; a new attempt draws again.
+**Stable draw and resume:** `draw.questionIds` is selected once, without replacement, from the pinned bank. `draw.optionOrder` stores the shuffled option order per question. Resume returns the same attempt, draw, option order, acknowledged answers, and server deadline. `startQuiz` returns only the first question; `getQuizStatus` returns only its requested fixed-draw question. Saves never reorder questions/options. Active students may revisit/edit previous answers before deadline. The cursor is not grading state.
 
-**Expiry:** a `status == "active"` attempt past `deadlineAt` is graded from acknowledged answers (unanswered = incorrect) and becomes `"expired"`. The deadline never pauses for network loss, app restart, or backgrounding.
+**Deadline:** saves are accepted only while `now < deadlineAt`; at `now >= deadlineAt`, a save is rejected. `finishQuiz` remains allowed after the deadline and grades only server-acknowledged answers (unanswered = incorrect). The attempt becomes terminal exactly once (`finalized` or `expired`), grading is recorded once, and the deadline never pauses for network loss, app closure, restart, or backgrounding.
 
-**Attempt count:** `attemptNumberInCycle` is `1..3`. A fourth start is rejected until `cooldownUntil` passes. This field is copied into the attempt for audit even after the cycle resets.
+**Attempt count:** `attemptNumberInCycle` is `1..3`, and `cycleNumber` records the one-based cycle on both quiz state and attempt. A fourth start is rejected until the 30-minute cooldown expires. At `now >= cooldownUntil`, the backend clears the cooldown, resets `cycleAttemptsUsed`, and increments `cycleNumber`; each attempt retains the cycle in which it began.
 
 ### 6.5 `users/{uid}/quizState/{quizId}` — active lock, attempts, cooldown
 
-**Server-only.** One document per user per quiz. It is the transaction anchor that makes `startQuiz` idempotent and prevents double-charging attempts.
+**Server-only.** One document per user per quiz. It is the transaction anchor that makes `startQuiz` safe and prevents double-charging attempts. If an active attempt exists, a new `startQuiz` idempotency key returns that same attempt and does not create or charge another attempt.
 
 | Field | Type | Required | Notes |
 |---|---|---|---|
@@ -440,6 +443,7 @@ A failed attempt never re-locks a course. Content rollback does **not** revoke u
 | `activeDeadlineAt` | timestamp \| null | yes | mirror of the active attempt's deadline |
 | `lastAttemptAt` | timestamp \| null | yes | |
 | `cycleAttemptsUsed` | int | yes | `0`..`3`; resets after a pass or cooldown expiry |
+| `cycleNumber` | int | yes | one-based current cycle |
 | `cooldownUntil` | timestamp \| null | yes | `null` when eligible; **this is the cooldown record** |
 | `cooldownReason` | string \| null | yes | `"threeFailures"` or `null` |
 | `bestCorrectCount` | int \| null | yes | best across attempts |
@@ -448,7 +452,7 @@ A failed attempt never re-locks a course. Content rollback does **not** revoke u
 | `passedAt` | timestamp \| null | yes | set on first pass; never cleared |
 | `updatedAt` | timestamp | yes | |
 
-**Cooldown rule:** after the third unsuccessful **formal** attempt in the current cycle, the backend sets `cooldownUntil = now + 30 minutes` and `cooldownReason = "threeFailures"`. A lesson checkpoint never touches this document. When a new start arrives after `cooldownUntil`, the transaction clears `cooldownUntil`, sets `cycleAttemptsUsed = 0`, and proceeds. A pass clears the cooldown and sets `passedAt`; later attempts are allowed but no longer affect unlocking.
+**Cooldown rule:** after the third unsuccessful **formal** attempt in the current `cycleNumber`, the backend sets `cooldownUntil = failureAt + 30 minutes` and `cooldownReason = "threeFailures"`. At `now >= cooldownUntil`, a new cycle begins and `cycleNumber` increments. A lesson checkpoint never touches this document. When a new start arrives after `cooldownUntil`, the transaction clears `cooldownUntil`, sets `cycleAttemptsUsed = 0`, and proceeds. A pass clears the cooldown and sets `passedAt`; later attempts are allowed but no longer affect unlocking.
 
 **Cooldown scope (confirmed D-08):** per quiz. A lesson quiz cooldown does not block the course final, and vice versa. The grouping key is `quizId`, which is the document ID.
 
@@ -458,13 +462,15 @@ A failed attempt never re-locks a course. Content rollback does **not** revoke u
 
 | Field | Type | Required | Notes |
 |---|---|---|---|
-| `operation` | string | yes | `"startQuiz"` \| `"saveQuizAnswer"` \| `"finishQuiz"` \| `"completeLesson"` \| `"checkpoint"` |
+| `operation` | string | yes | one of the four idempotent mutation names: `submitCheckpointAnswer`, `startQuiz`, `saveQuizAnswer`, `finishQuiz` |
 | `requestHash` | string | yes | SHA-256 of the canonical request body |
 | `response` | map | yes | the exact response payload to replay |
 | `createdAt` | timestamp | yes | |
-| `expiresAt` | timestamp | yes | TTL target, 24 hours |
+| `expiresAt` | timestamp | yes | replay-record TTL target, `createdAt + 24 hours`; expiration removes only this replay record |
 
-**Doc ID:** SHA-256 of `uid|operation|clientKey`. Client keys are UUIDs; hashing keeps IDs filesystem-safe and bounded. A retry with the same key and same `requestHash` replays the stored response; the same key with a different hash is rejected as a conflict.
+**Replay scope:** The 24-hour TTL applies only to mutation replay records. It never deletes or changes an attempt, terminal grade, review, progress, quiz state, or unlock. Finalized or expired attempt results, including grading and review data, remain stored in the `attempts` document for the full attempt-retention period; idempotency expiration never permits re-grading, reopening, or changing a terminal attempt. Read operations (`getQuizStatus`, `getStudentProgress`) create no idempotency record.
+
+**Doc ID:** SHA-256 of `uid|operation|clientKey`. Client keys are UUIDs; hashing keeps IDs filesystem-safe and bounded. A retry with the same key and same `requestHash` replays the stored response; the same key with a different hash is rejected with HTTP 409 `IDEMPOTENCY_KEY_CONFLICT`.
 
 ---
 
@@ -528,9 +534,9 @@ A failed attempt never re-locks a course. Content rollback does **not** revoke u
    - at least 12 lessons total and at least 2 per course;
    - every `finalQuizId` and `quizId` resolves;
    - every bank has `bankSize >= questionCount` (≥10 lesson, ≥20 final);
-   - every question has exactly one `correctOptionIds` entry and both languages;
+   - every question has exactly one singular `correctOptionId` and both languages;
    - every lesson checkpoint has a matching private key;
-   - no `correctOptionIds`, `explanation`, or `review` appears in any client-readable document;
+   - no `correctOptionId`, `explanation`, or `review` appears in any client-readable document;
    - AI sections contain no quiz IDs, answers, or explanations;
    - IDs are unique, references resolve, and the manifest checksum matches.
 3. **Publish atomically.** One Firestore transaction updates exactly two documents:
@@ -719,9 +725,12 @@ All steps run in Firestore transactions on `users/{uid}/quizState/{quizId}` and 
 
 | Step | Reads | Writes | Invariant enforced |
 |---|---|---|---|
-| `startQuiz` | quiz definition (pinned version), `quizState`, idempotency | new attempt (`active`), `quizState.activeAttemptId`, `lastAttemptAt`, `cycleAttemptsUsed + 1`, idempotency | at most one active attempt; cooldown respected; draw is unique and stable |
-| `saveQuizAnswer` | attempt, quizState | `answers[qid]`, `answeredCount`, `lastSavedAt`, `saveCount`, idempotency | rejects if not active, past deadline, wrong owner, question not in draw, or unknown option |
-| `finishQuiz` | attempt, bank at pinned version, quizState | attempt `finalized`, `correctCount`, `scorePercent`, `passed`, `review`, `finalizedAt`; `quizState` best/cooldown/passed; `lessonProgress` or `courseProgress`; next course unlock; idempotency | grading uses the pinned draw and bank; pass threshold 70%; final pass unlocks exactly the next course |
+| `submitCheckpointAnswer` | public checkpoint, private key, lesson progress, idempotency | checkpoint result/progress and pinned version; idempotency | unlimited retry; incorrect is business result; explanation only after correct answer |
+| `startQuiz` | quiz definition (pinned version), `quizState`, idempotency | new/resumed attempt (`active`), `quizState.activeAttemptId`, `lastAttemptAt`, cycle counters, idempotency | one active attempt; cooldown respected; stable draw; returns first question only |
+| `getQuizStatus` | caller-owned attempt, quizState | none | validates owner/status/deadline/index against fixed draw; returns only requested question |
+| `saveQuizAnswer` | attempt, quizState | `answers[qid] = { selectedOptionId, answerRevision, savedAt }`, `answeredCount`, `lastSavedAt`, `saveCount`, idempotency | validates owner, active status, deadline, fixed-draw membership, option membership, and expected revision; issues next answerRevision; stale revision returns 409 with current acknowledgement |
+| `finishQuiz` | attempt, bank at pinned version, quizState, progress | atomically finalizes attempt and writes grade/review, quiz state, lesson progress, applicable course completion/unlock, idempotency | grades only acknowledged answers against pinned draw/bank; lesson completion is checkpointPassed && lessonQuizPassed; final pass unlocks exactly the next course |
+| `getStudentProgress` | authenticated caller progress documents | none | derives UID from token; no owner input; returns caller-owned projection |
 | timeout / lazy expiry | attempt, bank | attempt `expired`, grade from acknowledged answers; `quizState` cooldown/counters | unacknowledged answers are wrong; no pause for disconnect |
 | cooldown start | `quizState` | `cooldownUntil`, `cooldownReason`, `cycleAttemptsUsed` | third failure starts a 30-minute cooldown |
 | cooldown end | `quizState` | clear `cooldownUntil`, reset `cycleAttemptsUsed` | attempts replenish only after server time passes |
@@ -796,3 +805,20 @@ N2-01 changes exactly one file: `backend\docs\data-model.md`. No source, rules, 
 - The coordinated six-file test command is rerun: expected `tests 43 / pass 43 / fail 0`.
 
 The document is not linted or type-checked; it is reviewed for consistency with `api-contract.md` and the N1–N7 roadmap. No Firestore emulator data is written, because N2-01 does not seed fixtures (that is N2-03).
+
+
+## 17. N4 amendment/history (documentation-only)
+
+This amendment records the approved N4 design after the historical N2-01 verification. It does not rewrite or claim implementation/runtime verification for N4. The original N2-01 evidence above remains historical. N4 adds the six approved operations, the revisioned answer shape, cycle/checkpoint version fields, one-question delivery, terminal-result retention, and atomic `finishQuiz` progress/unlock behavior.
+
+## 18. Approved N4 assessment and progress contract (normative)
+
+N0-N3 endpoints and their behavior remain unchanged. N4 lifecycle semantics are defined in sections 5.8, 6.4-6.6 and 12. The only N4 operations are `POST /submitCheckpointAnswer`, `POST /startQuiz`, `GET /getQuizStatus`, `POST /saveQuizAnswer`, `POST /finishQuiz`, and `GET /getStudentProgress`. There is no separate lesson-completion operation; `finishQuiz` atomically updates attempt, quiz state, lesson progress, and applicable unlock state.
+
+Each quiz has its own private bank. Questions have `questionId`, `type`, localized `prompt`, localized option `text` keyed by `optionId`, singular `correctOptionId`, localized `explanation`, `difficulty`, and pinned `contentVersion`. Neither answer nor explanation is sent before final grading. `startQuiz` creates/resumes and returns only the first question; `getQuizStatus` accepts `quizId` and optional `questionIndex`, validates owner/status/deadline/index against the fixed attempt draw, and returns only that question. Resumption preserves draw, option order, acknowledged answers, and deadline. Students can revisit/edit any question before deadline while active. Cursor is not grading state. Disconnect does not pause/extend the server deadline; only acknowledged answers count.
+
+An answer is `answers[questionId] = { selectedOptionId, answerRevision, savedAt }`. `saveQuizAnswer` accepts `expectedRevision`, validates it, and assigns the next revision. Stale revisions return HTTP 409 `ANSWER_REVISION_CONFLICT` with the current acknowledged answer/revision. Same idempotency key and identical request replay the original result; key reuse with a different request conflicts. All mutations check the account tombstone.
+
+`quizState.cycleNumber` is one-based and each attempt records its cycle. Keep three failures per cycle and a 30-minute per-quiz cooldown; `now >= deadlineAt` expires and `now >= cooldownUntil` permits the next cycle. Preserve immutable content pinning and active-attempt resume. `lessonProgress.checkpointContentVersion` records the checkpoint-passed version. Lesson completion remains `checkpointPassed && lessonQuizPassed`.
+
+Checkpoint submission is separate from formal attempts, permits unlimited retries, checks the private key server-side, pins the result version, and reveals explanation only on correct answers. Incorrect is a normal HTTP 200 business result.

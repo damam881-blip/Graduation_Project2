@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="380" viewBox="0 0 640 380" role="img" aria-label="Layered defense in depth around confidentiality, integrity and availability">
+  <rect width="640" height="380" fill="#f7f9fc"/>
+  <g font-family="Arial, sans-serif">
+    <text x="320" y="28" font-size="15" font-weight="bold" text-anchor="middle" fill="#334155">Defense in depth: one failure is not enough</text>
+
+    <rect x="40" y="45" width="560" height="310" rx="18" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+    <text x="320" y="72" font-size="13" font-weight="bold" text-anchor="middle" fill="#1d4ed8">Patching + tested backups</text>
+    <text x="320" y="338" font-size="13" font-weight="bold" text-anchor="middle" fill="#1d4ed8">Monitoring + response</text>
+
+    <rect x="95" y="95" width="450" height="205" rx="16" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+    <text x="320" y="120" font-size="13" font-weight="bold" text-anchor="middle" fill="#166534">Segmentation + firewall</text>
+
+    <rect x="155" y="145" width="330" height="110" rx="14" fill="#fefce8" stroke="#ca8a04" stroke-width="2"/>
+    <text x="320" y="169" font-size="13" font-weight="bold" text-anchor="middle" fill="#854d0e">MFA + least privilege</text>
+
+    <rect x="225" y="185" width="190" height="48" rx="10" fill="#ffffff" stroke="#475569" stroke-width="1.5"/>
+    <text x="320" y="206" font-size="12" font-weight="bold" text-anchor="middle" fill="#1e293b">Protected assets</text>
+    <text x="320" y="223" font-size="11" text-anchor="middle" fill="#475569">confidentiality, integrity, availability</text>
+  </g>
+</svg>

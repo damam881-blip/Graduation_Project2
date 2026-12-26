@@ -1,0 +1,3033 @@
+{
+  "schemaVersion": 1,
+  "evaluation": "direct-vs-rag-v1",
+  "generatedAt": "2026-12-26T01:58:12.944260Z",
+  "startedAt": "2026-12-26T01:49:40.290680Z",
+  "pairsFile": "eval/direct_vs_rag_pairs.json",
+  "conceptPairCount": 16,
+  "queryCountPerMode": 32,
+  "totalModelCalls": 64,
+  "localModel": {
+    "server": "http://127.0.0.1:8088",
+    "model": "Qwen3-0.6B-Q4_K_M.gguf",
+    "adapterName": "llama.cpp:Qwen3-0.6B-Q4_K_M.gguf",
+    "settings": {
+      "temperature": 0.7,
+      "topP": 0.8,
+      "topK": 20,
+      "minP": 0,
+      "presencePenalty": 1.5,
+      "maxTokens": 256,
+      "chatTemplateKwargs": {
+        "enable_thinking": false
+      }
+    },
+    "rawAnswersIncluded": true
+  },
+  "rag": {
+    "database": "fresh temporary SQLite FTS5 database",
+    "curatedDomains": 22,
+    "curatedDir": "knowledge_sources/networking",
+    "citationsAreSeparateFromAnswerText": true
+  },
+  "scoring": {
+    "method": "Hand-written lexical key-point variants checked case-insensitively against each raw answer. Scores are separated for English and Arabic.",
+    "coverageFormula": "matched key points / total key points * 100, averaged across concept pairs per language and mode",
+    "limitation": "Lexical checks can miss paraphrases and can match incidental mentions. Raw direct answers, RAG answers, citations, and timings are included for human review; these scores are not expert semantic grading."
+  },
+  "overall": {
+    "direct": {
+      "meanKeyPointCoverage": 39.58,
+      "fullKeyPointMatchRate": 21.88,
+      "meanLatencySeconds": 2.62,
+      "count": 32,
+      "qwenResponseCount": 32
+    },
+    "rag": {
+      "meanKeyPointCoverage": 73.44,
+      "fullKeyPointMatchRate": 56.25,
+      "meanLatencySeconds": 12.527,
+      "count": 32,
+      "qwenResponseCount": 32,
+      "groundedCount": 32,
+      "citationPresentCount": 32,
+      "citationDomainMatchCount": 32
+    },
+    "ragMinusDirectKeyPointCoverage": 33.86
+  },
+  "byLanguage": {
+    "en": {
+      "direct": {
+        "count": 16,
+        "meanKeyPointCoverage": 52.6,
+        "fullKeyPointMatchRate": 31.25,
+        "meanLatencySeconds": 2.418,
+        "qwenResponseCount": 16,
+        "expectedScriptCount": 16
+      },
+      "rag": {
+        "count": 16,
+        "meanKeyPointCoverage": 91.67,
+        "fullKeyPointMatchRate": 81.25,
+        "meanLatencySeconds": 5.977,
+        "qwenResponseCount": 16,
+        "expectedScriptCount": 16,
+        "groundedCount": 16,
+        "citationPresentCount": 16,
+        "citationDomainMatchCount": 16
+      },
+      "ragMinusDirectKeyPointCoverage": 39.07
+    },
+    "ar": {
+      "direct": {
+        "count": 16,
+        "meanKeyPointCoverage": 26.56,
+        "fullKeyPointMatchRate": 12.5,
+        "meanLatencySeconds": 2.824,
+        "qwenResponseCount": 16,
+        "expectedScriptCount": 15
+      },
+      "rag": {
+        "count": 16,
+        "meanKeyPointCoverage": 55.21,
+        "fullKeyPointMatchRate": 31.25,
+        "meanLatencySeconds": 19.077,
+        "qwenResponseCount": 16,
+        "expectedScriptCount": 16,
+        "groundedCount": 16,
+        "citationPresentCount": 16,
+        "citationDomainMatchCount": 16
+      },
+      "ragMinusDirectKeyPointCoverage": 28.65
+    }
+  },
+  "pairs": [
+    {
+      "conceptId": "lan-vs-wan",
+      "domainId": "01_networking_fundamentals",
+      "questions": {
+        "en": "What is the difference between a LAN and a WAN?",
+        "ar": "ما الفرق بين الشبكة المحلية والشبكة الواسعة؟"
+      },
+      "keyPoints": [
+        "LAN covers a local or limited geographic area",
+        "WAN covers a wide or large geographic area and connects distant sites"
+      ],
+      "results": {
+        "en": {
+          "direct": {
+            "answer": "A LAN (Local Area Network) is a private network used within a single location, typically for local devices such as computers, printers, or servers. A WAN (Wide Area Network) spans a large geographic area, connecting multiple locations to a central hub or server. The key difference is that LANs are smaller and operate at a higher speed (e.g., 100 Mbps vs. 100 Mbps for DSL), while WANs have larger distances and may use different technologies like satellite links.",
+            "model": "Qwen3-0.6B-Q4_K_M.gguf",
+            "qwenResponse": true,
+            "grounded": false,
+            "usedFallback": false,
+            "warning": null,
+            "latencySeconds": 4.92,
+            "keyPointCoverage": 100.0,
+            "matchedKeyPoints": [
+              "LAN covers a local or limited geographic area",
+              "WAN covers a wide or large geographic area and connects distant sites"
+            ],
+            "missedKeyPoints": [],
+            "allKeyPointsMatched": true,
+            "scriptStats": {
+              "arabicChars": 0,
+              "latinChars": 364
+            },
+            "citations": [],
+            "citationCount": 0,
+            "citationDomainMatch": false,
+            "topCitationDomainId": null
+          },
+          "rag": {
+            "answer": "The difference between a LAN and a WAN is as follows:\n\n- **LAN (Local Area Network):** Covers a small local area (like a room or office) and is managed by one organization. It typically has high speed and low latency.\n- **WAN (Wide Area Network):** Spans large geographic areas (cities, countries, or the world) and relies on service providers. The Internet is the largest public WAN.\n\nExamples:  \n- A LAN might be a home office network with computers and printers.  \n- A WAN could be the global internet connection used by businesses worldwide.",
+            "model": "Qwen3-0.6B-Q4_K_M.gguf",
+            "qwenResponse": true,
+            "grounded": true,
+            "usedFallback": false,
+            "warning": null,
+            "latencySeconds": 7.761,
+            "keyPointCoverage": 100.0,
+            "matchedKeyPoints": [
+              "LAN covers a local or limited geographic area",
+              "WAN covers a wide or large geographic area and connects distant sites"
+            ],
+            "missedKeyPoints": [],
+            "allKeyPointsMatched": true,
+            "scriptStats": {
+              "arabicChars": 0,
+              "latinChars": 415
+            },
+            "citations": [
+              {
+                "sourceRef": "kb:22_iot_edge_converged#sd-wan-and-modern-wan",
+                "sourceType": "curated_reference",
+                "title": "IoT, Edge, and Modern Converged Networks: SD-WAN and modern WAN",
+                "domainId": "22_iot_edge_converged",
+                "sectionTitle": "SD-WAN and modern WAN",
+                "score": 52.0168
+              },
+              {
+                "sourceRef": "kb:01_networking_fundamentals#network-sizes-pan-lan-man-wan",
+                "sourceType": "curated_reference",
+                "title": "Networking Fundamentals: Network sizes: PAN, LAN, MAN, WAN",
+                "domainId": "01_networking_fundamentals",
+                "sectionTitle": "Network sizes: PAN, LAN, MAN, WAN",
+                "score": 37.8129
+              },
+              {
+                "sourceRef": "kb:01_networking_fundamentals#practice-questions",
+                "sourceType": "curated_reference",
+                "title": "Networking Fundamentals: Practice questions",
+                "domainId": "01_networking_fundamentals",
+                "sectionTitle": "Practice questions",
+                "score": 21.0938
+              },
+              {
+                "sourceRef": "lesson-01-01#sec-01",
+                "sourceType": "course_content",
+                "title": "Networking Fundamentals — What is a Network?",
+                "domainId": null,
+                "sectionTitle": null,
+                "score": 20.5127
+              }
+            ],
+            "citationCount": 4,
+            "citationDomainMatch": true,
+            "topCitationDomainId": "22_iot_edge_converged"
+          }
+        },
+        "ar": {
+          "direct": {
+            "answer": "الشبكة المحلية هي شبكة من المكونات داخل مكان واحد، بينما الشبكة الواسعة هي شبكة مكونة في جميع أنحاء العالم.",
+            "model": "Qwen3-0.6B-Q4_K_M.gguf",
+            "qwenResponse": true,
+            "grounded": false,
+            "usedFallback": false,
+            "warning": null,
+            "latencySeconds": 1.94,
+            "keyPointCoverage": 100.0,
+            "matchedKeyPoints": [
+              "LAN covers a local or limited geographic area",
+              "WAN covers a wide or large geographic area and connects distant sites"
+            ],
+            "missedKeyPoints": [],
+            "allKeyPointsMatched": true,
+            "scriptStats": {
+              "arabicChars": 88,
+              "latinChars": 0
+            },
+            "citations": [],
+            "citationCount": 0,
+            "citationDomainMatch": false,
+            "topCitationDomainId": null
+          },
+          "rag": {
+            "answer": "الفرق بين الشبكة المحلية والشبكة الواسعة يكمن في طولها ووظيفها.  \n- **شبكة المحلية (PAN):** تُستخدم للكاميرات أو الهواتار التي تقع داخل مبنى أو شخص.  \n- **شبكة الواسعة (WAN):** تُستخدم للوصول إلى الإنترنت، وextends نطاقًا من المدن إلى العالم.  \n\nما الفرق بين الشبكة المحلية والشبكة الواسعة؟  \n- **PAN:** عادةً صغيرة، قابلة للاستخدام داخل أطراف معينة.  \n- **WAN:** عبارة عن شبكة تضم مدن أو كتلات كبيرة، وتعتمد على خدمات متخصصة مثل الإنترنت.  \n\nالفرق يظهر في طولها ووظيفها، ويتعدى الـ PAN إلى ما يكفي لكونه واسعة.",
+            "model": "Qwen3-0.6B-Q4_K_M.gguf",
+            "qwenResponse": true,
+            "grounded": true,
+            "usedFallback": false,
+            "warning": null,
+            "latencySeconds": 21.899,
+            "keyPointCoverage": 100.0,
+            "matchedKeyPoints": [
+              "LAN covers a local or limited geographic area",
+              "WAN covers a wide or large geographic area and connects distant sites"
+            ],
+            "missedKeyPoints": [],
+            "allKeyPointsMatched": true,
+            "scriptStats": {
+              "arabicChars": 359,
+              "latinChars": 22
+            },
+            "citations": [
+              {
+                "sourceRef": "kb:01_networking_fundamentals#network-sizes-pan-lan-man-wan",
+                "sourceType": "curated_reference",
+                "title": "Networking Fundamentals: Network sizes: PAN, LAN, MAN, WAN",
+                "domainId": "01_networking_fundamentals",
+                "sectionTitle": "Network sizes: PAN, LAN, MAN, WAN",
+                "score": 30.2804
+              },
+              {
+                "sourceRef": "kb:01_networking_fundamentals#practice-questions",
+                "sourceType": "curated_reference",
+                "title": "Networking Fundamentals: Practice questions",
+                "domainId": "01_networking_fundamentals",
+                "sectionTitle": "Practice questions",
+                "score": 21.3856
+              },
+              {
+                "sourceRef": "lesson-01-01#sec-01",
+                "sourceType": "course_content",
+                "title": "Networking Fundamentals — What is a Network?",
+                "domainId": null,
+                "sectionTitle": null,
+                "score": 16.5786
+              },
+              {
+                "sourceRef": "kb:01_networking_fundamentals#common-misconceptions",
+                "sourceType": "curated_reference",
+                "title": "Networking Fundamentals: Common misconceptions",
+                "domainId": "01_networking_fundamentals",
+                "sectionTitle": "Common misconceptions",
+                "score": 14.8137
+              }
+            ],
+            "citationCount": 4,
+            "citationDomainMatch": true,
+            "topCitationDomainId": "01_networking_fundamentals"
+          }
+        }
+      }
+    },
+    {
+      "conceptId": "star-topology",
+      "domainId": "02_network_topologies",
+      "questions": {
+        "en": "Which topology connects every device to a central switch?",
+        "ar": "ما هي الطوبولوجيا النجمية؟"
+      },
+      "keyPoints": [
+        "Identifies the star topology",
+        "Devices connect through a central switch or hub"
+      ],
+      "results": {
+        "en": {
+          "direct": {
+            "answer": "The topology that connects every device to a central switch is called a **star topology**. In this configuration, there is a central node (switch) connected to all other nodes.",
+            "model": "Qwen3-0.6B-Q4_K_M.gguf",
+            "qwenResponse": true,
+            "grounded": false,
+            "usedFallback": false,
+            "warning": null,
+            "latencySeconds": 1.52,
+            "keyPointCoverage": 100.0,
+            "matchedKeyPoints": [
+              "Identifies the star topology",
+              "Devices connect through a central switch or hub"
+            ],
+            "missedKeyPoints": [],
+            "allKeyPointsMatched": true,
+            "scriptStats": {
+              "arabicChars": 0,
+              "latinChars": 139
+            },
+            "citations": [],
+            "citationCount": 0,
+            "citationDomainMatch": false,
+            "topCitationDomainId": null
+          },
+          "rag": {
+            "answer": "The answer is **Star topology**. In this topology, each device connects directly to a central switch, making it easy to manage and troubleshoot. The switch acts as a central hub, and a failure in one port doesn't affect others. This makes it efficient for small to medium-sized networks.",
+            "model": "Qwen3-0.6B-Q4_K_M.gguf",
+            "qwenResponse": true,
+            "grounded": true,
+            "usedFallback": false,
+            "warning": null,
+            "latencySeconds": 4.015,
+            "keyPointCoverage": 100.0,
+            "matchedKeyPoints": [
+              "Identifies the star topology",
+              "Devices connect through a central switch or hub"
+            ],
+            "missedKeyPoints": [],
+            "allKeyPointsMatched": true,
+            "scriptStats": {
+              "arabicChars": 0,
+              "latinChars": 227
+            },
+            "citations": [
+              {
+                "sourceRef": "kb:02_network_topologies#star-topology",
+                "sourceType": "curated_reference",
+                "title": "Network Topologies: Star topology",
+                "domainId": "02_network_topologies",
+                "sectionTitle": "Star topology",
+                "score": 34.285
+              },
+              {
+                "sourceRef": "kb:02_network_topologies#practice-questions",
+                "sourceType": "curated_reference",
+                "title": "Network Topologies: Practice questions",
+                "domainId": "02_network_topologies",
+                "sectionTitle": "Practice questions",
+                "score": 28.1338
+              },
+              {
+                "sourceRef": "kb:02_network_topologies#mesh-topology",
+                "sourceType": "curated_reference",
+                "title": "Network Topologies: Mesh topology",
+                "domainId": "02_network_topologies",
+                "sectionTitle": "Mesh topology",
+                "score": 24.1237
+              },
+              {
+                "sourceRef": "kb:04_network_devices#comparison-router-vs-switch-vs-hub",
+                "sourceType": "curated_reference",
+                "title": "Network Devices: Comparison: router vs switch vs hub",
+                "domainId": "04_network_devices",
+                "sectionTitle": "Comparison: router vs switch vs hub",
+                "score": 22.0999
+              }
+            ],
+            "citationCount": 4,
+            "citationDomainMatch": true,
+            "topCitationDomainId": "02_network_topologies"
+          }
+        },
+        "ar": {
+          "direct": {
+            "answer": "الطوبولوجيا النجمية تُستخدم لتحديد الأبعاد المتعددة في الرياضيات، وتشمل طبيعةً عميقة من خلالها نمط التكوين أو العيار بين مكونات معينة.",
+            "model": "Qwen3-0.6B-Q4_K_M.gguf",
+            "qwenResponse": true,
+            "grounded": false,
+            "usedFallback": false,
+            "warning": null,
+            "latencySeconds": 2.281,
+            "keyPointCoverage": 50.0,
+            "matchedKeyPoints": [
+              "Identifies the star topology"
+            ],
+            "missedKeyPoints": [
+              "Devices connect through a central switch or hub"
+            ],
+            "allKeyPointsMatched": false,
+            "scriptStats": {
+              "arabicChars": 114,
+              "latinChars": 0
+            },
+            "citations": [],
+            "citationCount": 0,
+            "citationDomainMatch": false,
+            "topCitationDomainId": null
+          },
+          "rag": {
+            "answer": "الطوبولوجيا النجمية هي الشبكة التي تُركّزة كل منصة في واحدة فقط، وتعتمد على مسافات قصوى أو شبكات رابية بين المنصوصين. هذه الشبكة بسيطة وسهلة التثبيت، لكنها تتطلب تخطيطًا معقدًا للإدارة والإنذار عن الأخطاء.\n\n**مثال:** في شبكة المنزل، تكون منصة الـ Wi-Fi المُحددة على أحد العائلة، مما يُساعد في تنفيذ الإعدادات بشكل مبسط.",
+            "model": "Qwen3-0.6B-Q4_K_M.gguf",
+            "qwenResponse": true,
+            "grounded": true,
+            "usedFallback": false,
+            "warning": null,
+            "latencySeconds": 14.135,
+            "keyPointCoverage": 50.0,
+            "matchedKeyPoints": [
+              "Identifies the star topology"
+            ],
+            "missedKeyPoints": [
+              "Devices connect through a central switch or hub"
+            ],
+            "allKeyPointsMatched": false,
+            "scriptStats": {
+              "arabicChars": 254,
+              "latinChars": 4
+            },
+            "citations": [
+              {
+                "sourceRef": "kb:02_network_topologies#star-topology",
+                "sourceType": "curated_reference",
+                "title": "Network Topologies: Star topology",
+                "domainId": "02_network_topologies",
+                "sectionTitle": "Star topology",
+                "score": 25.2442
+              },
+              {
+                "sourceRef": "kb:02_network_topologies#hybrid-and-point-to-point",
+                "sourceType": "curated_reference",
+                "title": "Network Topologies: Hybrid and point-to-point",
+                "domainId": "02_network_topologies",
+                "sectionTitle": "Hybrid and point-to-point",
+                "score": 20.5248
+              },
+              {
+                "sourceRef": "kb:02_network_topologies#practice-questions",
+                "sourceType": "curated_reference",
+                "title": "Network Topologies: Practice questions",
+                "domainId": "02_network_topologies",
+                "sectionTitle": "Practice questions",
+                "score": 20.0255
+              },
+              {
+                "sourceRef": "kb:02_network_topologies#what-is-a-topology",
+                "sourceType": "curated_reference",
+                "title": "Network Topologies: What is a topology?",
+                "domainId": "02_network_topologies",
+                "sectionTitle": "What is a topology?",
+                "score": 17.2303
+              }
+            ],
+            "citationCount": 4,
+            "citationDomainMatch": true,
+            "topCitationDomainId": "02_network_topologies"
+          }
+        }
+      }
+    },
+    {
+      "conceptId": "router-vs-switch",
+      "domainId": "04_network_devices",
+      "questions": {
+        "en": "What is the difference between a router and a switch?",
+        "ar": "ما الفرق بين المبدل والموجه؟"
+      },
+      "keyPoints": [
+        "Switch forwards frames by MAC address at Layer 2 within a LAN",
+        "Router forwards IP packets at Layer 3 between different networks"
+      ],
+      "results": {
+        "en": {
+          "direct": {
+            "answer": "A router is a device that connects multiple networks (like home or office) by forwarding data packets to the appropriate network. A switch is a device that manages the flow of data within a single network, connecting devices without forwarding data directly.",
+            "model": "Qwen3-0.6B-Q4_K_M.gguf",
+            "qwenResponse": true,
+            "grounded": false,
+            "usedFallback": false,
+            "warning": null,
+            "latencySeconds": 2.812,
+            "keyPointCoverage": 0.0,
+            "matchedKeyPoints": [],
+            "missedKeyPoints": [
+              "Switch forwards frames by MAC address at Layer 2 within a LAN",
+              "Router forwards IP packets at Layer 3 between different networks"
+            ],
+            "allKeyPointsMatched": false,
+            "scriptStats": {
+              "arabicChars": 0,
+              "latinChars": 212
+            },
+            "citations": [],
+            "citationCount": 0,
+            "citationDomainMatch": false,
+            "topCitationDomainId": null
+          },
+          "rag": {
+            "answer": "- A **router** forwards packets based on IP addresses to connect different networks.\n- A **switch** uses MAC addresses to forward frames within a collision domain and separates broadcast domains.\n\nA **router** connects multiple networks and acts as a gateway for IP routing.  \nA **switch** is used to manage data traffic within a local network, learning and forwarding MAC addresses to avoid collisions.",
+            "model": "Qwen3-0.6B-Q4_K_M.gguf",
+            "qwenResponse": true,
+            "grounded": true,
+            "usedFallback": false,
+            "warning": null,
+            "latencySeconds": 4.794,
+            "keyPointCoverage": 100.0,
+            "matchedKeyPoints": [
+              "Switch forwards frames by MAC address at Layer 2 within a LAN",
+              "Router forwards IP packets at Layer 3 between different networks"
+            ],
+            "missedKeyPoints": [],
+            "allKeyPointsMatched": true,
+            "scriptStats": {
+              "arabicChars": 0,
+              "latinChars": 315
+            },
+            "citations": [
+              {
+                "sourceRef": "kb:04_network_devices#comparison-router-vs-switch-vs-hub",
+                "sourceType": "curated_reference",
+                "title": "Network Devices: Comparison: router vs switch vs hub",
+                "domainId": "04_network_devices",
+                "sectionTitle": "Comparison: router vs switch vs hub",
+                "score": 22.7771
+              },
+              {
+                "sourceRef": "kb:12_switching_lan#inter-vlan-routing",
+                "sourceType": "curated_reference",
+                "title": "Switching and LAN Technologies: Inter-VLAN routing",
+                "domainId": "12_switching_lan",
+                "sectionTitle": "Inter-VLAN routing",
+                "score": 20.971
+              },
+              {
+                "sourceRef": "kb:04_network_devices#router",
+                "sourceType": "curated_reference",
+                "title": "Network Devices: Router",
+                "domainId": "04_network_devices",
+                "sectionTitle": "Router",
+                "score": 17.8877
+              },
+              {
+                "sourceRef": "lesson-04-01#sec-01",
+                "sourceType": "course_content",
+                "title": "Routing and Switching — Switching Fundamentals",
+                "domainId": null,
+                "sectionTitle": null,
+                "score": 16.969
+              }
+            ],
+            "citationCount": 4,
+            "citationDomainMatch": true,
+            "topCitationDomainId": "04_network_devices"
+          }
+        },
+        "ar": {
+          "direct": {
+            "answer": "المصدر: المبدل والمضغط  \nالفرق بين المبدل والموجه:  \n- **المبدل** يُستخدم لتحويل طريقة الاتصال بين مكونات معينة، ويعتمد على أنواع التوصيل المختلفة (مثل مسارات)، بينما  \n- **الموجه** يُستخدم في توزيع الطاقة أو الإشارات بشكل محدد.",
+            "model": "Qwen3-0.6B-Q4_K_M.gguf",
+            "qwenResponse": true,
+            "grounded": false,
+            "usedFallback": false,
+            "warning": null,
+            "latencySeconds": 4.026,
+            "keyPointCoverage": 0.0,
+            "matchedKeyPoints": [],
+            "missedKeyPoints": [
+              "Switch forwards frames by MAC address at Layer 2 within a LAN",
+              "Router forwards IP packets at Layer 3 between different networks"
+            ],
+            "allKeyPointsMatched": false,
+            "scriptStats": {
+              "arabicChars": 174,
+              "latinChars": 0
+            },
+            "citations": [],
+            "citationCount": 0,
+            "citationDomainMatch": false,
+            "topCitationDomainId": null
+          },
+          "rag": {
+            "answer": "مبدلًا يُستخدم لنقل البيانات بين أجهزة الإنترنت، بينما يُستخدم الموجه أو المباعة في توزيع البيانات داخل شبكة.  \n**مثال:** إذا كانت هناك عدة أجهزة من الشبكة متصلة، يمكن أن يكون الـ مبدل يستخدم لنقل البيانات بينها، بينما يُستخدم الموجه عند نقل البيانات إلى أجهزة أخرى.",
+            "model": "Qwen3-0.6B-Q4_K_M.gguf",
+            "qwenResponse": true,
+            "grounded": true,
+            "usedFallback": false,
+            "warning": null,
+            "latencySeconds": 10.593,
+            "keyPointCoverage": 0.0,
+            "matchedKeyPoints": [],
+            "missedKeyPoints": [
+              "Switch forwards frames by MAC address at Layer 2 within a LAN",
+              "Router forwards IP packets at Layer 3 between different networks"
+            ],
+            "allKeyPointsMatched": false,
+            "scriptStats": {
+              "arabicChars": 214,
+              "latinChars": 0
+            },
+            "citations": [
+              {
+                "sourceRef": "kb:04_network_devices#comparison-router-vs-switch-vs-hub",
+                "sourceType": "curated_reference",
+                "title": "Network Devices: Comparison: router vs switch vs hub",
+                "domainId": "04_network_devices",
+                "sectionTitle": "Comparison: router vs switch vs hub",
+                "score": 22.7771
+              },
+              {
+                "sourceRef": "kb:12_switching_lan#inter-vlan-routing",
+                "sourceType": "curated_reference",
+                "title": "Switching and LAN Technologies: Inter-VLAN routing",
+                "domainId": "12_switching_lan",
+                "sectionTitle": "Inter-VLAN routing",
+                "score": 20.971
+              },
+              {
+                "sourceRef": "kb:04_network_devices#router",
+                "sourceType": "curated_reference",
+                "title": "Network Devices: Router",
+                "domainId": "04_network_devices",
+                "sectionTitle": "Router",
+                "score": 17.8877
+              },
+              {
+                "sourceRef": "lesson-04-01#sec-01",
+                "sourceType": "course_content",
+                "title": "Routing and Switching — Switching Fundamentals",
+                "domainId": null,
+                "sectionTitle": null,
+                "score": 16.969
+              }
+            ],
+            "citationCount": 4,
+            "citationDomainMatch": true,
+            "topCitationDomainId": "04_network_devices"
+          }
+        }
+      }
+    },
+    {
+      "conceptId": "switch-mac-learning",
+      "domainId": "06_ethernet_mac",
+      "questions": {
+        "en": "How does a switch learn MAC addresses?",
+        "ar": "كيف يتعلم المبدل عناوين MAC؟"
+      },
+      "keyPoints": [
+        "Records the source MAC address and incoming port",
+        "Floods unknown destinations and uses the MAC table for known unicast"
+      ],
+      "results": {
+        "en": {
+          "direct": {
+            "answer": "A switch learns MAC addresses by using hardware-based methods to store and route data packets based on the unique identifier of each network card (MAC address). This allows the switch to identify devices connected to it, enabling efficient traffic routing and network segmentation.",
+            "model": "Qwen3-0.6B-Q4_K_M.gguf",
+            "qwenResponse": true,
+            "grounded": false,
+            "usedFallback": false,
+            "warning": null,
+            "latencySeconds": 2.393,
+            "keyPointCoverage": 0.0,
+            "matchedKeyPoints": [],
+            "missedKeyPoints": [
+              "Records the source MAC address and incoming port",
+              "Floods unknown destinations and uses the MAC table for known unicast"
+            ],
+            "allKeyPointsMatched": false,
+            "scriptStats": {
+              "arabicChars": 0,
+              "latinChars": 233
+            },
+            "citations": [],
+            "citationCount": 0,
+            "citationDomainMatch": false,
+            "topCitationDomainId": null
+          },
+          "rag": {
+            "answer": "A switch learns MAC addresses by maintaining a **MAC address table** that maps each port to the corresponding MAC address. When a frame arrives, the switch uses the source MAC address to determine the destination port and forwards the frame accordingly. If the destination MAC is not in the table, the switch floods the frame through all ports (for unicast or multicast) or broadcasts it if the destination is on the same port. Entries in the table typically expire after a certain period (e.g., 300 seconds).",
+            "model": "Qwen3-0.6B-Q4_K_M.gguf",
+            "qwenResponse": true,
+            "grounded": true,
+            "usedFallback": false,
+            "warning": null,
+            "latencySeconds": 7.584,
+            "keyPointCoverage": 100.0,
+            "matchedKeyPoints": [
+              "Records the source MAC address and incoming port",
+              "Floods unknown destinations and uses the MAC table for known unicast"
+            ],
+            "missedKeyPoints": [],
+            "allKeyPointsMatched": true,
+            "scriptStats": {
+              "arabicChars": 0,
+              "latinChars": 404
+            },
+            "citations": [
+              {
+                "sourceRef": "kb:06_ethernet_mac#mac-addresses",
+                "sourceType": "curated_reference",
+                "title": "Ethernet and MAC: MAC addresses",
+                "domainId": "06_ethernet_mac",
+                "sectionTitle": "MAC addresses",
+                "score": 32.5935
+              },
+              {
+                "sourceRef": "kb:06_ethernet_mac#switch-mac-learning-and-forwarding",
+                "sourceType": "curated_reference",
+                "title": "Ethernet and MAC: Switch MAC learning and forwarding",
+                "domainId": "06_ethernet_mac",
+                "sectionTitle": "Switch MAC learning and forwarding",
+                "score": 25.5208
+              },
+              {
+                "sourceRef": "kb:12_switching_lan#switch-operation",
+                "sourceType": "curated_reference",
+                "title": "Switching and LAN Technologies: Switch operation",
+                "domainId": "12_switching_lan",
+                "sectionTitle": "Switch operation",
+                "score": 24.1533
+              },
+              {
+                "sourceRef": "kb:04_network_devices#switch",
+                "sourceType": "curated_reference",
+                "title": "Network Devices: Switch",
+                "domainId": "04_network_devices",
+                "sectionTitle": "Switch",
+                "score": 23.7226
+              }
+            ],
+            "citationCount": 4,
+            "citationDomainMatch": true,
+            "topCitationDomainId": "06_ethernet_mac"
+          }
+        },
+        "ar": {
+          "direct": {
+            "answer": "مما يساعد على تحديد العناويات بين الحدود وحالة المبدل هو تعليمه بعمphasis على المدى، بينما لا يُعَلِّمه في الأوقات التي تكون الحالة محدودة أو غير قابلة للتعديل.",
+            "model": "Qwen3-0.6B-Q4_K_M.gguf",
+            "qwenResponse": true,
+            "grounded": false,
+            "usedFallback": false,
+            "warning": null,
+            "latencySeconds": 2.871,
+            "keyPointCoverage": 0.0,
+            "matchedKeyPoints": [],
+            "missedKeyPoints": [
+              "Records the source MAC address and incoming port",
+              "Floods unknown destinations and uses the MAC table for known unicast"
+            ],
+            "allKeyPointsMatched": false,
+            "scriptStats": {
+              "arabicChars": 127,
+              "latinChars": 6
+            },
+            "citations": [],
+            "citationCount": 0,
+            "citationDomainMatch": false,
+            "topCitationDomainId": null
+          },
+          "rag": {
+            "answer": "عند تعلم عناوين MAC، يمكنك أن تُستخدم نظام الشبكات (Switch) الذي يحتوي على قوائم العناوين لحليات المواقع أو الأدوات التي تتلقى عناوينها من خلال الإنترنت. عندما ينتمي فرصة معينة (مثل طلب عناوين MAC)، يُحدد النظام أنه يتلقى هذه العناوين، ويُعيد تحديد الـ MAC للكهربة المرتبطة بها، ثم يُستخدم في إجراءات مثل التحويل بين الإنترنت والاسطرحة أو التواصل عبر البريد الإلكتروني.\n\nمثال عملي:  \n- إذا كانت هناك وحدة توصيل لها عناوين معينة، فإن النظام يقوم بتنفيذ هذه العناوين، ويُرسلها إلى الحالة المرتبطة بها.  \n- إذا كان في وقت معين عاودت MAC للكهربة، فإن النظام يُستخدم قوائمه لتحديد المواقع التي ترغب فيها.\n\nالخلاصة:  \nيتعلم المبدل عناوين MAC من خلال نظام الشبكات، ويتكون ذلك من قوائم العناوين لح",
+            "model": "Qwen3-0.6B-Q4_K_M.gguf",
+            "qwenResponse": true,
+            "grounded": true,
+            "usedFallback": false,
+            "warning": null,
+            "latencySeconds": 24.397,
+            "keyPointCoverage": 0.0,
+            "matchedKeyPoints": [],
+            "missedKeyPoints": [
+              "Records the source MAC address and incoming port",
+              "Floods unknown destinations and uses the MAC table for known unicast"
+            ],
+            "allKeyPointsMatched": false,
+            "scriptStats": {
+              "arabicChars": 534,
+              "latinChars": 21
+            },
+            "citations": [
+              {
+                "sourceRef": "kb:06_ethernet_mac#switch-mac-learning-and-forwarding",
+                "sourceType": "curated_reference",
+                "title": "Ethernet and MAC: Switch MAC learning and forwarding",
+                "domainId": "06_ethernet_mac",
+                "sectionTitle": "Switch MAC learning and forwarding",
+                "score": 23.5
+              },
+              {
+                "sourceRef": "kb:07_address_resolution#link-layer-address-resolution",
+                "sourceType": "curated_reference",
+                "title": "Address Resolution: Link-layer address resolution",
+                "domainId": "07_address_resolution",
+                "sectionTitle": "Link-layer address resolution",
+                "score": 23.4559
+              },
+              {
+                "sourceRef": "kb:06_ethernet_mac#mac-addresses",
+                "sourceType": "curated_reference",
+                "title": "Ethernet and MAC: MAC addresses",
+                "domainId": "06_ethernet_mac",
+                "sectionTitle": "MAC addresses",
+                "score": 22.7707
+              },
+              {
+                "sourceRef": "kb:04_network_devices#comparison-router-vs-switch-vs-hub",
+                "sourceType": "curated_reference",
+                "title": "Network Devices: Comparison: router vs switch vs hub",
+                "domainId": "04_network_devices",
+                "sectionTitle": "Comparison: router vs switch vs hub",
+                "score": 21.7409
+              }
+            ],
+            "citationCount": 4,
+            "citationDomainMatch": true,
+            "topCitationDomainId": "06_ethernet_mac"
+          }
+        }
+      }
+    },
+    {
+      "conceptId": "arp-resolution",
+      "domainId": "07_address_resolution",
+      "questions": {
+        "en": "How does ARP resolve an IPv4 address to a MAC address?",
+        "ar": "كيف يعمل بروتوكول تحليل العنوان ARP؟"
+      },
+      "keyPoints": [
+        "Broadcasts an ARP request on the local network asking who has the target IP",
+        "The target replies with its MAC address and the mapping is cached"
+      ],
+      "results": {
+        "en": {
+          "direct": {
+            "answer": "ARP resolves an IPv4 address to a MAC address by using a cache of known IP addresses and their corresponding hardware addresses (MAC addresses). When a device needs to find the default gateway (router) for data packets, it looks up the IP address in its ARP cache and retrieves the corresponding MAC address.",
+            "model": "Qwen3-0.6B-Q4_K_M.gguf",
+            "qwenResponse": true,
+            "grounded": false,
+            "usedFallback": false,
+            "warning": null,
+            "latencySeconds": 2.751,
+            "keyPointCoverage": 50.0,
+            "matchedKeyPoints": [
+              "The target replies with its MAC address and the mapping is cached"
+            ],
+            "missedKeyPoints": [
+              "Broadcasts an ARP request on the local network asking who has the target IP"
+            ],
+            "allKeyPointsMatched": false,
+            "scriptStats": {
+              "arabicChars": 0,
+              "latinChars": 248
+            },
+            "citations": [],
+            "citationCount": 0,
+            "citationDomainMatch": false,
+            "topCitationDomainId": null
+          },
+          "rag": {
+            "answer": "ARP (Address Resolution Protocol) resolves IPv4 addresses to MAC addresses by:\n1. Sending an **ARP Request** to a default gateway on the same subnet.\n2. The router (or host) that has the IP address replies with the corresponding MAC address.\n3. The device caches this mapping for future use.\n\nThe ARP process ensures network devices can find and route packets correctly.",
+            "model": "Qwen3-0.6B-Q4_K_M.gguf",
+            "qwenResponse": true,
+            "grounded": true,
+            "usedFallback": false,
+            "warning": null,
+            "latencySeconds": 4.664,
+            "keyPointCoverage": 100.0,
+            "matchedKeyPoints": [
+              "Broadcasts an ARP request on the local network asking who has the target IP",
+              "The target replies with its MAC address and the mapping is cached"
+            ],
+            "missedKeyPoints": [],
+            "allKeyPointsMatched": true,
+            "scriptStats": {
+              "arabicChars": 0,
+              "latinChars": 289
+            },
+            "citations": [
+              {
+                "sourceRef": "kb:07_address_resolution#arp-address-resolution-protocol-rfc-826",
+                "sourceType": "curated_reference",
+                "title": "Address Resolution: ARP (Address Resolution Protocol, RFC 826)",
+                "domainId": "07_address_resolution",
+                "sectionTitle": "ARP (Address Resolution Protocol, RFC 826)",
+                "score": 44.4343
+              },
+              {
+                "sourceRef": "kb:07_address_resolution#link-layer-address-resolution",
+                "sourceType": "curated_reference",
+                "title": "Address Resolution: Link-layer address resolution",
+                "domainId": "07_address_resolution",
+                "sectionTitle": "Link-layer address resolution",
+                "score": 43.2712
+              },
+              {
+                "sourceRef": "kb:07_address_resolution#why-address-resolution",
+                "sourceType": "curated_reference",
+                "title": "Address Resolution: Why address resolution?",
+                "domainId": "07_address_resolution",
+                "sectionTitle": "Why address resolution?",
+                "score": 35.1173
+              },
+              {
+                "sourceRef": "kb:07_address_resolution#common-arp-problems",
+                "sourceType": "curated_reference",
+                "title": "Address Resolution: Common ARP problems",
+                "domainId": "07_address_resolution",
+                "sectionTitle": "Common ARP problems",
+                "score": 34.357
+              }
+            ],
+            "citationCount": 4,
+            "citationDomainMatch": true,
+            "topCitationDomainId": "07_address_resolution"
+          }
+        },
+        "ar": {
+          "direct": {
+            "answer": "بشكل تعليمي ووضّح، يُحسب بروتوكول تحليل العنوان ARP من خلال تحديد الحدود المحدّن بين السياق والهدف، ثم تقييم مدى التحقيق في الاتجاه الذي يرغب الأطراف.\n\nبمثل، يُستخدم عنوانًا لتحديد نطاق البحث، ويناسبه حسب معايدها، ويتطلب أن يكون ملائمًا للإطلاع به.",
+            "model": "Qwen3-0.6B-Q4_K_M.gguf",
+            "qwenResponse": true,
+            "grounded": false,
+            "usedFallback": false,
+            "warning": null,
+            "latencySeconds": 4.32,
+            "keyPointCoverage": 50.0,
+            "matchedKeyPoints": [
+              "Broadcasts an ARP request on the local network asking who has the target IP"
+            ],
+            "missedKeyPoints": [
+              "The target replies with its MAC address and the mapping is cached"
+            ],
+            "allKeyPointsMatched": false,
+            "scriptStats": {
+              "arabicChars": 203,
+              "latinChars": 3
+            },
+            "citations": [],
+            "citationCount": 0,
+            "citationDomainMatch": false,
+            "topCitationDomainId": null
+          },
+          "rag": {
+            "answer": "بروتوكول تحليل العنوان (ARP) يعمل عبر **اتصالات** بين عنوانين الإنترنت. إليك سبب وخطواته:\n\n1. **التعرف على عنوان الإيماء**:  \n   إذا كان العميل لا يحتوي على عنوان محدد، يُسأل عن عنوان المواقع المسجل في **ARP cache** (المنزلة).\n\n2. **إرسال طلبًا منصي**:  \n   إذا لم يتم التعرف، يُرسل طلبًا منصي (`ARP Request`) إلى عنصر الإنترنت. النتيجة هي عنوان الـMAC الذي تم تعيينه.\n\n3. **الرد في المتصفح**:  \n   يُرسل عنوان MAC للمستخدم (IP) الذي تم التعيين له.\n\n4. **التوفير على الفرصة**:  \n   يتم التعرف مع IP العادل، ويبتاجه إلى عنوان الـMAC.\n\n**مثال عملي**:  \n- عميل نظاهن لموقع محدد (IPv4)، لا يحتوي على عنوان، يُرسل طلبًا منصي إلى عنصر الإنترنت.  \n- النتيجة هي عنوان MAC",
+            "model": "Qwen3-0.6B-Q4_K_M.gguf",
+            "qwenResponse": true,
+            "grounded": true,
+            "usedFallback": false,
+            "warning": null,
+            "latencySeconds": 24.006,
+            "keyPointCoverage": 100.0,
+            "matchedKeyPoints": [
+              "Broadcasts an ARP request on the local network asking who has the target IP",
+              "The target replies with its MAC address and the mapping is cached"
+            ],
+            "missedKeyPoints": [],
+            "allKeyPointsMatched": true,
+            "scriptStats": {
+              "arabicChars": 424,
+              "latinChars": 40
+            },
+            "citations": [
+              {
+                "sourceRef": "kb:07_address_resolution#arp-address-resolution-protocol-rfc-826",
+                "sourceType": "curated_reference",
+                "title": "Address Resolution: ARP (Address Resolution Protocol, RFC 826)",
+                "domainId": "07_address_resolution",
+                "sectionTitle": "ARP (Address Resolution Protocol, RFC 826)",
+                "score": 38.1044
+              },
+              {
+                "sourceRef": "kb:07_address_resolution#common-arp-problems",
+                "sourceType": "curated_reference",
+                "title": "Address Resolution: Common ARP problems",
+                "domainId": "07_address_resolution",
+                "sectionTitle": "Common ARP problems",
+                "score": 32.1822
+              },
+              {
+                "sourceRef": "kb:07_address_resolution#practice-questions",
+                "sourceType": "curated_reference",
+                "title": "Address Resolution: Practice questions",
+                "domainId": "07_address_resolution",
+                "sectionTitle": "Practice questions",
+                "score": 31.6679
+              },
+              {
+                "sourceRef": "kb:07_address_resolution#link-layer-address-resolution",
+                "sourceType": "curated_reference",
+                "title": "Address Resolution: Link-layer address resolution",
+                "domainId": "07_address_resolution",
+                "sectionTitle": "Link-layer address resolution",
+                "score": 28.9288
+              }
+            ],
+            "citationCount": 4,
+            "citationDomainMatch": true,
+            "topCitationDomainId": "07_address_resolution"
+          }
+        }
+      }
+    },
+    {
+      "conceptId": "rfc1918-private-ipv4",
+      "domainId": "08_ipv4_addressing",
+      "questions": {
+        "en": "What are the RFC 1918 private IPv4 address ranges?",
+        "ar": "ما هي عناوين IPv4 الخاصة؟"
+      },
+      "keyPoints": [
+        "10.0.0.0/8",
+        "172.16.0.0/12",
+        "192.168.0.0/16",
+        "Private addresses are not routed on the public internet and typically use NAT"
+      ],
+      "results": {
+        "en": {
+          "direct": {
+            "answer": "RFC 1918 defines private IPv4 address ranges. The private addresses include:  \n- `192.168.0.0/24` (for a network with 24 bits)  \n- `192.168.1.0/24` (for each additional network)  \n- `192.168.0.0/24` for the main network.  \n\nThese private addresses are used within local networks and are not routable on public networks.",
+            "model": "Qwen3-0.6B-Q4_K_M.gguf",
+            "qwenResponse": true,
+            "grounded": false,
+            "usedFallback": false,
+            "warning": null,
+            "latencySeconds": 4.205,
+            "keyPointCoverage": 50.0,
+            "matchedKeyPoints": [
+              "192.168.0.0/16",
+              "Private addresses are not routed on the public internet and typically use NAT"
+            ],
+            "missedKeyPoints": [
+              "10.0.0.0/8",
+              "172.16.0.0/12"
+            ],
+            "allKeyPointsMatched": false,
+            "scriptStats": {
+              "arabicChars": 0,
+              "latinChars": 199
+            },
+            "citations": [],
+            "citationCount": 0,
+            "citationDomainMatch": false,
+            "topCitationDomainId": null
+          },
+          "rag": {
+            "answer": "The RFC 1918 private IPv4 address ranges are:  \n- `10.0.0.0/8` (10.0.0.0 to 10.255.255.255)  \n- `172.16.0.0/12` (172.16.0.0 to 172.31.255.255)  \n- `192.168.0.0/16` (192.168.0.0 to 192.168.255.255).  \n\nThese private addresses are not routed on the public Internet and are used within local networks.",
+            "model": "Qwen3-0.6B-Q4_K_M.gguf",
+            "qwenResponse": true,
+            "grounded": true,
+            "usedFallback": false,
+            "warning": null,
+            "latencySeconds": 10.061,
+            "keyPointCoverage": 100.0,
+            "matchedKeyPoints": [
+              "10.0.0.0/8",
+              "172.16.0.0/12",
+              "192.168.0.0/16",
+              "Private addresses are not routed on the public internet and typically use NAT"
+            ],
+            "missedKeyPoints": [],
+            "allKeyPointsMatched": true,
+            "scriptStats": {
+              "arabicChars": 0,
+              "latinChars": 119
+            },
+            "citations": [
+              {
+                "sourceRef": "kb:08_ipv4_addressing#public-and-private-addresses-rfc-1918",
+                "sourceType": "curated_reference",
+                "title": "IPv4 Addressing: Public and private addresses (RFC 1918)",
+                "domainId": "08_ipv4_addressing",
+                "sectionTitle": "Public and private addresses (RFC 1918)",
+                "score": 45.0924
+              },
+              {
+                "sourceRef": "lesson-02-02#sec-01",
+                "sourceType": "course_content",
+                "title": "IP Addressing — Public and Private Addressing",
+                "domainId": null,
+                "sectionTitle": null,
+                "score": 26.2732
+              },
+              {
+                "sourceRef": "kb:08_ipv4_addressing#basic-address-configuration",
+                "sourceType": "curated_reference",
+                "title": "IPv4 Addressing: Basic address configuration",
+                "domainId": "08_ipv4_addressing",
+                "sectionTitle": "Basic address configuration",
+                "score": 25.9045
+              },
+              {
+                "sourceRef": "kb:08_ipv4_addressing#ipv4-address-structure",
+                "sourceType": "curated_reference",
+                "title": "IPv4 Addressing: IPv4 address structure",
+                "domainId": "08_ipv4_addressing",
+                "sectionTitle": "IPv4 address structure",
+                "score": 24.508
+              }
+            ],
+            "citationCount": 4,
+            "citationDomainMatch": true,
+            "topCitationDomainId": "08_ipv4_addressing"
+          }
+        },
+        "ar": {
+          "direct": {
+            "answer": "عناوين IPv4: 192.168.10.10, 192.168.12.12, 192.168.24.24, 192.168.32.32.",
+            "model": "Qwen3-0.6B-Q4_K_M.gguf",
+            "qwenResponse": true,
+            "grounded": false,
+            "usedFallback": false,
+            "warning": null,
+            "latencySeconds": 2.678,
+            "keyPointCoverage": 25.0,
+            "matchedKeyPoints": [
+              "192.168.0.0/16"
+            ],
+            "missedKeyPoints": [
+              "10.0.0.0/8",
+              "172.16.0.0/12",
+              "Private addresses are not routed on the public internet and typically use NAT"
+            ],
+            "allKeyPointsMatched": false,
+            "scriptStats": {
+              "arabicChars": 6,
+              "latinChars": 3
+            },
+            "citations": [],
+            "citationCount": 0,
+            "citationDomainMatch": false,
+            "topCitationDomainId": null
+          },
+          "rag": {
+            "answer": "عناوين IPv4 الخاصة هي العناوين التي تُستخدم داخل الأدوات الداخلية (مثل الشبكات المحلية) وليس على الإنترنت. إليك عناوينها مع أمثلة:\n\n- `10.0.0.0/8` – مسؤول عن الشبكة المحلية.\n- `172.16.0.0/12` – مسؤول عن الشبكة المحلية.\n- `192.168.0.0/16` – مسؤول عن الشبكة المحلية.\n\nإنها لا تُستخدم على الإنترنت، وتعمل بشكل خاص داخل الأدوات الداخلية.",
+            "model": "Qwen3-0.6B-Q4_K_M.gguf",
+            "qwenResponse": true,
+            "grounded": true,
+            "usedFallback": false,
+            "warning": null,
+            "latencySeconds": 16.192,
+            "keyPointCoverage": 100.0,
+            "matchedKeyPoints": [
+              "10.0.0.0/8",
+              "172.16.0.0/12",
+              "192.168.0.0/16",
+              "Private addresses are not routed on the public internet and typically use NAT"
+            ],
+            "missedKeyPoints": [],
+            "allKeyPointsMatched": true,
+            "scriptStats": {
+              "arabicChars": 219,
+              "latinChars": 3
+            },
+            "citations": [
+              {
+                "sourceRef": "kb:08_ipv4_addressing#public-and-private-addresses-rfc-1918",
+                "sourceType": "curated_reference",
+                "title": "IPv4 Addressing: Public and private addresses (RFC 1918)",
+                "domainId": "08_ipv4_addressing",
+                "sectionTitle": "Public and private addresses (RFC 1918)",
+                "score": 41.2353
+              },
+              {
+                "sourceRef": "kb:08_ipv4_addressing#basic-address-configuration",
+                "sourceType": "curated_reference",
+                "title": "IPv4 Addressing: Basic address configuration",
+                "domainId": "08_ipv4_addressing",
+                "sectionTitle": "Basic address configuration",
+                "score": 25.9045
+              },
+              {
+                "sourceRef": "kb:08_ipv4_addressing#ipv4-address-structure",
+                "sourceType": "curated_reference",
+                "title": "IPv4 Addressing: IPv4 address structure",
+                "domainId": "08_ipv4_addressing",
+                "sectionTitle": "IPv4 address structure",
+                "score": 24.508
+              },
+              {
+                "sourceRef": "lesson-02-02#sec-01",
+                "sourceType": "course_content",
+                "title": "IP Addressing — Public and Private Addressing",
+                "domainId": null,
+                "sectionTitle": null,
+                "score": 21.1405
+              }
+            ],
+            "citationCount": 4,
+            "citationDomainMatch": true,
+            "topCitationDomainId": "08_ipv4_addressing"
+          }
+        }
+      }
+    },
+    {
+      "conceptId": "subnet-27-usable-hosts",
+      "domainId": "09_subnetting",
+      "questions": {
+        "en": "How many usable hosts are in a /27 subnet?",
+        "ar": "كم عدد المضيفات القابلة للاستخدام في /27؟"
+      },
+      "keyPoints": [
+        "A /27 contains 32 total IPv4 addresses or 5 host bits",
+        "Subtracting network and broadcast addresses leaves 30 usable hosts"
+      ],
+      "results": {
+        "en": {
+          "direct": {
+            "answer": "A /27 subnet has 4 usable hosts.",
+            "model": "Qwen3-0.6B-Q4_K_M.gguf",
+            "qwenResponse": true,
+            "grounded": false,
+            "usedFallback": false,
+            "warning": null,
+            "latencySeconds": 0.669,
+            "keyPointCoverage": 0.0,
+            "matchedKeyPoints": [],
+            "missedKeyPoints": [
+              "A /27 contains 32 total IPv4 addresses or 5 host bits",
+              "Subtracting network and broadcast addresses leaves 30 usable hosts"
+            ],
+            "allKeyPointsMatched": false,
+            "scriptStats": {
+              "arabicChars": 0,
+              "latinChars": 21
+            },
+            "citations": [],
+            "citationCount": 0,
+            "citationDomainMatch": false,
+            "topCitationDomainId": null
+          },
+          "rag": {
+            "answer": "The number of usable hosts in a /27 subnet is 30. This is calculated by subtracting the subnet mask (which is 8 bits) from the total number of bits available (which is 24 bits for /27). So, 24 - 8 = 16, and since we're using only one host, it's 16 - 1 = 30.",
+            "model": "Qwen3-0.6B-Q4_K_M.gguf",
+            "qwenResponse": true,
+            "grounded": true,
+            "usedFallback": false,
+            "warning": null,
+            "latencySeconds": 5.691,
+            "keyPointCoverage": 50.0,
+            "matchedKeyPoints": [
+              "Subtracting network and broadcast addresses leaves 30 usable hosts"
+            ],
+            "missedKeyPoints": [
+              "A /27 contains 32 total IPv4 addresses or 5 host bits"
+            ],
+            "allKeyPointsMatched": false,
+            "scriptStats": {
+              "arabicChars": 0,
+              "latinChars": 166
+            },
+            "citations": [
+              {
+                "sourceRef": "kb:19_cloud_virtual_networking#virtual-networks-subnets-and-routing",
+                "sourceType": "curated_reference",
+                "title": "Cloud and Virtual Networking: Virtual networks, subnets, and routing",
+                "domainId": "19_cloud_virtual_networking",
+                "sectionTitle": "Virtual networks, subnets, and routing",
+                "score": 51.0203
+              },
+              {
+                "sourceRef": "kb:09_subnetting#vlsm-variable-length-subnet-masking",
+                "sourceType": "curated_reference",
+                "title": "Subnetting: VLSM (Variable Length Subnet Masking)",
+                "domainId": "09_subnetting",
+                "sectionTitle": "VLSM (Variable Length Subnet Masking)",
+                "score": 42.2495
+              },
+              {
+                "sourceRef": "kb:09_subnetting#practice-questions",
+                "sourceType": "curated_reference",
+                "title": "Subnetting: Practice questions",
+                "domainId": "09_subnetting",
+                "sectionTitle": "Practice questions",
+                "score": 33.6622
+              },
+              {
+                "sourceRef": "kb:19_cloud_virtual_networking#cloud-troubleshooting-checklist",
+                "sourceType": "curated_reference",
+                "title": "Cloud and Virtual Networking: Cloud troubleshooting checklist",
+                "domainId": "19_cloud_virtual_networking",
+                "sectionTitle": "Cloud troubleshooting checklist",
+                "score": 32.3743
+              }
+            ],
+            "citationCount": 4,
+            "citationDomainMatch": true,
+            "topCitationDomainId": "19_cloud_virtual_networking"
+          }
+        },
+        "ar": {
+          "direct": {
+            "answer": "عدد المضيفات القابلة للاستخدام في `/27` هو 10.",
+            "model": "Qwen3-0.6B-Q4_K_M.gguf",
+            "qwenResponse": true,
+            "grounded": false,
+            "usedFallback": false,
+            "warning": null,
+            "latencySeconds": 1.04,
+            "keyPointCoverage": 0.0,
+            "matchedKeyPoints": [],
+            "missedKeyPoints": [
+              "A /27 contains 32 total IPv4 addresses or 5 host bits",
+              "Subtracting network and broadcast addresses leaves 30 usable hosts"
+            ],
+            "allKeyPointsMatched": false,
+            "scriptStats": {
+              "arabicChars": 31,
+              "latinChars": 0
+            },
+            "citations": [],
+            "citationCount": 0,
+            "citationDomainMatch": false,
+            "topCitationDomainId": null
+          },
+          "rag": {
+            "answer": "عدد المضيفات القابلة للاستخدام في /27 هو 30.",
+            "model": "Qwen3-0.6B-Q4_K_M.gguf",
+            "qwenResponse": true,
+            "grounded": true,
+            "usedFallback": false,
+            "warning": null,
+            "latencySeconds": 13.356,
+            "keyPointCoverage": 50.0,
+            "matchedKeyPoints": [
+              "Subtracting network and broadcast addresses leaves 30 usable hosts"
+            ],
+            "missedKeyPoints": [
+              "A /27 contains 32 total IPv4 addresses or 5 host bits"
+            ],
+            "allKeyPointsMatched": false,
+            "scriptStats": {
+              "arabicChars": 31,
+              "latinChars": 0
+            },
+            "citations": [
+              {
+                "sourceRef": "kb:09_subnetting#vlsm-variable-length-subnet-masking",
+                "sourceType": "curated_reference",
+                "title": "Subnetting: VLSM (Variable Length Subnet Masking)",
+                "domainId": "09_subnetting",
+                "sectionTitle": "VLSM (Variable Length Subnet Masking)",
+                "score": 25.3782
+              },
+              {
+                "sourceRef": "kb:09_subnetting#verified-worked-examples",
+                "sourceType": "curated_reference",
+                "title": "Subnetting: Verified worked examples",
+                "domainId": "09_subnetting",
+                "sectionTitle": "Verified worked examples",
+                "score": 22.7892
+              },
+              {
+                "sourceRef": "kb:09_subnetting#practice-questions",
+                "sourceType": "curated_reference",
+                "title": "Subnetting: Practice questions",
+                "domainId": "09_subnetting",
+                "sectionTitle": "Practice questions",
+                "score": 21.0686
+              },
+              {
+                "sourceRef": "kb:09_subnetting#formulas",
+                "sourceType": "curated_reference",
+                "title": "Subnetting: Formulas",
+                "domainId": "09_subnetting",
+                "sectionTitle": "Formulas",
+                "score": 14.498
+              }
+            ],
+            "citationCount": 4,
+            "citationDomainMatch": true,
+            "topCitationDomainId": "09_subnetting"
+          }
+        }
+      }
+    },
+    {
+      "conceptId": "ipv6-slaac",
+      "domainId": "10_ipv6",
+      "questions": {
+        "en": "How does SLAAC configure an IPv6 address?",
+        "ar": "كيف يعمل التكوين التلقائي للعنوان SLAAC؟"
+      },
+      "keyPoints": [
+        "The host receives a prefix from router advertisements",
+        "The host forms an interface identifier autonomously and checks uniqueness with DAD"
+      ],
+      "results": {
+        "en": {
+          "direct": {
+            "answer": "SLAAC (Simple Linking Agent) is a protocol used to automatically assign IP addresses to devices in networks. It works by using a pool of pre-assigned IP addresses and assigning them dynamically based on the network conditions. The configuration for IPv6 addresses involves setting up a routing table that maps IP addresses to specific gateway interfaces, allowing the device to route traffic through the network.",
+            "model": "Qwen3-0.6B-Q4_K_M.gguf",
+            "qwenResponse": true,
+            "grounded": false,
+            "usedFallback": false,
+            "warning": null,
+            "latencySeconds": 2.927,
+            "keyPointCoverage": 0.0,
+            "matchedKeyPoints": [],
+            "missedKeyPoints": [
+              "The host receives a prefix from router advertisements",
+              "The host forms an interface identifier autonomously and checks uniqueness with DAD"
+            ],
+            "allKeyPointsMatched": false,
+            "scriptStats": {
+              "arabicChars": 0,
+              "latinChars": 341
+            },
+            "citations": [],
+            "citationCount": 0,
+            "citationDomainMatch": false,
+            "topCitationDomainId": null
+          },
+          "rag": {
+            "answer": "SLAAC (Stateless Address Autoconfiguration) is a method used by hosts to automatically assign their IPv6 addresses without relying on static or stateful configuration. It involves:\n\n1. **Determining the prefix** that a host uses.\n2. **Using a router's advertisement** to find the correct prefix.\n3. **Assigning a unique 64-bit address** based on the chosen prefix.\n\nThis process is typically done by the host and the router working together, ensuring that each device receives a proper IPv6 address without requiring additional configuration.",
+            "model": "Qwen3-0.6B-Q4_K_M.gguf",
+            "qwenResponse": true,
+            "grounded": true,
+            "usedFallback": false,
+            "warning": null,
+            "latencySeconds": 7.219,
+            "keyPointCoverage": 100.0,
+            "matchedKeyPoints": [
+              "The host receives a prefix from router advertisements",
+              "The host forms an interface identifier autonomously and checks uniqueness with DAD"
+            ],
+            "missedKeyPoints": [],
+            "allKeyPointsMatched": true,
+            "scriptStats": {
+              "arabicChars": 0,
+              "latinChars": 428
+            },
+            "citations": [
+              {
+                "sourceRef": "kb:10_ipv6#slaac-and-neighbor-discovery",
+                "sourceType": "curated_reference",
+                "title": "IPv6: SLAAC and Neighbor Discovery",
+                "domainId": "10_ipv6",
+                "sectionTitle": "SLAAC and Neighbor Discovery",
+                "score": 35.1966
+              },
+              {
+                "sourceRef": "kb:10_ipv6#ipv6-vs-ipv4",
+                "sourceType": "curated_reference",
+                "title": "IPv6: IPv6 vs IPv4",
+                "domainId": "10_ipv6",
+                "sectionTitle": "IPv6 vs IPv4",
+                "score": 26.0713
+              },
+              {
+                "sourceRef": "kb:10_ipv6#ipv6-address-structure",
+                "sourceType": "curated_reference",
+                "title": "IPv6: IPv6 address structure",
+                "domainId": "10_ipv6",
+                "sectionTitle": "IPv6 address structure",
+                "score": 25.1341
+              },
+              {
+                "sourceRef": "kb:10_ipv6#prefixes-and-common-address-types",
+                "sourceType": "curated_reference",
+                "title": "IPv6: Prefixes and common address types",
+                "domainId": "10_ipv6",
+                "sectionTitle": "Prefixes and common address types",
+                "score": 23.5835
+              }
+            ],
+            "citationCount": 4,
+            "citationDomainMatch": true,
+            "topCitationDomainId": "10_ipv6"
+          }
+        },
+        "ar": {
+          "direct": {
+            "answer": "عملت التكوين التلقائي للعنوان SLAAC بـ:  \n- تعزيز القدرة على تحليل المعلومات،  \n- تدريبات مبدئية في اختيار العناوين المناسبة،  \n- بناء نظارات مستقلة لاختيار الأفكار،  \n- وتعزيز التفكير العلمي والابتكار.",
+            "model": "Qwen3-0.6B-Q4_K_M.gguf",
+            "qwenResponse": true,
+            "grounded": false,
+            "usedFallback": false,
+            "warning": null,
+            "latencySeconds": 3.315,
+            "keyPointCoverage": 50.0,
+            "matchedKeyPoints": [
+              "The host forms an interface identifier autonomously and checks uniqueness with DAD"
+            ],
+            "missedKeyPoints": [
+              "The host receives a prefix from router advertisements"
+            ],
+            "allKeyPointsMatched": false,
+            "scriptStats": {
+              "arabicChars": 154,
+              "latinChars": 5
+            },
+            "citations": [],
+            "citationCount": 0,
+            "citationDomainMatch": false,
+            "topCitationDomainId": null
+          },
+          "rag": {
+            "answer": "SLAAC (Stateless Address Autoconfiguration) هو طريقة تكوين عنوان الـ host من خلال اخبار عنوانه الذي يتم.send من مُستخدم أو رمزة من مستخدم، مع استثمار 64-bit في الإشارة إلى عنوانه. **المُستخدم** يُطلب إنشاء عنوانه من المُستخدم، ويُرسل إشارة عنوانه إلى الرمز، ويريد أن يكون عنوانه مُحدد. هذا يسمح بتجنب الحاجة للإضافة لـ IP addresses بشكل مستوئي، مما يجعل SLAAC مُثابع في التكوين من عنوان الـ host.\n\n**مثال عملي:**  \nإذا كان نموذجًا يرغب في تكوين عنوانه، فإن الرمز يطلب إشارة عنوانه إلى المُستخدم، والمن خلال عملية التكوين (مثل استخدام مُستخدم أو جمع المُستخدم) يُرسل عنوانه لمجتمع. هذا يُسمح بتجنب الحاجة للإضافة لـ IP addresses بشكل مستوئي، مما يجعل SLAAC مُثابع في التكوين من عنوان",
+            "model": "Qwen3-0.6B-Q4_K_M.gguf",
+            "qwenResponse": true,
+            "grounded": true,
+            "usedFallback": false,
+            "warning": null,
+            "latencySeconds": 26.439,
+            "keyPointCoverage": 50.0,
+            "matchedKeyPoints": [
+              "The host receives a prefix from router advertisements"
+            ],
+            "missedKeyPoints": [
+              "The host forms an interface identifier autonomously and checks uniqueness with DAD"
+            ],
+            "allKeyPointsMatched": false,
+            "scriptStats": {
+              "arabicChars": 462,
+              "latinChars": 85
+            },
+            "citations": [
+              {
+                "sourceRef": "kb:10_ipv6#slaac-and-neighbor-discovery",
+                "sourceType": "curated_reference",
+                "title": "IPv6: SLAAC and Neighbor Discovery",
+                "domainId": "10_ipv6",
+                "sectionTitle": "SLAAC and Neighbor Discovery",
+                "score": 28.3584
+              },
+              {
+                "sourceRef": "kb:10_ipv6#ipv6-vs-ipv4",
+                "sourceType": "curated_reference",
+                "title": "IPv6: IPv6 vs IPv4",
+                "domainId": "10_ipv6",
+                "sectionTitle": "IPv6 vs IPv4",
+                "score": 17.7821
+              },
+              {
+                "sourceRef": "kb:10_ipv6#ipv6-address-structure",
+                "sourceType": "curated_reference",
+                "title": "IPv6: IPv6 address structure",
+                "domainId": "10_ipv6",
+                "sectionTitle": "IPv6 address structure",
+                "score": 16.9566
+              },
+              {
+                "sourceRef": "kb:10_ipv6#prefixes-and-common-address-types",
+                "sourceType": "curated_reference",
+                "title": "IPv6: Prefixes and common address types",
+                "domainId": "10_ipv6",
+                "sectionTitle": "Prefixes and common address types",
+                "score": 16.894
+              }
+            ],
+            "citationCount": 4,
+            "citationDomainMatch": true,
+            "topCitationDomainId": "10_ipv6"
+          }
+        }
+      }
+    },
+    {
+      "conceptId": "vlan-trunk-8021q",
+      "domainId": "12_switching_lan",
+      "questions": {
+        "en": "What is the purpose of an 802.1Q trunk tag?",
+        "ar": "ما وظيفة وسم 802.1Q على منفذ الجذع trunk؟"
+      },
+      "keyPoints": [
+        "The tag identifies which VLAN a frame belongs to",
+        "A trunk carries multiple VLANs between switches"
+      ],
+      "results": {
+        "en": {
+          "direct": {
+            "answer": "The purpose of an 802.1Q trunk tag is to identify which VLAN or subnetwork a device belongs to. It helps determine how data should be transmitted and routed, ensuring efficient network communication.",
+            "model": "Qwen3-0.6B-Q4_K_M.gguf",
+            "qwenResponse": true,
+            "grounded": false,
+            "usedFallback": false,
+            "warning": null,
+            "latencySeconds": 2.256,
+            "keyPointCoverage": 100.0,
+            "matchedKeyPoints": [
+              "The tag identifies which VLAN a frame belongs to",
+              "A trunk carries multiple VLANs between switches"
+            ],
+            "missedKeyPoints": [],
+            "allKeyPointsMatched": true,
+            "scriptStats": {
+              "arabicChars": 0,
+              "latinChars": 160
+            },
+            "citations": [],
+            "citationCount": 0,
+            "citationDomainMatch": false,
+            "topCitationDomainId": null
+          },
+          "rag": {
+            "answer": "The purpose of an 802.1Q trunk tag is to identify which VLAN a frame belongs to on a trunk port. Trunk ports carry traffic between switches or across networks and use this tag to distinguish different VLANs being transmitted over the same physical connection.",
+            "model": "Qwen3-0.6B-Q4_K_M.gguf",
+            "qwenResponse": true,
+            "grounded": true,
+            "usedFallback": false,
+            "warning": null,
+            "latencySeconds": 3.229,
+            "keyPointCoverage": 100.0,
+            "matchedKeyPoints": [
+              "The tag identifies which VLAN a frame belongs to",
+              "A trunk carries multiple VLANs between switches"
+            ],
+            "missedKeyPoints": [],
+            "allKeyPointsMatched": true,
+            "scriptStats": {
+              "arabicChars": 0,
+              "latinChars": 209
+            },
+            "citations": [
+              {
+                "sourceRef": "kb:12_switching_lan#access-and-trunk-ports-ieee-802-1q",
+                "sourceType": "curated_reference",
+                "title": "Switching and LAN Technologies: Access and trunk ports (IEEE 802.1Q)",
+                "domainId": "12_switching_lan",
+                "sectionTitle": "Access and trunk ports (IEEE 802.1Q)",
+                "score": 50.9406
+              },
+              {
+                "sourceRef": "kb:12_switching_lan#practice-questions",
+                "sourceType": "curated_reference",
+                "title": "Switching and LAN Technologies: Practice questions",
+                "domainId": "12_switching_lan",
+                "sectionTitle": "Practice questions",
+                "score": 29.8484
+              },
+              {
+                "sourceRef": "kb:12_switching_lan#basic-switch-configuration-concepts",
+                "sourceType": "curated_reference",
+                "title": "Switching and LAN Technologies: Basic switch configuration concepts",
+                "domainId": "12_switching_lan",
+                "sectionTitle": "Basic switch configuration concepts",
+                "score": 14.2908
+              },
+              {
+                "sourceRef": "kb:12_switching_lan#inter-vlan-routing",
+                "sourceType": "curated_reference",
+                "title": "Switching and LAN Technologies: Inter-VLAN routing",
+                "domainId": "12_switching_lan",
+                "sectionTitle": "Inter-VLAN routing",
+                "score": 12.1647
+              }
+            ],
+            "citationCount": 4,
+            "citationDomainMatch": true,
+            "topCitationDomainId": "12_switching_lan"
+          }
+        },
+        "ar": {
+          "direct": {
+            "answer": "وظيفة وسم 802.1Q على منفذ الجذع trunk هي مُستخدم لتنظيم وحماية البيانات، ويكون خيارًا طموئي لنقل البيانات إلى المُواقع أو المستخدمين.",
+            "model": "Qwen3-0.6B-Q4_K_M.gguf",
+            "qwenResponse": true,
+            "grounded": false,
+            "usedFallback": false,
+            "warning": null,
+            "latencySeconds": 2.149,
+            "keyPointCoverage": 50.0,
+            "matchedKeyPoints": [
+              "A trunk carries multiple VLANs between switches"
+            ],
+            "missedKeyPoints": [
+              "The tag identifies which VLAN a frame belongs to"
+            ],
+            "allKeyPointsMatched": false,
+            "scriptStats": {
+              "arabicChars": 101,
+              "latinChars": 6
+            },
+            "citations": [],
+            "citationCount": 0,
+            "citationDomainMatch": false,
+            "topCitationDomainId": null
+          },
+          "rag": {
+            "answer": "وظيفة \"802.1Q\" على منفذ الجذع trunk هي إنشاء واجهة توزيع الليان التي تُستخدم لنقل بيانات معينة بين عدة وحدات في المجموعة أو إلى عنصر مركزي (كالـrouter) ويحتوي على دوامات مختلفة (VLANs).",
+            "model": "Qwen3-0.6B-Q4_K_M.gguf",
+            "qwenResponse": true,
+            "grounded": true,
+            "usedFallback": false,
+            "warning": null,
+            "latencySeconds": 10.687,
+            "keyPointCoverage": 50.0,
+            "matchedKeyPoints": [
+              "A trunk carries multiple VLANs between switches"
+            ],
+            "missedKeyPoints": [
+              "The tag identifies which VLAN a frame belongs to"
+            ],
+            "allKeyPointsMatched": false,
+            "scriptStats": {
+              "arabicChars": 126,
+              "latinChars": 17
+            },
+            "citations": [
+              {
+                "sourceRef": "kb:12_switching_lan#access-and-trunk-ports-ieee-802-1q",
+                "sourceType": "curated_reference",
+                "title": "Switching and LAN Technologies: Access and trunk ports (IEEE 802.1Q)",
+                "domainId": "12_switching_lan",
+                "sectionTitle": "Access and trunk ports (IEEE 802.1Q)",
+                "score": 46.1339
+              },
+              {
+                "sourceRef": "kb:12_switching_lan#practice-questions",
+                "sourceType": "curated_reference",
+                "title": "Switching and LAN Technologies: Practice questions",
+                "domainId": "12_switching_lan",
+                "sectionTitle": "Practice questions",
+                "score": 20.0054
+              },
+              {
+                "sourceRef": "kb:12_switching_lan#basic-switch-configuration-concepts",
+                "sourceType": "curated_reference",
+                "title": "Switching and LAN Technologies: Basic switch configuration concepts",
+                "domainId": "12_switching_lan",
+                "sectionTitle": "Basic switch configuration concepts",
+                "score": 14.2908
+              },
+              {
+                "sourceRef": "kb:12_switching_lan#inter-vlan-routing",
+                "sourceType": "curated_reference",
+                "title": "Switching and LAN Technologies: Inter-VLAN routing",
+                "domainId": "12_switching_lan",
+                "sectionTitle": "Inter-VLAN routing",
+                "score": 12.1647
+              }
+            ],
+            "citationCount": 4,
+            "citationDomainMatch": true,
+            "topCitationDomainId": "12_switching_lan"
+          }
+        }
+      }
+    },
+    {
+      "conceptId": "tcp-vs-udp",
+      "domainId": "13_transport_layer",
+      "questions": {
+        "en": "What is the difference between TCP and UDP?",
+        "ar": "ما الفرق بين TCP و UDP؟"
+      },
+      "keyPoints": [
+        "TCP is reliable and connection-oriented with ordering and retransmission",
+        "UDP is connectionless and unreliable with lower overhead or latency"
+      ],
+      "results": {
+        "en": {
+          "direct": {
+            "answer": "TCP is a protocol used for reliable, sequential delivery of data, while UDP is a protocol that provides best-effort delivery without guarantee.",
+            "model": "Qwen3-0.6B-Q4_K_M.gguf",
+            "qwenResponse": true,
+            "grounded": false,
+            "usedFallback": false,
+            "warning": null,
+            "latencySeconds": 1.124,
+            "keyPointCoverage": 50.0,
+            "matchedKeyPoints": [
+              "TCP is reliable and connection-oriented with ordering and retransmission"
+            ],
+            "missedKeyPoints": [
+              "UDP is connectionless and unreliable with lower overhead or latency"
+            ],
+            "allKeyPointsMatched": false,
+            "scriptStats": {
+              "arabicChars": 0,
+              "latinChars": 118
+            },
+            "citations": [],
+            "citationCount": 0,
+            "citationDomainMatch": false,
+            "topCitationDomainId": null
+          },
+          "rag": {
+            "answer": "TCP (Transmission Control Protocol) and UDP (User Datagram Protocol) are both protocols used to send data over a network, but they differ in several key aspects:\n\n- **TCP** is a reliable, flow-controlled protocol. It ensures that each datagram is delivered to the destination, with acknowledgments and retransmissions as needed. This makes TCP suitable for applications where reliability and control of data flow are important (e.g., email, DNS, web servers).\n\n- **UDP** is a best-effort protocol. It does not guarantee delivery or reliability, relying on the receiver to acknowledge each received datagram. UDP is used when low overhead is desired, such as in online games, VoIP, and real-time applications.\n\n- **TCP** includes built-in features for flow control, congestion control, and retransmission, making it more robust.\n- **UDP** does not include these features, but it provides a lightweight and efficient approach for applications with low latency or low overhead.",
+            "model": "Qwen3-0.6B-Q4_K_M.gguf",
+            "qwenResponse": true,
+            "grounded": true,
+            "usedFallback": false,
+            "warning": null,
+            "latencySeconds": 13.253,
+            "keyPointCoverage": 100.0,
+            "matchedKeyPoints": [
+              "TCP is reliable and connection-oriented with ordering and retransmission",
+              "UDP is connectionless and unreliable with lower overhead or latency"
+            ],
+            "missedKeyPoints": [],
+            "allKeyPointsMatched": true,
+            "scriptStats": {
+              "arabicChars": 0,
+              "latinChars": 770
+            },
+            "citations": [
+              {
+                "sourceRef": "kb:13_transport_layer#udp-user-datagram-protocol-rfc-768",
+                "sourceType": "curated_reference",
+                "title": "Transport Layer: TCP and UDP: UDP (User Datagram Protocol, RFC 768)",
+                "domainId": "13_transport_layer",
+                "sectionTitle": "UDP (User Datagram Protocol, RFC 768)",
+                "score": 43.6408
+              },
+              {
+                "sourceRef": "kb:13_transport_layer#tcp-transmission-control-protocol-rfc-9293",
+                "sourceType": "curated_reference",
+                "title": "Transport Layer: TCP and UDP: TCP (Transmission Control Protocol, RFC 9293)",
+                "domainId": "13_transport_layer",
+                "sectionTitle": "TCP (Transmission Control Protocol, RFC 9293)",
+                "score": 39.664
+              },
+              {
+                "sourceRef": "kb:22_iot_edge_converged#iot-protocols",
+                "sourceType": "curated_reference",
+                "title": "IoT, Edge, and Modern Converged Networks: IoT protocols",
+                "domainId": "22_iot_edge_converged",
+                "sectionTitle": "IoT protocols",
+                "score": 28.1843
+              },
+              {
+                "sourceRef": "kb:13_transport_layer#practice-questions",
+                "sourceType": "curated_reference",
+                "title": "Transport Layer: TCP and UDP: Practice questions",
+                "domainId": "13_transport_layer",
+                "sectionTitle": "Practice questions",
+                "score": 26.1137
+              }
+            ],
+            "citationCount": 4,
+            "citationDomainMatch": true,
+            "topCitationDomainId": "13_transport_layer"
+          }
+        },
+        "ar": {
+          "direct": {
+            "answer": "الفرق بين TCP وUDP يكمن في أن نقل البيانات يتطلب تكييفًا مسبق للبيانات قبل النقل، بينما لا يتطلب هذا بشكل محدد. TCP يُستخدم عندما يرغب المتصفح أو النظام في توجيه التحديدات بشكل محدد، أما UDP则 لا يتطلب مثل هذه القدرة على التوجيه كما هي الحالات المعتادة.",
+            "model": "Qwen3-0.6B-Q4_K_M.gguf",
+            "qwenResponse": true,
+            "grounded": false,
+            "usedFallback": false,
+            "warning": null,
+            "latencySeconds": 3.257,
+            "keyPointCoverage": 0.0,
+            "matchedKeyPoints": [],
+            "missedKeyPoints": [
+              "TCP is reliable and connection-oriented with ordering and retransmission",
+              "UDP is connectionless and unreliable with lower overhead or latency"
+            ],
+            "allKeyPointsMatched": false,
+            "scriptStats": {
+              "arabicChars": 192,
+              "latinChars": 12
+            },
+            "citations": [],
+            "citationCount": 0,
+            "citationDomainMatch": false,
+            "topCitationDomainId": null
+          },
+          "rag": {
+            "answer": "في الشبكة، يلعب **TCP** و **UDP** رôleً معاينًا في توزيع البيانات، لكن معنى استخدامهما مختلف:\n\n- **UDP (User Datagram Protocol)**:\n  - لا provides guarantees: لا تضمين إرسال مكتمل أو استدعات من خلالها.\n  - يُستخدم في الحالات التي تعتمد على احتمالية نجاح التوزيع، مثل DNS، DHCP، TFTP، SNMP، VoIP/RTP، وتطبيقات عالية-speed.\n\n- **TCP (Transmission Control Protocol)**:\n  - يضمن مسؤولية متقدمة: تلقائي إرسال أو استدعات، ترتيب الأقسام المُنظمة، والتحديثات.\n  - يُستخدم في الحالات التي تتطلب دقة نموذج، مثل معاملات عالية-speed، وتطبيقات متخصصة.\n\n### أمثلة:\n- **UDP** يمكن استخدامها للكهرباء على الإنترنت، حيث لا ترغب في إرسال مكتمل.\n- **TCP** يُستخدم في التحديات التي تتطلب دقة نموذج أو قابلية للتحديث",
+            "model": "Qwen3-0.6B-Q4_K_M.gguf",
+            "qwenResponse": true,
+            "grounded": true,
+            "usedFallback": false,
+            "warning": null,
+            "latencySeconds": 27.644,
+            "keyPointCoverage": 50.0,
+            "matchedKeyPoints": [
+              "TCP is reliable and connection-oriented with ordering and retransmission"
+            ],
+            "missedKeyPoints": [
+              "UDP is connectionless and unreliable with lower overhead or latency"
+            ],
+            "allKeyPointsMatched": false,
+            "scriptStats": {
+              "arabicChars": 407,
+              "latinChars": 117
+            },
+            "citations": [
+              {
+                "sourceRef": "kb:13_transport_layer#udp-user-datagram-protocol-rfc-768",
+                "sourceType": "curated_reference",
+                "title": "Transport Layer: TCP and UDP: UDP (User Datagram Protocol, RFC 768)",
+                "domainId": "13_transport_layer",
+                "sectionTitle": "UDP (User Datagram Protocol, RFC 768)",
+                "score": 43.6408
+              },
+              {
+                "sourceRef": "kb:13_transport_layer#tcp-transmission-control-protocol-rfc-9293",
+                "sourceType": "curated_reference",
+                "title": "Transport Layer: TCP and UDP: TCP (Transmission Control Protocol, RFC 9293)",
+                "domainId": "13_transport_layer",
+                "sectionTitle": "TCP (Transmission Control Protocol, RFC 9293)",
+                "score": 39.664
+              },
+              {
+                "sourceRef": "kb:22_iot_edge_converged#iot-protocols",
+                "sourceType": "curated_reference",
+                "title": "IoT, Edge, and Modern Converged Networks: IoT protocols",
+                "domainId": "22_iot_edge_converged",
+                "sectionTitle": "IoT protocols",
+                "score": 28.1843
+              },
+              {
+                "sourceRef": "kb:13_transport_layer#practice-questions",
+                "sourceType": "curated_reference",
+                "title": "Transport Layer: TCP and UDP: Practice questions",
+                "domainId": "13_transport_layer",
+                "sectionTitle": "Practice questions",
+                "score": 26.1137
+              }
+            ],
+            "citationCount": 4,
+            "citationDomainMatch": true,
+            "topCitationDomainId": "13_transport_layer"
+          }
+        }
+      }
+    },
+    {
+      "conceptId": "http-https-ports",
+      "domainId": "14_application_protocols",
+      "questions": {
+        "en": "Which ports do HTTP and HTTPS use?",
+        "ar": "ما هي منافذ HTTP و HTTPS؟"
+      },
+      "keyPoints": [
+        "HTTP uses TCP port 80",
+        "HTTPS uses TCP port 443",
+        "HTTPS is protected by TLS/SSL encryption"
+      ],
+      "results": {
+        "en": {
+          "direct": {
+            "answer": "HTTP (Hypertext Transfer Protocol) uses port 80, and HTTPS (Secure http protocol) uses port 443.",
+            "model": "Qwen3-0.6B-Q4_K_M.gguf",
+            "qwenResponse": true,
+            "grounded": false,
+            "usedFallback": false,
+            "warning": null,
+            "latencySeconds": 1.154,
+            "keyPointCoverage": 66.67,
+            "matchedKeyPoints": [
+              "HTTP uses TCP port 80",
+              "HTTPS uses TCP port 443"
+            ],
+            "missedKeyPoints": [
+              "HTTPS is protected by TLS/SSL encryption"
+            ],
+            "allKeyPointsMatched": false,
+            "scriptStats": {
+              "arabicChars": 0,
+              "latinChars": 71
+            },
+            "citations": [],
+            "citationCount": 0,
+            "citationDomainMatch": false,
+            "topCitationDomainId": null
+          },
+          "rag": {
+            "answer": "HTTP and HTTPS use port 80 for HTTP and 443 for HTTPS. The context confirms these details.",
+            "model": "Qwen3-0.6B-Q4_K_M.gguf",
+            "qwenResponse": true,
+            "grounded": true,
+            "usedFallback": false,
+            "warning": null,
+            "latencySeconds": 1.677,
+            "keyPointCoverage": 66.67,
+            "matchedKeyPoints": [
+              "HTTP uses TCP port 80",
+              "HTTPS uses TCP port 443"
+            ],
+            "missedKeyPoints": [
+              "HTTPS is protected by TLS/SSL encryption"
+            ],
+            "allKeyPointsMatched": false,
+            "scriptStats": {
+              "arabicChars": 0,
+              "latinChars": 67
+            },
+            "citations": [
+              {
+                "sourceRef": "kb:14_application_protocols#http-and-https",
+                "sourceType": "curated_reference",
+                "title": "Application Layer Protocols: HTTP and HTTPS",
+                "domainId": "14_application_protocols",
+                "sectionTitle": "HTTP and HTTPS",
+                "score": 40.4384
+              },
+              {
+                "sourceRef": "kb:20_network_automation#network-apis-and-data-models",
+                "sourceType": "curated_reference",
+                "title": "Network Automation and Programmability: Network APIs and data models",
+                "domainId": "20_network_automation",
+                "sectionTitle": "Network APIs and data models",
+                "score": 34.0888
+              },
+              {
+                "sourceRef": "lesson-07-06#sec-01",
+                "sourceType": "general_reference",
+                "title": "General Networking Reference — DNS Records, HTTP/HTTPS, and TLS",
+                "domainId": null,
+                "sectionTitle": null,
+                "score": 26.0947
+              },
+              {
+                "sourceRef": "kb:14_application_protocols#ftp-and-sftp",
+                "sourceType": "curated_reference",
+                "title": "Application Layer Protocols: FTP and SFTP",
+                "domainId": "14_application_protocols",
+                "sectionTitle": "FTP and SFTP",
+                "score": 24.1518
+              }
+            ],
+            "citationCount": 4,
+            "citationDomainMatch": true,
+            "topCitationDomainId": "14_application_protocols"
+          }
+        },
+        "ar": {
+          "direct": {
+            "answer": "منافذ HTTP و HTTPS هما نوعان من أنواع الاتصال عبر الإنترنت، حيث تُستخدم HTTP للاتصال بين منصوص إلى عنوان ملائquent، بينما تُستخدم HTTPS للاتصال مع جداول أو ملفات معينة.",
+            "model": "Qwen3-0.6B-Q4_K_M.gguf",
+            "qwenResponse": true,
+            "grounded": false,
+            "usedFallback": false,
+            "warning": null,
+            "latencySeconds": 2.201,
+            "keyPointCoverage": 0.0,
+            "matchedKeyPoints": [],
+            "missedKeyPoints": [
+              "HTTP uses TCP port 80",
+              "HTTPS uses TCP port 443",
+              "HTTPS is protected by TLS/SSL encryption"
+            ],
+            "allKeyPointsMatched": false,
+            "scriptStats": {
+              "arabicChars": 116,
+              "latinChars": 23
+            },
+            "citations": [],
+            "citationCount": 0,
+            "citationDomainMatch": false,
+            "topCitationDomainId": null
+          },
+          "rag": {
+            "answer": "منافذ HTTP و HTTPS هي أنواع من الشبكات التي تُستخدم ل传输 بيانات أو معلومات عبر الإنترنت.  \n- **HTTP (HyperText Transfer Protocol)**: يُستخدم ل传输 الملفات مثل HTML، الصور، أو API. هو نصي وحاجز مستقل، ولا يعتمد على سجلات الحفظ (مثل cookies) بشكل مباشر.  \n  - مثال: إذا تلقى طالب من خلال إلكتروني بملاءكه قاعدة HTTP، فإنه لا يتطلب أي أمان أو مسؤولية للاستكشاف الملف.  \n\n- **HTTPS (HyperText Transfere Protocol Secure)**: هو HTTP الذي يُستخدم على الأرجح عبر التشفير (TLS)، مما يضمن الأمان بين طلاب وطوبته، وحماية من حذاء البيانات.  \n  - مثال: إذا تلقى طالب بملاءكه من خلال الإنترنت، فإنه يتطلب إجراء اتصال أمان مع الـ HTTPS.\n\nنماذج مختلفة في هذه الشبكات:\n- HTTP لا يُستخدم في الحفظ أو الإعدادات، بينما HTTPS توفر حما",
+            "model": "Qwen3-0.6B-Q4_K_M.gguf",
+            "qwenResponse": true,
+            "grounded": true,
+            "usedFallback": false,
+            "warning": null,
+            "latencySeconds": 31.128,
+            "keyPointCoverage": 33.33,
+            "matchedKeyPoints": [
+              "HTTPS is protected by TLS/SSL encryption"
+            ],
+            "missedKeyPoints": [
+              "HTTP uses TCP port 80",
+              "HTTPS uses TCP port 443"
+            ],
+            "allKeyPointsMatched": false,
+            "scriptStats": {
+              "arabicChars": 426,
+              "latinChars": 114
+            },
+            "citations": [
+              {
+                "sourceRef": "kb:14_application_protocols#http-and-https",
+                "sourceType": "curated_reference",
+                "title": "Application Layer Protocols: HTTP and HTTPS",
+                "domainId": "14_application_protocols",
+                "sectionTitle": "HTTP and HTTPS",
+                "score": 38.4867
+              },
+              {
+                "sourceRef": "kb:20_network_automation#network-apis-and-data-models",
+                "sourceType": "curated_reference",
+                "title": "Network Automation and Programmability: Network APIs and data models",
+                "domainId": "20_network_automation",
+                "sectionTitle": "Network APIs and data models",
+                "score": 32.6329
+              },
+              {
+                "sourceRef": "lesson-07-06#sec-01",
+                "sourceType": "general_reference",
+                "title": "General Networking Reference — DNS Records, HTTP/HTTPS, and TLS",
+                "domainId": null,
+                "sectionTitle": null,
+                "score": 24.0029
+              },
+              {
+                "sourceRef": "kb:14_application_protocols#email-protocols",
+                "sourceType": "curated_reference",
+                "title": "Application Layer Protocols: Email protocols",
+                "domainId": "14_application_protocols",
+                "sectionTitle": "Email protocols",
+                "score": 21.4086
+              }
+            ],
+            "citationCount": 4,
+            "citationDomainMatch": true,
+            "topCitationDomainId": "14_application_protocols"
+          }
+        }
+      }
+    },
+    {
+      "conceptId": "dhcp-dora",
+      "domainId": "15_network_services",
+      "questions": {
+        "en": "What are the four DHCP messages in DORA?",
+        "ar": "ما هي رسائل عملية DORA في DHCP؟"
+      },
+      "keyPoints": [
+        "Discover",
+        "Offer",
+        "Request",
+        "Acknowledge"
+      ],
+      "results": {
+        "en": {
+          "direct": {
+            "answer": "The four DHCP messages in DORA are:  \n1. **Discover** – to find the IP address of the network.  \n2. **Configure** – to set up the IP address and subnet mask.  \n3. **Request** – to request a new lease.  \n4. **Acknowledge** – to confirm the lease is assigned.",
+            "model": "Qwen3-0.6B-Q4_K_M.gguf",
+            "qwenResponse": true,
+            "grounded": false,
+            "usedFallback": false,
+            "warning": null,
+            "latencySeconds": 3.056,
+            "keyPointCoverage": 75.0,
+            "matchedKeyPoints": [
+              "Discover",
+              "Request",
+              "Acknowledge"
+            ],
+            "missedKeyPoints": [
+              "Offer"
+            ],
+            "allKeyPointsMatched": false,
+            "scriptStats": {
+              "arabicChars": 0,
+              "latinChars": 170
+            },
+            "citations": [],
+            "citationCount": 0,
+            "citationDomainMatch": false,
+            "topCitationDomainId": null
+          },
+          "rag": {
+            "answer": "The four DHCP messages in DORA are: **Discover**, **Offer**, **Request**, and **Acknowledge**. These messages are used by a client (or device) to request configuration information from a server (or network device). The process involves the client broadcasting the Discover message to find the server, then the server sending the Offer, Request, and Acknowledge to confirm the lease or configuration details.",
+            "model": "Qwen3-0.6B-Q4_K_M.gguf",
+            "qwenResponse": true,
+            "grounded": true,
+            "usedFallback": false,
+            "warning": null,
+            "latencySeconds": 4.582,
+            "keyPointCoverage": 100.0,
+            "matchedKeyPoints": [
+              "Discover",
+              "Offer",
+              "Request",
+              "Acknowledge"
+            ],
+            "missedKeyPoints": [],
+            "allKeyPointsMatched": true,
+            "scriptStats": {
+              "arabicChars": 0,
+              "latinChars": 318
+            },
+            "citations": [
+              {
+                "sourceRef": "kb:14_application_protocols#dhcp",
+                "sourceType": "curated_reference",
+                "title": "Application Layer Protocols: DHCP",
+                "domainId": "14_application_protocols",
+                "sectionTitle": "DHCP",
+                "score": 50.368
+              },
+              {
+                "sourceRef": "kb:15_network_services#practice-questions",
+                "sourceType": "curated_reference",
+                "title": "Network Services: Practice questions",
+                "domainId": "15_network_services",
+                "sectionTitle": "Practice questions",
+                "score": 40.7999
+              },
+              {
+                "sourceRef": "kb:15_network_services#dhcp-address-allocation",
+                "sourceType": "curated_reference",
+                "title": "Network Services: DHCP address allocation",
+                "domainId": "15_network_services",
+                "sectionTitle": "DHCP address allocation",
+                "score": 36.2328
+              },
+              {
+                "sourceRef": "lesson-05-01#sec-01",
+                "sourceType": "course_content",
+                "title": "Network Services — DNS and DHCP",
+                "domainId": null,
+                "sectionTitle": null,
+                "score": 25.0676
+              }
+            ],
+            "citationCount": 4,
+            "citationDomainMatch": true,
+            "topCitationDomainId": "14_application_protocols"
+          }
+        },
+        "ar": {
+          "direct": {
+            "answer": "رسائل عملية DORA في DHCP هي إعدادات المواقع التي تُستخدم لتحديد التوزيعات المحددة للحذاء، وتشير إلى قواعد البيانات المحددة في الإدخال والتصحيح.",
+            "model": "Qwen3-0.6B-Q4_K_M.gguf",
+            "qwenResponse": true,
+            "grounded": false,
+            "usedFallback": false,
+            "warning": null,
+            "latencySeconds": 1.978,
+            "keyPointCoverage": 0.0,
+            "matchedKeyPoints": [],
+            "missedKeyPoints": [
+              "Discover",
+              "Offer",
+              "Request",
+              "Acknowledge"
+            ],
+            "allKeyPointsMatched": false,
+            "scriptStats": {
+              "arabicChars": 113,
+              "latinChars": 8
+            },
+            "citations": [],
+            "citationCount": 0,
+            "citationDomainMatch": false,
+            "topCitationDomainId": null
+          },
+          "rag": {
+            "answer": "رسائل عملية DORA في DHCP هي:  \n- **Discovery** (UDP 68 → 67): أداة تواصل بين المستخدم و сервер DHCP لتجري المسار المحدد.  \n- **Offer** (UDP 68 → 67): server sends IP, subnet mask, gateway, DNS settings, and lease duration.  \n- **Request** (UDP 68 → 67): client asks for the configuration.  \n- **Acknowledge** (UDP 68 → 67): server confirms the lease.  \n\nThese messages are used to dynamically assign IP addresses, manage leases, and configure devices on a network.",
+            "model": "Qwen3-0.6B-Q4_K_M.gguf",
+            "qwenResponse": true,
+            "grounded": true,
+            "usedFallback": false,
+            "warning": null,
+            "latencySeconds": 15.534,
+            "keyPointCoverage": 100.0,
+            "matchedKeyPoints": [
+              "Discover",
+              "Offer",
+              "Request",
+              "Acknowledge"
+            ],
+            "missedKeyPoints": [],
+            "allKeyPointsMatched": true,
+            "scriptStats": {
+              "arabicChars": 52,
+              "latinChars": 255
+            },
+            "citations": [
+              {
+                "sourceRef": "kb:14_application_protocols#dhcp",
+                "sourceType": "curated_reference",
+                "title": "Application Layer Protocols: DHCP",
+                "domainId": "14_application_protocols",
+                "sectionTitle": "DHCP",
+                "score": 50.368
+              },
+              {
+                "sourceRef": "kb:15_network_services#dhcp-address-allocation",
+                "sourceType": "curated_reference",
+                "title": "Network Services: DHCP address allocation",
+                "domainId": "15_network_services",
+                "sectionTitle": "DHCP address allocation",
+                "score": 36.2328
+              },
+              {
+                "sourceRef": "kb:15_network_services#practice-questions",
+                "sourceType": "curated_reference",
+                "title": "Network Services: Practice questions",
+                "domainId": "15_network_services",
+                "sectionTitle": "Practice questions",
+                "score": 32.0766
+              },
+              {
+                "sourceRef": "lesson-05-01#sec-01",
+                "sourceType": "course_content",
+                "title": "Network Services — DNS and DHCP",
+                "domainId": null,
+                "sectionTitle": null,
+                "score": 25.0676
+              }
+            ],
+            "citationCount": 4,
+            "citationDomainMatch": true,
+            "topCitationDomainId": "14_application_protocols"
+          }
+        }
+      }
+    },
+    {
+      "conceptId": "ids-vs-ips",
+      "domainId": "17_network_security",
+      "questions": {
+        "en": "What is the difference between an IDS and an IPS?",
+        "ar": "ما الفرق بين نظام كشف التسلل ونظام منع التسلل؟"
+      },
+      "keyPoints": [
+        "IDS detects and alerts on suspicious traffic passively",
+        "IPS blocks or drops malicious traffic inline"
+      ],
+      "results": {
+        "en": {
+          "direct": {
+            "answer": "An Intrusion Detection System (IDS) detects potential threats before they are actively exploited, while an Intrusion Prevention System (IPS) provides real-time protection by identifying and blocking potential threats. The key difference lies in their functionality: IDS is a tool for detecting threats, whereas IPS offers proactive protection.",
+            "model": "Qwen3-0.6B-Q4_K_M.gguf",
+            "qwenResponse": true,
+            "grounded": false,
+            "usedFallback": false,
+            "warning": null,
+            "latencySeconds": 2.337,
+            "keyPointCoverage": 100.0,
+            "matchedKeyPoints": [
+              "IDS detects and alerts on suspicious traffic passively",
+              "IPS blocks or drops malicious traffic inline"
+            ],
+            "missedKeyPoints": [],
+            "allKeyPointsMatched": true,
+            "scriptStats": {
+              "arabicChars": 0,
+              "latinChars": 287
+            },
+            "citations": [],
+            "citationCount": 0,
+            "citationDomainMatch": false,
+            "topCitationDomainId": null
+          },
+          "rag": {
+            "answer": "- **IDS (Intrusion Detection System):** Monitors network traffic or host activity and detects suspicious patterns/anomalies, without blocking traffic. It is passive.\n\n- **IPS (Intrusion Prevention System):** Detects and blocks malicious traffic inline while also flagging suspicious behavior. Both systems use signature-based detection for known patterns and anomaly-based detection for deviations from a baseline.",
+            "model": "Qwen3-0.6B-Q4_K_M.gguf",
+            "qwenResponse": true,
+            "grounded": true,
+            "usedFallback": false,
+            "warning": null,
+            "latencySeconds": 4.532,
+            "keyPointCoverage": 100.0,
+            "matchedKeyPoints": [
+              "IDS detects and alerts on suspicious traffic passively",
+              "IPS blocks or drops malicious traffic inline"
+            ],
+            "missedKeyPoints": [],
+            "allKeyPointsMatched": true,
+            "scriptStats": {
+              "arabicChars": 0,
+              "latinChars": 337
+            },
+            "citations": [
+              {
+                "sourceRef": "kb:17_network_security#ids-and-ips",
+                "sourceType": "curated_reference",
+                "title": "Network Security: IDS and IPS",
+                "domainId": "17_network_security",
+                "sectionTitle": "IDS and IPS",
+                "score": 46.457
+              },
+              {
+                "sourceRef": "lesson-07-04#sec-01",
+                "sourceType": "general_reference",
+                "title": "General Networking Reference — VPN, Firewall, and Network Protection",
+                "domainId": null,
+                "sectionTitle": null,
+                "score": 21.1998
+              },
+              {
+                "sourceRef": "kb:17_network_security#practice-questions",
+                "sourceType": "curated_reference",
+                "title": "Network Security: Practice questions",
+                "domainId": "17_network_security",
+                "sectionTitle": "Practice questions",
+                "score": 19.6381
+              },
+              {
+                "sourceRef": "kb:17_network_security#firewalls",
+                "sourceType": "curated_reference",
+                "title": "Network Security: Firewalls",
+                "domainId": "17_network_security",
+                "sectionTitle": "Firewalls",
+                "score": 16.5524
+              }
+            ],
+            "citationCount": 4,
+            "citationDomainMatch": true,
+            "topCitationDomainId": "17_network_security"
+          }
+        },
+        "ar": {
+          "direct": {
+            "answer": "يعتمد على نوع النظام الذي يُستخدمه، حيث:\n- **نظام كشف التسلل** يُعد لوضعية احت�ام تلقائي للبيانات المضافة أو غير مُضافة في نظامه، ويعيد إرجاعها إلى النظام الأساسي.\n- **نظام منع التسلل** يُعد لمنع أي تسلّب في النظام من خلال إجراءات كثيرة مثل الانتظار أو الإعداد، ولا يزال النظام مسافر مع البيانات المضافة.\n\nالفرق بينهما يكمن في طريقة عمله ووظيفه.",
+            "model": "Qwen3-0.6B-Q4_K_M.gguf",
+            "qwenResponse": true,
+            "grounded": false,
+            "usedFallback": false,
+            "warning": null,
+            "latencySeconds": 5.342,
+            "keyPointCoverage": 100.0,
+            "matchedKeyPoints": [
+              "IDS detects and alerts on suspicious traffic passively",
+              "IPS blocks or drops malicious traffic inline"
+            ],
+            "missedKeyPoints": [],
+            "allKeyPointsMatched": true,
+            "scriptStats": {
+              "arabicChars": 271,
+              "latinChars": 0
+            },
+            "citations": [],
+            "citationCount": 0,
+            "citationDomainMatch": false,
+            "topCitationDomainId": null
+          },
+          "rag": {
+            "answer": "من ناحية النظام الكشف عن التسلل (IDS) يتم detection من خلال سيناريوات غير مألوف أو أخطاء توزن، والنموذج المنعى للإذن (IPS) يساعد في الحدوث من المواقع المُرتكزة إلى المواقع الأخرى. على سبيل المثال، يمكن أن يكون النظام الكشف عن التسلل يستخدم لتحديد أي طرق غير مألوف عبر الإنترنت، بينما النظام المنعى للإذن يحدد أخطاء توزن وينتقل إليها بشكل مباشر.",
+            "model": "Qwen3-0.6B-Q4_K_M.gguf",
+            "qwenResponse": true,
+            "grounded": true,
+            "usedFallback": false,
+            "warning": null,
+            "latencySeconds": 14.641,
+            "keyPointCoverage": 100.0,
+            "matchedKeyPoints": [
+              "IDS detects and alerts on suspicious traffic passively",
+              "IPS blocks or drops malicious traffic inline"
+            ],
+            "missedKeyPoints": [],
+            "allKeyPointsMatched": true,
+            "scriptStats": {
+              "arabicChars": 265,
+              "latinChars": 15
+            },
+            "citations": [
+              {
+                "sourceRef": "kb:17_network_security#ids-and-ips",
+                "sourceType": "curated_reference",
+                "title": "Network Security: IDS and IPS",
+                "domainId": "17_network_security",
+                "sectionTitle": "IDS and IPS",
+                "score": 46.457
+              },
+              {
+                "sourceRef": "lesson-07-04#sec-01",
+                "sourceType": "general_reference",
+                "title": "General Networking Reference — VPN, Firewall, and Network Protection",
+                "domainId": null,
+                "sectionTitle": null,
+                "score": 21.1998
+              },
+              {
+                "sourceRef": "kb:17_network_security#practice-questions",
+                "sourceType": "curated_reference",
+                "title": "Network Security: Practice questions",
+                "domainId": "17_network_security",
+                "sectionTitle": "Practice questions",
+                "score": 19.6381
+              },
+              {
+                "sourceRef": "kb:17_network_security#firewalls",
+                "sourceType": "curated_reference",
+                "title": "Network Security: Firewalls",
+                "domainId": "17_network_security",
+                "sectionTitle": "Firewalls",
+                "score": 16.5524
+              }
+            ],
+            "citationCount": 4,
+            "citationDomainMatch": true,
+            "topCitationDomainId": "17_network_security"
+          }
+        }
+      }
+    },
+    {
+      "conceptId": "troubleshoot-dns-after-gateway",
+      "domainId": "18_troubleshooting",
+      "questions": {
+        "en": "Ping to the gateway works but ping to example.com fails; what is the likely issue?",
+        "ar": "ما سبب فشل DNS رغم نجاح ping إلى البوابة؟"
+      },
+      "keyPoints": [
+        "The likely problem is DNS name resolution",
+        "Check the DNS server/configuration or upstream routing beyond the gateway"
+      ],
+      "results": {
+        "en": {
+          "direct": {
+            "answer": "The likely issue is that there might be a problem with the network configuration or routing settings on the gateway's interface, causing the ping to the example.com domain to fail.",
+            "model": "Qwen3-0.6B-Q4_K_M.gguf",
+            "qwenResponse": true,
+            "grounded": false,
+            "usedFallback": false,
+            "warning": null,
+            "latencySeconds": 1.486,
+            "keyPointCoverage": 50.0,
+            "matchedKeyPoints": [
+              "Check the DNS server/configuration or upstream routing beyond the gateway"
+            ],
+            "missedKeyPoints": [
+              "The likely problem is DNS name resolution"
+            ],
+            "allKeyPointsMatched": false,
+            "scriptStats": {
+              "arabicChars": 0,
+              "latinChars": 147
+            },
+            "citations": [],
+            "citationCount": 0,
+            "citationDomainMatch": false,
+            "topCitationDomainId": null
+          },
+          "rag": {
+            "answer": "The likely issue is that the ping to `example.com` fails, which may be due to a DNS resolution problem or misconfigured DNS server. The ping works to the gateway but not to the destination host, indicating an upstream or routing issue.",
+            "model": "Qwen3-0.6B-Q4_K_M.gguf",
+            "qwenResponse": true,
+            "grounded": true,
+            "usedFallback": false,
+            "warning": null,
+            "latencySeconds": 3.425,
+            "keyPointCoverage": 100.0,
+            "matchedKeyPoints": [
+              "The likely problem is DNS name resolution",
+              "Check the DNS server/configuration or upstream routing beyond the gateway"
+            ],
+            "missedKeyPoints": [],
+            "allKeyPointsMatched": true,
+            "scriptStats": {
+              "arabicChars": 0,
+              "latinChars": 188
+            },
+            "citations": [
+              {
+                "sourceRef": "kb:22_iot_edge_converged#edge-and-fog-computing",
+                "sourceType": "curated_reference",
+                "title": "IoT, Edge, and Modern Converged Networks: Edge and fog computing",
+                "domainId": "22_iot_edge_converged",
+                "sectionTitle": "Edge and fog computing",
+                "score": 40.7952
+              },
+              {
+                "sourceRef": "kb:18_troubleshooting#command-reference-windows-vs-linux-macos",
+                "sourceType": "curated_reference",
+                "title": "Network Troubleshooting: Command reference (Windows vs Linux/macOS)",
+                "domainId": "18_troubleshooting",
+                "sectionTitle": "Command reference (Windows vs Linux/macOS)",
+                "score": 39.5437
+              },
+              {
+                "sourceRef": "kb:18_troubleshooting#practice-questions",
+                "sourceType": "curated_reference",
+                "title": "Network Troubleshooting: Practice questions",
+                "domainId": "18_troubleshooting",
+                "sectionTitle": "Practice questions",
+                "score": 35.604
+              },
+              {
+                "sourceRef": "kb:18_troubleshooting#ad-hoc-diagnostics-by-symptom",
+                "sourceType": "curated_reference",
+                "title": "Network Troubleshooting: Ad-hoc diagnostics by symptom",
+                "domainId": "18_troubleshooting",
+                "sectionTitle": "Ad-hoc diagnostics by symptom",
+                "score": 23.8011
+              }
+            ],
+            "citationCount": 4,
+            "citationDomainMatch": true,
+            "topCitationDomainId": "22_iot_edge_converged"
+          }
+        },
+        "ar": {
+          "direct": {
+            "answer": "عذرًا، أنا أُدَرَّس مُتْوِّح في تطوير مهاراتك التعليمية، لا يمكنني إلزامك بأي سياقات أو مصادر معينات. إذا كنت ترغب في إجابة على سؤال عن معلومات أخرى، أكون مُدَرَّسًا في مشاريعك التعليمية.",
+            "model": "Qwen3-0.6B-Q4_K_M.gguf",
+            "qwenResponse": true,
+            "grounded": false,
+            "usedFallback": false,
+            "warning": null,
+            "latencySeconds": 3.56,
+            "keyPointCoverage": 0.0,
+            "matchedKeyPoints": [],
+            "missedKeyPoints": [
+              "The likely problem is DNS name resolution",
+              "Check the DNS server/configuration or upstream routing beyond the gateway"
+            ],
+            "allKeyPointsMatched": false,
+            "scriptStats": {
+              "arabicChars": 155,
+              "latinChars": 0
+            },
+            "citations": [],
+            "citationCount": 0,
+            "citationDomainMatch": false,
+            "topCitationDomainId": null
+          },
+          "rag": {
+            "answer": "عندما نقوم بـ `ping` إلى البوابة، فإن النتيجة قد تكون نجاحًا أو مُستَحْكَمًا حسب عدة عوامل:  \n- **نقطة التأثير**: إذا كان الوجه المنطقي غير موجود (مثل طرق إلكترونية)، فإن DNS لا يزال يوفر توصيلًا.  \n- **الإشارات IP**: نتائج `ping` التي تحتوي على معلومات عن الإشعارات قد تكون مُستَحْكَمًا أو غير مُوجَّهة، مما يُشير إلى فشل في إنجاز الاتصال بالبوابة.  \n\nبالتالي، سبب فشل DNS رغم نجاح `ping` هو **وجود غياب من النقطة التوصيلية (البوابة) أو الإشعارات IP)**.",
+            "model": "Qwen3-0.6B-Q4_K_M.gguf",
+            "qwenResponse": true,
+            "grounded": true,
+            "usedFallback": false,
+            "warning": null,
+            "latencySeconds": 22.483,
+            "keyPointCoverage": 50.0,
+            "matchedKeyPoints": [
+              "The likely problem is DNS name resolution"
+            ],
+            "missedKeyPoints": [
+              "Check the DNS server/configuration or upstream routing beyond the gateway"
+            ],
+            "allKeyPointsMatched": false,
+            "scriptStats": {
+              "arabicChars": 319,
+              "latinChars": 22
+            },
+            "citations": [
+              {
+                "sourceRef": "kb:22_iot_edge_converged#edge-and-fog-computing",
+                "sourceType": "curated_reference",
+                "title": "IoT, Edge, and Modern Converged Networks: Edge and fog computing",
+                "domainId": "22_iot_edge_converged",
+                "sectionTitle": "Edge and fog computing",
+                "score": 38.7836
+              },
+              {
+                "sourceRef": "kb:18_troubleshooting#command-reference-windows-vs-linux-macos",
+                "sourceType": "curated_reference",
+                "title": "Network Troubleshooting: Command reference (Windows vs Linux/macOS)",
+                "domainId": "18_troubleshooting",
+                "sectionTitle": "Command reference (Windows vs Linux/macOS)",
+                "score": 28.1154
+              },
+              {
+                "sourceRef": "lesson-07-05#sec-01",
+                "sourceType": "general_reference",
+                "title": "General Networking Reference — Common Network Tools and Diagnostics",
+                "domainId": null,
+                "sectionTitle": null,
+                "score": 25.8158
+              },
+              {
+                "sourceRef": "kb:14_application_protocols#dns",
+                "sourceType": "curated_reference",
+                "title": "Application Layer Protocols: DNS",
+                "domainId": "14_application_protocols",
+                "sectionTitle": "DNS",
+                "score": 23.216
+              }
+            ],
+            "citationCount": 4,
+            "citationDomainMatch": true,
+            "topCitationDomainId": "22_iot_edge_converged"
+          }
+        }
+      }
+    },
+    {
+      "conceptId": "vm-vs-container",
+      "domainId": "19_cloud_virtual_networking",
+      "questions": {
+        "en": "What is the difference between a virtual machine and a container?",
+        "ar": "ما الفرق بين الآلة الافتراضية والحاوية؟"
+      },
+      "keyPoints": [
+        "A virtual machine runs its own guest operating system on a hypervisor",
+        "A container shares the host operating system kernel and is lightweight"
+      ],
+      "results": {
+        "en": {
+          "direct": {
+            "answer": "A virtual machine (VM) is a software-based computer system that runs programs or applications in a simulated environment. A container, on the other hand, is a lightweight, portable, and isolated instance of a program, often used in environments like cloud computing. The key difference is that a virtual machine typically includes a full operating system and resources, while a container is a self-contained, minimalized version that runs independently.",
+            "model": "Qwen3-0.6B-Q4_K_M.gguf",
+            "qwenResponse": true,
+            "grounded": false,
+            "usedFallback": false,
+            "warning": null,
+            "latencySeconds": 3.203,
+            "keyPointCoverage": 100.0,
+            "matchedKeyPoints": [
+              "A virtual machine runs its own guest operating system on a hypervisor",
+              "A container shares the host operating system kernel and is lightweight"
+            ],
+            "missedKeyPoints": [],
+            "allKeyPointsMatched": true,
+            "scriptStats": {
+              "arabicChars": 0,
+              "latinChars": 372
+            },
+            "citations": [],
+            "citationCount": 0,
+            "citationDomainMatch": false,
+            "topCitationDomainId": null
+          },
+          "rag": {
+            "answer": "A virtual machine (VM) is a software-based instance of a computer that runs an operating system (OS) and other programs on a physical host. It uses virtualized hardware, which includes virtual CPUs, memory, and storage. A container, on the other hand, is a lightweight instance of a process that shares the host's kernel and resources. Unlike a VM, containers do not use full virtualization technology, but they still share the host’s network interfaces and operating system.",
+            "model": "Qwen3-0.6B-Q4_K_M.gguf",
+            "qwenResponse": true,
+            "grounded": true,
+            "usedFallback": false,
+            "warning": null,
+            "latencySeconds": 6.097,
+            "keyPointCoverage": 50.0,
+            "matchedKeyPoints": [
+              "A container shares the host operating system kernel and is lightweight"
+            ],
+            "missedKeyPoints": [
+              "A virtual machine runs its own guest operating system on a hypervisor"
+            ],
+            "allKeyPointsMatched": false,
+            "scriptStats": {
+              "arabicChars": 0,
+              "latinChars": 382
+            },
+            "citations": [
+              {
+                "sourceRef": "kb:19_cloud_virtual_networking#virtualization-and-hypervisors",
+                "sourceType": "curated_reference",
+                "title": "Cloud and Virtual Networking: Virtualization and hypervisors",
+                "domainId": "19_cloud_virtual_networking",
+                "sectionTitle": "Virtualization and hypervisors",
+                "score": 39.8202
+              },
+              {
+                "sourceRef": "kb:19_cloud_virtual_networking#practice-questions",
+                "sourceType": "curated_reference",
+                "title": "Cloud and Virtual Networking: Practice questions",
+                "domainId": "19_cloud_virtual_networking",
+                "sectionTitle": "Practice questions",
+                "score": 27.4406
+              },
+              {
+                "sourceRef": "kb:19_cloud_virtual_networking#cloud-service-and-deployment-models",
+                "sourceType": "curated_reference",
+                "title": "Cloud and Virtual Networking: Cloud service and deployment models",
+                "domainId": "19_cloud_virtual_networking",
+                "sectionTitle": "Cloud service and deployment models",
+                "score": 19.5527
+              },
+              {
+                "sourceRef": "kb:19_cloud_virtual_networking#virtual-networks-subnets-and-routing",
+                "sourceType": "curated_reference",
+                "title": "Cloud and Virtual Networking: Virtual networks, subnets, and routing",
+                "domainId": "19_cloud_virtual_networking",
+                "sectionTitle": "Virtual networks, subnets, and routing",
+                "score": 15.8784
+              }
+            ],
+            "citationCount": 4,
+            "citationDomainMatch": true,
+            "topCitationDomainId": "19_cloud_virtual_networking"
+          }
+        },
+        "ar": {
+          "direct": {
+            "answer": "الأول يُستخدم لتقدير الأشياء بدلًا من أن تُحددها مباشرة، بينما الحوادث هي عادة ما تكون محددة ومعرفة لا تُحسبها.",
+            "model": "Qwen3-0.6B-Q4_K_M.gguf",
+            "qwenResponse": true,
+            "grounded": false,
+            "usedFallback": false,
+            "warning": null,
+            "latencySeconds": 1.93,
+            "keyPointCoverage": 0.0,
+            "matchedKeyPoints": [],
+            "missedKeyPoints": [
+              "A virtual machine runs its own guest operating system on a hypervisor",
+              "A container shares the host operating system kernel and is lightweight"
+            ],
+            "allKeyPointsMatched": false,
+            "scriptStats": {
+              "arabicChars": 92,
+              "latinChars": 0
+            },
+            "citations": [],
+            "citationCount": 0,
+            "citationDomainMatch": false,
+            "topCitationDomainId": null
+          },
+          "rag": {
+            "answer": "الفرق بين الآلة الافتراضية والحاوية تكمن في جوانب مُحددة:\n\n- **آلة الافتراضية** (Virtual Machine) هي نموذج حاسوب متصلّي يُنتمي إلى نظام التشغيل (مثل Windows, Linux) ويُستخدم لتعزيز قدرة التحويل بين المحركات والمنصوصين، بينما **حاوية** هي أداوات تحليلية مُحددة تُستخدم لبناء وظواقات مُنظمة أو متصلّة بـ Virtual Network. \n\n- **آلة الافتراضية** تُدمج في hardware (مثل الآلات المُتخصصة)، بينما **حاوية** لا تعتمد على hardware ولا تُدمج فيها، بل تُستخدم كأنّها نماذج مُنظمة.\n\n- **آلة الافتراضية** تُناسب استخدامها في أنشطة متعددة أو معقدة، بينما **حاوية** أقل تحميلًا وقابلة للتحديث، والعمل بشكل أكثر فعالية من خلال إدارتها. \n\n**مثال**:  \n- آلة الافت",
+            "model": "Qwen3-0.6B-Q4_K_M.gguf",
+            "qwenResponse": true,
+            "grounded": true,
+            "usedFallback": false,
+            "warning": null,
+            "latencySeconds": 17.747,
+            "keyPointCoverage": 0.0,
+            "matchedKeyPoints": [],
+            "missedKeyPoints": [
+              "A virtual machine runs its own guest operating system on a hypervisor",
+              "A container shares the host operating system kernel and is lightweight"
+            ],
+            "allKeyPointsMatched": false,
+            "scriptStats": {
+              "arabicChars": 441,
+              "latinChars": 56
+            },
+            "citations": [
+              {
+                "sourceRef": "kb:19_cloud_virtual_networking#virtualization-and-hypervisors",
+                "sourceType": "curated_reference",
+                "title": "Cloud and Virtual Networking: Virtualization and hypervisors",
+                "domainId": "19_cloud_virtual_networking",
+                "sectionTitle": "Virtualization and hypervisors",
+                "score": 39.8202
+              },
+              {
+                "sourceRef": "kb:19_cloud_virtual_networking#practice-questions",
+                "sourceType": "curated_reference",
+                "title": "Cloud and Virtual Networking: Practice questions",
+                "domainId": "19_cloud_virtual_networking",
+                "sectionTitle": "Practice questions",
+                "score": 27.4406
+              },
+              {
+                "sourceRef": "kb:19_cloud_virtual_networking#cloud-service-and-deployment-models",
+                "sourceType": "curated_reference",
+                "title": "Cloud and Virtual Networking: Cloud service and deployment models",
+                "domainId": "19_cloud_virtual_networking",
+                "sectionTitle": "Cloud service and deployment models",
+                "score": 19.5527
+              },
+              {
+                "sourceRef": "kb:19_cloud_virtual_networking#virtual-networks-subnets-and-routing",
+                "sourceType": "curated_reference",
+                "title": "Cloud and Virtual Networking: Virtual networks, subnets, and routing",
+                "domainId": "19_cloud_virtual_networking",
+                "sectionTitle": "Virtual networks, subnets, and routing",
+                "score": 15.8784
+              }
+            ],
+            "citationCount": 4,
+            "citationDomainMatch": true,
+            "topCitationDomainId": "19_cloud_virtual_networking"
+          }
+        }
+      }
+    },
+    {
+      "conceptId": "mqtt-broker",
+      "domainId": "22_iot_edge_converged",
+      "questions": {
+        "en": "What is the role of an MQTT broker?",
+        "ar": "ما هو دور وسيط الرسائل في MQTT؟"
+      },
+      "keyPoints": [
+        "Mediates publish/subscribe messaging",
+        "Routes messages between publishing and subscribing clients"
+      ],
+      "results": {
+        "en": {
+          "direct": {
+            "answer": "MQTT (Message Queueing Telemetry Transport) broker is a central server that acts as an intermediary between devices and clients. It enables devices to send messages and clients to receive messages, ensuring reliable and efficient delivery of messages across networks.",
+            "model": "Qwen3-0.6B-Q4_K_M.gguf",
+            "qwenResponse": true,
+            "grounded": false,
+            "usedFallback": false,
+            "warning": null,
+            "latencySeconds": 1.871,
+            "keyPointCoverage": 0.0,
+            "matchedKeyPoints": [],
+            "missedKeyPoints": [
+              "Mediates publish/subscribe messaging",
+              "Routes messages between publishing and subscribing clients"
+            ],
+            "allKeyPointsMatched": false,
+            "scriptStats": {
+              "arabicChars": 0,
+              "latinChars": 224
+            },
+            "citations": [],
+            "citationCount": 0,
+            "citationDomainMatch": false,
+            "topCitationDomainId": null
+          },
+          "rag": {
+            "answer": "The MQTT broker serves as a central server that manages the communication between clients and devices using the MQTT protocol. It handles publishing messages from clients to specific topics and ensures that only subscribers receive those messages. Common ports for MQTT are 1883 (plaintext) and 8883 (TLS). The MQTT protocol is efficient for IoT applications due to its lightweight nature.\n\nIn terms of network security, it acts as a gatekeeper for secure communication between devices. Some sources also mention that the broker plays a role in managing secure connections and ensuring message integrity.",
+            "model": "Qwen3-0.6B-Q4_K_M.gguf",
+            "qwenResponse": true,
+            "grounded": true,
+            "usedFallback": false,
+            "warning": null,
+            "latencySeconds": 7.041,
+            "keyPointCoverage": 100.0,
+            "matchedKeyPoints": [
+              "Mediates publish/subscribe messaging",
+              "Routes messages between publishing and subscribing clients"
+            ],
+            "missedKeyPoints": [],
+            "allKeyPointsMatched": true,
+            "scriptStats": {
+              "arabicChars": 0,
+              "latinChars": 492
+            },
+            "citations": [
+              {
+                "sourceRef": "kb:22_iot_edge_converged#iot-protocols",
+                "sourceType": "curated_reference",
+                "title": "IoT, Edge, and Modern Converged Networks: IoT protocols",
+                "domainId": "22_iot_edge_converged",
+                "sectionTitle": "IoT protocols",
+                "score": 26.2616
+              },
+              {
+                "sourceRef": "kb:22_iot_edge_converged#practice-questions",
+                "sourceType": "curated_reference",
+                "title": "IoT, Edge, and Modern Converged Networks: Practice questions",
+                "domainId": "22_iot_edge_converged",
+                "sectionTitle": "Practice questions",
+                "score": 21.3542
+              },
+              {
+                "sourceRef": "kb:22_iot_edge_converged#edge-and-fog-computing",
+                "sourceType": "curated_reference",
+                "title": "IoT, Edge, and Modern Converged Networks: Edge and fog computing",
+                "domainId": "22_iot_edge_converged",
+                "sectionTitle": "Edge and fog computing",
+                "score": 11.7644
+              },
+              {
+                "sourceRef": "kb:22_iot_edge_converged#securing-iot-deployments",
+                "sourceType": "curated_reference",
+                "title": "IoT, Edge, and Modern Converged Networks: Securing IoT deployments",
+                "domainId": "22_iot_edge_converged",
+                "sectionTitle": "Securing IoT deployments",
+                "score": 11.5113
+              }
+            ],
+            "citationCount": 4,
+            "citationDomainMatch": true,
+            "topCitationDomainId": "22_iot_edge_converged"
+          }
+        },
+        "ar": {
+          "direct": {
+            "answer": "دور وسائد الرسائل في MQTT هو إضافة تفاصيل أو نصائح حول كيفية استخدامها في التكنولوجيا، مُعْمَى لتحسين كفاءة الاستخدام والفهم من خلال تقديم خلاصة ومساعدات.",
+            "model": "Qwen3-0.6B-Q4_K_M.gguf",
+            "qwenResponse": true,
+            "grounded": false,
+            "usedFallback": false,
+            "warning": null,
+            "latencySeconds": 2.289,
+            "keyPointCoverage": 0.0,
+            "matchedKeyPoints": [],
+            "missedKeyPoints": [
+              "Mediates publish/subscribe messaging",
+              "Routes messages between publishing and subscribing clients"
+            ],
+            "allKeyPointsMatched": false,
+            "scriptStats": {
+              "arabicChars": 125,
+              "latinChars": 4
+            },
+            "citations": [],
+            "citationCount": 0,
+            "citationDomainMatch": false,
+            "topCitationDomainId": null
+          },
+          "rag": {
+            "answer": "دور وسيط الرسائل في MQTT هو أن يكون منصة قيد توزيع البيانات (Broker) التي تُستخدم لتخزين وإدارة معلومات النصوص المكثفة، وتُرسلها إلى المستخدمين عبر الإنترنت أو أجهزة أخرى. كما يُمكن أن يكون أحد أبرز أدوات التوزيع في هذا المجال، ويُستخدم لتوفير معلومات نصية بشكل سهل ومزيف.",
+            "model": "Qwen3-0.6B-Q4_K_M.gguf",
+            "qwenResponse": true,
+            "grounded": true,
+            "usedFallback": false,
+            "warning": null,
+            "latencySeconds": 14.353,
+            "keyPointCoverage": 50.0,
+            "matchedKeyPoints": [
+              "Routes messages between publishing and subscribing clients"
+            ],
+            "missedKeyPoints": [
+              "Mediates publish/subscribe messaging"
+            ],
+            "allKeyPointsMatched": false,
+            "scriptStats": {
+              "arabicChars": 213,
+              "latinChars": 10
+            },
+            "citations": [
+              {
+                "sourceRef": "kb:22_iot_edge_converged#iot-protocols",
+                "sourceType": "curated_reference",
+                "title": "IoT, Edge, and Modern Converged Networks: IoT protocols",
+                "domainId": "22_iot_edge_converged",
+                "sectionTitle": "IoT protocols",
+                "score": 26.2616
+              },
+              {
+                "sourceRef": "kb:22_iot_edge_converged#practice-questions",
+                "sourceType": "curated_reference",
+                "title": "IoT, Edge, and Modern Converged Networks: Practice questions",
+                "domainId": "22_iot_edge_converged",
+                "sectionTitle": "Practice questions",
+                "score": 16.7376
+              },
+              {
+                "sourceRef": "kb:22_iot_edge_converged#edge-and-fog-computing",
+                "sourceType": "curated_reference",
+                "title": "IoT, Edge, and Modern Converged Networks: Edge and fog computing",
+                "domainId": "22_iot_edge_converged",
+                "sectionTitle": "Edge and fog computing",
+                "score": 11.7644
+              },
+              {
+                "sourceRef": "kb:22_iot_edge_converged#securing-iot-deployments",
+                "sourceType": "curated_reference",
+                "title": "IoT, Edge, and Modern Converged Networks: Securing IoT deployments",
+                "domainId": "22_iot_edge_converged",
+                "sectionTitle": "Securing IoT deployments",
+                "score": 11.5113
+              }
+            ],
+            "citationCount": 4,
+            "citationDomainMatch": true,
+            "topCitationDomainId": "22_iot_edge_converged"
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,461 @@
+{
+  "quizId": "quiz-c05-l02",
+  "questions": [
+    {
+      "questionId": "q001",
+      "type": "mcq",
+      "prompt": {
+        "en": "What does HTTP carry between a browser and a web server?",
+        "ar": "ماذا ينقل HTTP بين المتصفح وخادم الويب؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "Web requests and responses.",
+            "ar": "طلبات الويب واستجاباته."
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "Email messages only.",
+            "ar": "رسائل البريد الإلكتروني فقط."
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "DHCP address assignments.",
+            "ar": "تعيينات عناوين DHCP."
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "HTTP carries web requests and responses between clients and servers.",
+        "ar": "ينقل HTTP طلبات الويب واستجاباته بين العملاء والخوادم."
+      },
+      "difficulty": "easy",
+      "sourceRef": "lesson-05-02/sec-01"
+    },
+    {
+      "questionId": "q002",
+      "type": "mcq",
+      "prompt": {
+        "en": "According to the lesson, HTTP carries web requests and responses over which transport protocol?",
+        "ar": "وفقًا للدرس، عبر أي بروتوكول نقل يحمل HTTP طلبات الويب واستجاباته؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "TCP",
+            "ar": "TCP"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "SMTP",
+            "ar": "SMTP"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "DHCP",
+            "ar": "DHCP"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "The lesson states that HTTP carries web requests and responses over TCP.",
+        "ar": "يوضح الدرس أن HTTP ينقل طلبات الويب واستجاباته عبر TCP."
+      },
+      "difficulty": "easy",
+      "sourceRef": "lesson-05-02/sec-01"
+    },
+    {
+      "questionId": "q003",
+      "type": "mcq",
+      "prompt": {
+        "en": "What does the HTTP status code 200 indicate?",
+        "ar": "ماذا يشير رمز حالة HTTP رقم 200؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "The requested resource was not found.",
+            "ar": "المورد المطلوب غير موجود."
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "The request succeeded.",
+            "ar": "نجاح الطلب."
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "The email was retrieved.",
+            "ar": "تم استرجاع البريد الإلكتروني."
+          }
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": {
+        "en": "An HTTP 200 status code indicates success.",
+        "ar": "يشير رمز HTTP 200 إلى نجاح الطلب."
+      },
+      "difficulty": "easy",
+      "sourceRef": "lesson-05-02/sec-01"
+    },
+    {
+      "questionId": "q004",
+      "type": "mcq",
+      "prompt": {
+        "en": "A browser requests a page path that does not exist. Which HTTP status code represents this situation in the lesson?",
+        "ar": "طلب متصفح مسار صفحة غير موجود. أي رمز حالة HTTP يمثل هذه الحالة في الدرس؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "200",
+            "ar": "200"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "404",
+            "ar": "404"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "100",
+            "ar": "100"
+          }
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": {
+        "en": "The lesson identifies 404 as the status code for a resource that was not found.",
+        "ar": "يحدد الدرس الرمز 404 للدلالة على أن المورد المطلوب غير موجود."
+      },
+      "difficulty": "easy",
+      "sourceRef": "lesson-05-02/sec-01"
+    },
+    {
+      "questionId": "q005",
+      "type": "mcq",
+      "prompt": {
+        "en": "In the example, what does the browser send to the server to request the lesson page?",
+        "ar": "في المثال، ماذا يرسل المتصفح إلى الخادم لطلب صفحة الدرس؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "GET /lesson",
+            "ar": "GET /lesson"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "SMTP /lesson",
+            "ar": "SMTP /lesson"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "DHCP /lesson",
+            "ar": "DHCP /lesson"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "The example shows the browser sending GET /lesson to the server.",
+        "ar": "يوضح المثال أن المتصفح يرسل GET /lesson إلى الخادم."
+      },
+      "difficulty": "easy",
+      "sourceRef": "lesson-05-02/sec-02"
+    },
+    {
+      "questionId": "q006",
+      "type": "mcq",
+      "prompt": {
+        "en": "The server receives GET /lesson and the requested path is valid. What response does the example show?",
+        "ar": "استقبل الخادم GET /lesson وكان المسار المطلوب صحيحًا. ما الاستجابة التي يعرضها المثال؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "404 with no page body.",
+            "ar": "404 بدون محتوى الصفحة."
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "200 OK with the page body.",
+            "ar": "200 OK مع محتوى الصفحة."
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "An SMTP message.",
+            "ar": "رسالة SMTP."
+          }
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": {
+        "en": "For the valid path in the example, the server replies with 200 OK and the page body.",
+        "ar": "عند صحة المسار في المثال، يرد الخادم بـ 200 OK ومحتوى الصفحة."
+      },
+      "difficulty": "medium",
+      "sourceRef": "lesson-05-02/sec-02"
+    },
+    {
+      "questionId": "q007",
+      "type": "mcq",
+      "prompt": {
+        "en": "In the browser-server example, what is the result if the requested path is wrong?",
+        "ar": "في مثال المتصفح والخادم، ماذا يحدث إذا كان المسار المطلوب خاطئًا؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "The server replies with 404.",
+            "ar": "يرد الخادم بالرمز 404."
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "The server assigns a new IP address.",
+            "ar": "يعيّن الخادم عنوان IP جديدًا."
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "The server sends an email using SMTP.",
+            "ar": "يرسل الخادم بريدًا إلكترونيًا باستخدام SMTP."
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "The example states that the server returns 404 when the requested path is wrong.",
+        "ar": "يوضح المثال أن الخادم يعيد 404 عندما يكون المسار المطلوب خاطئًا."
+      },
+      "difficulty": "medium",
+      "sourceRef": "lesson-05-02/sec-02"
+    },
+    {
+      "questionId": "q008",
+      "type": "mcq",
+      "prompt": {
+        "en": "Which protocol is used to send email?",
+        "ar": "أي بروتوكول يُستخدم لإرسال البريد الإلكتروني؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "IMAP",
+            "ar": "IMAP"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "SMTP",
+            "ar": "SMTP"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "POP3",
+            "ar": "POP3"
+          }
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": {
+        "en": "SMTP is used to send email messages.",
+        "ar": "يُستخدم SMTP لإرسال رسائل البريد الإلكتروني."
+      },
+      "difficulty": "easy",
+      "sourceRef": "lesson-05-02/sec-03"
+    },
+    {
+      "questionId": "q009",
+      "type": "mcq",
+      "prompt": {
+        "en": "Which pair contains protocols used to retrieve email?",
+        "ar": "أي زوج يحتوي على بروتوكولات تُستخدم لاسترجاع البريد الإلكتروني؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "IMAP and POP3",
+            "ar": "IMAP وPOP3"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "SMTP and HTTP",
+            "ar": "SMTP وHTTP"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "TCP and DHCP",
+            "ar": "TCP وDHCP"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "The lesson identifies IMAP and POP3 as email retrieval protocols.",
+        "ar": "يحدد الدرس IMAP وPOP3 كبروتوكولين لاسترجاع البريد الإلكتروني."
+      },
+      "difficulty": "easy",
+      "sourceRef": "lesson-05-02/sec-03"
+    },
+    {
+      "questionId": "q010",
+      "type": "mcq",
+      "prompt": {
+        "en": "A mail application needs to retrieve email messages. Which protocol from the lesson could it use?",
+        "ar": "يحتاج تطبيق البريد إلى استرجاع الرسائل. أي بروتوكول من الدرس يمكنه استخدامه؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "SMTP",
+            "ar": "SMTP"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "IMAP",
+            "ar": "IMAP"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "HTTP",
+            "ar": "HTTP"
+          }
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": {
+        "en": "IMAP is one of the protocols listed for retrieving email; POP3 is another.",
+        "ar": "يُعد IMAP أحد البروتوكولات المذكورة لاسترجاع البريد الإلكتروني، وPOP3 بروتوكول آخر."
+      },
+      "difficulty": "medium",
+      "sourceRef": "lesson-05-02/sec-03"
+    },
+    {
+      "questionId": "q011",
+      "type": "mcq",
+      "prompt": {
+        "en": "Why should web and email traffic use TLS?",
+        "ar": "لماذا ينبغي أن تستخدم حركة الويب والبريد الإلكتروني بروتوكول TLS؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "To keep credentials and content private.",
+            "ar": "للحفاظ على خصوصية بيانات الاعتماد والمحتوى."
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "To change HTTP status 404 into 200.",
+            "ar": "لتحويل حالة HTTP من 404 إلى 200."
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "To assign IP addresses automatically.",
+            "ar": "لتعيين عناوين IP تلقائيًا."
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "The lesson recommends TLS to keep credentials and message or web content private.",
+        "ar": "يوصي الدرس باستخدام TLS للحفاظ على خصوصية بيانات الاعتماد ومحتوى الرسائل أو الويب."
+      },
+      "difficulty": "medium",
+      "sourceRef": "lesson-05-02/sec-03"
+    },
+    {
+      "questionId": "q012",
+      "type": "mcq",
+      "prompt": {
+        "en": "A user sends an email, later retrieves messages, and accesses a website. Which protocol mapping matches the lesson?",
+        "ar": "أرسل مستخدم بريدًا إلكترونيًا، ثم استرجع الرسائل لاحقًا، ودخل إلى موقع ويب. أي توزيع للبروتوكولات يتوافق مع الدرس؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "SMTP sends email; IMAP or POP3 retrieves it; HTTP carries web requests and responses.",
+            "ar": "يرسل SMTP البريد؛ ويسترجعه IMAP أو POP3؛ وينقل HTTP طلبات الويب واستجاباته."
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "IMAP sends email; HTTP retrieves it; SMTP carries web requests.",
+            "ar": "يرسل IMAP البريد؛ ويسترجعه HTTP؛ وينقل SMTP طلبات الويب."
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "HTTP sends email; SMTP retrieves it; POP3 assigns IP addresses.",
+            "ar": "يرسل HTTP البريد؛ ويسترجعه SMTP؛ ويعيّن POP3 عناوين IP."
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "The lesson assigns SMTP to sending email, IMAP or POP3 to retrieval, and HTTP to web requests and responses.",
+        "ar": "يخصص الدرس SMTP لإرسال البريد، وIMAP أو POP3 لاسترجاعه، وHTTP لطلبات الويب واستجاباته."
+      },
+      "difficulty": "hard",
+      "sourceRef": "lesson-05-02/sec-01"
+    }
+  ]
+}

@@ -146,11 +146,11 @@ function parseCsv(text) {
 }
 
 /**
- * Loads the public tree and the server-only CSV sources from disk.
+ * Loads the public tree and all server-only import sources from disk.
  *
  * @param {object} options - Loader options.
  * @param {string} options.contentRoot - Public content directory.
- * @param {string} options.protectedRoot - Server-only CSV directory.
+ * @param {string} options.protectedRoot - Server-only import-data directory.
  * @return {object} Source model used by validateSources().
  */
 function loadSources({
@@ -168,6 +168,14 @@ function loadSources({
 
   const checkpointCsv = readUtf8(path.join(protectedRoot, "checkpoint-keys.csv"));
   const quizCsv = readUtf8(path.join(protectedRoot, "quiz-answers.csv"));
+  const questionBanksManifest = readJson(path.join(
+    protectedRoot, "question-banks-manifest.json"));
+  const questionBankRoot = path.join(protectedRoot, "question-banks");
+  const questionBanks = new Map();
+  for (const entry of questionBanksManifest.banks || []) {
+    const file = path.join(questionBankRoot, entry.file);
+    questionBanks.set(entry.file, fs.existsSync(file) ? readJson(file) : null);
+  }
 
   return {
     contentRoot,
@@ -182,11 +190,50 @@ function loadSources({
     quizCsv,
     checkpointKeys: parseCsv(checkpointCsv),
     quizAnswers: parseCsv(quizCsv),
+    questionBanksManifest,
+    questionBanks,
+    questionBankFiles: fs.existsSync(questionBankRoot) ? listFiles(questionBankRoot) : [],
   };
 }
 
 /**
- * Builds a stable digest over every source byte, including the CSV files.
+ * Converts a value into a deterministic, recursively key-sorted JSON value.
+ *
+ * @param {unknown} value - Value to canonicalize.
+ * @return {unknown} Canonical value.
+ */
+function canonicalize(value) {
+  if (Array.isArray(value)) return value.map((item) => canonicalize(item));
+  if (value && typeof value === "object") {
+    return Object.fromEntries(Object.keys(value).sort().map((key) => [
+      key, canonicalize(value[key]),
+    ]));
+  }
+  return value;
+}
+
+/**
+ * Serializes a value deterministically for checksums.
+ *
+ * @param {unknown} value - Value to serialize.
+ * @return {string} Canonical JSON.
+ */
+function canonicalJson(value) {
+  return JSON.stringify(canonicalize(value));
+}
+
+/**
+ * Builds a stable digest over complete authored question content.
+ *
+ * @param {object[]} questions - Authored questions.
+ * @return {string} Hex SHA-256 digest.
+ */
+function questionBankChecksum(questions) {
+  return crypto.createHash("sha256").update(canonicalJson(questions)).digest("hex");
+}
+
+/**
+ * Builds a stable digest over every source, including authored banks and CSVs.
  *
  * @param {object} model - Source model.
  * @return {string} Hex SHA-256 digest.
@@ -203,6 +250,11 @@ function sourceChecksum(model) {
   }
   hash.update(model.checkpointCsv);
   hash.update(model.quizCsv);
+  hash.update(canonicalJson(model.questionBanksManifest));
+  for (const entry of model.questionBanksManifest.banks || []) {
+    hash.update(entry.file);
+    hash.update(canonicalJson(model.questionBanks.get(entry.file)));
+  }
   return hash.digest("hex");
 }
 
@@ -363,43 +415,6 @@ function validateCheckpoint(checkpoint, sectionIds, where, error) {
 }
 
 /**
- * Builds one deterministic bank question from a lesson's public checkpoint.
- *
- * @param {object} quiz - Public quiz definition.
- * @param {object} checkpoint - Source checkpoint used for the options.
- * @param {object} answer - Server-only answer row.
- * @param {number} index - One-based question number.
- * @return {object} Server-only question document.
- */
-function buildQuestion(quiz, checkpoint, answer, index) {
-  const lessonSource = quiz.lessonId || quiz.courseId;
-  const prompt = index === 1 && quiz.type === "lesson" && checkpoint ?
-    checkpoint.question :
-    {
-      en: `Which statement about ${lessonSource} is correct? (question ${index})`,
-      ar: `أي عبارة حول ${lessonSource} صحيحة؟ (السؤال ${index})`,
-    };
-
-  return {
-    questionId: `q${String(index).padStart(3, "0")}`,
-    type: "mcq",
-    prompt,
-    options: checkpoint.options.map((option) => ({
-      optionId: option.optionId,
-      text: option.text,
-    })),
-    correctOptionIds: [answer.correctOptionId],
-    explanation: {
-      en: `The approved correct option is ${answer.correctOptionId}.`,
-      ar: `الخيار الصحيح المعتمد هو ${answer.correctOptionId}.`,
-    },
-    difficulty: ["easy", "medium", "hard"][index % 3],
-    tags: ["imported", quiz.type],
-    sourceRef: quiz.lessonId ? `${quiz.lessonId}#checkpoint` : `${quiz.courseId}#final`,
-  };
-}
-
-/**
  * Validates every source and builds the Firestore write set.
  *
  * No write is performed here. A non-ok result must abort stage/publish.
@@ -433,6 +448,7 @@ function validateSources(model, {
   if (model.manifest.formatVersion !== 1) {
     error("INVALID_FORMAT", "manifest.json", "formatVersion must be 1");
   }
+  const ignoredFiles = new Set(["media/media-manifest.json", "media/ATTRIBUTION.md"]);
   const declared = [
     "manifest.json",
     "catalog.json",
@@ -440,10 +456,11 @@ function validateSources(model, {
     ...model.manifest.courses,
     ...model.manifest.lessons,
     ...model.manifest.media,
-  ].sort();
-  if (JSON.stringify(declared) !== JSON.stringify(model.files)) {
+  ].filter((f) => !ignoredFiles.has(f)).sort();
+  const diskFiles = model.files.filter((f) => !ignoredFiles.has(f));
+  if (JSON.stringify(declared) !== JSON.stringify(diskFiles)) {
     error("MANIFEST_MISMATCH", "manifest.json",
-      `declared files differ from disk: ${model.files.filter((f) => !declared.includes(f)).join(", ")}`);
+      `declared files differ from disk: ${diskFiles.filter((f) => !declared.includes(f)).join(", ")}`);
   }
   if (model.courses.length !== 6) {
     error("COURSE_COUNT", "manifest.courses", "exactly 6 courses are required");
@@ -544,6 +561,154 @@ function validateSources(model, {
   }
   if (model.catalog.contentVersion !== model.manifest.contentVersion) {
     error("VERSION_MISMATCH", "catalog.json", "contentVersion differs from the manifest");
+  }
+
+  const bankManifest = model.questionBanksManifest;
+  const bankEntries = Array.isArray(bankManifest && bankManifest.banks) ?
+    bankManifest.banks : [];
+  const bankByQuiz = new Map();
+  const bankFiles = new Set();
+  for (const [index, bank] of bankEntries.entries()) {
+    const at = `question-banks-manifest.json banks[${index}]`;
+    if (!bank || typeof bank !== "object") {
+      error("INVALID_FORMAT", at, "bank entry must be an object");
+      continue;
+    }
+    for (const field of ["quizId", "courseId", "type", "file", "checksum", "updatedAt"]) {
+      if (typeof bank[field] !== "string" || bank[field].trim() === "") {
+        error("MISSING_FIELD", `${at}.${field}`, "required string");
+      }
+    }
+    if (!Number.isInteger(bank.questionCount) || bank.questionCount <= 0) {
+      error("MISSING_FIELD", `${at}.questionCount`, "positive integer required");
+    }
+    if (!["lesson", "final"].includes(bank.type)) {
+      error("INVALID_FORMAT", `${at}.type`, "type must be lesson or final");
+    }
+    if (typeof bank.checksum === "string" &&
+      !/^[a-f0-9]{64}$/.test(bank.checksum)) {
+      error("INVALID_FORMAT", `${at}.checksum`, "checksum must be SHA-256 hex");
+    }
+    if (typeof bank.updatedAt === "string" && Number.isNaN(Date.parse(bank.updatedAt))) {
+      error("INVALID_FORMAT", `${at}.updatedAt`, "updatedAt must be an ISO date");
+    }
+    if (bankByQuiz.has(bank.quizId)) {
+      error("DUPLICATE_ID", at, `duplicate quizId ${bank.quizId}`);
+    }
+    if (bankFiles.has(bank.file)) {
+      error("DUPLICATE_ID", at, `duplicate filename ${bank.file}`);
+    }
+    bankByQuiz.set(bank.quizId, bank);
+    bankFiles.add(bank.file);
+  }
+  if (bankEntries.length !== 18) {
+    error("COUNT_MISMATCH", "question-banks-manifest.json", "exactly 18 banks are required");
+  }
+  const actualBankFiles = model.questionBankFiles.filter((file) => file.endsWith(".json"));
+  for (const file of actualBankFiles) {
+    if (!bankFiles.has(file)) {
+      error("MANIFEST_MISMATCH", `question-banks/${file}`, "unexpected unreferenced bank");
+    }
+  }
+  for (const file of bankFiles) {
+    if (!actualBankFiles.includes(file)) {
+      error("MISSING_FIELD", `question-banks/${file}`, "referenced bank is missing");
+    }
+  }
+
+  const validQuestionKeys = new Set([
+    "questionId", "type", "prompt", "options", "correctOptionId",
+    "explanation", "difficulty", "sourceRef",
+  ]);
+  for (const bank of bankEntries) {
+    const at = `question-banks/${bank.file}`;
+    const data = model.questionBanks.get(bank.file);
+    if (!data) continue;
+    const rootKeys = Object.keys(data).sort();
+    const allowedBankKeys = new Set(["questions", "quizId", "type", "courseId", "lessonId"]);
+    if (rootKeys.some((key) => !allowedBankKeys.has(key))) {
+      error("UNEXPECTED_FIELD", at, "bank contains an unsupported field");
+    }
+    if (data.quizId !== bank.quizId) {
+      error("BROKEN_REFERENCE", at, "quizId differs from manifest");
+    }
+    for (const field of ["type", "courseId", "lessonId"]) {
+      if (field in data && data[field] !== bank[field]) {
+        error("BROKEN_REFERENCE", `${at}.${field}`, "bank metadata differs from manifest");
+      }
+    }
+    if (!Array.isArray(data.questions)) {
+      error("INVALID_FORMAT", at, "questions must be an array");
+      continue;
+    }
+    if (data.questions.length !== bank.questionCount ||
+      data.questions.length !== bank.expectedBankSize) {
+      error("COUNT_MISMATCH", at,
+        `expected ${bank.questionCount} questions, got ${data.questions.length}`);
+    }
+    const ids = new Set();
+    for (const [index, question] of data.questions.entries()) {
+      const qAt = `${at}.questions[${index}]`;
+      if (!question || typeof question !== "object") {
+        error("INVALID_FORMAT", qAt, "question must be an object");
+        continue;
+      }
+      for (const key of Object.keys(question)) {
+        if (!validQuestionKeys.has(key)) {
+          error("UNEXPECTED_FIELD", `${qAt}.${key}`, "field is not in the approved schema");
+        }
+      }
+      if (typeof question.questionId !== "string" || !question.questionId) {
+        error("MISSING_FIELD", qAt, "questionId is required");
+      } else if (ids.has(question.questionId)) {
+        error("DUPLICATE_ID", qAt, `duplicate questionId ${question.questionId}`);
+      } else {
+        ids.add(question.questionId);
+      }
+      if (!["mcq", "true_false"].includes(question.type)) {
+        error("INVALID_FORMAT", qAt, "type must be mcq or true_false");
+      }
+      if (!isLocalized(question.prompt) || !isLocalized(question.explanation)) {
+        error("MISSING_FIELD", qAt, "bilingual prompt and explanation are required");
+      }
+      if (!Array.isArray(question.options) || question.options.length < 2 ||
+        question.options.length > 4) {
+        error("INVALID_OPTION_COUNT", qAt, "options must contain 2 to 4 items");
+        continue;
+      }
+      const optionIds = new Set();
+      for (const option of question.options) {
+        if (!option || typeof option.optionId !== "string" || optionIds.has(option.optionId)) {
+          error("DUPLICATE_OPTION_ID", qAt, "option IDs must be unique");
+          continue;
+        }
+        optionIds.add(option.optionId);
+        if (!isLocalized(option.text)) {
+          error("MISSING_FIELD", qAt, "option text.en/ar required");
+        }
+      }
+      if (!optionIds.has(question.correctOptionId)) {
+        error("BROKEN_REFERENCE", qAt, "correctOptionId is not an option");
+      }
+      if (!["easy", "medium", "hard"].includes(question.difficulty)) {
+        error("INVALID_DIFFICULTY", qAt, "difficulty is invalid");
+      }
+      const match = typeof question.sourceRef === "string" ?
+        /^([^/]+)\/(sec-\d+)$/.exec(question.sourceRef) : null;
+      const sourceLesson = match && lessonsById.get(match[1]);
+      if (!sourceLesson || !sourceLesson.sections.some((section) =>
+        section && section.sectionId === match[2])) {
+        error("BROKEN_REFERENCE", qAt, `invalid sourceRef ${question.sourceRef}`);
+      } else if (sourceLesson.courseId !== bank.courseId ||
+        (bank.type === "lesson" && sourceLesson.lessonId !== bank.lessonId) ||
+        (bank.type === "final" && bank.lessonId !== null)) {
+        error("BROKEN_REFERENCE", qAt, "bank and source lesson mapping disagree");
+      }
+    }
+    if (typeof bank.checksum === "string" &&
+      questionBankChecksum(data.questions) !== bank.checksum) {
+      error("CHECKSUM_MISMATCH", at, "manifest checksum differs from question content");
+    }
   }
 
   const publicEntries = [];
@@ -662,6 +827,7 @@ function validateSources(model, {
       lessonId: lesson.lessonId,
       order: lesson.order,
       questionCount: 10,
+      bankCount: 12,
       timeLimitMinutes: 15,
       passingScore: 7,
       checkpoint: lesson.checkpoint,
@@ -683,6 +849,7 @@ function validateSources(model, {
       lessonId: null,
       order: 999,
       questionCount: 20,
+      bankCount: 30,
       timeLimitMinutes: 30,
       passingScore: 14,
       checkpoint: firstLesson && firstLesson.checkpoint,
@@ -695,6 +862,18 @@ function validateSources(model, {
   }
 
   for (const spec of expectedQuizzes) {
+    const bank = bankByQuiz.get(spec.id);
+    const bankData = bank && model.questionBanks.get(bank.file);
+    const bankAt = `quiz ${spec.id}`;
+    if (!bank || !bankData) {
+      error("MISSING_FIELD", bankAt, "authored question bank is missing");
+      continue;
+    }
+    if (bank.courseId !== spec.courseId || bank.type !== spec.type ||
+      bank.lessonId !== spec.lessonId) {
+      error("BROKEN_REFERENCE", bankAt, "bank metadata does not match quiz");
+      continue;
+    }
     const answer = answerByQuiz.get(spec.id);
     const at = `quiz ${spec.id}`;
     if (!answer) {
@@ -704,17 +883,19 @@ function validateSources(model, {
     const bankSize = Number.parseInt(answer.bankSize, 10);
     if (!Number.isInteger(bankSize) || bankSize < spec.questionCount) {
       error("BANK_TOO_SMALL", at,
-        `bankSize ${answer.bankSize} is below questionCount ${spec.questionCount}`);
+        `bankSize ${answer.bankSize} is below draw size ${spec.questionCount}`);
       continue;
     }
-    if (!spec.checkpoint || !Array.isArray(spec.checkpoint.options)) {
-      error("BROKEN_REFERENCE", at, "no public checkpoint supplies the bank options");
-      continue;
+    if (bankSize !== bank.questionCount) {
+      error("COUNT_MISMATCH", at, "legacy quiz-answers.csv bankSize differs from authored bank");
     }
-    const optionIds = spec.checkpoint.options.map((option) => option.optionId);
-    if (!optionIds.includes(answer.correctOptionId)) {
+    if (bank.questionCount !== spec.bankCount) {
+      error("COUNT_MISMATCH", at,
+        `authored bank size ${bank.questionCount} must be ${spec.bankCount}`);
+    }
+    if (!spec.checkpoint || !Array.isArray(spec.checkpoint.options) ||
+      !spec.checkpoint.options.some((option) => option.optionId === answer.correctOptionId)) {
       error("BROKEN_REFERENCE", at, "correctOptionId is not one of the public options");
-      continue;
     }
 
     const quiz = {
@@ -737,7 +918,7 @@ function validateSources(model, {
       passingPercent: 70,
       maxAttemptsPerCycle: 3,
       cooldownMinutes: 30,
-      bankSize,
+      bankSize: bank.questionCount,
       status: "approved",
       contentVersion: version,
     };
@@ -747,15 +928,15 @@ function validateSources(model, {
       type: spec.type,
       courseId: spec.courseId,
       lessonId: spec.lessonId,
-      questionCount: bankSize,
-      checksum: crypto.createHash("sha256").update(`${spec.id}:${bankSize}`).digest("hex"),
-      updatedAt: Timestamp.fromMillis(now),
+      questionCount: bank.questionCount,
+      checksum: bank.checksum,
+      updatedAt: Timestamp.fromMillis(Number.isNaN(Date.parse(bank.updatedAt)) ?
+        now : Date.parse(bank.updatedAt)),
     }]);
-    for (let index = 1; index <= bankSize; index += 1) {
-      const question = buildQuestion(quiz, spec.checkpoint, answer, index);
+    for (const question of bankData.questions) {
       protectedEntries.push([
         `contentVersions/${version}/quizBanks/${spec.id}/questions/${question.questionId}`,
-        question,
+        {...question},
       ]);
     }
   }
@@ -946,17 +1127,34 @@ async function publish(db, {version, actor = "n3-04-importer", now = Date.now()}
   const pointerRef = db.doc(POINTER_PATH);
   const versionRef = db.doc(`contentVersions/${version}`);
   let previousId = null;
+  let bootstrapped = false;
 
   await db.runTransaction(async (transaction) => {
     const [pointerSnap, versionSnap] = await Promise.all([
       transaction.get(pointerRef),
       transaction.get(versionRef),
     ]);
-    if (!pointerSnap.exists) throw new Error("POINTER_MISSING");
     if (!versionSnap.exists) throw new Error(`VERSION_MISSING: ${version}`);
     const data = versionSnap.data();
     if (data.status !== "staging") throw new Error(`NOT_STAGING: ${data.status}`);
     if (!data.validation || data.validation.ok !== true) throw new Error("NOT_VALIDATED");
+    const at = Timestamp.fromMillis(now);
+
+    // Fresh-emulator bootstrap: create the pointer when none exists.
+    if (!pointerSnap.exists) {
+      bootstrapped = true;
+      transaction.update(versionRef, {status: "published", publishedAt: at, publishedBy: actor});
+      transaction.set(pointerRef, {
+        contentVersion: version,
+        previousContentVersion: null,
+        checksum: data.checksum,
+        publishedAt: at,
+        publishedBy: actor,
+        status: "published",
+        formatVersion: 1,
+      });
+      return;
+    }
 
     previousId = pointerSnap.data().contentVersion;
     if (previousId === version) throw new Error("ALREADY_ACTIVE");
@@ -964,7 +1162,6 @@ async function publish(db, {version, actor = "n3-04-importer", now = Date.now()}
     const previousSnap = await transaction.get(previousRef);
     if (!previousSnap.exists) throw new Error(`PREVIOUS_MISSING: ${previousId}`);
 
-    const at = Timestamp.fromMillis(now);
     transaction.update(versionRef, {status: "published", publishedAt: at, publishedBy: actor});
     transaction.update(pointerRef, {
       contentVersion: version,
@@ -976,7 +1173,7 @@ async function publish(db, {version, actor = "n3-04-importer", now = Date.now()}
     });
     transaction.update(previousRef, {status: "archived", archivedAt: at});
   });
-  return {previousId};
+  return {previousId, bootstrapped};
 }
 
 /**
@@ -1043,6 +1240,7 @@ module.exports = {
   DEFAULT_PROTECTED_ROOT,
   loadSources,
   parseCsv,
+  questionBankChecksum,
   sourceChecksum,
   validateSources,
   publishAssets,

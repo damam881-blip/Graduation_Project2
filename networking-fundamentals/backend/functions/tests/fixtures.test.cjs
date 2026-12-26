@@ -16,7 +16,7 @@ test("N2-03 fixture set satisfies the schema invariants", async (t) => {
     assert.equal(counts.lessons, 12);
     assert.equal(counts.quizzes, 18);
     assert.equal(counts.banks, 18);
-    assert.equal(counts.questions, 288);
+    assert.equal(counts.questions, 324);
     assert.equal(counts.aiSections, 24);
     assert.equal(counts.checkpointKeys, 12);
     assert.equal(counts.profiles, 4);

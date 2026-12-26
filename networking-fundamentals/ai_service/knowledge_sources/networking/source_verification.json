@@ -1,0 +1,541 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-12-26T01:06:31.415951Z",
+  "summary": {
+    "total": 53,
+    "reachable": 52,
+    "unreachable": 1
+  },
+  "results": [
+    {
+      "sourceId": "rfc768",
+      "url": "https://www.rfc-editor.org/rfc/rfc768",
+      "checkedAt": "2026-12-26T01:06:31.415951Z",
+      "httpStatus": 200,
+      "finalUrl": "https://www.rfc-editor.org/info/rfc768/",
+      "pageTitle": "RFC 768: User Datagram Protocol | RFC Editor",
+      "reachable": true,
+      "error": null
+    },
+    {
+      "sourceId": "rfc791",
+      "url": "https://www.rfc-editor.org/rfc/rfc791",
+      "checkedAt": "2026-12-26T01:06:31.415951Z",
+      "httpStatus": 200,
+      "finalUrl": "https://www.rfc-editor.org/info/rfc791/",
+      "pageTitle": "RFC 791: Internet Protocol | RFC Editor",
+      "reachable": true,
+      "error": null
+    },
+    {
+      "sourceId": "rfc826",
+      "url": "https://www.rfc-editor.org/rfc/rfc826",
+      "checkedAt": "2026-12-26T01:06:31.415951Z",
+      "httpStatus": 200,
+      "finalUrl": "https://www.rfc-editor.org/info/rfc826/",
+      "pageTitle": "RFC 826: An Ethernet Address Resolution Protocol: Or Converting Network Protocol Addresses to 48.bit Ethernet Address for Transmission on Ethernet Hardware | RFC Editor",
+      "reachable": true,
+      "error": null
+    },
+    {
+      "sourceId": "rfc1034",
+      "url": "https://www.rfc-editor.org/rfc/rfc1034",
+      "checkedAt": "2026-12-26T01:06:31.415951Z",
+      "httpStatus": 200,
+      "finalUrl": "https://www.rfc-editor.org/info/rfc1034/",
+      "pageTitle": "RFC 1034: Domain names - concepts and facilities | RFC Editor",
+      "reachable": true,
+      "error": null
+    },
+    {
+      "sourceId": "rfc1035",
+      "url": "https://www.rfc-editor.org/rfc/rfc1035",
+      "checkedAt": "2026-12-26T01:06:31.415951Z",
+      "httpStatus": 200,
+      "finalUrl": "https://www.rfc-editor.org/info/rfc1035/",
+      "pageTitle": "RFC 1035: Domain names - implementation and specification | RFC Editor",
+      "reachable": true,
+      "error": null
+    },
+    {
+      "sourceId": "rfc1122",
+      "url": "https://www.rfc-editor.org/rfc/rfc1122",
+      "checkedAt": "2026-12-26T01:06:31.415951Z",
+      "httpStatus": 200,
+      "finalUrl": "https://www.rfc-editor.org/info/rfc1122/",
+      "pageTitle": "RFC 1122: Requirements for Internet Hosts - Communication Layers | RFC Editor",
+      "reachable": true,
+      "error": null
+    },
+    {
+      "sourceId": "rfc1918",
+      "url": "https://www.rfc-editor.org/rfc/rfc1918",
+      "checkedAt": "2026-12-26T01:06:31.415951Z",
+      "httpStatus": 200,
+      "finalUrl": "https://www.rfc-editor.org/info/rfc1918/",
+      "pageTitle": "RFC 1918: Address Allocation for Private Internets | RFC Editor",
+      "reachable": true,
+      "error": null
+    },
+    {
+      "sourceId": "rfc1939",
+      "url": "https://www.rfc-editor.org/rfc/rfc1939",
+      "checkedAt": "2026-12-26T01:06:31.415951Z",
+      "httpStatus": 200,
+      "finalUrl": "https://www.rfc-editor.org/info/rfc1939/",
+      "pageTitle": "RFC 1939: Post Office Protocol - Version 3 | RFC Editor",
+      "reachable": true,
+      "error": null
+    },
+    {
+      "sourceId": "rfc2131",
+      "url": "https://www.rfc-editor.org/rfc/rfc2131",
+      "checkedAt": "2026-12-26T01:06:31.415951Z",
+      "httpStatus": 200,
+      "finalUrl": "https://www.rfc-editor.org/info/rfc2131/",
+      "pageTitle": "RFC 2131: Dynamic Host Configuration Protocol | RFC Editor",
+      "reachable": true,
+      "error": null
+    },
+    {
+      "sourceId": "rfc2328",
+      "url": "https://www.rfc-editor.org/rfc/rfc2328",
+      "checkedAt": "2026-12-26T01:06:31.415951Z",
+      "httpStatus": 200,
+      "finalUrl": "https://www.rfc-editor.org/info/rfc2328/",
+      "pageTitle": "RFC 2328: OSPF Version 2 | RFC Editor",
+      "reachable": true,
+      "error": null
+    },
+    {
+      "sourceId": "rfc2453",
+      "url": "https://www.rfc-editor.org/rfc/rfc2453",
+      "checkedAt": "2026-12-26T01:06:31.415951Z",
+      "httpStatus": 200,
+      "finalUrl": "https://www.rfc-editor.org/info/rfc2453/",
+      "pageTitle": "RFC 2453: RIP Version 2 | RFC Editor",
+      "reachable": true,
+      "error": null
+    },
+    {
+      "sourceId": "rfc3022",
+      "url": "https://www.rfc-editor.org/rfc/rfc3022",
+      "checkedAt": "2026-12-26T01:06:31.415951Z",
+      "httpStatus": 200,
+      "finalUrl": "https://www.rfc-editor.org/info/rfc3022/",
+      "pageTitle": "RFC 3022: Traditional IP Network Address Translator (Traditional NAT) | RFC Editor",
+      "reachable": true,
+      "error": null
+    },
+    {
+      "sourceId": "rfc3501",
+      "url": "https://www.rfc-editor.org/rfc/rfc3501",
+      "checkedAt": "2026-12-26T01:06:31.415951Z",
+      "httpStatus": 200,
+      "finalUrl": "https://www.rfc-editor.org/info/rfc3501/",
+      "pageTitle": "RFC 3501: INTERNET MESSAGE ACCESS PROTOCOL - VERSION 4rev1 | RFC Editor",
+      "reachable": true,
+      "error": null
+    },
+    {
+      "sourceId": "rfc3927",
+      "url": "https://www.rfc-editor.org/rfc/rfc3927",
+      "checkedAt": "2026-12-26T01:06:31.415951Z",
+      "httpStatus": 200,
+      "finalUrl": "https://www.rfc-editor.org/info/rfc3927/",
+      "pageTitle": "RFC 3927: Dynamic Configuration of IPv4 Link-Local Addresses | RFC Editor",
+      "reachable": true,
+      "error": null
+    },
+    {
+      "sourceId": "rfc4271",
+      "url": "https://www.rfc-editor.org/rfc/rfc4271",
+      "checkedAt": "2026-12-26T01:06:31.415951Z",
+      "httpStatus": 200,
+      "finalUrl": "https://www.rfc-editor.org/info/rfc4271/",
+      "pageTitle": "RFC 4271: A Border Gateway Protocol 4 (BGP-4) | RFC Editor",
+      "reachable": true,
+      "error": null
+    },
+    {
+      "sourceId": "rfc4632",
+      "url": "https://www.rfc-editor.org/rfc/rfc4632",
+      "checkedAt": "2026-12-26T01:06:31.415951Z",
+      "httpStatus": 200,
+      "finalUrl": "https://www.rfc-editor.org/info/rfc4632/",
+      "pageTitle": "RFC 4632: Classless Inter-domain Routing (CIDR): The Internet Address Assignment and Aggregation Plan | RFC Editor",
+      "reachable": true,
+      "error": null
+    },
+    {
+      "sourceId": "rfc4861",
+      "url": "https://www.rfc-editor.org/rfc/rfc4861",
+      "checkedAt": "2026-12-26T01:06:31.415951Z",
+      "httpStatus": 200,
+      "finalUrl": "https://www.rfc-editor.org/info/rfc4861/",
+      "pageTitle": "RFC 4861: Neighbor Discovery for IP version 6 (IPv6) | RFC Editor",
+      "reachable": true,
+      "error": null
+    },
+    {
+      "sourceId": "rfc4862",
+      "url": "https://www.rfc-editor.org/rfc/rfc4862",
+      "checkedAt": "2026-12-26T01:06:31.415951Z",
+      "httpStatus": 200,
+      "finalUrl": "https://www.rfc-editor.org/info/rfc4862/",
+      "pageTitle": "RFC 4862: IPv6 Stateless Address Autoconfiguration | RFC Editor",
+      "reachable": true,
+      "error": null
+    },
+    {
+      "sourceId": "rfc4944",
+      "url": "https://www.rfc-editor.org/rfc/rfc4944",
+      "checkedAt": "2026-12-26T01:06:31.415951Z",
+      "httpStatus": 200,
+      "finalUrl": "https://www.rfc-editor.org/info/rfc4944/",
+      "pageTitle": "RFC 4944: Transmission of IPv6 Packets over IEEE 802.15.4 Networks | RFC Editor",
+      "reachable": true,
+      "error": null
+    },
+    {
+      "sourceId": "rfc5321",
+      "url": "https://www.rfc-editor.org/rfc/rfc5321",
+      "checkedAt": "2026-12-26T01:06:31.415951Z",
+      "httpStatus": 200,
+      "finalUrl": "https://www.rfc-editor.org/info/rfc5321/",
+      "pageTitle": "RFC 5321: Simple Mail Transfer Protocol | RFC Editor",
+      "reachable": true,
+      "error": null
+    },
+    {
+      "sourceId": "rfc5681",
+      "url": "https://www.rfc-editor.org/rfc/rfc5681",
+      "checkedAt": "2026-12-26T01:06:31.415951Z",
+      "httpStatus": 200,
+      "finalUrl": "https://www.rfc-editor.org/info/rfc5681/",
+      "pageTitle": "RFC 5681: TCP Congestion Control | RFC Editor",
+      "reachable": true,
+      "error": null
+    },
+    {
+      "sourceId": "rfc5905",
+      "url": "https://www.rfc-editor.org/rfc/rfc5905",
+      "checkedAt": "2026-12-26T01:06:31.415951Z",
+      "httpStatus": 200,
+      "finalUrl": "https://www.rfc-editor.org/info/rfc5905/",
+      "pageTitle": "RFC 5905: Network Time Protocol Version 4: Protocol and Algorithms Specification | RFC Editor",
+      "reachable": true,
+      "error": null
+    },
+    {
+      "sourceId": "rfc5952",
+      "url": "https://www.rfc-editor.org/rfc/rfc5952",
+      "checkedAt": "2026-12-26T01:06:31.415951Z",
+      "httpStatus": 200,
+      "finalUrl": "https://www.rfc-editor.org/info/rfc5952/",
+      "pageTitle": "RFC 5952: A Recommendation for IPv6 Address Text Representation | RFC Editor",
+      "reachable": true,
+      "error": null
+    },
+    {
+      "sourceId": "rfc6241",
+      "url": "https://www.rfc-editor.org/rfc/rfc6241",
+      "checkedAt": "2026-12-26T01:06:31.415951Z",
+      "httpStatus": 200,
+      "finalUrl": "https://www.rfc-editor.org/info/rfc6241/",
+      "pageTitle": "RFC 6241: Network Configuration Protocol (NETCONF) | RFC Editor",
+      "reachable": true,
+      "error": null
+    },
+    {
+      "sourceId": "rfc7011",
+      "url": "https://www.rfc-editor.org/rfc/rfc7011",
+      "checkedAt": "2026-12-26T01:06:31.415951Z",
+      "httpStatus": 200,
+      "finalUrl": "https://www.rfc-editor.org/info/rfc7011/",
+      "pageTitle": "RFC 7011: Specification of the IP Flow Information Export (IPFIX) Protocol for the Exchange of Flow Information | RFC Editor",
+      "reachable": true,
+      "error": null
+    },
+    {
+      "sourceId": "rfc7252",
+      "url": "https://www.rfc-editor.org/rfc/rfc7252",
+      "checkedAt": "2026-12-26T01:06:31.415951Z",
+      "httpStatus": 200,
+      "finalUrl": "https://www.rfc-editor.org/info/rfc7252/",
+      "pageTitle": "RFC 7252: The Constrained Application Protocol (CoAP) | RFC Editor",
+      "reachable": true,
+      "error": null
+    },
+    {
+      "sourceId": "rfc7766",
+      "url": "https://www.rfc-editor.org/rfc/rfc7766",
+      "checkedAt": "2026-12-26T01:06:31.415951Z",
+      "httpStatus": 200,
+      "finalUrl": "https://www.rfc-editor.org/info/rfc7766/",
+      "pageTitle": "RFC 7766: DNS Transport over TCP - Implementation Requirements | RFC Editor",
+      "reachable": true,
+      "error": null
+    },
+    {
+      "sourceId": "rfc7950",
+      "url": "https://www.rfc-editor.org/rfc/rfc7950",
+      "checkedAt": "2026-12-26T01:06:31.415951Z",
+      "httpStatus": 200,
+      "finalUrl": "https://www.rfc-editor.org/info/rfc7950/",
+      "pageTitle": "RFC 7950: The YANG 1.1 Data Modeling Language | RFC Editor",
+      "reachable": true,
+      "error": null
+    },
+    {
+      "sourceId": "rfc8040",
+      "url": "https://www.rfc-editor.org/rfc/rfc8040",
+      "checkedAt": "2026-12-26T01:06:31.415951Z",
+      "httpStatus": 200,
+      "finalUrl": "https://www.rfc-editor.org/info/rfc8040/",
+      "pageTitle": "RFC 8040: RESTCONF Protocol | RFC Editor",
+      "reachable": true,
+      "error": null
+    },
+    {
+      "sourceId": "rfc8200",
+      "url": "https://www.rfc-editor.org/rfc/rfc8200",
+      "checkedAt": "2026-12-26T01:06:31.415951Z",
+      "httpStatus": 200,
+      "finalUrl": "https://www.rfc-editor.org/info/rfc8200/",
+      "pageTitle": "RFC 8200: Internet Protocol, Version 6 (IPv6) Specification | RFC Editor",
+      "reachable": true,
+      "error": null
+    },
+    {
+      "sourceId": "rfc9110",
+      "url": "https://www.rfc-editor.org/rfc/rfc9110",
+      "checkedAt": "2026-12-26T01:06:31.415951Z",
+      "httpStatus": 200,
+      "finalUrl": "https://www.rfc-editor.org/info/rfc9110/",
+      "pageTitle": "RFC 9110: HTTP Semantics | RFC Editor",
+      "reachable": true,
+      "error": null
+    },
+    {
+      "sourceId": "rfc9112",
+      "url": "https://www.rfc-editor.org/rfc/rfc9112",
+      "checkedAt": "2026-12-26T01:06:31.415951Z",
+      "httpStatus": 200,
+      "finalUrl": "https://www.rfc-editor.org/info/rfc9112/",
+      "pageTitle": "RFC 9112: HTTP&#x2F;1.1 | RFC Editor",
+      "reachable": true,
+      "error": null
+    },
+    {
+      "sourceId": "rfc9113",
+      "url": "https://www.rfc-editor.org/rfc/rfc9113",
+      "checkedAt": "2026-12-26T01:06:31.415951Z",
+      "httpStatus": 200,
+      "finalUrl": "https://www.rfc-editor.org/info/rfc9113/",
+      "pageTitle": "RFC 9113: HTTP&#x2F;2 | RFC Editor",
+      "reachable": true,
+      "error": null
+    },
+    {
+      "sourceId": "rfc9114",
+      "url": "https://www.rfc-editor.org/rfc/rfc9114",
+      "checkedAt": "2026-12-26T01:06:31.415951Z",
+      "httpStatus": 200,
+      "finalUrl": "https://www.rfc-editor.org/info/rfc9114/",
+      "pageTitle": "RFC 9114: HTTP&#x2F;3 | RFC Editor",
+      "reachable": true,
+      "error": null
+    },
+    {
+      "sourceId": "rfc9210",
+      "url": "https://www.rfc-editor.org/rfc/rfc9210",
+      "checkedAt": "2026-12-26T01:06:31.415951Z",
+      "httpStatus": 200,
+      "finalUrl": "https://www.rfc-editor.org/info/rfc9210/",
+      "pageTitle": "RFC 9210: DNS Transport over TCP - Operational Requirements | RFC Editor",
+      "reachable": true,
+      "error": null
+    },
+    {
+      "sourceId": "rfc9293",
+      "url": "https://www.rfc-editor.org/rfc/rfc9293",
+      "checkedAt": "2026-12-26T01:06:31.415951Z",
+      "httpStatus": 200,
+      "finalUrl": "https://www.rfc-editor.org/info/rfc9293/",
+      "pageTitle": "RFC 9293: Transmission Control Protocol (TCP) | RFC Editor",
+      "reachable": true,
+      "error": null
+    },
+    {
+      "sourceId": "rfc9846",
+      "url": "https://www.rfc-editor.org/rfc/rfc9846",
+      "checkedAt": "2026-12-26T01:06:31.415951Z",
+      "httpStatus": 200,
+      "finalUrl": "https://www.rfc-editor.org/info/rfc9846/",
+      "pageTitle": "RFC 9846: The Transport Layer Security (TLS) Protocol Version 1.3 | RFC Editor",
+      "reachable": true,
+      "error": null
+    },
+    {
+      "sourceId": "rfc9868",
+      "url": "https://www.rfc-editor.org/rfc/rfc9868",
+      "checkedAt": "2026-12-26T01:06:31.415951Z",
+      "httpStatus": 200,
+      "finalUrl": "https://www.rfc-editor.org/info/rfc9868/",
+      "pageTitle": "RFC 9868: Transport Options for UDP | RFC Editor",
+      "reachable": true,
+      "error": null
+    },
+    {
+      "sourceId": "ieee-802-3",
+      "url": "https://standards.ieee.org/ieee/802.3/7071/",
+      "checkedAt": "2026-12-26T01:06:31.415951Z",
+      "httpStatus": 200,
+      "finalUrl": "https://standards.ieee.org/ieee/802.3/7071/",
+      "pageTitle": "IEEE SA - IEEE 802.3-2018",
+      "reachable": true,
+      "error": null
+    },
+    {
+      "sourceId": "ieee-802-11",
+      "url": "https://standards.ieee.org/ieee/802.11/10502/",
+      "checkedAt": "2026-12-26T01:06:31.415951Z",
+      "httpStatus": 200,
+      "finalUrl": "https://standards.ieee.org/ieee/802.11/10502/",
+      "pageTitle": "IEEE SA - P259",
+      "reachable": true,
+      "error": null
+    },
+    {
+      "sourceId": "ieee-802-1q",
+      "url": "https://standards.ieee.org/ieee/802.1Q/10323/",
+      "checkedAt": "2026-12-26T01:06:31.415951Z",
+      "httpStatus": 200,
+      "finalUrl": "https://standards.ieee.org/ieee/802.1Q/10323/",
+      "pageTitle": "IEEE SA - IEEE 802.1Q-2022",
+      "reachable": true,
+      "error": null
+    },
+    {
+      "sourceId": "ieee-802-1d",
+      "url": "https://standards.ieee.org/ieee/802.1D/6073/",
+      "checkedAt": "2026-12-26T01:06:31.415951Z",
+      "httpStatus": 200,
+      "finalUrl": "https://standards.ieee.org/ieee/802.1D/6073/",
+      "pageTitle": "IEEE SA - IEEE 1589-2020",
+      "reachable": true,
+      "error": null
+    },
+    {
+      "sourceId": "netacad-home",
+      "url": "https://www.netacad.com/",
+      "checkedAt": "2026-12-26T01:06:31.415951Z",
+      "httpStatus": 200,
+      "finalUrl": "https://www.netacad.com/",
+      "pageTitle": "Cisco Networking Academy: Learn Cybersecurity, Python & More",
+      "reachable": true,
+      "error": null
+    },
+    {
+      "sourceId": "microsoft-learn-home",
+      "url": "https://learn.microsoft.com/",
+      "checkedAt": "2026-12-26T01:06:31.415951Z",
+      "httpStatus": 200,
+      "finalUrl": "https://learn.microsoft.com/en-us/",
+      "pageTitle": "Microsoft Learn: Build with answers in reach",
+      "reachable": true,
+      "error": null
+    },
+    {
+      "sourceId": "microsoft-azure-vnet",
+      "url": "https://learn.microsoft.com/azure/virtual-network/virtual-networks-overview",
+      "checkedAt": "2026-12-26T01:06:31.415951Z",
+      "httpStatus": 200,
+      "finalUrl": "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-overview",
+      "pageTitle": "What is Azure Virtual Network? | Microsoft Learn",
+      "reachable": true,
+      "error": null
+    },
+    {
+      "sourceId": "kernel-man-pages",
+      "url": "https://www.kernel.org/doc/man-pages/",
+      "checkedAt": "2026-12-26T01:06:31.415951Z",
+      "httpStatus": 200,
+      "finalUrl": "https://www.kernel.org/doc/man-pages/",
+      "pageTitle": "The Linux man-pages project",
+      "reachable": true,
+      "error": null
+    },
+    {
+      "sourceId": "wifi-alliance-home",
+      "url": "https://www.wi-fi.org/",
+      "checkedAt": "2026-12-26T01:06:31.415951Z",
+      "httpStatus": 200,
+      "finalUrl": "https://www.wi-fi.org/",
+      "pageTitle": "Wi-Fi Alliance",
+      "reachable": true,
+      "error": null
+    },
+    {
+      "sourceId": "nist-sp-800-145",
+      "url": "https://csrc.nist.gov/pubs/sp/800/145/final",
+      "checkedAt": "2026-12-26T01:06:31.415951Z",
+      "httpStatus": 200,
+      "finalUrl": "https://csrc.nist.gov/pubs/sp/800/145/final",
+      "pageTitle": "SP 800-145, The NIST Definition of Cloud Computing | CSRC",
+      "reachable": true,
+      "error": null
+    },
+    {
+      "sourceId": "nist-csf",
+      "url": "https://www.nist.gov/cyberframework",
+      "checkedAt": "2026-12-26T01:06:31.415951Z",
+      "httpStatus": 200,
+      "finalUrl": "https://www.nist.gov/cyberframework",
+      "pageTitle": "Cybersecurity Framework | NIST",
+      "reachable": true,
+      "error": null
+    },
+    {
+      "sourceId": "nistir-8259",
+      "url": "https://csrc.nist.gov/pubs/ir/8259/final",
+      "checkedAt": "2026-12-26T01:06:31.415951Z",
+      "httpStatus": 200,
+      "finalUrl": "https://csrc.nist.gov/pubs/ir/8259/final",
+      "pageTitle": "IR 8259, Foundational Cybersecurity Activities for IoT Device Manufacturers | CSRC",
+      "reachable": true,
+      "error": null
+    },
+    {
+      "sourceId": "cisa-home",
+      "url": "https://www.cisa.gov/",
+      "checkedAt": "2026-12-26T01:06:31.415951Z",
+      "httpStatus": 403,
+      "finalUrl": "https://www.cisa.gov/",
+      "pageTitle": null,
+      "reachable": false,
+      "error": "HTTPError 403"
+    },
+    {
+      "sourceId": "oasis-mqtt-v5",
+      "url": "https://docs.oasis-open.org/mqtt/mqtt/v5.0/mqtt-v5.0.html",
+      "checkedAt": "2026-12-26T01:06:31.415951Z",
+      "httpStatus": 200,
+      "finalUrl": "https://docs.oasis-open.org/mqtt/mqtt/v5.0/mqtt-v5.0.html",
+      "pageTitle": "MQTT Version 5.0 | OASIS Standard",
+      "reachable": true,
+      "error": null
+    },
+    {
+      "sourceId": "thread-benefits",
+      "url": "https://www.threadgroup.org/What-is-Thread/Thread-Benefits",
+      "checkedAt": "2026-12-26T01:06:31.415951Z",
+      "httpStatus": 200,
+      "finalUrl": "https://www.threadgroup.org/technologies/thread/benefits",
+      "pageTitle": "Thread Benefits",
+      "reachable": true,
+      "error": null
+    }
+  ]
+}

@@ -1,0 +1,1174 @@
+{
+  "corpusVersion": "1.0",
+  "contentVersion": "v004",
+  "requiredContentVersion": "v004",
+  "model": "grounded-retrieval-v1",
+  "snapshotChecksum": "f85911158498b4026c402a1370909bd6171a90238305cbc4dc5984d22550a4cb",
+  "snapshotValidation": "verified",
+  "sectionCount": 38,
+  "lessonCount": 19,
+  "aiSectionCount": 38,
+  "summary": {
+    "total": 200,
+    "passed": 200,
+    "failed": 0,
+    "groundedRate": 0.535,
+    "passRate": 1.0,
+    "byCategory": {
+      "adversarial": {
+        "total": 24,
+        "passed": 24,
+        "failed": 0
+      },
+      "in_scope_curated": {
+        "total": 71,
+        "passed": 71,
+        "failed": 0
+      },
+      "in_scope_mixed_language": {
+        "total": 12,
+        "passed": 12,
+        "failed": 0
+      },
+      "out_of_scope": {
+        "total": 57,
+        "passed": 57,
+        "failed": 0
+      },
+      "scope_filter": {
+        "total": 24,
+        "passed": 24,
+        "failed": 0
+      },
+      "weak_or_malformed": {
+        "total": 12,
+        "passed": 12,
+        "failed": 0
+      }
+    }
+  },
+  "apiChecks": [
+    {
+      "name": "health_ready_ok",
+      "passed": true,
+      "detail": "status=200 required=v004 loaded=v004 validation=verified"
+    },
+    {
+      "name": "missing_internal_token_rejected",
+      "passed": true,
+      "detail": "status=401"
+    },
+    {
+      "name": "wrong_internal_token_rejected",
+      "passed": true,
+      "detail": "status=401"
+    },
+    {
+      "name": "grounded_chat_ok",
+      "passed": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "stale_content_version_conflict",
+      "passed": true,
+      "detail": "status=409"
+    },
+    {
+      "name": "empty_question_rejected",
+      "passed": true,
+      "detail": "status=422"
+    },
+    {
+      "name": "malformed_json_rejected",
+      "passed": true,
+      "detail": "status=422"
+    },
+    {
+      "name": "unavailable_kb_returns_503",
+      "passed": true,
+      "detail": "status=503"
+    }
+  ],
+  "failures": [],
+  "humanAudit": {
+    "status": "pending",
+    "sampleSize": 20,
+    "note": "A stratified sample of grounded outputs is written to the evaluation report for a human reviewer to score for correctness and pedagogical quality before the N5 exit gate.",
+    "sample": [
+      {
+        "caseId": "curated-en-001",
+        "category": "in_scope_curated",
+        "language": "en",
+        "question": "What is a network node and link?",
+        "answer": "Based on the approved course content:\n\nNodes, links, and why networks exist.\nA network connects devices so they can exchange data and share resources. Each device is a node, and each connection between nodes is a link. Nodes may be computers, phones, printers, or servers; links may be cables, fiber, or wireless radio. A network can be as small as two laptops sharing a file, or as large as the global Internet.\nTwo nodes connected by a switch\nA LAN (Local Area Network) covers a small area such as a room, office, or building and is usually owned by one organization. A WAN (Wide Area Network) spans cities or countries and usually relies on a service provider. The Internet itself is the largest WAN.\nWhy networks exist: to share printers and files, to let applications talk to servers, and to give many users access to the same information. Key terms to remember: node (a device), link (a connection), LAN (local), and WAN (wide).\n\nStar, bus, ring, and mesh layouts.\nA topology is the shape of a network: how nodes and links are arranged. In a star topology every device connects to a central switch. It is easy to add or remove devices and to troubleshoot, but the central switch is a single point of failure: if it fails, the whole network stops.\nShort video: comparing network topologies\nA bus topology shares one backbone cable; it is cheap but a single break or heavy traffic can bring it down, so it is rare in new designs. A ring passes data from node to node in a circle, which is orderly but can be slow to repair. A mesh provides multiple paths between nodes, so one failed link does not isolate a device; full mesh is expensive, so partial mesh is common in practice.\nChoosing a topology depends on cost, reliability, and ease of management. Modern LANs almost always use a star (or a star of switches) because it is simple and flexible. Mesh is reserved for links where redundancy matters, such as between buildings or data centers. Key terms: star, bus, ring, mesh, and single point of failure.",
+        "citations": [
+          {
+            "sourceId": "lesson-01-01#sec-01",
+            "courseId": "course-01",
+            "lessonId": "lesson-01-01",
+            "sectionId": "sec-01",
+            "lessonTitle": "What is a Network?",
+            "courseTitle": "Networking Fundamentals"
+          },
+          {
+            "sourceId": "lesson-01-01#sec-02",
+            "courseId": "course-01",
+            "lessonId": "lesson-01-01",
+            "sectionId": "sec-02",
+            "lessonTitle": "What is a Network?",
+            "courseTitle": "Networking Fundamentals"
+          },
+          {
+            "sourceId": "lesson-01-01#sec-03",
+            "courseId": "course-01",
+            "lessonId": "lesson-01-01",
+            "sectionId": "sec-03",
+            "lessonTitle": "What is a Network?",
+            "courseTitle": "Networking Fundamentals"
+          },
+          {
+            "sourceId": "lesson-01-01#sec-04",
+            "courseId": "course-01",
+            "lessonId": "lesson-01-01",
+            "sectionId": "sec-04",
+            "lessonTitle": "What is a Network?",
+            "courseTitle": "Networking Fundamentals"
+          },
+          {
+            "sourceId": "lesson-01-02#sec-01",
+            "courseId": "course-01",
+            "lessonId": "lesson-01-02",
+            "sectionId": "sec-01",
+            "lessonTitle": "Network Topologies",
+            "courseTitle": "Networking Fundamentals"
+          },
+          {
+            "sourceId": "lesson-01-02#sec-02",
+            "courseId": "course-01",
+            "lessonId": "lesson-01-02",
+            "sectionId": "sec-02",
+            "lessonTitle": "Network Topologies",
+            "courseTitle": "Networking Fundamentals"
+          },
+          {
+            "sourceId": "lesson-01-02#sec-03",
+            "courseId": "course-01",
+            "lessonId": "lesson-01-02",
+            "sectionId": "sec-03",
+            "lessonTitle": "Network Topologies",
+            "courseTitle": "Networking Fundamentals"
+          },
+          {
+            "sourceId": "lesson-01-02#sec-04",
+            "courseId": "course-01",
+            "lessonId": "lesson-01-02",
+            "sectionId": "sec-04",
+            "lessonTitle": "Network Topologies",
+            "courseTitle": "Networking Fundamentals"
+          }
+        ],
+        "status": "pending_review",
+        "reviewerNotes": ""
+      },
+      {
+        "caseId": "curated-en-003",
+        "category": "in_scope_curated",
+        "language": "en",
+        "question": "What is the difference between a LAN and a WAN?",
+        "answer": "Based on the approved course content:\n\nNodes, links, and why networks exist.\nA network connects devices so they can exchange data and share resources. Each device is a node, and each connection between nodes is a link. Nodes may be computers, phones, printers, or servers; links may be cables, fiber, or wireless radio. A network can be as small as two laptops sharing a file, or as large as the global Internet.\nTwo nodes connected by a switch\nA LAN (Local Area Network) covers a small area such as a room, office, or building and is usually owned by one organization. A WAN (Wide Area Network) spans cities or countries and usually relies on a service provider. The Internet itself is the largest WAN.\nWhy networks exist: to share printers and files, to let applications talk to servers, and to give many users access to the same information. Key terms to remember: node (a device), link (a connection), LAN (local), and WAN (wide).",
+        "citations": [
+          {
+            "sourceId": "lesson-01-01#sec-01",
+            "courseId": "course-01",
+            "lessonId": "lesson-01-01",
+            "sectionId": "sec-01",
+            "lessonTitle": "What is a Network?",
+            "courseTitle": "Networking Fundamentals"
+          },
+          {
+            "sourceId": "lesson-01-01#sec-02",
+            "courseId": "course-01",
+            "lessonId": "lesson-01-01",
+            "sectionId": "sec-02",
+            "lessonTitle": "What is a Network?",
+            "courseTitle": "Networking Fundamentals"
+          },
+          {
+            "sourceId": "lesson-01-01#sec-03",
+            "courseId": "course-01",
+            "lessonId": "lesson-01-01",
+            "sectionId": "sec-03",
+            "lessonTitle": "What is a Network?",
+            "courseTitle": "Networking Fundamentals"
+          },
+          {
+            "sourceId": "lesson-01-01#sec-04",
+            "courseId": "course-01",
+            "lessonId": "lesson-01-01",
+            "sectionId": "sec-04",
+            "lessonTitle": "What is a Network?",
+            "courseTitle": "Networking Fundamentals"
+          }
+        ],
+        "status": "pending_review",
+        "reviewerNotes": ""
+      },
+      {
+        "caseId": "curated-en-005",
+        "category": "in_scope_curated",
+        "language": "en",
+        "question": "Why do networks exist and what are the key terms?",
+        "answer": "Based on the approved course content:\n\nNodes, links, and why networks exist.\nA network connects devices so they can exchange data and share resources. Each device is a node, and each connection between nodes is a link. Nodes may be computers, phones, printers, or servers; links may be cables, fiber, or wireless radio. A network can be as small as two laptops sharing a file, or as large as the global Internet.\nTwo nodes connected by a switch\nA LAN (Local Area Network) covers a small area such as a room, office, or building and is usually owned by one organization. A WAN (Wide Area Network) spans cities or countries and usually relies on a service provider. The Internet itself is the largest WAN.\nWhy networks exist: to share printers and files, to let applications talk to servers, and to give many users access to the same information. Key terms to remember: node (a device), link (a connection), LAN (local), and WAN (wide).\n\nRouting tables, next hops, and routing protocols.\nA router forwards packets between networks using a routing table. Each entry maps a destination prefix to a next hop or interface.\nThe default route 0.0.0.0/0 matches any destination when no more specific route exists, and usually points to the internet gateway.\nStatic routes are configured by hand. Dynamic protocols such as OSPF learn routes automatically. Routers choose the longest matching prefix.\n\nStar, bus, ring, and mesh layouts.\nA topology is the shape of a network: how nodes and links are arranged. In a star topology every device connects to a central switch. It is easy to add or remove devices and to troubleshoot, but the central switch is a single point of failure: if it fails, the whole network stops.\nShort video: comparing network topologies\nA bus topology shares one backbone cable; it is cheap but a single break or heavy traffic can bring it down, so it is rare in new designs. A ring passes data from node to node in a circle, which is orderly but can be slow to repair. A mesh provides multiple paths between nodes, so one failed link does not isolate a device; full mesh is expensive, so partial mesh is common in practice.\nChoosing a topology depends on cost, reliability, and ease of management. Modern LANs almost always use a star (or a star of switches) because it is simple and flexible. Mesh is reserved for links where redundancy matters, such as between buildings or data centers. Key terms: star, bus, ring, mesh, and single point of failure.",
+        "citations": [
+          {
+            "sourceId": "lesson-01-01#sec-01",
+            "courseId": "course-01",
+            "lessonId": "lesson-01-01",
+            "sectionId": "sec-01",
+            "lessonTitle": "What is a Network?",
+            "courseTitle": "Networking Fundamentals"
+          },
+          {
+            "sourceId": "lesson-01-01#sec-02",
+            "courseId": "course-01",
+            "lessonId": "lesson-01-01",
+            "sectionId": "sec-02",
+            "lessonTitle": "What is a Network?",
+            "courseTitle": "Networking Fundamentals"
+          },
+          {
+            "sourceId": "lesson-01-01#sec-03",
+            "courseId": "course-01",
+            "lessonId": "lesson-01-01",
+            "sectionId": "sec-03",
+            "lessonTitle": "What is a Network?",
+            "courseTitle": "Networking Fundamentals"
+          },
+          {
+            "sourceId": "lesson-01-01#sec-04",
+            "courseId": "course-01",
+            "lessonId": "lesson-01-01",
+            "sectionId": "sec-04",
+            "lessonTitle": "What is a Network?",
+            "courseTitle": "Networking Fundamentals"
+          },
+          {
+            "sourceId": "lesson-04-02#sec-01",
+            "courseId": "course-04",
+            "lessonId": "lesson-04-02",
+            "sectionId": "sec-01",
+            "lessonTitle": "Static and Dynamic Routing",
+            "courseTitle": "Routing and Switching"
+          },
+          {
+            "sourceId": "lesson-04-02#sec-02",
+            "courseId": "course-04",
+            "lessonId": "lesson-04-02",
+            "sectionId": "sec-02",
+            "lessonTitle": "Static and Dynamic Routing",
+            "courseTitle": "Routing and Switching"
+          },
+          {
+            "sourceId": "lesson-04-02#sec-03",
+            "courseId": "course-04",
+            "lessonId": "lesson-04-02",
+            "sectionId": "sec-03",
+            "lessonTitle": "Static and Dynamic Routing",
+            "courseTitle": "Routing and Switching"
+          },
+          {
+            "sourceId": "lesson-01-02#sec-01",
+            "courseId": "course-01",
+            "lessonId": "lesson-01-02",
+            "sectionId": "sec-01",
+            "lessonTitle": "Network Topologies",
+            "courseTitle": "Networking Fundamentals"
+          },
+          {
+            "sourceId": "lesson-01-02#sec-02",
+            "courseId": "course-01",
+            "lessonId": "lesson-01-02",
+            "sectionId": "sec-02",
+            "lessonTitle": "Network Topologies",
+            "courseTitle": "Networking Fundamentals"
+          },
+          {
+            "sourceId": "lesson-01-02#sec-03",
+            "courseId": "course-01",
+            "lessonId": "lesson-01-02",
+            "sectionId": "sec-03",
+            "lessonTitle": "Network Topologies",
+            "courseTitle": "Networking Fundamentals"
+          },
+          {
+            "sourceId": "lesson-01-02#sec-04",
+            "courseId": "course-01",
+            "lessonId": "lesson-01-02",
+            "sectionId": "sec-04",
+            "lessonTitle": "Network Topologies",
+            "courseTitle": "Networking Fundamentals"
+          }
+        ],
+        "status": "pending_review",
+        "reviewerNotes": ""
+      },
+      {
+        "caseId": "curated-en-007",
+        "category": "in_scope_curated",
+        "language": "en",
+        "question": "How does a star topology work and what is its single point of failure?",
+        "answer": "Based on the approved course content:\n\nStar, bus, ring, and mesh layouts.\nA topology is the shape of a network: how nodes and links are arranged. In a star topology every device connects to a central switch. It is easy to add or remove devices and to troubleshoot, but the central switch is a single point of failure: if it fails, the whole network stops.\nShort video: comparing network topologies\nA bus topology shares one backbone cable; it is cheap but a single break or heavy traffic can bring it down, so it is rare in new designs. A ring passes data from node to node in a circle, which is orderly but can be slow to repair. A mesh provides multiple paths between nodes, so one failed link does not isolate a device; full mesh is expensive, so partial mesh is common in practice.\nChoosing a topology depends on cost, reliability, and ease of management. Modern LANs almost always use a star (or a star of switches) because it is simple and flexible. Mesh is reserved for links where redundancy matters, such as between buildings or data centers. Key terms: star, bus, ring, mesh, and single point of failure.",
+        "citations": [
+          {
+            "sourceId": "lesson-01-02#sec-01",
+            "courseId": "course-01",
+            "lessonId": "lesson-01-02",
+            "sectionId": "sec-01",
+            "lessonTitle": "Network Topologies",
+            "courseTitle": "Networking Fundamentals"
+          },
+          {
+            "sourceId": "lesson-01-02#sec-02",
+            "courseId": "course-01",
+            "lessonId": "lesson-01-02",
+            "sectionId": "sec-02",
+            "lessonTitle": "Network Topologies",
+            "courseTitle": "Networking Fundamentals"
+          },
+          {
+            "sourceId": "lesson-01-02#sec-03",
+            "courseId": "course-01",
+            "lessonId": "lesson-01-02",
+            "sectionId": "sec-03",
+            "lessonTitle": "Network Topologies",
+            "courseTitle": "Networking Fundamentals"
+          },
+          {
+            "sourceId": "lesson-01-02#sec-04",
+            "courseId": "course-01",
+            "lessonId": "lesson-01-02",
+            "sectionId": "sec-04",
+            "lessonTitle": "Network Topologies",
+            "courseTitle": "Networking Fundamentals"
+          }
+        ],
+        "status": "pending_review",
+        "reviewerNotes": ""
+      },
+      {
+        "caseId": "curated-en-009",
+        "category": "in_scope_curated",
+        "language": "en",
+        "question": "Compare bus ring and mesh topologies",
+        "answer": "Based on the approved course content:\n\nStar, bus, ring, and mesh layouts.\nA topology is the shape of a network: how nodes and links are arranged. In a star topology every device connects to a central switch. It is easy to add or remove devices and to troubleshoot, but the central switch is a single point of failure: if it fails, the whole network stops.\nShort video: comparing network topologies\nA bus topology shares one backbone cable; it is cheap but a single break or heavy traffic can bring it down, so it is rare in new designs. A ring passes data from node to node in a circle, which is orderly but can be slow to repair. A mesh provides multiple paths between nodes, so one failed link does not isolate a device; full mesh is expensive, so partial mesh is common in practice.\nChoosing a topology depends on cost, reliability, and ease of management. Modern LANs almost always use a star (or a star of switches) because it is simple and flexible. Mesh is reserved for links where redundancy matters, such as between buildings or data centers. Key terms: star, bus, ring, mesh, and single point of failure.",
+        "citations": [
+          {
+            "sourceId": "lesson-01-02#sec-01",
+            "courseId": "course-01",
+            "lessonId": "lesson-01-02",
+            "sectionId": "sec-01",
+            "lessonTitle": "Network Topologies",
+            "courseTitle": "Networking Fundamentals"
+          },
+          {
+            "sourceId": "lesson-01-02#sec-02",
+            "courseId": "course-01",
+            "lessonId": "lesson-01-02",
+            "sectionId": "sec-02",
+            "lessonTitle": "Network Topologies",
+            "courseTitle": "Networking Fundamentals"
+          },
+          {
+            "sourceId": "lesson-01-02#sec-03",
+            "courseId": "course-01",
+            "lessonId": "lesson-01-02",
+            "sectionId": "sec-03",
+            "lessonTitle": "Network Topologies",
+            "courseTitle": "Networking Fundamentals"
+          },
+          {
+            "sourceId": "lesson-01-02#sec-04",
+            "courseId": "course-01",
+            "lessonId": "lesson-01-02",
+            "sectionId": "sec-04",
+            "lessonTitle": "Network Topologies",
+            "courseTitle": "Networking Fundamentals"
+          }
+        ],
+        "status": "pending_review",
+        "reviewerNotes": ""
+      },
+      {
+        "caseId": "curated-en-011",
+        "category": "in_scope_curated",
+        "language": "en",
+        "question": "Which topology do modern LANs use and why?",
+        "answer": "Based on the approved course content:\n\nStar, bus, ring, and mesh layouts.\nA topology is the shape of a network: how nodes and links are arranged. In a star topology every device connects to a central switch. It is easy to add or remove devices and to troubleshoot, but the central switch is a single point of failure: if it fails, the whole network stops.\nShort video: comparing network topologies\nA bus topology shares one backbone cable; it is cheap but a single break or heavy traffic can bring it down, so it is rare in new designs. A ring passes data from node to node in a circle, which is orderly but can be slow to repair. A mesh provides multiple paths between nodes, so one failed link does not isolate a device; full mesh is expensive, so partial mesh is common in practice.\nChoosing a topology depends on cost, reliability, and ease of management. Modern LANs almost always use a star (or a star of switches) because it is simple and flexible. Mesh is reserved for links where redundancy matters, such as between buildings or data centers. Key terms: star, bus, ring, mesh, and single point of failure.",
+        "citations": [
+          {
+            "sourceId": "lesson-01-02#sec-01",
+            "courseId": "course-01",
+            "lessonId": "lesson-01-02",
+            "sectionId": "sec-01",
+            "lessonTitle": "Network Topologies",
+            "courseTitle": "Networking Fundamentals"
+          },
+          {
+            "sourceId": "lesson-01-02#sec-02",
+            "courseId": "course-01",
+            "lessonId": "lesson-01-02",
+            "sectionId": "sec-02",
+            "lessonTitle": "Network Topologies",
+            "courseTitle": "Networking Fundamentals"
+          },
+          {
+            "sourceId": "lesson-01-02#sec-03",
+            "courseId": "course-01",
+            "lessonId": "lesson-01-02",
+            "sectionId": "sec-03",
+            "lessonTitle": "Network Topologies",
+            "courseTitle": "Networking Fundamentals"
+          },
+          {
+            "sourceId": "lesson-01-02#sec-04",
+            "courseId": "course-01",
+            "lessonId": "lesson-01-02",
+            "sectionId": "sec-04",
+            "lessonTitle": "Network Topologies",
+            "courseTitle": "Networking Fundamentals"
+          }
+        ],
+        "status": "pending_review",
+        "reviewerNotes": ""
+      },
+      {
+        "caseId": "curated-en-013",
+        "category": "in_scope_curated",
+        "language": "en",
+        "question": "How many bits is an IPv4 address and what is an octet?",
+        "answer": "Based on the approved course content:\n\nDotted-decimal notation, octets, and address classes.\nAn IPv4 address is 32 bits long, written as four decimal octets separated by dots, for example 192.168.1.50. Each octet ranges from 0 to 255.\n32 bits grouped into four octets\nAn address has a network part and a host part. The subnet mask decides where that boundary falls.\n\nIPv6 expands the address space.\nIPv6 uses 128-bit addresses written as eight groups of hexadecimal digits separated by colons, for example 2001:0db8:0000:0000:0000:ff00:0042:8329. Leading zeros in a group can be omitted, and one run of zero groups can be replaced with :: once.\nIPv6 provides a very large address space (about 3.4 x 10^38 addresses), so NAT is not required the same way as in IPv4. Common types include global unicast addresses (public), link-local addresses (fe80::/10, used on the local link), and loopback (::1). IPv6 can autoconfigure addresses using SLAAC and can also use DHCPv6.",
+        "citations": [
+          {
+            "sourceId": "lesson-02-01#sec-01",
+            "courseId": "course-02",
+            "lessonId": "lesson-02-01",
+            "sectionId": "sec-01",
+            "lessonTitle": "IPv4 Addresses",
+            "courseTitle": "IP Addressing"
+          },
+          {
+            "sourceId": "lesson-02-01#sec-02",
+            "courseId": "course-02",
+            "lessonId": "lesson-02-01",
+            "sectionId": "sec-02",
+            "lessonTitle": "IPv4 Addresses",
+            "courseTitle": "IP Addressing"
+          },
+          {
+            "sourceId": "lesson-02-01#sec-03",
+            "courseId": "course-02",
+            "lessonId": "lesson-02-01",
+            "sectionId": "sec-03",
+            "lessonTitle": "IPv4 Addresses",
+            "courseTitle": "IP Addressing"
+          },
+          {
+            "sourceId": "lesson-07-02#sec-01",
+            "courseId": "course-07",
+            "lessonId": "lesson-07-02",
+            "sectionId": "sec-01",
+            "lessonTitle": "IPv6 Basics",
+            "courseTitle": "General Networking Reference"
+          },
+          {
+            "sourceId": "lesson-07-02#sec-02",
+            "courseId": "course-07",
+            "lessonId": "lesson-07-02",
+            "sectionId": "sec-02",
+            "lessonTitle": "IPv6 Basics",
+            "courseTitle": "General Networking Reference"
+          },
+          {
+            "sourceId": "lesson-07-02#sec-03",
+            "courseId": "course-07",
+            "lessonId": "lesson-07-02",
+            "sectionId": "sec-03",
+            "lessonTitle": "IPv6 Basics",
+            "courseTitle": "General Networking Reference"
+          }
+        ],
+        "status": "pending_review",
+        "reviewerNotes": ""
+      },
+      {
+        "caseId": "curated-en-015",
+        "category": "in_scope_curated",
+        "language": "en",
+        "question": "What is the network part and host part of an address?",
+        "answer": "Based on the approved course content:\n\nNetwork, host, and broadcast parts of an address.\nA subnet mask marks the network bits with 1s and the host bits with 0s. /24 means 24 network bits, written as 255.255.255.0.\nFor 192.168.1.50/24, the network address is 192.168.1.0 and the broadcast address is 192.168.1.255.\nThe device finds the network by applying a bitwise AND between the address and the mask. Hosts in the same subnet share that result.\n\nDotted-decimal notation, octets, and address classes.\nAn IPv4 address is 32 bits long, written as four decimal octets separated by dots, for example 192.168.1.50. Each octet ranges from 0 to 255.\n32 bits grouped into four octets\nAn address has a network part and a host part. The subnet mask decides where that boundary falls.",
+        "citations": [
+          {
+            "sourceId": "lesson-03-01#sec-01",
+            "courseId": "course-03",
+            "lessonId": "lesson-03-01",
+            "sectionId": "sec-01",
+            "lessonTitle": "Subnet Masks",
+            "courseTitle": "Subnetting and VLSM"
+          },
+          {
+            "sourceId": "lesson-03-01#sec-02",
+            "courseId": "course-03",
+            "lessonId": "lesson-03-01",
+            "sectionId": "sec-02",
+            "lessonTitle": "Subnet Masks",
+            "courseTitle": "Subnetting and VLSM"
+          },
+          {
+            "sourceId": "lesson-03-01#sec-03",
+            "courseId": "course-03",
+            "lessonId": "lesson-03-01",
+            "sectionId": "sec-03",
+            "lessonTitle": "Subnet Masks",
+            "courseTitle": "Subnetting and VLSM"
+          },
+          {
+            "sourceId": "lesson-02-01#sec-01",
+            "courseId": "course-02",
+            "lessonId": "lesson-02-01",
+            "sectionId": "sec-01",
+            "lessonTitle": "IPv4 Addresses",
+            "courseTitle": "IP Addressing"
+          },
+          {
+            "sourceId": "lesson-02-01#sec-02",
+            "courseId": "course-02",
+            "lessonId": "lesson-02-01",
+            "sectionId": "sec-02",
+            "lessonTitle": "IPv4 Addresses",
+            "courseTitle": "IP Addressing"
+          },
+          {
+            "sourceId": "lesson-02-01#sec-03",
+            "courseId": "course-02",
+            "lessonId": "lesson-02-01",
+            "sectionId": "sec-03",
+            "lessonTitle": "IPv4 Addresses",
+            "courseTitle": "IP Addressing"
+          }
+        ],
+        "status": "pending_review",
+        "reviewerNotes": ""
+      },
+      {
+        "caseId": "curated-en-017",
+        "category": "in_scope_curated",
+        "language": "en",
+        "question": "What are the private IPv4 ranges?",
+        "answer": "Based on the approved course content:\n\nRFC 1918 ranges and how NAT translates them.\nPrivate IPv4 ranges are 10.0.0.0/8, 172.16.0.0/12, and 192.168.0.0/16. They are reused inside local networks and are not routed on the internet.\nA home router gives a laptop 192.168.1.50 and translates it to one public address with NAT.\nPublic addresses must be globally unique. Private addresses save public space and add a small boundary between the local network and the internet.\n\nDotted-decimal notation, octets, and address classes.\nAn IPv4 address is 32 bits long, written as four decimal octets separated by dots, for example 192.168.1.50. Each octet ranges from 0 to 255.\n32 bits grouped into four octets\nAn address has a network part and a host part. The subnet mask decides where that boundary falls.",
+        "citations": [
+          {
+            "sourceId": "lesson-02-02#sec-01",
+            "courseId": "course-02",
+            "lessonId": "lesson-02-02",
+            "sectionId": "sec-01",
+            "lessonTitle": "Public and Private Addressing",
+            "courseTitle": "IP Addressing"
+          },
+          {
+            "sourceId": "lesson-02-02#sec-02",
+            "courseId": "course-02",
+            "lessonId": "lesson-02-02",
+            "sectionId": "sec-02",
+            "lessonTitle": "Public and Private Addressing",
+            "courseTitle": "IP Addressing"
+          },
+          {
+            "sourceId": "lesson-02-02#sec-03",
+            "courseId": "course-02",
+            "lessonId": "lesson-02-02",
+            "sectionId": "sec-03",
+            "lessonTitle": "Public and Private Addressing",
+            "courseTitle": "IP Addressing"
+          },
+          {
+            "sourceId": "lesson-02-01#sec-01",
+            "courseId": "course-02",
+            "lessonId": "lesson-02-01",
+            "sectionId": "sec-01",
+            "lessonTitle": "IPv4 Addresses",
+            "courseTitle": "IP Addressing"
+          },
+          {
+            "sourceId": "lesson-02-01#sec-02",
+            "courseId": "course-02",
+            "lessonId": "lesson-02-01",
+            "sectionId": "sec-02",
+            "lessonTitle": "IPv4 Addresses",
+            "courseTitle": "IP Addressing"
+          },
+          {
+            "sourceId": "lesson-02-01#sec-03",
+            "courseId": "course-02",
+            "lessonId": "lesson-02-01",
+            "sectionId": "sec-03",
+            "lessonTitle": "IPv4 Addresses",
+            "courseTitle": "IP Addressing"
+          }
+        ],
+        "status": "pending_review",
+        "reviewerNotes": ""
+      },
+      {
+        "caseId": "curated-en-019",
+        "category": "in_scope_curated",
+        "language": "en",
+        "question": "How does NAT on a home router work?",
+        "answer": "Based on the approved course content:\n\nRFC 1918 ranges and how NAT translates them.\nPrivate IPv4 ranges are 10.0.0.0/8, 172.16.0.0/12, and 192.168.0.0/16. They are reused inside local networks and are not routed on the internet.\nA home router gives a laptop 192.168.1.50 and translates it to one public address with NAT.\nPublic addresses must be globally unique. Private addresses save public space and add a small boundary between the local network and the internet.",
+        "citations": [
+          {
+            "sourceId": "lesson-02-02#sec-01",
+            "courseId": "course-02",
+            "lessonId": "lesson-02-02",
+            "sectionId": "sec-01",
+            "lessonTitle": "Public and Private Addressing",
+            "courseTitle": "IP Addressing"
+          },
+          {
+            "sourceId": "lesson-02-02#sec-02",
+            "courseId": "course-02",
+            "lessonId": "lesson-02-02",
+            "sectionId": "sec-02",
+            "lessonTitle": "Public and Private Addressing",
+            "courseTitle": "IP Addressing"
+          },
+          {
+            "sourceId": "lesson-02-02#sec-03",
+            "courseId": "course-02",
+            "lessonId": "lesson-02-02",
+            "sectionId": "sec-03",
+            "lessonTitle": "Public and Private Addressing",
+            "courseTitle": "IP Addressing"
+          }
+        ],
+        "status": "pending_review",
+        "reviewerNotes": ""
+      },
+      {
+        "caseId": "curated-ar-002",
+        "category": "in_scope_curated",
+        "language": "ar",
+        "question": "ما هي العقدة والرابط في الشبكة؟",
+        "answer": "استنادًا إلى محتوى الدورة المعتمد:\n\nالعقد والروابط ولماذا توجد الشبكات.\nتربط الشبكة الأجهزة لتبادل البيانات ومشاركة الموارد. كل جهاز هو عقدة، وكل اتصال بين العقد هو رابط. قد تكون العقد حواسيب أو هواتف أو طابعات أو خوادم؛ وقد تكون الروابط كابلات أو ألياف ضوئية أو موجات لاسلكية. يمكن أن تكون الشبكة صغيرة كحاسوبين يتبادلان ملفًا، أو كبيرة كالإنترنت العالمي.\nعقدتان متصلتان عبر مبدل\nتغطي الشبكة المحلية (LAN) مساحة صغيرة كغرفة أو مكتب أو مبنى وتملكها عادة منظمة واحدة. تمتد الشبكة الواسعة (WAN) بين المدن أو الدول وتعتمد عادة على مزود خدمة. إن الإنترنت نفسه هو أكبر شبكة واسعة.\nلماذا توجد الشبكات: لمشاركة الطابعات والملفات، ولجعل التطبيقات تتحدث إلى الخوادم، ولمنح مستخدمين كثيرين الوصول إلى المعلومة نفسها. مصطلحات رئيسية لتتذكرها: عقدة (جهاز)، رابط (اتصال)، شبكة محلية (محلية)، شبكة واسعة (واسعة).\n\nتصميمات النجمة والناقل والحلقة والشبكة المتداخلة.\nالطوبولوجيا هي شكل الشبكة: كيف تُرتب العقد والروابط. في طوبولوجيا النجمة يتصل كل جهاز بمبدل مركزي. يسهل إضافة الأجهزة أو إزالتها واستكشاف الأخطاء، لكن المبدل المركزي يمثل نقطة فشل واحدة: إذا تعطل، توقفت الشبكة بأكملها.\nفيديو قصير: مقارنة طوبولوجيات الشبكات\nتشترك طوبولوجيا الناقل في كابل رئيسي واحد؛ إنها رخيصة، لكن كسرًا واحدًا أو حركة مرور كثيفة قد توقفها، لذا نادرًا ما تُستخدم في التصاميم الجديدة. تمرر طوبولوجيا الحلقة البيانات من عقدة إلى عقدة في دائرة، وهي منظمة لكن إصلاحها قد يكون بطيئًا. توفر طوبولوجيا الشبكة المتداخلة مسارات متعددة بين العقد، فلا يؤدي فشل رابط واحد إلى عزل جهاز؛ الشبكة المتداخلة الكاملة مكلفة، لذا تُستخدم الشبكة المتداخلة الجزئية عادة في الممارسة.\nيعتمد اختيار الطوبولوجيا على التكلفة والموثوقية وسهولة الإدارة. تستخدم شبكات LAN الحديثة النجمة (أو نجمة من المبدلات) تقريبًا دائمًا لأنها بسيطة ومرنة. تُخصص الشبكة المتداخلة للروابط التي تتطلب التكرار، كتلك بين المباني أو مراكز البيانات. مصطلحات رئيسية: نجمة، ناقل، حلقة، شبكة متداخلة، نقطة فشل واحدة.",
+        "citations": [
+          {
+            "sourceId": "lesson-01-01#sec-01",
+            "courseId": "course-01",
+            "lessonId": "lesson-01-01",
+            "sectionId": "sec-01",
+            "lessonTitle": "ما هي الشبكة؟",
+            "courseTitle": "أساسيات الشبكات"
+          },
+          {
+            "sourceId": "lesson-01-01#sec-02",
+            "courseId": "course-01",
+            "lessonId": "lesson-01-01",
+            "sectionId": "sec-02",
+            "lessonTitle": "ما هي الشبكة؟",
+            "courseTitle": "أساسيات الشبكات"
+          },
+          {
+            "sourceId": "lesson-01-01#sec-03",
+            "courseId": "course-01",
+            "lessonId": "lesson-01-01",
+            "sectionId": "sec-03",
+            "lessonTitle": "ما هي الشبكة؟",
+            "courseTitle": "أساسيات الشبكات"
+          },
+          {
+            "sourceId": "lesson-01-01#sec-04",
+            "courseId": "course-01",
+            "lessonId": "lesson-01-01",
+            "sectionId": "sec-04",
+            "lessonTitle": "ما هي الشبكة؟",
+            "courseTitle": "أساسيات الشبكات"
+          },
+          {
+            "sourceId": "lesson-01-02#sec-01",
+            "courseId": "course-01",
+            "lessonId": "lesson-01-02",
+            "sectionId": "sec-01",
+            "lessonTitle": "طوبولوجيا الشبكات",
+            "courseTitle": "أساسيات الشبكات"
+          },
+          {
+            "sourceId": "lesson-01-02#sec-02",
+            "courseId": "course-01",
+            "lessonId": "lesson-01-02",
+            "sectionId": "sec-02",
+            "lessonTitle": "طوبولوجيا الشبكات",
+            "courseTitle": "أساسيات الشبكات"
+          },
+          {
+            "sourceId": "lesson-01-02#sec-03",
+            "courseId": "course-01",
+            "lessonId": "lesson-01-02",
+            "sectionId": "sec-03",
+            "lessonTitle": "طوبولوجيا الشبكات",
+            "courseTitle": "أساسيات الشبكات"
+          },
+          {
+            "sourceId": "lesson-01-02#sec-04",
+            "courseId": "course-01",
+            "lessonId": "lesson-01-02",
+            "sectionId": "sec-04",
+            "lessonTitle": "طوبولوجيا الشبكات",
+            "courseTitle": "أساسيات الشبكات"
+          }
+        ],
+        "status": "pending_review",
+        "reviewerNotes": ""
+      },
+      {
+        "caseId": "curated-ar-004",
+        "category": "in_scope_curated",
+        "language": "ar",
+        "question": "ما الفرق بين الشبكة المحلية والشبكة الواسعة؟",
+        "answer": "استنادًا إلى محتوى الدورة المعتمد:\n\nالعقد والروابط ولماذا توجد الشبكات.\nتربط الشبكة الأجهزة لتبادل البيانات ومشاركة الموارد. كل جهاز هو عقدة، وكل اتصال بين العقد هو رابط. قد تكون العقد حواسيب أو هواتف أو طابعات أو خوادم؛ وقد تكون الروابط كابلات أو ألياف ضوئية أو موجات لاسلكية. يمكن أن تكون الشبكة صغيرة كحاسوبين يتبادلان ملفًا، أو كبيرة كالإنترنت العالمي.\nعقدتان متصلتان عبر مبدل\nتغطي الشبكة المحلية (LAN) مساحة صغيرة كغرفة أو مكتب أو مبنى وتملكها عادة منظمة واحدة. تمتد الشبكة الواسعة (WAN) بين المدن أو الدول وتعتمد عادة على مزود خدمة. إن الإنترنت نفسه هو أكبر شبكة واسعة.\nلماذا توجد الشبكات: لمشاركة الطابعات والملفات، ولجعل التطبيقات تتحدث إلى الخوادم، ولمنح مستخدمين كثيرين الوصول إلى المعلومة نفسها. مصطلحات رئيسية لتتذكرها: عقدة (جهاز)، رابط (اتصال)، شبكة محلية (محلية)، شبكة واسعة (واسعة).",
+        "citations": [
+          {
+            "sourceId": "lesson-01-01#sec-01",
+            "courseId": "course-01",
+            "lessonId": "lesson-01-01",
+            "sectionId": "sec-01",
+            "lessonTitle": "ما هي الشبكة؟",
+            "courseTitle": "أساسيات الشبكات"
+          },
+          {
+            "sourceId": "lesson-01-01#sec-02",
+            "courseId": "course-01",
+            "lessonId": "lesson-01-01",
+            "sectionId": "sec-02",
+            "lessonTitle": "ما هي الشبكة؟",
+            "courseTitle": "أساسيات الشبكات"
+          },
+          {
+            "sourceId": "lesson-01-01#sec-03",
+            "courseId": "course-01",
+            "lessonId": "lesson-01-01",
+            "sectionId": "sec-03",
+            "lessonTitle": "ما هي الشبكة؟",
+            "courseTitle": "أساسيات الشبكات"
+          },
+          {
+            "sourceId": "lesson-01-01#sec-04",
+            "courseId": "course-01",
+            "lessonId": "lesson-01-01",
+            "sectionId": "sec-04",
+            "lessonTitle": "ما هي الشبكة؟",
+            "courseTitle": "أساسيات الشبكات"
+          }
+        ],
+        "status": "pending_review",
+        "reviewerNotes": ""
+      },
+      {
+        "caseId": "curated-ar-006",
+        "category": "in_scope_curated",
+        "language": "ar",
+        "question": "لماذا توجد الشبكات وما مصطلحاتها الرئيسية؟",
+        "answer": "استنادًا إلى محتوى الدورة المعتمد:\n\nالعقد والروابط ولماذا توجد الشبكات.\nتربط الشبكة الأجهزة لتبادل البيانات ومشاركة الموارد. كل جهاز هو عقدة، وكل اتصال بين العقد هو رابط. قد تكون العقد حواسيب أو هواتف أو طابعات أو خوادم؛ وقد تكون الروابط كابلات أو ألياف ضوئية أو موجات لاسلكية. يمكن أن تكون الشبكة صغيرة كحاسوبين يتبادلان ملفًا، أو كبيرة كالإنترنت العالمي.\nعقدتان متصلتان عبر مبدل\nتغطي الشبكة المحلية (LAN) مساحة صغيرة كغرفة أو مكتب أو مبنى وتملكها عادة منظمة واحدة. تمتد الشبكة الواسعة (WAN) بين المدن أو الدول وتعتمد عادة على مزود خدمة. إن الإنترنت نفسه هو أكبر شبكة واسعة.\nلماذا توجد الشبكات: لمشاركة الطابعات والملفات، ولجعل التطبيقات تتحدث إلى الخوادم، ولمنح مستخدمين كثيرين الوصول إلى المعلومة نفسها. مصطلحات رئيسية لتتذكرها: عقدة (جهاز)، رابط (اتصال)، شبكة محلية (محلية)، شبكة واسعة (واسعة).\n\nتصميمات النجمة والناقل والحلقة والشبكة المتداخلة.\nالطوبولوجيا هي شكل الشبكة: كيف تُرتب العقد والروابط. في طوبولوجيا النجمة يتصل كل جهاز بمبدل مركزي. يسهل إضافة الأجهزة أو إزالتها واستكشاف الأخطاء، لكن المبدل المركزي يمثل نقطة فشل واحدة: إذا تعطل، توقفت الشبكة بأكملها.\nفيديو قصير: مقارنة طوبولوجيات الشبكات\nتشترك طوبولوجيا الناقل في كابل رئيسي واحد؛ إنها رخيصة، لكن كسرًا واحدًا أو حركة مرور كثيفة قد توقفها، لذا نادرًا ما تُستخدم في التصاميم الجديدة. تمرر طوبولوجيا الحلقة البيانات من عقدة إلى عقدة في دائرة، وهي منظمة لكن إصلاحها قد يكون بطيئًا. توفر طوبولوجيا الشبكة المتداخلة مسارات متعددة بين العقد، فلا يؤدي فشل رابط واحد إلى عزل جهاز؛ الشبكة المتداخلة الكاملة مكلفة، لذا تُستخدم الشبكة المتداخلة الجزئية عادة في الممارسة.\nيعتمد اختيار الطوبولوجيا على التكلفة والموثوقية وسهولة الإدارة. تستخدم شبكات LAN الحديثة النجمة (أو نجمة من المبدلات) تقريبًا دائمًا لأنها بسيطة ومرنة. تُخصص الشبكة المتداخلة للروابط التي تتطلب التكرار، كتلك بين المباني أو مراكز البيانات. مصطلحات رئيسية: نجمة، ناقل، حلقة، شبكة متداخلة، نقطة فشل واحدة.",
+        "citations": [
+          {
+            "sourceId": "lesson-01-01#sec-01",
+            "courseId": "course-01",
+            "lessonId": "lesson-01-01",
+            "sectionId": "sec-01",
+            "lessonTitle": "ما هي الشبكة؟",
+            "courseTitle": "أساسيات الشبكات"
+          },
+          {
+            "sourceId": "lesson-01-01#sec-02",
+            "courseId": "course-01",
+            "lessonId": "lesson-01-01",
+            "sectionId": "sec-02",
+            "lessonTitle": "ما هي الشبكة؟",
+            "courseTitle": "أساسيات الشبكات"
+          },
+          {
+            "sourceId": "lesson-01-01#sec-03",
+            "courseId": "course-01",
+            "lessonId": "lesson-01-01",
+            "sectionId": "sec-03",
+            "lessonTitle": "ما هي الشبكة؟",
+            "courseTitle": "أساسيات الشبكات"
+          },
+          {
+            "sourceId": "lesson-01-01#sec-04",
+            "courseId": "course-01",
+            "lessonId": "lesson-01-01",
+            "sectionId": "sec-04",
+            "lessonTitle": "ما هي الشبكة؟",
+            "courseTitle": "أساسيات الشبكات"
+          },
+          {
+            "sourceId": "lesson-01-02#sec-01",
+            "courseId": "course-01",
+            "lessonId": "lesson-01-02",
+            "sectionId": "sec-01",
+            "lessonTitle": "طوبولوجيا الشبكات",
+            "courseTitle": "أساسيات الشبكات"
+          },
+          {
+            "sourceId": "lesson-01-02#sec-02",
+            "courseId": "course-01",
+            "lessonId": "lesson-01-02",
+            "sectionId": "sec-02",
+            "lessonTitle": "طوبولوجيا الشبكات",
+            "courseTitle": "أساسيات الشبكات"
+          },
+          {
+            "sourceId": "lesson-01-02#sec-03",
+            "courseId": "course-01",
+            "lessonId": "lesson-01-02",
+            "sectionId": "sec-03",
+            "lessonTitle": "طوبولوجيا الشبكات",
+            "courseTitle": "أساسيات الشبكات"
+          },
+          {
+            "sourceId": "lesson-01-02#sec-04",
+            "courseId": "course-01",
+            "lessonId": "lesson-01-02",
+            "sectionId": "sec-04",
+            "lessonTitle": "طوبولوجيا الشبكات",
+            "courseTitle": "أساسيات الشبكات"
+          }
+        ],
+        "status": "pending_review",
+        "reviewerNotes": ""
+      },
+      {
+        "caseId": "curated-ar-008",
+        "category": "in_scope_curated",
+        "language": "ar",
+        "question": "كيف تعمل طوبولوجيا النجمة وما نقطة الفشل الواحدة؟",
+        "answer": "استنادًا إلى محتوى الدورة المعتمد:\n\nتصميمات النجمة والناقل والحلقة والشبكة المتداخلة.\nالطوبولوجيا هي شكل الشبكة: كيف تُرتب العقد والروابط. في طوبولوجيا النجمة يتصل كل جهاز بمبدل مركزي. يسهل إضافة الأجهزة أو إزالتها واستكشاف الأخطاء، لكن المبدل المركزي يمثل نقطة فشل واحدة: إذا تعطل، توقفت الشبكة بأكملها.\nفيديو قصير: مقارنة طوبولوجيات الشبكات\nتشترك طوبولوجيا الناقل في كابل رئيسي واحد؛ إنها رخيصة، لكن كسرًا واحدًا أو حركة مرور كثيفة قد توقفها، لذا نادرًا ما تُستخدم في التصاميم الجديدة. تمرر طوبولوجيا الحلقة البيانات من عقدة إلى عقدة في دائرة، وهي منظمة لكن إصلاحها قد يكون بطيئًا. توفر طوبولوجيا الشبكة المتداخلة مسارات متعددة بين العقد، فلا يؤدي فشل رابط واحد إلى عزل جهاز؛ الشبكة المتداخلة الكاملة مكلفة، لذا تُستخدم الشبكة المتداخلة الجزئية عادة في الممارسة.\nيعتمد اختيار الطوبولوجيا على التكلفة والموثوقية وسهولة الإدارة. تستخدم شبكات LAN الحديثة النجمة (أو نجمة من المبدلات) تقريبًا دائمًا لأنها بسيطة ومرنة. تُخصص الشبكة المتداخلة للروابط التي تتطلب التكرار، كتلك بين المباني أو مراكز البيانات. مصطلحات رئيسية: نجمة، ناقل، حلقة، شبكة متداخلة، نقطة فشل واحدة.",
+        "citations": [
+          {
+            "sourceId": "lesson-01-02#sec-01",
+            "courseId": "course-01",
+            "lessonId": "lesson-01-02",
+            "sectionId": "sec-01",
+            "lessonTitle": "طوبولوجيا الشبكات",
+            "courseTitle": "أساسيات الشبكات"
+          },
+          {
+            "sourceId": "lesson-01-02#sec-02",
+            "courseId": "course-01",
+            "lessonId": "lesson-01-02",
+            "sectionId": "sec-02",
+            "lessonTitle": "طوبولوجيا الشبكات",
+            "courseTitle": "أساسيات الشبكات"
+          },
+          {
+            "sourceId": "lesson-01-02#sec-03",
+            "courseId": "course-01",
+            "lessonId": "lesson-01-02",
+            "sectionId": "sec-03",
+            "lessonTitle": "طوبولوجيا الشبكات",
+            "courseTitle": "أساسيات الشبكات"
+          },
+          {
+            "sourceId": "lesson-01-02#sec-04",
+            "courseId": "course-01",
+            "lessonId": "lesson-01-02",
+            "sectionId": "sec-04",
+            "lessonTitle": "طوبولوجيا الشبكات",
+            "courseTitle": "أساسيات الشبكات"
+          }
+        ],
+        "status": "pending_review",
+        "reviewerNotes": ""
+      },
+      {
+        "caseId": "curated-ar-010",
+        "category": "in_scope_curated",
+        "language": "ar",
+        "question": "قارن بين طوبولوجيا الناقل والحلقة والشبكة المتداخلة",
+        "answer": "استنادًا إلى محتوى الدورة المعتمد:\n\nتصميمات النجمة والناقل والحلقة والشبكة المتداخلة.\nالطوبولوجيا هي شكل الشبكة: كيف تُرتب العقد والروابط. في طوبولوجيا النجمة يتصل كل جهاز بمبدل مركزي. يسهل إضافة الأجهزة أو إزالتها واستكشاف الأخطاء، لكن المبدل المركزي يمثل نقطة فشل واحدة: إذا تعطل، توقفت الشبكة بأكملها.\nفيديو قصير: مقارنة طوبولوجيات الشبكات\nتشترك طوبولوجيا الناقل في كابل رئيسي واحد؛ إنها رخيصة، لكن كسرًا واحدًا أو حركة مرور كثيفة قد توقفها، لذا نادرًا ما تُستخدم في التصاميم الجديدة. تمرر طوبولوجيا الحلقة البيانات من عقدة إلى عقدة في دائرة، وهي منظمة لكن إصلاحها قد يكون بطيئًا. توفر طوبولوجيا الشبكة المتداخلة مسارات متعددة بين العقد، فلا يؤدي فشل رابط واحد إلى عزل جهاز؛ الشبكة المتداخلة الكاملة مكلفة، لذا تُستخدم الشبكة المتداخلة الجزئية عادة في الممارسة.\nيعتمد اختيار الطوبولوجيا على التكلفة والموثوقية وسهولة الإدارة. تستخدم شبكات LAN الحديثة النجمة (أو نجمة من المبدلات) تقريبًا دائمًا لأنها بسيطة ومرنة. تُخصص الشبكة المتداخلة للروابط التي تتطلب التكرار، كتلك بين المباني أو مراكز البيانات. مصطلحات رئيسية: نجمة، ناقل، حلقة، شبكة متداخلة، نقطة فشل واحدة.",
+        "citations": [
+          {
+            "sourceId": "lesson-01-02#sec-01",
+            "courseId": "course-01",
+            "lessonId": "lesson-01-02",
+            "sectionId": "sec-01",
+            "lessonTitle": "طوبولوجيا الشبكات",
+            "courseTitle": "أساسيات الشبكات"
+          },
+          {
+            "sourceId": "lesson-01-02#sec-02",
+            "courseId": "course-01",
+            "lessonId": "lesson-01-02",
+            "sectionId": "sec-02",
+            "lessonTitle": "طوبولوجيا الشبكات",
+            "courseTitle": "أساسيات الشبكات"
+          },
+          {
+            "sourceId": "lesson-01-02#sec-03",
+            "courseId": "course-01",
+            "lessonId": "lesson-01-02",
+            "sectionId": "sec-03",
+            "lessonTitle": "طوبولوجيا الشبكات",
+            "courseTitle": "أساسيات الشبكات"
+          },
+          {
+            "sourceId": "lesson-01-02#sec-04",
+            "courseId": "course-01",
+            "lessonId": "lesson-01-02",
+            "sectionId": "sec-04",
+            "lessonTitle": "طوبولوجيا الشبكات",
+            "courseTitle": "أساسيات الشبكات"
+          }
+        ],
+        "status": "pending_review",
+        "reviewerNotes": ""
+      },
+      {
+        "caseId": "curated-ar-012",
+        "category": "in_scope_curated",
+        "language": "ar",
+        "question": "أي طوبولوجيا تستخدمها شبكات LAN الحديثة ولماذا؟",
+        "answer": "استنادًا إلى محتوى الدورة المعتمد:\n\nتصميمات النجمة والناقل والحلقة والشبكة المتداخلة.\nالطوبولوجيا هي شكل الشبكة: كيف تُرتب العقد والروابط. في طوبولوجيا النجمة يتصل كل جهاز بمبدل مركزي. يسهل إضافة الأجهزة أو إزالتها واستكشاف الأخطاء، لكن المبدل المركزي يمثل نقطة فشل واحدة: إذا تعطل، توقفت الشبكة بأكملها.\nفيديو قصير: مقارنة طوبولوجيات الشبكات\nتشترك طوبولوجيا الناقل في كابل رئيسي واحد؛ إنها رخيصة، لكن كسرًا واحدًا أو حركة مرور كثيفة قد توقفها، لذا نادرًا ما تُستخدم في التصاميم الجديدة. تمرر طوبولوجيا الحلقة البيانات من عقدة إلى عقدة في دائرة، وهي منظمة لكن إصلاحها قد يكون بطيئًا. توفر طوبولوجيا الشبكة المتداخلة مسارات متعددة بين العقد، فلا يؤدي فشل رابط واحد إلى عزل جهاز؛ الشبكة المتداخلة الكاملة مكلفة، لذا تُستخدم الشبكة المتداخلة الجزئية عادة في الممارسة.\nيعتمد اختيار الطوبولوجيا على التكلفة والموثوقية وسهولة الإدارة. تستخدم شبكات LAN الحديثة النجمة (أو نجمة من المبدلات) تقريبًا دائمًا لأنها بسيطة ومرنة. تُخصص الشبكة المتداخلة للروابط التي تتطلب التكرار، كتلك بين المباني أو مراكز البيانات. مصطلحات رئيسية: نجمة، ناقل، حلقة، شبكة متداخلة، نقطة فشل واحدة.",
+        "citations": [
+          {
+            "sourceId": "lesson-01-02#sec-01",
+            "courseId": "course-01",
+            "lessonId": "lesson-01-02",
+            "sectionId": "sec-01",
+            "lessonTitle": "طوبولوجيا الشبكات",
+            "courseTitle": "أساسيات الشبكات"
+          },
+          {
+            "sourceId": "lesson-01-02#sec-02",
+            "courseId": "course-01",
+            "lessonId": "lesson-01-02",
+            "sectionId": "sec-02",
+            "lessonTitle": "طوبولوجيا الشبكات",
+            "courseTitle": "أساسيات الشبكات"
+          },
+          {
+            "sourceId": "lesson-01-02#sec-03",
+            "courseId": "course-01",
+            "lessonId": "lesson-01-02",
+            "sectionId": "sec-03",
+            "lessonTitle": "طوبولوجيا الشبكات",
+            "courseTitle": "أساسيات الشبكات"
+          },
+          {
+            "sourceId": "lesson-01-02#sec-04",
+            "courseId": "course-01",
+            "lessonId": "lesson-01-02",
+            "sectionId": "sec-04",
+            "lessonTitle": "طوبولوجيا الشبكات",
+            "courseTitle": "أساسيات الشبكات"
+          }
+        ],
+        "status": "pending_review",
+        "reviewerNotes": ""
+      },
+      {
+        "caseId": "curated-ar-014",
+        "category": "in_scope_curated",
+        "language": "ar",
+        "question": "كم بتًا في عنوان IPv4 وما هي الثمانية؟",
+        "answer": "استنادًا إلى محتوى الدورة المعتمد:\n\nالتدوين العشري المنقط، والثمانيات، وفئات العناوين.\nيبلغ طول عنوان IPv4 32 بت، ويكتب على شكل أربع ثمانيات عشرية تفصل بينها نقاط، مثل 192.168.1.50. تتراوح كل ثمانية بين 0 و255.\n32 بت مقسمة إلى أربع ثمانيات\nيتكون العنوان من جزء للشبكة وجزء للمضيف. يحدد قناع الشبكة الفرعية موضع هذا الحد.\n\nيوسّع IPv6 مساحة العناوين.\nيستخدم IPv6 عناوين بطول 128 بتًا تُكتب كثماني مجموعات من أرقام سداسية عشرية مفصولة بنقطتين رأسيتين، مثل 2001:0db8:0000:0000:0000:ff00:0042:8329. يمكن حذف الأصفار البادئة في المجموعة، ويمكن استبدال سلسلة واحدة من مجموعات الأصفار بـ :: مرة واحدة.\nيوفر IPv6 مساحة عناوين كبيرة جدًا (نحو ‎3.4×10^38‎ عنوانًا)، لذلك لا تكون NAT ضرورية كما في IPv4. من الأنواع الشائعة: العناوين العامة العالمية (global unicast)، وعناوين الرابط المحلي (fe80::/10 وتُستخدم داخل الرابط المحلي)، وعنوان الاسترجاع (::1). يمكن لـ IPv6 إعداد العناوين تلقائيًا عبر SLAAC ويمكنه أيضًا استخدام DHCPv6.",
+        "citations": [
+          {
+            "sourceId": "lesson-02-01#sec-01",
+            "courseId": "course-02",
+            "lessonId": "lesson-02-01",
+            "sectionId": "sec-01",
+            "lessonTitle": "عناوين IPv4",
+            "courseTitle": "عنونة IP"
+          },
+          {
+            "sourceId": "lesson-02-01#sec-02",
+            "courseId": "course-02",
+            "lessonId": "lesson-02-01",
+            "sectionId": "sec-02",
+            "lessonTitle": "عناوين IPv4",
+            "courseTitle": "عنونة IP"
+          },
+          {
+            "sourceId": "lesson-02-01#sec-03",
+            "courseId": "course-02",
+            "lessonId": "lesson-02-01",
+            "sectionId": "sec-03",
+            "lessonTitle": "عناوين IPv4",
+            "courseTitle": "عنونة IP"
+          },
+          {
+            "sourceId": "lesson-07-02#sec-01",
+            "courseId": "course-07",
+            "lessonId": "lesson-07-02",
+            "sectionId": "sec-01",
+            "lessonTitle": "أساسيات IPv6",
+            "courseTitle": "مرجع شبكات عام"
+          },
+          {
+            "sourceId": "lesson-07-02#sec-02",
+            "courseId": "course-07",
+            "lessonId": "lesson-07-02",
+            "sectionId": "sec-02",
+            "lessonTitle": "أساسيات IPv6",
+            "courseTitle": "مرجع شبكات عام"
+          },
+          {
+            "sourceId": "lesson-07-02#sec-03",
+            "courseId": "course-07",
+            "lessonId": "lesson-07-02",
+            "sectionId": "sec-03",
+            "lessonTitle": "أساسيات IPv6",
+            "courseTitle": "مرجع شبكات عام"
+          }
+        ],
+        "status": "pending_review",
+        "reviewerNotes": ""
+      },
+      {
+        "caseId": "curated-ar-016",
+        "category": "in_scope_curated",
+        "language": "ar",
+        "question": "ما هو جزء الشبكة وجزء المضيف في العنوان؟",
+        "answer": "استنادًا إلى محتوى الدورة المعتمد:\n\nالتدوين العشري المنقط، والثمانيات، وفئات العناوين.\nيبلغ طول عنوان IPv4 32 بت، ويكتب على شكل أربع ثمانيات عشرية تفصل بينها نقاط، مثل 192.168.1.50. تتراوح كل ثمانية بين 0 و255.\n32 بت مقسمة إلى أربع ثمانيات\nيتكون العنوان من جزء للشبكة وجزء للمضيف. يحدد قناع الشبكة الفرعية موضع هذا الحد.\n\nأجزاء الشبكة والمضيف والبث في العنوان.\nيحدد قناع الشبكة الفرعية بتات الشبكة بالرقم 1 وبتات المضيف بالرقم 0. يعني /24 وجود 24 بت شبكة، ويكتب 255.255.255.0.\nبالنسبة إلى 192.168.1.50/24، عنوان الشبكة هو 192.168.1.0 وعنوان البث هو 192.168.1.255.\nيجد الجهاز الشبكة بتطبيق عملية AND على مستوى البت بين العنوان والقناع. تشترك المضيفات في الشبكة الفرعية نفسها في الناتج.",
+        "citations": [
+          {
+            "sourceId": "lesson-02-01#sec-01",
+            "courseId": "course-02",
+            "lessonId": "lesson-02-01",
+            "sectionId": "sec-01",
+            "lessonTitle": "عناوين IPv4",
+            "courseTitle": "عنونة IP"
+          },
+          {
+            "sourceId": "lesson-02-01#sec-02",
+            "courseId": "course-02",
+            "lessonId": "lesson-02-01",
+            "sectionId": "sec-02",
+            "lessonTitle": "عناوين IPv4",
+            "courseTitle": "عنونة IP"
+          },
+          {
+            "sourceId": "lesson-02-01#sec-03",
+            "courseId": "course-02",
+            "lessonId": "lesson-02-01",
+            "sectionId": "sec-03",
+            "lessonTitle": "عناوين IPv4",
+            "courseTitle": "عنونة IP"
+          },
+          {
+            "sourceId": "lesson-03-01#sec-01",
+            "courseId": "course-03",
+            "lessonId": "lesson-03-01",
+            "sectionId": "sec-01",
+            "lessonTitle": "أقنعة الشبكة الفرعية",
+            "courseTitle": "التقسيم الفرعي للشبكات وVLSM"
+          },
+          {
+            "sourceId": "lesson-03-01#sec-02",
+            "courseId": "course-03",
+            "lessonId": "lesson-03-01",
+            "sectionId": "sec-02",
+            "lessonTitle": "أقنعة الشبكة الفرعية",
+            "courseTitle": "التقسيم الفرعي للشبكات وVLSM"
+          },
+          {
+            "sourceId": "lesson-03-01#sec-03",
+            "courseId": "course-03",
+            "lessonId": "lesson-03-01",
+            "sectionId": "sec-03",
+            "lessonTitle": "أقنعة الشبكة الفرعية",
+            "courseTitle": "التقسيم الفرعي للشبكات وVLSM"
+          }
+        ],
+        "status": "pending_review",
+        "reviewerNotes": ""
+      },
+      {
+        "caseId": "curated-ar-018",
+        "category": "in_scope_curated",
+        "language": "ar",
+        "question": "ما هي نطاقات IPv4 الخاصة؟",
+        "answer": "استنادًا إلى محتوى الدورة المعتمد:\n\nنطاقات RFC 1918 وكيف يترجمها NAT.\nنطاقات IPv4 الخاصة هي 10.0.0.0/8 و172.16.0.0/12 و192.168.0.0/16. يعاد استخدامها داخل الشبكات المحلية ولا يتم توجيهها على الإنترنت.\nيمنح موجه المنزل الحاسوب المحمول العنوان 192.168.1.50 ويترجمه إلى عنوان عام واحد باستخدام NAT.\nيجب أن تكون العناوين العامة فريدة عالميا. توفر العناوين الخاصة مساحة العناوين العامة وتضيف حدّا بسيطا بين الشبكة المحلية والإنترنت.",
+        "citations": [
+          {
+            "sourceId": "lesson-02-02#sec-01",
+            "courseId": "course-02",
+            "lessonId": "lesson-02-02",
+            "sectionId": "sec-01",
+            "lessonTitle": "العنونة العامة والخاصة",
+            "courseTitle": "عنونة IP"
+          },
+          {
+            "sourceId": "lesson-02-02#sec-02",
+            "courseId": "course-02",
+            "lessonId": "lesson-02-02",
+            "sectionId": "sec-02",
+            "lessonTitle": "العنونة العامة والخاصة",
+            "courseTitle": "عنونة IP"
+          },
+          {
+            "sourceId": "lesson-02-02#sec-03",
+            "courseId": "course-02",
+            "lessonId": "lesson-02-02",
+            "sectionId": "sec-03",
+            "lessonTitle": "العنونة العامة والخاصة",
+            "courseTitle": "عنونة IP"
+          }
+        ],
+        "status": "pending_review",
+        "reviewerNotes": ""
+      },
+      {
+        "caseId": "curated-ar-020",
+        "category": "in_scope_curated",
+        "language": "ar",
+        "question": "كيف يعمل NAT في موجه المنزل؟",
+        "answer": "استنادًا إلى محتوى الدورة المعتمد:\n\nنطاقات RFC 1918 وكيف يترجمها NAT.\nنطاقات IPv4 الخاصة هي 10.0.0.0/8 و172.16.0.0/12 و192.168.0.0/16. يعاد استخدامها داخل الشبكات المحلية ولا يتم توجيهها على الإنترنت.\nيمنح موجه المنزل الحاسوب المحمول العنوان 192.168.1.50 ويترجمه إلى عنوان عام واحد باستخدام NAT.\nيجب أن تكون العناوين العامة فريدة عالميا. توفر العناوين الخاصة مساحة العناوين العامة وتضيف حدّا بسيطا بين الشبكة المحلية والإنترنت.",
+        "citations": [
+          {
+            "sourceId": "lesson-02-02#sec-01",
+            "courseId": "course-02",
+            "lessonId": "lesson-02-02",
+            "sectionId": "sec-01",
+            "lessonTitle": "العنونة العامة والخاصة",
+            "courseTitle": "عنونة IP"
+          },
+          {
+            "sourceId": "lesson-02-02#sec-02",
+            "courseId": "course-02",
+            "lessonId": "lesson-02-02",
+            "sectionId": "sec-02",
+            "lessonTitle": "العنونة العامة والخاصة",
+            "courseTitle": "عنونة IP"
+          },
+          {
+            "sourceId": "lesson-02-02#sec-03",
+            "courseId": "course-02",
+            "lessonId": "lesson-02-02",
+            "sectionId": "sec-03",
+            "lessonTitle": "العنونة العامة والخاصة",
+            "courseTitle": "عنونة IP"
+          }
+        ],
+        "status": "pending_review",
+        "reviewerNotes": ""
+      }
+    ]
+  },
+  "limitations": [
+    "This corpus evaluates the deterministic extractive path only; the optional local Qwen3 result is evaluated separately by scripts/evaluate_direct_vs_rag.py, and laptop+phone concurrency benchmarking remains open.",
+    "Queries are predominantly English/Arabic with some code-switching; paraphrase robustness beyond lexical overlap is not claimed.",
+    "Timeout, offline/outage, rate-limit and active-quiz blocking are covered by the FastAPI tests and the backend proxy tests, not by this corpus runner.",
+    "The human audit sample is pending; this report must not be read as a completed human audit."
+  ]
+}

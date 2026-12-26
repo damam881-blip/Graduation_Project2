@@ -688,6 +688,23 @@ test("N2-05 Firestore rules", async (t) => {
     );
   });
 
+  await t.test("student cannot write own lessonProgress", async () => {
+    await assertFails(
+      update(studentDb, "users/fixture-student-01/lessonProgress/lesson-01-01", {
+        isCompleted: true,
+      })
+    );
+  });
+
+  await t.test("student cannot create own lessonProgress", async () => {
+    await assertFails(
+      create(studentDb, "users/fixture-student-01/lessonProgress/lesson-01-04", {
+        lessonId: "lesson-01-04",
+        courseId: "course-01",
+      })
+    );
+  });
+
   await t.test("student cannot read own attempts", async () => {
     await assertFails(
       read(studentDb, "users/fixture-student-01/attempts/a1")

@@ -433,7 +433,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                           const SizedBox(width: 6),
                           Expanded(
                             child: Text(
-                              l10n.progressTrackingUnavailable,
+                              l10n.progressTrackingSummary,
                               style: const TextStyle(
                                 fontSize: 10,
                                 color: Colors.grey,

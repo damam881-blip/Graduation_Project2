@@ -38,6 +38,48 @@
         "en": "**Static** routes are configured by hand. **Dynamic** protocols such as OSPF learn routes automatically. Routers choose the **longest matching prefix**.",
         "ar": "تُعد مسارات **التوجيه الثابت** يدويا. تتعلم البروتوكولات **الديناميكية** مثل OSPF المسارات تلقائيا. تختار الموجهات **أطول بادئة مطابقة**."
       }
+    },
+    {
+      "order": 4,
+      "sectionId": "sec-04",
+      "type": "image",
+      "asset": "media/routing-longest-prefix.svg",
+      "alt": {
+        "en": "A router choosing the longest matching prefix from its routing table",
+        "ar": "موجه يختار أطول بادئة مطابقة من جدول التوجيه"
+      },
+      "caption": {
+        "en": "Longest prefix match sends 10.1.2.3 via the /8 route instead of the default route",
+        "ar": "يرسل أطول تطابق بادئة العنوان 10.1.2.3 عبر المسار /8 بدلًا من المسار الافتراضي"
+      }
+    },
+    {
+      "order": 5,
+      "sectionId": "sec-05",
+      "type": "image",
+      "asset": "media/rackmount-ethernet-switches.jpg",
+      "alt": {
+        "en": "Managed Gigabit Ethernet rackmount switches connected to patch panels",
+        "ar": "مبدلات جيجابيت الإنترنت بكابلة رقمية بجانب لوحات تركيب"
+      },
+      "caption": {
+        "en": "Managed Gigabit Ethernet rackmount switches connected to patch panels in a 19-inch rack",
+        "ar": "مبدلات جيجابيت الإنترنت بكابلة رقمية بجانب لوحات تركيب في جدار 19 إنch"
+      }
+    },
+    {
+      "order": 6,
+      "sectionId": "sec-06",
+      "type": "image",
+      "asset": "media/servers-in-a-rack.jpg",
+      "alt": {
+        "en": "Servers installed in a rack",
+        "ar": "خوادم مركبة في جدار"
+      },
+      "caption": {
+        "en": "Servers installed in a rack",
+        "ar": "خوادم مركبة في جدار"
+      }
     }
   ],
   "checkpoint": {

@@ -38,6 +38,20 @@
         "en": "Public addresses must be globally unique. Private addresses save public space and add a small boundary between the local network and the internet.",
         "ar": "يجب أن تكون العناوين العامة فريدة عالميا. توفر العناوين الخاصة مساحة العناوين العامة وتضيف حدّا بسيطا بين الشبكة المحلية والإنترنت."
       }
+    },
+    {
+      "order": 4,
+      "sectionId": "sec-04",
+      "type": "image",
+      "asset": "media/nat-private-public.svg",
+      "alt": {
+        "en": "A private LAN translated through a NAT router to the public Internet",
+        "ar": "شبكة محلية خاصة تُترجم عبر موجه NAT إلى الإنترنت العام"
+      },
+      "caption": {
+        "en": "Private addresses are translated to a public address by NAT",
+        "ar": "تُترجم العناوين الخاصة إلى عنوان عام بواسطة NAT"
+      }
     }
   ],
   "checkpoint": {

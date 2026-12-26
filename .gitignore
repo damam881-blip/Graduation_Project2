@@ -34,3 +34,27 @@ ui-debug.log
 
 # Firebase emulator exported data (local only, may contain user data)
 **/emulator-data/
+
+# Local runtime / generated data
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+
+# Local model/runtime binaries (download separately)
+*.gguf
+*.gguf.part
+llama-server
+llama-server.exe
+llama-cli
+llama-cli.exe
+
+# Service accounts / secrets
+*service-account*.json
+*serviceAccount*.json
+firebase-adminsdk*.json
+
+# OS/editor
+.DS_Store
+Thumbs.db

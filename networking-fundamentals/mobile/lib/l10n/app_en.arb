@@ -126,7 +126,7 @@
   "reauthenticationFailed": "Re-authentication failed.",
   "yourLearningIdentity": "YOUR LEARNING IDENTITY",
   "yourLearningIdentityTitle": "Your learning identity",
-  "progressTrackingUnavailable": "Progress tracking is not available in this version yet. Your reading history is not scored or synced.",
+  "progressTrackingSummary": "Lesson and quiz progress is synced with your account.",
   "learningPreferences": "Learning preferences",
   "appLanguage": "App language",
   "appearance": "Appearance",
@@ -303,6 +303,28 @@
   "logIn": "Log In",
   "pleaseLogInOrCreateAccount": "Please log in or create a free account to access exams.",
   "requiredCheckpoint": "REQUIRED CHECKPOINT",
+  "checkpointTitle": "CHECKPOINT",
+  "checkpointUnsaved": "Selected locally — not submitted yet.",
+  "checkpointSubmit": "Submit answer",
+  "checkpointSubmitting": "Submitting answer...",
+  "checkpointSavedCorrect": "Saved — correct",
+  "checkpointSavedIncorrect": "Saved — incorrect",
+  "checkpointPassed": "Checkpoint passed",
+  "checkpointNotPassed": "Checkpoint not passed",
+  "checkpointAlreadyPassed": "This checkpoint was already passed.",
+  "checkpointTryAgain": "Try again",
+  "checkpointExplanation": "Explanation",
+  "checkpointUnavailable": "This checkpoint is missing required identifiers and cannot be submitted.",
+  "checkpointErrorNetwork": "Cannot reach the server. Your answer was not saved. Check your connection and try again.",
+  "checkpointErrorTimeout": "The server did not respond in time. Your answer was not saved. Try again.",
+  "checkpointErrorUnauthenticated": "Sign in to submit your answer. Your answer was not saved.",
+  "checkpointErrorInvalidToken": "Your session has expired. Sign in again to submit your answer. Your answer was not saved.",
+  "checkpointErrorServiceUnavailable": "The assessment service is temporarily unavailable. Your answer was not saved. Try again.",
+  "checkpointErrorInvalidRequest": "This answer could not be submitted. Check your selection and try again. Your answer was not saved.",
+  "checkpointErrorNotFound": "This checkpoint is no longer available in the active lesson content. Reload the lesson and try again.",
+  "checkpointErrorIdempotencyConflict": "This submission conflicted with an earlier request. Select your answer again or reload the lesson.",
+  "checkpointErrorUnexpectedResponse": "The server returned an unexpected response. Your answer was not saved. Try again.",
+  "checkpointErrorGeneric": "Your answer could not be submitted and was not saved. Try again.",
   "lessonCouldNotBeLoaded": "This lesson could not be loaded.",
   "noPublishedContent": "This lesson has no published content yet.",
   "videoLesson": "VIDEO LESSON",
@@ -353,5 +375,177 @@
       "lessons": {"type": "int"},
       "minutes": {"type": "int"}
     }
-  }
+  },
+  "lessonQuizTitle": "Lesson quiz",
+  "finalQuizTitle": "Final quiz",
+  "lessonQuizCardBody": "Answer the lesson quiz before the timer ends. Only saved answers count.",
+  "finalQuizCardBody": "Take the course final quiz before the timer ends. Only saved answers count.",
+  "quizStart": "Start quiz",
+  "quizUnavailableIdentifier": "This quiz isn't available because its identifier is missing.",
+  "quizLoading": "Loading quiz...",
+  "quizLoadingQuestion": "Loading question...",
+  "quizQuestionProgress": "Question {current} of {total}",
+  "@quizQuestionProgress": {
+    "placeholders": {
+      "current": {"type": "int"},
+      "total": {"type": "int"}
+    }
+  },
+  "quizTimeRemaining": "Time left: {time}",
+  "@quizTimeRemaining": {
+    "placeholders": {
+      "time": {"type": "String"}
+    }
+  },
+  "quizTypeMultipleChoice": "MULTIPLE CHOICE",
+  "quizTypeTrueFalse": "TRUE / FALSE",
+  "quizChooseAnswer": "Select an answer, then save it.",
+  "quizUnsavedSelection": "Selected locally — not saved yet.",
+  "quizSaveAnswer": "Save answer",
+  "quizSavingAnswer": "Saving answer...",
+  "quizAnswerSaved": "Answer saved",
+  "quizPrevious": "Previous",
+  "quizNext": "Next",
+  "quizFinish": "Finish quiz",
+  "quizFinishing": "Finishing...",
+  "quizBack": "Back",
+  "quizRefreshStatus": "Refresh status",
+  "quizStay": "Stay",
+  "quizDiscard": "Discard",
+  "quizDiscardSelectionTitle": "Discard unsaved selection?",
+  "quizDiscardSelectionBody": "Your selected answer hasn't been saved yet. If you leave this question, the selection will be lost.",
+  "quizFinishUnsavedTitle": "Finish without saving?",
+  "quizFinishUnsavedBody": "You have an unsaved selection on this question. Finishing now grades only answers the server has saved.",
+  "quizFinishWithoutSaving": "Finish without saving",
+  "quizVerifyingStatus": "Checking your quiz status with the server...",
+  "quizConnectionRequired": "Connection required",
+  "quizTerminalTitle": "Quiz submitted",
+  "quizTerminalBody": "Your answers were submitted and graded by the server.",
+  "quizTerminalExpiredTitle": "Time expired",
+  "quizTerminalExpiredBody": "Time ran out. The server finalized your attempt using the answers already saved.",
+  "quizErrorNetwork": "Cannot reach the server. Check your connection and try again.",
+  "quizErrorTimeout": "The server took too long to respond. Try again.",
+  "quizErrorUnauthenticated": "Sign in to take a quiz.",
+  "quizErrorInvalidToken": "Your session expired. Sign in again to continue.",
+  "quizErrorForbidden": "You don't have access to this quiz right now.",
+  "quizErrorNotFound": "This quiz isn't available in the active content.",
+  "quizErrorConflict": "The quiz state changed. Refresh or try again.",
+  "quizErrorCooldown": "This quiz is temporarily unavailable. Try again after the cooldown.",
+  "quizErrorRevisionConflict": "Your answer changed on the server. The question was refreshed; choose your answer again.",
+  "quizErrorIdempotencyConflict": "This request conflicted with a previous attempt. Choose your answer again.",
+  "quizErrorServiceUnavailable": "The assessment service is temporarily unavailable. Try again.",
+  "quizErrorInvalidRequest": "This request couldn't be completed. Check the quiz and try again.",
+  "quizErrorUnexpectedResponse": "The server returned an unexpected response. Try again.",
+  "quizErrorGeneric": "The quiz request couldn't be completed. Try again.",
+  "quizResultTitle": "Quiz result",
+  "quizResultPassed": "Passed",
+  "quizResultFailed": "Not passed",
+  "quizResultScoreLabel": "Score",
+  "quizResultCorrectCount": "{correct} of {total} correct",
+  "@quizResultCorrectCount": {
+    "placeholders": {
+      "correct": {"type": "int"},
+      "total": {"type": "int"}
+    }
+  },
+  "quizResultFinalizedAt": "Finalized at",
+  "quizResultReviewTitle": "Answer review",
+  "quizResultQuestionLabel": "Question {number}",
+  "@quizResultQuestionLabel": {
+    "placeholders": {
+      "number": {"type": "int"}
+    }
+  },
+  "quizResultYourAnswer": "Your answer",
+  "quizResultCorrectAnswer": "Correct answer",
+  "quizResultNoAnswer": "Not answered",
+  "quizResultCorrect": "Correct",
+  "quizResultIncorrect": "Incorrect",
+  "quizResultExplanation": "Explanation",
+  "quizResultNoExplanation": "No explanation available.",
+  "quizResultNoReview": "No review items were returned.",
+  "progressTitle": "Your progress",
+  "progressLoading": "Loading progress...",
+  "progressUnavailable": "Progress isn't available right now. Try again.",
+  "progressEmpty": "No progress has been recorded yet.",
+  "progressCompletedLessonsCount": "Completed lessons: {count}",
+  "@progressCompletedLessonsCount": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "progressPassedQuizzesCount": "Passed quizzes: {count}",
+  "@progressPassedQuizzesCount": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "progressSummaryLessons": "{completed} of {total} lessons completed",
+  "@progressSummaryLessons": {
+    "placeholders": {
+      "completed": {"type": "int"},
+      "total": {"type": "int"}
+    }
+  },
+  "progressStatusInProgress": "In progress",
+  "progressStatusCompleted": "Completed",
+  "progressLessonCheckpointPassed": "Checkpoint passed",
+  "progressLessonCheckpointPending": "Checkpoint not passed",
+  "progressLessonQuizPassed": "Lesson quiz passed",
+  "progressLessonQuizPending": "Lesson quiz not passed",
+  "progressLessonCompleted": "Lesson completed",
+  "progressFinalBestScore": "Best final score: {correct} of {total}",
+  "@progressFinalBestScore": {
+    "placeholders": {
+      "correct": {"type": "int"},
+      "total": {"type": "int"}
+    }
+  },
+  "progressQuizBestPercent": "Best score: {percent}%",
+  "@progressQuizBestPercent": {
+    "placeholders": {
+      "percent": {"type": "int"}
+    }
+  },
+  "progressQuizAttemptsUsed": "Attempts used this cycle: {used}",
+  "@progressQuizAttemptsUsed": {
+    "placeholders": {
+      "used": {"type": "int"}
+    }
+  },
+  "progressQuizCooldownUntil": "Next attempt after {time}",
+  "@progressQuizCooldownUntil": {
+    "placeholders": {
+      "time": {"type": "String"}
+    }
+  },
+  "progressQuizPassed": "Final quiz passed",
+  "progressQuizNotPassed": "Final quiz not passed",
+  "aiTutorTitle": "Networking Tutor",
+  "aiTutorSubtitle": "Local tutor grounded in approved course content",
+  "aiTutorGeneralMode": "General",
+  "aiTutorCourseMode": "Course",
+  "aiTutorInputHint": "Ask about networking...",
+  "aiTutorSend": "Send",
+  "aiTutorThinking": "Thinking...",
+  "aiTutorBlockedTitle": "Tutor paused during quizzes",
+  "aiTutorBlockedBody": "AI chat is hidden while a quiz is in progress. Finish or leave the quiz to continue.",
+  "aiTutorErrorNetwork": "Couldn't reach the tutor. Check connectivity and try again.",
+  "aiTutorErrorUnavailable": "The tutor is temporarily unavailable. Try again later.",
+  "aiTutorErrorBusy": "You're sending messages too quickly. Wait a moment and try again.",
+  "aiTutorErrorAuth": "Sign in to use the AI tutor.",
+  "aiTutorErrorGeneric": "The tutor couldn't answer that request.",
+  "aiTutorRetry": "Retry",
+  "aiTutorSources": "Sources",
+  "aiTutorNotGrounded": "Not found in approved course content",
+  "aiTutorEmptyTitle": "Ask your first question",
+  "aiTutorEmptyBody": "Answers come only from approved lessons and show their source sections.",
+  "aiTutorSuggestion1": "What are the private IPv4 address ranges?",
+  "aiTutorSuggestion2": "How does DHCP work?",
+  "aiTutorSuggestion3": "How does a switch forward frames using MAC addresses?",
+  "aiTutorPrivacyUpdated": "Chat history is kept in memory only for this session and is cleared on sign-out.",
+  "aiTutorClear": "Clear chat",
+  "aiTutorYou": "You",
+  "aiTutorAssistant": "Tutor",
+  "aiTutorModelGrounded": "Grounded answer from approved lessons"
 }

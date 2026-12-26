@@ -152,7 +152,7 @@ test("N3-03 Git-managed bilingual content", async (t) => {
     assert.deepEqual(manifest.languages, ["en", "ar"]);
     assert.equal(manifest.courses.length, 6);
     assert.equal(manifest.lessons.length, 12);
-    assert.equal(manifest.media.length, 2);
+    assert.equal(manifest.media.length, 12);
     assert.equal(typeof manifest.note, "string");
     assert.match(manifest.note, /Public approved content only/);
 
@@ -179,7 +179,7 @@ test("N3-03 Git-managed bilingual content", async (t) => {
 
     assert.equal(new Set(manifest.courses).size, 6);
     assert.equal(new Set(manifest.lessons).size, 12);
-    assert.equal(new Set(manifest.media).size, 2);
+    assert.equal(new Set(manifest.media).size, 12);
 
     const courseFiles = jsonFiles.filter((file) => file.startsWith("courses/"));
     const lessonFiles = jsonFiles.filter((file) => file.startsWith("lessons/"));
@@ -342,13 +342,14 @@ test("N3-03 Git-managed bilingual content", async (t) => {
     }
   });
 
-  await t.test("every lesson has text and at most one media block", () => {
+  await t.test("every lesson has text and exactly one original SVG media block", () => {
     for (const lesson of lessons) {
       const types = lesson.sections.map((section) => section.type);
       const media = types.filter((type) => type === "image" || type === "video");
 
       assert.ok(types.includes("text"), `${lesson.lessonId} has no text section`);
-      assert.ok(media.length <= 1, `${lesson.lessonId} has ${media.length} media blocks`);
+      assert.equal(media.length, 1, `${lesson.lessonId} has ${media.length} media blocks`);
+      assert.equal(media[0], "image", `${lesson.lessonId} publishes no verified video`);
     }
   });
 
@@ -384,10 +385,10 @@ test("N3-03 Git-managed bilingual content", async (t) => {
       manifest.media.slice().sort(),
       "manifest.media and referenced image assets disagree"
     );
-    assert.ok(referenced.size >= 1);
+    assert.equal(referenced.size, 12);
   });
 
-  await t.test("video sections use YouTube with a bilingual fallback", () => {
+  await t.test("video schema stays guarded, but no unverified video is published", () => {
     let videoCount = 0;
 
     for (const lesson of lessons) {
@@ -407,7 +408,10 @@ test("N3-03 Git-managed bilingual content", async (t) => {
       }
     }
 
-    assert.ok(videoCount >= 1, "no video section exercises the fallback path");
+    // No verified original video exists yet; the 12 lessons use original SVG
+    // diagrams. Video mapping and fallback rendering are covered by synthetic
+    // fixtures in the importer and lesson-reader widget tests.
+    assert.equal(videoCount, 0, "publish no video until its source and license are verified");
   });
 
   await t.test("checkpoints are public-only and never carry an answer", () => {

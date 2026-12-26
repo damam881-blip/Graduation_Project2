@@ -327,8 +327,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get yourLearningIdentityTitle => 'Your learning identity';
 
   @override
-  String get progressTrackingUnavailable =>
-      'Progress tracking is not available in this version yet. Your reading history is not scored or synced.';
+  String get progressTrackingSummary =>
+      'Lesson and quiz progress is synced with your account.';
 
   @override
   String get learningPreferences => 'Learning preferences';
@@ -750,6 +750,83 @@ class AppLocalizationsEn extends AppLocalizations {
   String get requiredCheckpoint => 'REQUIRED CHECKPOINT';
 
   @override
+  String get checkpointTitle => 'CHECKPOINT';
+
+  @override
+  String get checkpointUnsaved => 'Selected locally — not submitted yet.';
+
+  @override
+  String get checkpointSubmit => 'Submit answer';
+
+  @override
+  String get checkpointSubmitting => 'Submitting answer...';
+
+  @override
+  String get checkpointSavedCorrect => 'Saved — correct';
+
+  @override
+  String get checkpointSavedIncorrect => 'Saved — incorrect';
+
+  @override
+  String get checkpointPassed => 'Checkpoint passed';
+
+  @override
+  String get checkpointNotPassed => 'Checkpoint not passed';
+
+  @override
+  String get checkpointAlreadyPassed => 'This checkpoint was already passed.';
+
+  @override
+  String get checkpointTryAgain => 'Try again';
+
+  @override
+  String get checkpointExplanation => 'Explanation';
+
+  @override
+  String get checkpointUnavailable =>
+      'This checkpoint is missing required identifiers and cannot be submitted.';
+
+  @override
+  String get checkpointErrorNetwork =>
+      'Cannot reach the server. Your answer was not saved. Check your connection and try again.';
+
+  @override
+  String get checkpointErrorTimeout =>
+      'The server did not respond in time. Your answer was not saved. Try again.';
+
+  @override
+  String get checkpointErrorUnauthenticated =>
+      'Sign in to submit your answer. Your answer was not saved.';
+
+  @override
+  String get checkpointErrorInvalidToken =>
+      'Your session has expired. Sign in again to submit your answer. Your answer was not saved.';
+
+  @override
+  String get checkpointErrorServiceUnavailable =>
+      'The assessment service is temporarily unavailable. Your answer was not saved. Try again.';
+
+  @override
+  String get checkpointErrorInvalidRequest =>
+      'This answer could not be submitted. Check your selection and try again. Your answer was not saved.';
+
+  @override
+  String get checkpointErrorNotFound =>
+      'This checkpoint is no longer available in the active lesson content. Reload the lesson and try again.';
+
+  @override
+  String get checkpointErrorIdempotencyConflict =>
+      'This submission conflicted with an earlier request. Select your answer again or reload the lesson.';
+
+  @override
+  String get checkpointErrorUnexpectedResponse =>
+      'The server returned an unexpected response. Your answer was not saved. Try again.';
+
+  @override
+  String get checkpointErrorGeneric =>
+      'Your answer could not be submitted and was not saved. Try again.';
+
+  @override
   String get lessonCouldNotBeLoaded => 'This lesson could not be loaded.';
 
   @override
@@ -812,4 +889,395 @@ class AppLocalizationsEn extends AppLocalizations {
   String lessonsAndMinutes(int lessons, int minutes) {
     return '$lessons lessons · $minutes min';
   }
+
+  @override
+  String get lessonQuizTitle => 'Lesson quiz';
+
+  @override
+  String get finalQuizTitle => 'Final quiz';
+
+  @override
+  String get lessonQuizCardBody =>
+      'Answer the lesson quiz before the timer ends. Only saved answers count.';
+
+  @override
+  String get finalQuizCardBody =>
+      'Take the course final quiz before the timer ends. Only saved answers count.';
+
+  @override
+  String get quizStart => 'Start quiz';
+
+  @override
+  String get quizUnavailableIdentifier =>
+      'This quiz isn\'t available because its identifier is missing.';
+
+  @override
+  String get quizLoading => 'Loading quiz...';
+
+  @override
+  String get quizLoadingQuestion => 'Loading question...';
+
+  @override
+  String quizQuestionProgress(int current, int total) {
+    return 'Question $current of $total';
+  }
+
+  @override
+  String quizTimeRemaining(String time) {
+    return 'Time left: $time';
+  }
+
+  @override
+  String get quizTypeMultipleChoice => 'MULTIPLE CHOICE';
+
+  @override
+  String get quizTypeTrueFalse => 'TRUE / FALSE';
+
+  @override
+  String get quizChooseAnswer => 'Select an answer, then save it.';
+
+  @override
+  String get quizUnsavedSelection => 'Selected locally — not saved yet.';
+
+  @override
+  String get quizSaveAnswer => 'Save answer';
+
+  @override
+  String get quizSavingAnswer => 'Saving answer...';
+
+  @override
+  String get quizAnswerSaved => 'Answer saved';
+
+  @override
+  String get quizPrevious => 'Previous';
+
+  @override
+  String get quizNext => 'Next';
+
+  @override
+  String get quizFinish => 'Finish quiz';
+
+  @override
+  String get quizFinishing => 'Finishing...';
+
+  @override
+  String get quizBack => 'Back';
+
+  @override
+  String get quizRefreshStatus => 'Refresh status';
+
+  @override
+  String get quizStay => 'Stay';
+
+  @override
+  String get quizDiscard => 'Discard';
+
+  @override
+  String get quizDiscardSelectionTitle => 'Discard unsaved selection?';
+
+  @override
+  String get quizDiscardSelectionBody =>
+      'Your selected answer hasn\'t been saved yet. If you leave this question, the selection will be lost.';
+
+  @override
+  String get quizFinishUnsavedTitle => 'Finish without saving?';
+
+  @override
+  String get quizFinishUnsavedBody =>
+      'You have an unsaved selection on this question. Finishing now grades only answers the server has saved.';
+
+  @override
+  String get quizFinishWithoutSaving => 'Finish without saving';
+
+  @override
+  String get quizVerifyingStatus =>
+      'Checking your quiz status with the server...';
+
+  @override
+  String get quizConnectionRequired => 'Connection required';
+
+  @override
+  String get quizTerminalTitle => 'Quiz submitted';
+
+  @override
+  String get quizTerminalBody =>
+      'Your answers were submitted and graded by the server.';
+
+  @override
+  String get quizTerminalExpiredTitle => 'Time expired';
+
+  @override
+  String get quizTerminalExpiredBody =>
+      'Time ran out. The server finalized your attempt using the answers already saved.';
+
+  @override
+  String get quizErrorNetwork =>
+      'Cannot reach the server. Check your connection and try again.';
+
+  @override
+  String get quizErrorTimeout =>
+      'The server took too long to respond. Try again.';
+
+  @override
+  String get quizErrorUnauthenticated => 'Sign in to take a quiz.';
+
+  @override
+  String get quizErrorInvalidToken =>
+      'Your session expired. Sign in again to continue.';
+
+  @override
+  String get quizErrorForbidden =>
+      'You don\'t have access to this quiz right now.';
+
+  @override
+  String get quizErrorNotFound =>
+      'This quiz isn\'t available in the active content.';
+
+  @override
+  String get quizErrorConflict =>
+      'The quiz state changed. Refresh or try again.';
+
+  @override
+  String get quizErrorCooldown =>
+      'This quiz is temporarily unavailable. Try again after the cooldown.';
+
+  @override
+  String get quizErrorRevisionConflict =>
+      'Your answer changed on the server. The question was refreshed; choose your answer again.';
+
+  @override
+  String get quizErrorIdempotencyConflict =>
+      'This request conflicted with a previous attempt. Choose your answer again.';
+
+  @override
+  String get quizErrorServiceUnavailable =>
+      'The assessment service is temporarily unavailable. Try again.';
+
+  @override
+  String get quizErrorInvalidRequest =>
+      'This request couldn\'t be completed. Check the quiz and try again.';
+
+  @override
+  String get quizErrorUnexpectedResponse =>
+      'The server returned an unexpected response. Try again.';
+
+  @override
+  String get quizErrorGeneric =>
+      'The quiz request couldn\'t be completed. Try again.';
+
+  @override
+  String get quizResultTitle => 'Quiz result';
+
+  @override
+  String get quizResultPassed => 'Passed';
+
+  @override
+  String get quizResultFailed => 'Not passed';
+
+  @override
+  String get quizResultScoreLabel => 'Score';
+
+  @override
+  String quizResultCorrectCount(int correct, int total) {
+    return '$correct of $total correct';
+  }
+
+  @override
+  String get quizResultFinalizedAt => 'Finalized at';
+
+  @override
+  String get quizResultReviewTitle => 'Answer review';
+
+  @override
+  String quizResultQuestionLabel(int number) {
+    return 'Question $number';
+  }
+
+  @override
+  String get quizResultYourAnswer => 'Your answer';
+
+  @override
+  String get quizResultCorrectAnswer => 'Correct answer';
+
+  @override
+  String get quizResultNoAnswer => 'Not answered';
+
+  @override
+  String get quizResultCorrect => 'Correct';
+
+  @override
+  String get quizResultIncorrect => 'Incorrect';
+
+  @override
+  String get quizResultExplanation => 'Explanation';
+
+  @override
+  String get quizResultNoExplanation => 'No explanation available.';
+
+  @override
+  String get quizResultNoReview => 'No review items were returned.';
+
+  @override
+  String get progressTitle => 'Your progress';
+
+  @override
+  String get progressLoading => 'Loading progress...';
+
+  @override
+  String get progressUnavailable =>
+      'Progress isn\'t available right now. Try again.';
+
+  @override
+  String get progressEmpty => 'No progress has been recorded yet.';
+
+  @override
+  String progressCompletedLessonsCount(int count) {
+    return 'Completed lessons: $count';
+  }
+
+  @override
+  String progressPassedQuizzesCount(int count) {
+    return 'Passed quizzes: $count';
+  }
+
+  @override
+  String progressSummaryLessons(int completed, int total) {
+    return '$completed of $total lessons completed';
+  }
+
+  @override
+  String get progressStatusInProgress => 'In progress';
+
+  @override
+  String get progressStatusCompleted => 'Completed';
+
+  @override
+  String get progressLessonCheckpointPassed => 'Checkpoint passed';
+
+  @override
+  String get progressLessonCheckpointPending => 'Checkpoint not passed';
+
+  @override
+  String get progressLessonQuizPassed => 'Lesson quiz passed';
+
+  @override
+  String get progressLessonQuizPending => 'Lesson quiz not passed';
+
+  @override
+  String get progressLessonCompleted => 'Lesson completed';
+
+  @override
+  String progressFinalBestScore(int correct, int total) {
+    return 'Best final score: $correct of $total';
+  }
+
+  @override
+  String progressQuizBestPercent(int percent) {
+    return 'Best score: $percent%';
+  }
+
+  @override
+  String progressQuizAttemptsUsed(int used) {
+    return 'Attempts used this cycle: $used';
+  }
+
+  @override
+  String progressQuizCooldownUntil(String time) {
+    return 'Next attempt after $time';
+  }
+
+  @override
+  String get progressQuizPassed => 'Final quiz passed';
+
+  @override
+  String get progressQuizNotPassed => 'Final quiz not passed';
+
+  @override
+  String get aiTutorTitle => 'Networking Tutor';
+
+  @override
+  String get aiTutorSubtitle =>
+      'Local tutor grounded in approved course content';
+
+  @override
+  String get aiTutorGeneralMode => 'General';
+
+  @override
+  String get aiTutorCourseMode => 'Course';
+
+  @override
+  String get aiTutorInputHint => 'Ask about networking...';
+
+  @override
+  String get aiTutorSend => 'Send';
+
+  @override
+  String get aiTutorThinking => 'Thinking...';
+
+  @override
+  String get aiTutorBlockedTitle => 'Tutor paused during quizzes';
+
+  @override
+  String get aiTutorBlockedBody =>
+      'AI chat is hidden while a quiz is in progress. Finish or leave the quiz to continue.';
+
+  @override
+  String get aiTutorErrorNetwork =>
+      'Couldn\'t reach the tutor. Check connectivity and try again.';
+
+  @override
+  String get aiTutorErrorUnavailable =>
+      'The tutor is temporarily unavailable. Try again later.';
+
+  @override
+  String get aiTutorErrorBusy =>
+      'You\'re sending messages too quickly. Wait a moment and try again.';
+
+  @override
+  String get aiTutorErrorAuth => 'Sign in to use the AI tutor.';
+
+  @override
+  String get aiTutorErrorGeneric => 'The tutor couldn\'t answer that request.';
+
+  @override
+  String get aiTutorRetry => 'Retry';
+
+  @override
+  String get aiTutorSources => 'Sources';
+
+  @override
+  String get aiTutorNotGrounded => 'Not found in approved course content';
+
+  @override
+  String get aiTutorEmptyTitle => 'Ask your first question';
+
+  @override
+  String get aiTutorEmptyBody =>
+      'Answers come only from approved lessons and show their source sections.';
+
+  @override
+  String get aiTutorSuggestion1 => 'What are the private IPv4 address ranges?';
+
+  @override
+  String get aiTutorSuggestion2 => 'How does DHCP work?';
+
+  @override
+  String get aiTutorSuggestion3 =>
+      'How does a switch forward frames using MAC addresses?';
+
+  @override
+  String get aiTutorPrivacyUpdated =>
+      'Chat history is kept in memory only for this session and is cleared on sign-out.';
+
+  @override
+  String get aiTutorClear => 'Clear chat';
+
+  @override
+  String get aiTutorYou => 'You';
+
+  @override
+  String get aiTutorAssistant => 'Tutor';
+
+  @override
+  String get aiTutorModelGrounded => 'Grounded answer from approved lessons';
 }

@@ -1,0 +1,616 @@
+{
+  "version": 1,
+  "note": "Real media inventory for the Networking Fundamentals content. Images are stored under backend/content/media. Videos are external YouTube links (embedding available via oEmbed; download prohibited by license).",
+  "media": [
+    {
+      "mediaId": "img-001",
+      "lessonId": "lesson-06-01",
+      "filename": "defense-in-depth.svg",
+      "assetPath": "media/defense-in-depth.svg",
+      "alt": {
+        "en": "Layered defense in depth around confidentiality, integrity and availability",
+        "ar": "دفاعات متعددة الطبقات حول السرية والسلامة والتوافر"
+      },
+      "caption": {
+        "en": "Defense in depth: one control failure is not enough to expose the assets",
+        "ar": "الدفاع متعدد الطبقات: فشل ضابط واحد لا يكفي لكشف الأصول"
+      },
+      "author": "Networking Fundamentals project",
+      "sourceUrl": "",
+      "license": "Internal project asset",
+      "licenseUrl": "",
+      "attribution": "Internal project asset; original SVG diagram.",
+      "verificationDate": "2026-12-26",
+      "dimensions": {
+        "width": 640,
+        "height": 380
+      },
+      "fileSize": 1627,
+      "sha256": "6dde93abecf99682e17e57b927e46596e40c25079ccc08096a38d482bfe33201"
+    },
+    {
+      "mediaId": "img-002",
+      "lessonId": "lesson-05-01",
+      "filename": "dns-dhcp-flow.svg",
+      "assetPath": "media/dns-dhcp-flow.svg",
+      "alt": {
+        "en": "DHCP DORA messages and DNS name resolution flow",
+        "ar": "رسائل DHCP من نوع DORA ومسار ترجمة الأسماء عبر DNS"
+      },
+      "caption": {
+        "en": "DHCP assigns the configuration; DNS resolves example.com to an IP address",
+        "ar": "يعين DHCP الإعدادات، ويترجم DNS الاسم example.com إلى عنوان IP"
+      },
+      "author": "Networking Fundamentals project",
+      "sourceUrl": "",
+      "license": "Internal project asset",
+      "licenseUrl": "",
+      "attribution": "Internal project asset; original SVG diagram.",
+      "verificationDate": "2026-12-26",
+      "dimensions": {
+        "width": 640,
+        "height": 400
+      },
+      "fileSize": 3621,
+      "sha256": "f89f0fec01155b8fcb5f5503bc6923054ccfd8ebe9cdee976fa1d819a9d08bd6"
+    },
+    {
+      "mediaId": "img-003",
+      "lessonId": "lesson-05-02",
+      "filename": "http-email-flow.svg",
+      "assetPath": "media/http-email-flow.svg",
+      "alt": {
+        "en": "HTTP request and response flow and email delivery path through SMTP, IMAP and POP3",
+        "ar": "مسار طلب واستجابة HTTP ومسار تسليم البريد عبر SMTP وIMAP وPOP3"
+      },
+      "caption": {
+        "en": "HTTP over TCP and the email delivery path",
+        "ar": "HTTP عبر TCP ومسار تسليم البريد الإلكتروني"
+      },
+      "author": "Networking Fundamentals project",
+      "sourceUrl": "",
+      "license": "Internal project asset",
+      "licenseUrl": "",
+      "attribution": "Internal project asset; original SVG diagram.",
+      "verificationDate": "2026-12-26",
+      "dimensions": {
+        "width": 640,
+        "height": 400
+      },
+      "fileSize": 3508,
+      "sha256": "b0f5535ad257e25eec0f9fcc2864c93f788ee0e6bccce4249fbe81159d40a102"
+    },
+    {
+      "mediaId": "img-004",
+      "lessonId": "lesson-02-01",
+      "filename": "ipv4-octets.svg",
+      "assetPath": "media/ipv4-octets.svg",
+      "alt": {
+        "en": "An IPv4 address split into four octets",
+        "ar": "عنوان IPv4 مقسم إلى أربع ثمانيات"
+      },
+      "caption": {
+        "en": "32 bits grouped into four octets",
+        "ar": "32 بت مقسمة إلى أربع ثمانيات"
+      },
+      "author": "Networking Fundamentals project",
+      "sourceUrl": "",
+      "license": "Internal project asset",
+      "licenseUrl": "",
+      "attribution": "Internal project asset; original SVG diagram.",
+      "verificationDate": "2026-12-26",
+      "dimensions": {
+        "width": 640,
+        "height": 280
+      },
+      "fileSize": 1626,
+      "sha256": "20af456f82c76d7db7b4aa8b3d27bc0c23c8a6fb40693c8a5bfee8f2866ccd98"
+    },
+    {
+      "mediaId": "img-005",
+      "lessonId": "lesson-02-02",
+      "filename": "nat-private-public.svg",
+      "assetPath": "media/nat-private-public.svg",
+      "alt": {
+        "en": "A private LAN translated through a NAT router to the public Internet",
+        "ar": "شبكة محلية خاصة تُترجم عبر موجه NAT إلى الإنترنت العام"
+      },
+      "caption": {
+        "en": "Private addresses are translated to a public address by NAT",
+        "ar": "تُترجم العناوين الخاصة إلى عنوان عام بواسطة NAT"
+      },
+      "author": "Networking Fundamentals project",
+      "sourceUrl": "",
+      "license": "Internal project asset",
+      "licenseUrl": "",
+      "attribution": "Internal project asset; original SVG diagram.",
+      "verificationDate": "2026-12-26",
+      "dimensions": {
+        "width": 640,
+        "height": 340
+      },
+      "fileSize": 2922,
+      "sha256": "399a1a99d63323d27ca17a4c2b2a2c16dd6e85a2f17fbc705cdc7deba3295fe1"
+    },
+    {
+      "mediaId": "img-006",
+      "lessonId": "lesson-01-01",
+      "filename": "network-diagram.svg",
+      "assetPath": "media/network-diagram.svg",
+      "alt": {
+        "en": "Two computers connected through a central switch",
+        "ar": "حاسوبان متصلان عبر مبدل مركزي"
+      },
+      "caption": {
+        "en": "Two nodes connected by a switch",
+        "ar": "عقدتان متصلتان عبر مبدل"
+      },
+      "author": "Networking Fundamentals project",
+      "sourceUrl": "",
+      "license": "Internal project asset",
+      "licenseUrl": "",
+      "attribution": "Internal project asset; original SVG diagram.",
+      "verificationDate": "2026-12-26",
+      "dimensions": {
+        "width": 640,
+        "height": 360
+      },
+      "fileSize": 1198,
+      "sha256": "e4101bfd2cdcfbeda1f4eb5f8689a2e78cfc4538ff8b18a5356cc837c6d91454"
+    },
+    {
+      "mediaId": "img-007",
+      "lessonId": "lesson-04-02",
+      "filename": "routing-longest-prefix.svg",
+      "assetPath": "media/routing-longest-prefix.svg",
+      "alt": {
+        "en": "A router choosing the longest matching prefix from its routing table",
+        "ar": "موجه يختار أطول بادئة مطابقة من جدول التوجيه"
+      },
+      "caption": {
+        "en": "Longest prefix match sends 10.1.2.3 via the /8 route instead of the default route",
+        "ar": "يرسل أطول تطابق بادئة العنوان 10.1.2.3 عبر المسار /8 بدلًا من المسار الافتراضي"
+      },
+      "author": "Networking Fundamentals project",
+      "sourceUrl": "",
+      "license": "Internal project asset",
+      "licenseUrl": "",
+      "attribution": "Internal project asset; original SVG diagram.",
+      "verificationDate": "2026-12-26",
+      "dimensions": {
+        "width": 640,
+        "height": 360
+      },
+      "fileSize": 3323,
+      "sha256": "dd828bebdd7de341861e945f4ead4fc2669ecfe8c62392350a4ce71f9e382c5b"
+    },
+    {
+      "mediaId": "img-008",
+      "lessonId": "lesson-03-01",
+      "filename": "subnet-mask.svg",
+      "assetPath": "media/subnet-mask.svg",
+      "alt": {
+        "en": "A /24 subnet mask splitting an IPv4 address into 24 network bits and 8 host bits",
+        "ar": "قناع شبكة فرعية /24 يقسم عنوان IPv4 إلى 24 بت شبكة و8 بتات مضيف"
+      },
+      "caption": {
+        "en": "The /24 mask boundary and how the network address is found",
+        "ar": "حد القناع /24 وكيفية إيجاد عنوان الشبكة"
+      },
+      "author": "Networking Fundamentals project",
+      "sourceUrl": "",
+      "license": "Internal project asset",
+      "licenseUrl": "",
+      "attribution": "Internal project asset; original SVG diagram.",
+      "verificationDate": "2026-12-26",
+      "dimensions": {
+        "width": 640,
+        "height": 320
+      },
+      "fileSize": 2558,
+      "sha256": "7de4e58c497bb5c65eb4d643ab3176cd49abb2055eb77e41fd82c5a65746ba5b"
+    },
+    {
+      "mediaId": "img-009",
+      "lessonId": "lesson-04-01",
+      "filename": "switch-mac-learning.svg",
+      "assetPath": "media/switch-mac-learning.svg",
+      "alt": {
+        "en": "A switch learning source MAC addresses and flooding a frame with an unknown destination MAC",
+        "ar": "مبدل يتعلم عناوين MAC المصدرية ويبث إطارًا بعنوان MAC وجهة غير معروف"
+      },
+      "caption": {
+        "en": "MAC learning and unknown-destination flooding",
+        "ar": "تعلم عناوين MAC وبث الإطار إلى وجهة غير معروفة"
+      },
+      "author": "Networking Fundamentals project",
+      "sourceUrl": "",
+      "license": "Internal project asset",
+      "licenseUrl": "",
+      "attribution": "Internal project asset; original SVG diagram.",
+      "verificationDate": "2026-12-26",
+      "dimensions": {
+        "width": 640,
+        "height": 360
+      },
+      "fileSize": 3358,
+      "sha256": "a715408d4c946345312b7f3d76a841e6e14426eb5bdd04e8b5d8d0390f3cdb55"
+    },
+    {
+      "mediaId": "img-010",
+      "lessonId": "lesson-01-02",
+      "filename": "topologies-comparison.svg",
+      "assetPath": "media/topologies-comparison.svg",
+      "alt": {
+        "en": "Star, bus, ring, and partial mesh network topology diagrams",
+        "ar": "رسوم توضيحية لطوبولوجيات النجمة والناقل والحلقة والشبكة المتداخلة الجزئية"
+      },
+      "caption": {
+        "en": "Comparing star, bus, ring, and partial mesh topologies",
+        "ar": "مقارنة طوبولوجيات النجمة والناقل والحلقة والشبكة المتداخلة الجزئية"
+      },
+      "author": "Networking Fundamentals project",
+      "sourceUrl": "",
+      "license": "Internal project asset",
+      "licenseUrl": "",
+      "attribution": "Internal project asset; original SVG diagram.",
+      "verificationDate": "2026-12-26",
+      "dimensions": {
+        "width": 640,
+        "height": 430
+      },
+      "fileSize": 6176,
+      "sha256": "d287cdc3d20750d706f08d47f8b3400e36c08e2ee05e24d25caa313142fb13a6"
+    },
+    {
+      "mediaId": "img-011",
+      "lessonId": "lesson-06-02",
+      "filename": "troubleshooting-flow.svg",
+      "assetPath": "media/troubleshooting-flow.svg",
+      "alt": {
+        "en": "Six-step troubleshooting method from defining the problem to documenting the result",
+        "ar": "منهجية استكشاف أخطاء من ست خطوات تبدأ بتحديد المشكلة وتنتهي بتوثيق النتيجة"
+      },
+      "caption": {
+        "en": "Six troubleshooting steps with a no-internet example",
+        "ar": "ست خطوات لاكتشاف الأخطاء مع مثال انقطاع الإنترنت"
+      },
+      "author": "Networking Fundamentals project",
+      "sourceUrl": "",
+      "license": "Internal project asset",
+      "licenseUrl": "",
+      "attribution": "Internal project asset; original SVG diagram.",
+      "verificationDate": "2026-12-26",
+      "dimensions": {
+        "width": 640,
+        "height": 390
+      },
+      "fileSize": 3669,
+      "sha256": "62b2e32b8391b58978dba4d53ba1b65f39b4ecd9539a1a2c59db4e128e44e9ae"
+    },
+    {
+      "mediaId": "img-012",
+      "lessonId": "lesson-03-02",
+      "filename": "vlsm-plan.svg",
+      "assetPath": "media/vlsm-plan.svg",
+      "alt": {
+        "en": "A /24 block split with VLSM into a /26 for 50 hosts and a /28 for 10 hosts",
+        "ar": "كتلة /24 مقسمة باستخدام VLSM إلى /26 لخمسين مضيفًا و/28 لعشرة مضيفين"
+      },
+      "caption": {
+        "en": "VLSM allocation example from 192.168.1.0/24",
+        "ar": "مثال تخصيص VLSM من 192.168.1.0/24"
+      },
+      "author": "Networking Fundamentals project",
+      "sourceUrl": "",
+      "license": "Internal project asset",
+      "licenseUrl": "",
+      "attribution": "Internal project asset; original SVG diagram.",
+      "verificationDate": "2026-12-26",
+      "dimensions": {
+        "width": 640,
+        "height": 340
+      },
+      "fileSize": 2358,
+      "sha256": "49dda0fd7ff03adafb060fcd415317a58edae007eaf71e53f692754e9ad197a1"
+    },
+    {
+      "mediaId": "img-013",
+      "lessonId": "lesson-01-01",
+      "filename": "access-point-wireless.jpg",
+      "assetPath": "media/access-point-wireless.jpg",
+      "alt": {
+        "en": "A wireless access point mounted on a wall inside a building",
+        "ar": "مثبت نقطة وصول لاسلكي على جدار داخل مبنى"
+      },
+      "caption": {
+        "en": "A wireless access point provides Wi-Fi coverage in a building",
+        "ar": "توفر نقطة وصول لاسلكي تغطية Wi-Fi داخل المبنى"
+      },
+      "author": "Rodrigo César",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Access-point-wireless.jpg",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "Photo by Rodrigo César via Wikimedia Commons, licensed under Public domain.",
+      "verificationDate": "2026-12-26",
+      "dimensions": {
+        "width": 960,
+        "height": 720
+      },
+      "fileSize": 97102,
+      "sha256": "e8919ea71c3bd1a2715c60cc56bda65256716ab62b59cca8b96032aaa7dd14c8"
+    },
+    {
+      "mediaId": "img-014",
+      "lessonId": "lesson-01-01",
+      "filename": "biconic-fiber-optic-connector.jpg",
+      "assetPath": "media/biconic-fiber-optic-connector.jpg",
+      "alt": {
+        "en": "Biconic fiber optic connectors",
+        "ar": "ملحقات ألياف ضوئية بكونيك"
+      },
+      "caption": {
+        "en": "Biconic fiber optic connectors for high-speed fiber links",
+        "ar": "ملحقات ألياف ضوئية بكونيك لاتصالات سريعة عبر الألياف"
+      },
+      "author": "Anthonya",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Biconic_Fiber_Optic_Connector.jpg",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "Photo by Anthonya via Wikimedia Commons, licensed under CC0.",
+      "verificationDate": "2026-12-26",
+      "dimensions": {
+        "width": 960,
+        "height": 802
+      },
+      "fileSize": 94385,
+      "sha256": "b6a0040694638008552a5188a6ad2c1cd2aecd55abe5b5c9088c8d14de041022"
+    },
+    {
+      "mediaId": "img-015",
+      "lessonId": "lesson-04-01",
+      "filename": "network-switches.jpg",
+      "assetPath": "media/network-switches.jpg",
+      "alt": {
+        "en": "Two network switches connected with CAT5 cables",
+        "ar": "مبدلتان للشبكة مرتبطتان بكابلات CAT5"
+      },
+      "caption": {
+        "en": "Two network switches connected with CAT5 cables",
+        "ar": "مبدلتان للشبكة مرتبطتان بكابلات CAT5"
+      },
+      "author": "ShakataGaNa",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Network_switches.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "attribution": "Photo by ShakataGaNa via Wikimedia Commons, licensed under CC BY-SA 3.0.",
+      "verificationDate": "2026-12-26",
+      "dimensions": {
+        "width": 960,
+        "height": 638
+      },
+      "fileSize": 129306,
+      "sha256": "05889529c3858e990133a807525b50a7ba95f6924b700028e654b410d47ee543"
+    },
+    {
+      "mediaId": "img-016",
+      "lessonId": "lesson-04-01",
+      "filename": "network-cables-and-switch.jpg",
+      "assetPath": "media/network-cables-and-switch.jpg",
+      "alt": {
+        "en": "Network cables connected to a switch",
+        "ar": "كابلات شبكة مرتبطة بمبدل"
+      },
+      "caption": {
+        "en": "Network cables connected to a switch",
+        "ar": "كابلات شبكة مرتبطة بمبدل"
+      },
+      "author": "ProjectManhattan",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Network_cables_and_switch.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "attribution": "Photo by ProjectManhattan via Wikimedia Commons, licensed under CC BY-SA 3.0.",
+      "verificationDate": "2026-12-26",
+      "dimensions": {
+        "width": 960,
+        "height": 540
+      },
+      "fileSize": 140559,
+      "sha256": "5f93549d5d3b14fcc09c5b7394e7e3069d48f7d7ef51db0137315bdba44a3231"
+    },
+    {
+      "mediaId": "img-017",
+      "lessonId": "lesson-04-01",
+      "filename": "network-switch-in-panel.jpg",
+      "assetPath": "media/network-switch-in-panel.jpg",
+      "alt": {
+        "en": "A network switch in a network panel",
+        "ar": "مبدل شبكة في لوحة شبكة"
+      },
+      "caption": {
+        "en": "A network switch in a network panel",
+        "ar": "مبدل شبكة في لوحة شبكة"
+      },
+      "author": "Jemimus",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Network_switch_in_panel_-_IMG_1968.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "attribution": "Photo by Jemimus via Wikimedia Commons, licensed under CC BY 2.0.",
+      "verificationDate": "2026-12-26",
+      "dimensions": {
+        "width": 960,
+        "height": 1280
+      },
+      "fileSize": 203239,
+      "sha256": "4a89a51989c1011153152f3033b5af015b9036f3849f2f4028e6c0bd3965b768"
+    },
+    {
+      "mediaId": "img-018",
+      "lessonId": "lesson-04-01",
+      "filename": "cat7-cable-markings.jpg",
+      "assetPath": "media/cat7-cable-markings.jpg",
+      "alt": {
+        "en": "Cat 7 network cable with visible markings",
+        "ar": "كابل شبكة من فئة Cat 7 مع علامات مرئية"
+      },
+      "caption": {
+        "en": "Cat 7 network cable with visible markings",
+        "ar": "كابل شبكة من فئة Cat 7 مع علامات مرئية"
+      },
+      "author": "Phiarc",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cat_7_Network_Cable_Markings.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "attribution": "Photo by Phiarc via Wikimedia Commons, licensed under CC BY-SA 4.0.",
+      "verificationDate": "2026-12-26",
+      "dimensions": {
+        "width": 960,
+        "height": 250
+      },
+      "fileSize": 70511,
+      "sha256": "5eed39adee753f59fff680577878c781b9547755381f94c18deac3309303ea6b"
+    },
+    {
+      "mediaId": "img-019",
+      "lessonId": "lesson-04-01",
+      "filename": "ethernet-connector.webp",
+      "assetPath": "media/ethernet-connector.webp",
+      "alt": {
+        "en": "Ethernet connector",
+        "ar": "محول إي نت"
+      },
+      "caption": {
+        "en": "Ethernet connector",
+        "ar": "محول إي نت"
+      },
+      "author": "Wikideas1",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ethernet_connector.webp",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "Photo by Wikideas1 via Wikimedia Commons, licensed under CC0.",
+      "verificationDate": "2026-12-26",
+      "dimensions": {
+        "width": 960,
+        "height": 561
+      },
+      "fileSize": 41704,
+      "sha256": "d2302c2c67c15e4e1fc2a2fd372f4b7e94b0af2837a622b1b9753b44c878b83d"
+    },
+    {
+      "mediaId": "img-020",
+      "lessonId": "lesson-04-02",
+      "filename": "rackmount-ethernet-switches.jpg",
+      "assetPath": "media/rackmount-ethernet-switches.jpg",
+      "alt": {
+        "en": "Managed Gigabit Ethernet rackmount switches connected to patch panels",
+        "ar": "مبدلات جيجابيت الإنترنت بكابلة رقمية بجانب لوحات تركيب"
+      },
+      "caption": {
+        "en": "Managed Gigabit Ethernet rackmount switches connected to patch panels in a 19-inch rack",
+        "ar": "مبدلات جيجابيت الإنترنت بكابلة رقمية بجانب لوحات تركيب في جدار 19 إنch"
+      },
+      "author": "Dsimic",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:19-inch_rackmount_Ethernet_switches_and_patch_panels.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "attribution": "Photo by Dsimic via Wikimedia Commons, licensed under CC BY-SA 4.0.",
+      "verificationDate": "2026-12-26",
+      "dimensions": {
+        "width": 960,
+        "height": 720
+      },
+      "fileSize": 185289,
+      "sha256": "135808064e97cae0e78c6bae7d2a9dd16e146ef2ebbc93b6c704fdedc4f5e8dd"
+    },
+    {
+      "mediaId": "img-021",
+      "lessonId": "lesson-04-02",
+      "filename": "servers-in-a-rack.jpg",
+      "assetPath": "media/servers-in-a-rack.jpg",
+      "alt": {
+        "en": "Servers installed in a rack",
+        "ar": "خوادم مركبة في جدار"
+      },
+      "caption": {
+        "en": "Servers installed in a rack",
+        "ar": "خوادم مركبة في جدار"
+      },
+      "author": "Abigor",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Servers_in_a_Rack.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "attribution": "Photo by Abigor via Wikimedia Commons, licensed under CC BY-SA 3.0.",
+      "verificationDate": "2026-12-26",
+      "dimensions": {
+        "width": 960,
+        "height": 1443
+      },
+      "fileSize": 324879,
+      "sha256": "71fe89001cf69b0842c3caac16bc6008c9a75be50fc6bd6fa560b981d78e3cc1"
+    },
+    {
+      "mediaId": "vid-001",
+      "lessonId": "lesson-04-01",
+      "provider": "youtube",
+      "videoId": "9eH16Fxeb9o",
+      "canonicalUrl": "https://www.youtube.com/watch?v=9eH16Fxeb9o",
+      "title": "What is a SWITCH? // FREE CCNA // Day 1",
+      "creator": "NetworkChuck",
+      "thumbnailUrl": "https://i.ytimg.com/vi/9eH16Fxeb9o/hqdefault.jpg",
+      "language": "en",
+      "duration": null,
+      "publicationDate": null,
+      "embeddingAvailability": true,
+      "playbackVerification": "not verified (external YouTube; download prohibited by license)",
+      "externalFallbackUrl": "https://www.youtube.com/watch?v=9eH16Fxeb9o"
+    },
+    {
+      "mediaId": "vid-002",
+      "lessonId": "lesson-01-01",
+      "provider": "youtube",
+      "videoId": "G7aVKgGUe9c",
+      "canonicalUrl": "https://www.youtube.com/watch?v=G7aVKgGUe9c",
+      "title": "Understanding the OSI Model - CompTIA Network+ N10-007 - 1.2",
+      "creator": "Professor Messer",
+      "thumbnailUrl": "https://i.ytimg.com/vi/G7aVKgGUe9c/hqdefault.jpg",
+      "language": "en",
+      "duration": null,
+      "publicationDate": null,
+      "embeddingAvailability": true,
+      "playbackVerification": "not verified (external YouTube; download prohibited by license)",
+      "externalFallbackUrl": "https://www.youtube.com/watch?v=G7aVKgGUe9c"
+    },
+    {
+      "mediaId": "vid-003",
+      "lessonId": "lesson-05-01",
+      "provider": "youtube",
+      "videoId": "b7fiXM3vO18",
+      "canonicalUrl": "https://www.youtube.com/watch?v=b7fiXM3vO18",
+      "title": "DHCP - CompTIA Network+ N10-009 - 3.4",
+      "creator": "Professor Messer",
+      "thumbnailUrl": "https://i.ytimg.com/vi/b7fiXM3vO18/hqdefault.jpg",
+      "language": "en",
+      "duration": null,
+      "publicationDate": null,
+      "embeddingAvailability": true,
+      "playbackVerification": "not verified (external YouTube; download prohibited by license)",
+      "externalFallbackUrl": "https://www.youtube.com/watch?v=b7fiXM3vO18"
+    },
+    {
+      "mediaId": "vid-004",
+      "lessonId": "lesson-06-01",
+      "provider": "youtube",
+      "videoId": "03C6r-He-14",
+      "canonicalUrl": "https://www.youtube.com/watch?v=03C6r-He-14",
+      "title": "Basic Steps to Secure Your Network | Cisco Small Business Security Guide",
+      "creator": "Cisco",
+      "thumbnailUrl": "https://i.ytimg.com/vi/03C6r-He-14/hqdefault.jpg",
+      "language": "en",
+      "duration": null,
+      "publicationDate": null,
+      "embeddingAvailability": true,
+      "playbackVerification": "not verified (external YouTube; download prohibited by license)",
+      "externalFallbackUrl": "https://www.youtube.com/watch?v=03C6r-He-14"
+    }
+  ]
+}

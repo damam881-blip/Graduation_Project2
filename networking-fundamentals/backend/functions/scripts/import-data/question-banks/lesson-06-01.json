@@ -1,0 +1,461 @@
+{
+  "quizId": "quiz-c06-l01",
+  "questions": [
+    {
+      "questionId": "q001",
+      "type": "mcq",
+      "prompt": {
+        "en": "Which of the following is identified as a common security threat in the lesson?",
+        "ar": "أي مما يلي يُعد تهديدًا أمنيًا شائعًا وفقًا للدرس؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "Phishing",
+            "ar": "التصيد"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "Data backup",
+            "ar": "النسخ الاحتياطي للبيانات"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "Network monitoring",
+            "ar": "مراقبة الشبكة"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "Phishing is one of the common threats listed in the lesson.",
+        "ar": "التصيد أحد التهديدات الشائعة المذكورة في الدرس."
+      },
+      "difficulty": "easy",
+      "sourceRef": "lesson-06-01/sec-01"
+    },
+    {
+      "questionId": "q002",
+      "type": "mcq",
+      "prompt": {
+        "en": "Which combination contains only threats mentioned in the lesson?",
+        "ar": "أي مجموعة تحتوي فقط على تهديدات مذكورة في الدرس؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "Malware, phishing, and weak credentials",
+            "ar": "البرمجيات الخبيثة والتصيد وبيانات الاعتماد الضعيفة"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "Patching, monitoring, and backups",
+            "ar": "التحديثات والمراقبة والنسخ الاحتياطي"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "MFA, segmentation, and least privilege",
+            "ar": "المصادقة متعددة العوامل والتقسيم وأقل صلاحية"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "The lesson identifies malware, phishing, and weak or reused credentials as common threats.",
+        "ar": "يحدد الدرس البرمجيات الخبيثة والتصيد وبيانات الاعتماد الضعيفة أو المعاد استخدامها كتهديدات شائعة."
+      },
+      "difficulty": "easy",
+      "sourceRef": "lesson-06-01/sec-01"
+    },
+    {
+      "questionId": "q003",
+      "type": "mcq",
+      "prompt": {
+        "en": "What is the security objective of protecting confidentiality, integrity, and availability?",
+        "ar": "ما الهدف الأمني من حماية السرية والسلامة والتوافر؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "Protecting information and services across these three properties",
+            "ar": "حماية المعلومات والخدمات من خلال هذه الخصائص الثلاث"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "Increasing the number of user accounts",
+            "ar": "زيادة عدد حسابات المستخدمين"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "Replacing all network devices",
+            "ar": "استبدال جميع أجهزة الشبكة"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "The lesson states that security aims to protect confidentiality, integrity, and availability.",
+        "ar": "يوضح الدرس أن الأمن يهدف إلى حماية السرية والسلامة والتوافر."
+      },
+      "difficulty": "medium",
+      "sourceRef": "lesson-06-01/sec-01"
+    },
+    {
+      "questionId": "q004",
+      "type": "mcq",
+      "prompt": {
+        "en": "An employee receives an unexpected email using a domain that looks almost identical to a trusted organization's domain. What threat does this suggest?",
+        "ar": "استلم موظف بريدًا إلكترونيًا غير متوقع يستخدم نطاقًا يشبه إلى حد كبير نطاق مؤسسة موثوقة. إلى أي تهديد يشير ذلك؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "Phishing",
+            "ar": "التصيد"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "Network segmentation",
+            "ar": "تقسيم الشبكة"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "Data backup",
+            "ar": "النسخ الاحتياطي للبيانات"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "The lesson describes phishing emails that may use lookalike domains and urgent language.",
+        "ar": "يصف الدرس رسائل التصيد التي قد تستخدم نطاقات مشابهة ولغة تستعجل المستخدم."
+      },
+      "difficulty": "medium",
+      "sourceRef": "lesson-06-01/sec-02"
+    },
+    {
+      "questionId": "q005",
+      "type": "mcq",
+      "prompt": {
+        "en": "A suspicious email pressures a user to act immediately. What should the user do before trusting the message?",
+        "ar": "تضغط رسالة بريد مشبوهة على المستخدم للتصرف فورًا. ماذا ينبغي أن يفعل قبل الوثوق بالرسالة؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "Verify the sender",
+            "ar": "التحقق من هوية المرسل"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "Enter credentials immediately",
+            "ar": "إدخال بيانات الاعتماد فورًا"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "Forward the message to everyone",
+            "ar": "إعادة توجيه الرسالة إلى الجميع"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "The lesson recommends verifying the sender when dealing with a possible phishing email.",
+        "ar": "يوصي الدرس بالتحقق من المرسل عند التعامل مع رسالة قد تكون تصيدًا."
+      },
+      "difficulty": "easy",
+      "sourceRef": "lesson-06-01/sec-02"
+    },
+    {
+      "questionId": "q006",
+      "type": "mcq",
+      "prompt": {
+        "en": "What can a user do to inspect a suspicious link before opening it?",
+        "ar": "ماذا يمكن للمستخدم أن يفعل لفحص رابط مشبوه قبل فتحه؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "Hover over the link to inspect it",
+            "ar": "تمرير المؤشر فوق الرابط لفحصه"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "Enter the account password first",
+            "ar": "إدخال كلمة مرور الحساب أولًا"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "Disable all security controls",
+            "ar": "تعطيل جميع وسائل الحماية"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "The lesson advises hovering over links as part of checking a possible phishing email.",
+        "ar": "ينصح الدرس بتمرير المؤشر فوق الروابط كجزء من فحص رسالة تصيد محتملة."
+      },
+      "difficulty": "easy",
+      "sourceRef": "lesson-06-01/sec-02"
+    },
+    {
+      "questionId": "q007",
+      "type": "mcq",
+      "prompt": {
+        "en": "An unexpected message asks a user to sign in through a link. What does the lesson advise?",
+        "ar": "تطلب رسالة غير متوقعة من المستخدم تسجيل الدخول عبر رابط. بماذا ينصح الدرس؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "Never enter credentials from an unexpected message",
+            "ar": "عدم إدخال بيانات الاعتماد من رسالة غير متوقعة"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "Enter credentials if the message uses urgent language",
+            "ar": "إدخال بيانات الاعتماد إذا استخدمت الرسالة لغة مستعجلة"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "Trust the link if its name looks familiar",
+            "ar": "الثقة بالرابط إذا بدا اسمه مألوفًا"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "The lesson explicitly advises never entering credentials from an unexpected message.",
+        "ar": "ينصح الدرس صراحة بعدم إدخال بيانات الاعتماد من رسالة غير متوقعة."
+      },
+      "difficulty": "medium",
+      "sourceRef": "lesson-06-01/sec-02"
+    },
+    {
+      "questionId": "q008",
+      "type": "mcq",
+      "prompt": {
+        "en": "Which practice is specifically included in defense in depth?",
+        "ar": "أي ممارسة مذكورة تحديدًا ضمن الدفاع متعدد الطبقات؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "Multi-factor authentication",
+            "ar": "المصادقة متعددة العوامل"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "Reusing the same password everywhere",
+            "ar": "إعادة استخدام كلمة المرور نفسها في كل مكان"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "Disabling monitoring",
+            "ar": "تعطيل المراقبة"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "Multi-factor authentication is one of the protective measures listed in defense in depth.",
+        "ar": "المصادقة متعددة العوامل إحدى وسائل الحماية المذكورة ضمن الدفاع متعدد الطبقات."
+      },
+      "difficulty": "easy",
+      "sourceRef": "lesson-06-01/sec-03"
+    },
+    {
+      "questionId": "q009",
+      "type": "mcq",
+      "prompt": {
+        "en": "What does the principle of least privilege mean in the context of the lesson?",
+        "ar": "ماذا يعني مبدأ أقل صلاحية في سياق الدرس؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "Using the least privilege as a security measure",
+            "ar": "استخدام مبدأ أقل صلاحية كإجراء أمني"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "Giving every user unlimited access",
+            "ar": "منح كل مستخدم صلاحيات غير محدودة"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "Removing all user accounts",
+            "ar": "حذف جميع حسابات المستخدمين"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "Least privilege is listed as one of the measures combined in a defense-in-depth strategy.",
+        "ar": "يُذكر مبدأ أقل صلاحية ضمن الإجراءات التي تجمعها استراتيجية الدفاع متعدد الطبقات."
+      },
+      "difficulty": "medium",
+      "sourceRef": "lesson-06-01/sec-03"
+    },
+    {
+      "questionId": "q010",
+      "type": "mcq",
+      "prompt": {
+        "en": "Which combination contains only measures listed as part of defense in depth?",
+        "ar": "أي مجموعة تحتوي فقط على إجراءات مذكورة ضمن الدفاع متعدد الطبقات؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "Patching, segmentation, and monitoring",
+            "ar": "التحديثات والتقسيم والمراقبة"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "Weak passwords, reused credentials, and disabling updates",
+            "ar": "كلمات المرور الضعيفة وإعادة استخدام بيانات الاعتماد وتعطيل التحديثات"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "Phishing, malware, and urgent messages",
+            "ar": "التصيد والبرمجيات الخبيثة والرسائل المستعجلة"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "Patching, segmentation, and monitoring are all included in the lesson's defense-in-depth measures.",
+        "ar": "التحديثات والتقسيم والمراقبة كلها ضمن إجراءات الدفاع متعدد الطبقات المذكورة في الدرس."
+      },
+      "difficulty": "medium",
+      "sourceRef": "lesson-06-01/sec-03"
+    },
+    {
+      "questionId": "q011",
+      "type": "mcq",
+      "prompt": {
+        "en": "Why does defense in depth combine several different security measures?",
+        "ar": "لماذا يجمع الدفاع متعدد الطبقات عدة إجراءات أمنية مختلفة؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "So that one failure is not enough to compromise protection",
+            "ar": "حتى لا يكون فشل إجراء واحد كافيًا لإضعاف الحماية"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "So that security monitoring is no longer needed",
+            "ar": "حتى لا تعود هناك حاجة إلى المراقبة الأمنية"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "So that every user receives unlimited privileges",
+            "ar": "حتى يحصل كل مستخدم على صلاحيات غير محدودة"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "The lesson explains that combining multiple defenses means one failure is not enough.",
+        "ar": "يوضح الدرس أن الجمع بين وسائل دفاع متعددة يجعل فشل إجراء واحد غير كافٍ."
+      },
+      "difficulty": "hard",
+      "sourceRef": "lesson-06-01/sec-03"
+    },
+    {
+      "questionId": "q012",
+      "type": "mcq",
+      "prompt": {
+        "en": "An organization wants to reduce the risk of phishing and avoid relying on a single security control. Which response best follows the lesson?",
+        "ar": "تريد مؤسسة تقليل مخاطر التصيد وتجنب الاعتماد على وسيلة حماية واحدة. أي استجابة تتبع الدرس بشكل أفضل؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "Verify suspicious senders and links, and combine patching, MFA, least privilege, segmentation, monitoring, and tested backups",
+            "ar": "التحقق من المرسلين والروابط المشبوهة، والجمع بين التحديثات والمصادقة متعددة العوامل وأقل صلاحية والتقسيم والمراقبة والنسخ الاحتياطي المختبر"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "Trust urgent emails and rely on one firewall only",
+            "ar": "الثقة بالرسائل المستعجلة والاعتماد على جدار ناري واحد فقط"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "Reuse credentials and disable security updates",
+            "ar": "إعادة استخدام بيانات الاعتماد وتعطيل تحديثات الأمان"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "The lesson recommends checking suspicious messages and combining several security measures so one failure is not enough.",
+        "ar": "يوصي الدرس بفحص الرسائل المشبوهة والجمع بين عدة إجراءات أمنية حتى لا يكون فشل إجراء واحد كافيًا."
+      },
+      "difficulty": "hard",
+      "sourceRef": "lesson-06-01/sec-02"
+    }
+  ]
+}

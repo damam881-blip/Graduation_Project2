@@ -26,6 +26,8 @@ servers:
   - url: http://LAPTOP_LAN_IP:5001/demo-networking-p1/us-central1
     description: Same emulator reached from the Android device over the LAN (N7)
 tags:
+  - name: Assessment
+    description: Checkpoint, quiz lifecycle, and student progress
   - name: System
     description: Public operational endpoints
   - name: Auth
@@ -35,6 +37,163 @@ tags:
   - name: Authorization
     description: Role-gated demonstration endpoints
 paths:
+  /submitCheckpointAnswer:
+    post:
+      tags: [Assessment]
+      operationId: submitCheckpointAnswer
+      description: "POST-only. Unsupported methods return 405 METHOD_NOT_SUPPORTED with Allow: POST."
+      security: [{bearerAuth: []}]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: "#/components/schemas/CheckpointAnswerRequest"}
+      responses:
+        "200":
+          description: Checkpoint result; incorrect is a normal result and explanation exists only when correct
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/CheckpointAnswerResponse"}
+        "400": {$ref: "#/components/responses/BadRequest"}
+        "401": {$ref: "#/components/responses/Unauthorized"}
+        "403": {$ref: "#/components/responses/Forbidden"}
+        "404": {$ref: "#/components/responses/NotFound"}
+        "409": {$ref: "#/components/responses/Conflict"}
+        "405": {$ref: "#/components/responses/MethodNotSupported"}
+        "503": {$ref: "#/components/responses/ServiceUnavailable"}
+  /startQuiz:
+    post:
+      tags: [Assessment]
+      operationId: startQuiz
+      description: "POST-only. Unsupported methods return 405 METHOD_NOT_SUPPORTED with Allow: POST."
+      security: [{bearerAuth: []}]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: "#/components/schemas/StartQuizRequest"}
+      responses:
+        "200":
+          description: Created or resumed attempt; first question only
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/StartQuizResponse"}
+        "400": {$ref: "#/components/responses/BadRequest"}
+        "401": {$ref: "#/components/responses/Unauthorized"}
+        "403": {$ref: "#/components/responses/Forbidden"}
+        "404": {$ref: "#/components/responses/NotFound"}
+        "409": {$ref: "#/components/responses/Conflict"}
+        "405": {$ref: "#/components/responses/MethodNotSupported"}
+        "503": {$ref: "#/components/responses/ServiceUnavailable"}
+  /getQuizStatus:
+    get:
+      tags: [Assessment]
+      operationId: getQuizStatus
+      description: "GET-only. Unsupported methods return 405 METHOD_NOT_ALLOWED with Allow: GET."
+      security: [{bearerAuth: []}]
+      parameters:
+        - {name: quizId, in: query, required: true, schema: {type: string}}
+        - {name: questionIndex, in: query, required: false, schema: {type: integer, minimum: 0}}
+      responses:
+        "200":
+          description: Requested question from fixed draw only; no answer key or explanation
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/QuizStatusResponse"}
+        "400": {$ref: "#/components/responses/BadRequest"}
+        "401": {$ref: "#/components/responses/Unauthorized"}
+        "403": {$ref: "#/components/responses/Forbidden"}
+        "404": {$ref: "#/components/responses/NotFound"}
+        "409": {$ref: "#/components/responses/Conflict"}
+        "405": {$ref: "#/components/responses/MethodNotAllowed"}
+        "503": {$ref: "#/components/responses/ServiceUnavailable"}
+  /saveQuizAnswer:
+    post:
+      tags: [Assessment]
+      operationId: saveQuizAnswer
+      description: "POST-only. Unsupported methods return 405 METHOD_NOT_SUPPORTED with Allow: POST."
+      security: [{bearerAuth: []}]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: "#/components/schemas/SaveQuizAnswerRequest"}
+      responses:
+        "200":
+          description: Server-acknowledged answer and next revision
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/SaveQuizAnswerResponse"}
+        "400": {$ref: "#/components/responses/BadRequest"}
+        "401": {$ref: "#/components/responses/Unauthorized"}
+        "403": {$ref: "#/components/responses/Forbidden"}
+        "404": {$ref: "#/components/responses/NotFound"}
+        "409": {$ref: "#/components/responses/Conflict"}
+        "405": {$ref: "#/components/responses/MethodNotSupported"}
+        "503": {$ref: "#/components/responses/ServiceUnavailable"}
+  /finishQuiz:
+    post:
+      tags: [Assessment]
+      operationId: finishQuiz
+      description: "POST-only. Unsupported methods return 405 METHOD_NOT_SUPPORTED with Allow: POST."
+      security: [{bearerAuth: []}]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: "#/components/schemas/FinishQuizRequest"}
+      responses:
+        "200":
+          description: Final grade; review is available only after grading; updates are atomic
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/FinishQuizResponse"}
+        "400": {$ref: "#/components/responses/BadRequest"}
+        "401": {$ref: "#/components/responses/Unauthorized"}
+        "403": {$ref: "#/components/responses/Forbidden"}
+        "404": {$ref: "#/components/responses/NotFound"}
+        "409": {$ref: "#/components/responses/Conflict"}
+        "405": {$ref: "#/components/responses/MethodNotSupported"}
+        "503": {$ref: "#/components/responses/ServiceUnavailable"}
+  /getStudentProgress:
+    get:
+      tags: [Assessment]
+      operationId: getStudentProgress
+      description: "GET-only. Unsupported methods return 405 METHOD_NOT_ALLOWED with Allow: GET."
+      security: [{bearerAuth: []}]
+      responses:
+        "200":
+          description: Progress for authenticated caller only
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/StudentProgressResponse"}
+        "401": {$ref: "#/components/responses/Unauthorized"}
+        "403": {$ref: "#/components/responses/Forbidden"}
+        "405": {$ref: "#/components/responses/MethodNotAllowed"}
+        "503": {$ref: "#/components/responses/ServiceUnavailable"}
+  /invokeAi:
+    post:
+      tags: [AI]
+      operationId: invokeAi
+      description: "POST-only trusted proxy to the local approved-content AI tutor. Blocks while a quiz is active, enforces content version and course access, rate-limits per student, and degrades to 503 when the local AI service is unavailable. Unsupported methods return 405 METHOD_NOT_SUPPORTED with Allow: POST."
+      security: [{bearerAuth: []}]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: "#/components/schemas/AiChatRequest"}
+      responses:
+        "200":
+          description: Grounded answer with approved-content citations, or an honest ungrounded reply
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/AiChatResponse"}
+        "400": {$ref: "#/components/responses/BadRequest"}
+        "401": {$ref: "#/components/responses/Unauthorized"}
+        "403": {$ref: "#/components/responses/Forbidden"}
+        "405": {$ref: "#/components/responses/MethodNotSupported"}
+        "409": {$ref: "#/components/responses/Conflict"}
+        "503": {$ref: "#/components/responses/ServiceUnavailable"}
   /health:
     get:
       tags: [System]
@@ -246,6 +405,320 @@ components:
         `Authorization: Bearer <idToken>` and must never send a UID or role
         in the query string or in custom headers.
   schemas:
+    CheckpointAnswerRequest:
+      type: object
+      required: [checkpointId, lessonId, selectedOptionId, idempotencyKey]
+      additionalProperties: false
+      properties:
+        checkpointId: {type: string}
+        lessonId: {type: string}
+        selectedOptionId: {type: string}
+        idempotencyKey: {type: string, format: uuid, pattern: '^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$'}
+    QuizMutationRequest:
+      type: object
+      required: [quizId, idempotencyKey]
+      additionalProperties: false
+      properties:
+        quizId: {type: string}
+        attemptId: {type: string}
+        idempotencyKey: {type: string, format: uuid, pattern: '^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$'}
+    StartQuizRequest:
+      type: object
+      required: [quizId, idempotencyKey]
+      additionalProperties: false
+      properties:
+        quizId: {type: string}
+        idempotencyKey: {type: string, format: uuid, pattern: '^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$'}
+    FinishQuizRequest:
+      type: object
+      required: [attemptId, idempotencyKey]
+      additionalProperties: false
+      properties:
+        attemptId: {type: string}
+        idempotencyKey: {type: string, format: uuid, pattern: '^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$'}
+    SaveQuizAnswerRequest:
+      type: object
+      required: [attemptId, questionId, selectedOptionId, expectedRevision, idempotencyKey]
+      additionalProperties: false
+      properties:
+        attemptId: {type: string}
+        questionId: {type: string}
+        selectedOptionId: {type: string}
+        expectedRevision: {type: integer, minimum: 0}
+        idempotencyKey: {type: string, format: uuid, pattern: '^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$'}
+    LocalizedText:
+      type: object
+      required: [en, ar]
+      additionalProperties: false
+      properties:
+        en: {type: string}
+        ar: {type: string}
+    DeliveredOption:
+      type: object
+      required: [optionId, text]
+      additionalProperties: false
+      properties:
+        optionId: {type: string}
+        text: {$ref: "#/components/schemas/LocalizedText"}
+    DeliveredQuestion:
+      type: object
+      required: [questionIndex, questionId, type, prompt, options]
+      additionalProperties: false
+      properties:
+        questionIndex: {type: integer, minimum: 0}
+        questionId: {type: string}
+        type: {type: string, enum: [mcq, true_false]}
+        prompt: {$ref: "#/components/schemas/LocalizedText"}
+        options:
+          type: array
+          minItems: 2
+          items: {$ref: "#/components/schemas/DeliveredOption"}
+    CheckpointAnswerResponse:
+      type: object
+      required: [success, data]
+      additionalProperties: false
+      properties:
+        success: {type: boolean, enum: [true]}
+        data:
+          type: object
+          required: [correct, checkpointPassed, contentVersion, explanation]
+          additionalProperties: false
+          properties:
+            correct: {type: boolean}
+            checkpointPassed: {type: boolean}
+            contentVersion: {type: string}
+            explanation: {$ref: "#/components/schemas/NullableLocalizedText"}
+    StartQuizResponse:
+      type: object
+      required: [success, data]
+      additionalProperties: false
+      properties:
+        success: {type: boolean, enum: [true]}
+        data:
+          type: object
+          required: [attemptId, quizId, questionCount, startedAt, deadlineAt, status, question]
+          additionalProperties: false
+          properties:
+            attemptId: {type: string}
+            quizId: {type: string}
+            questionCount: {type: integer, minimum: 1}
+            startedAt: {type: string, format: date-time}
+            deadlineAt: {type: string, format: date-time}
+            status: {type: string, enum: [active]}
+            question: {$ref: "#/components/schemas/DeliveredQuestion"}
+    QuizStatusResponse:
+      type: object
+      required: [success, data]
+      additionalProperties: false
+      properties:
+        success: {type: boolean, enum: [true]}
+        data:
+          type: object
+          required: [attemptId, quizId, status, deadlineAt, question, acknowledgedAnswer]
+          additionalProperties: false
+          properties:
+            attemptId: {type: string}
+            quizId: {type: string}
+            status: {type: string, enum: [active, expired, finalized]}
+            deadlineAt: {type: string, format: date-time}
+            question: {$ref: "#/components/schemas/DeliveredQuestion"}
+            acknowledgedAnswer: {$ref: "#/components/schemas/NullableAcknowledgedAnswer"}
+    AcknowledgedAnswer:
+      type: object
+      required: [selectedOptionId, answerRevision, savedAt]
+      additionalProperties: false
+      properties:
+        selectedOptionId: {type: string}
+        answerRevision: {type: integer, minimum: 1}
+        savedAt: {type: string, format: date-time}
+    SaveQuizAnswerResponse:
+      type: object
+      required: [success, data]
+      additionalProperties: false
+      properties:
+        success: {type: boolean, enum: [true]}
+        data:
+          type: object
+          required: [attemptId, questionId, selectedOptionId, answerRevision, savedAt]
+          additionalProperties: false
+          properties:
+            attemptId: {type: string}
+            questionId: {type: string}
+            selectedOptionId: {type: string}
+            answerRevision: {type: integer, minimum: 1}
+            savedAt: {type: string, format: date-time}
+    FinishQuizResponse:
+      type: object
+      required: [success, data]
+      additionalProperties: false
+      properties:
+        success: {type: boolean, enum: [true]}
+        data:
+          type: object
+          required: [attemptId, quizId, status, correctCount, questionCount, scorePercent, passed, finalizedAt, review]
+          additionalProperties: false
+          properties:
+            attemptId: {type: string}
+            quizId: {type: string}
+            status: {type: string, enum: [finalized, expired]}
+            correctCount: {type: integer, minimum: 0}
+            questionCount: {type: integer, minimum: 1}
+            scorePercent: {type: integer, minimum: 0, maximum: 100}
+            passed: {type: boolean}
+            finalizedAt: {type: string, format: date-time}
+            review:
+              type: array
+              items:
+                type: object
+                required: [questionId, selectedOptionId, correctOptionId, isCorrect, explanation]
+                properties:
+                  questionId: {type: string}
+                  selectedOptionId: {type: string, nullable: true}
+                  correctOptionId: {type: string}
+                  isCorrect: {type: boolean}
+                  explanation: {$ref: "#/components/schemas/LocalizedText"}
+    CourseProgressItem:
+      type: object
+      required: [courseId, order, status, unlockedAt, unlockSource, completedAt, finalPassedAt, finalBestScore, finalBestTotal, contentVersion, updatedAt]
+      additionalProperties: false
+      properties:
+        courseId: {type: string}
+        order: {type: integer, minimum: 1}
+        status: {type: string, enum: [locked, unlocked, inProgress, completed]}
+        unlockedAt: {type: string, format: date-time, nullable: true}
+        unlockSource: {type: string, enum: [default, finalPass, admin], nullable: true}
+        completedAt: {type: string, format: date-time, nullable: true}
+        finalPassedAt: {type: string, format: date-time, nullable: true}
+        finalBestScore: {type: integer, minimum: 0, nullable: true}
+        finalBestTotal: {type: integer, minimum: 0}
+        contentVersion: {type: string}
+        updatedAt: {type: string, format: date-time}
+    LessonProgressItem:
+      type: object
+      required: [lessonId, courseId, lessonOrder, checkpointPassed, checkpointPassedAt, checkpointContentVersion, isCompleted, completedAt, lessonQuizPassed, lessonQuizBestScore, lastAttemptId, contentVersion, updatedAt]
+      additionalProperties: false
+      properties:
+        lessonId: {type: string}
+        courseId: {type: string}
+        lessonOrder: {type: integer, minimum: 1}
+        checkpointPassed: {type: boolean}
+        checkpointPassedAt: {type: string, format: date-time, nullable: true}
+        checkpointContentVersion: {type: string, nullable: true}
+        isCompleted: {type: boolean}
+        completedAt: {type: string, format: date-time, nullable: true}
+        lessonQuizPassed: {type: boolean}
+        lessonQuizBestScore: {type: integer, minimum: 0, nullable: true}
+        lastAttemptId: {type: string, nullable: true}
+        contentVersion: {type: string}
+        updatedAt: {type: string, format: date-time}
+    QuizProgressItem:
+      type: object
+      required: [quizId, cycleNumber, cycleAttemptsUsed, cooldownUntil, bestCorrectCount, bestScorePercent, totalAttempts, passedAt, updatedAt]
+      additionalProperties: false
+      properties:
+        quizId: {type: string}
+        cycleNumber: {type: integer, minimum: 1}
+        cycleAttemptsUsed: {type: integer, minimum: 0, maximum: 3}
+        cooldownUntil: {type: string, format: date-time, nullable: true}
+        bestCorrectCount: {type: integer, minimum: 0, nullable: true}
+        bestScorePercent: {type: integer, minimum: 0, maximum: 100, nullable: true}
+        totalAttempts: {type: integer, minimum: 0}
+        passedAt: {type: string, format: date-time, nullable: true}
+        updatedAt: {type: string, format: date-time}
+    StudentProgressResponse:
+      type: object
+      required: [success, data]
+      additionalProperties: false
+      properties:
+        success: {type: boolean, enum: [true]}
+        data:
+          type: object
+          required: [courses, lessons, quizzes]
+          additionalProperties: false
+          properties:
+            courses: {type: array, items: {$ref: "#/components/schemas/CourseProgressItem"}}
+            lessons: {type: array, items: {$ref: "#/components/schemas/LessonProgressItem"}}
+            quizzes: {type: array, items: {$ref: "#/components/schemas/QuizProgressItem"}}
+    AiHistoryMessage:
+      type: object
+      required: [role, content]
+      additionalProperties: false
+      properties:
+        role: {type: string, enum: [user, assistant]}
+        content: {type: string, minLength: 1, maxLength: 2000}
+    AiChatRequest:
+      type: object
+      required: [question]
+      additionalProperties: false
+      properties:
+        question: {type: string, minLength: 1, maxLength: 1000}
+        language: {type: string, enum: [en, ar], default: en}
+        mode: {type: string, enum: [general, course], default: general}
+        courseId: {type: string, pattern: "^course-\\d{2}$"}
+        lessonId: {type: string, pattern: "^lesson-\\d{2}-\\d{2}$"}
+        contentVersion: {type: string, pattern: "^v\\d{3}$"}
+        history:
+          type: array
+          maxItems: 10
+          items: {$ref: "#/components/schemas/AiHistoryMessage"}
+    AiCitation:
+      type: object
+      required: [sourceId, courseId, lessonId, sectionId, lessonTitle, courseTitle]
+      additionalProperties: false
+      properties:
+        sourceId: {type: string}
+        courseId: {type: string}
+        lessonId: {type: string}
+        sectionId: {type: string}
+        lessonTitle: {type: string}
+        courseTitle: {type: string}
+    AiChatResponse:
+      type: object
+      required: [success, data]
+      additionalProperties: false
+      properties:
+        success: {type: boolean, enum: [true]}
+        data:
+          type: object
+          required: [answer, language, mode, contentVersion, grounded, citations, model]
+          additionalProperties: false
+          properties:
+            answer: {type: string}
+            language: {type: string, enum: [en, ar]}
+            mode: {type: string, enum: [general, course]}
+            contentVersion: {type: string, pattern: "^v\\d{3}$"}
+            grounded: {type: boolean}
+            citations:
+              type: array
+              items: {$ref: "#/components/schemas/AiCitation"}
+            model: {type: string}
+    ErrorDetails:
+      type: object
+      description: Optional conflict metadata; present only for applicable N4/N5 conflicts.
+      additionalProperties: false
+      properties:
+        cooldownUntil: {type: string, format: date-time, nullable: true}
+        currentAnswer: {$ref: "#/components/schemas/NullableAcknowledgedAnswer"}
+        currentRevision: {type: integer, minimum: 0}
+        reason: {type: string, enum: [RATE_LIMITED, ACTIVE_QUIZ, CONTENT_VERSION_MISMATCH, COURSE_NOT_ALLOWED]}
+        currentContentVersion: {type: string, pattern: "^v\\d{3}$"}
+    NullableLocalizedText:
+      type: object
+      nullable: true
+      required: [en, ar]
+      additionalProperties: false
+      properties:
+        en: {type: string}
+        ar: {type: string}
+    NullableAcknowledgedAnswer:
+      type: object
+      nullable: true
+      required: [selectedOptionId, answerRevision, savedAt]
+      additionalProperties: false
+      properties:
+        selectedOptionId: {type: string}
+        answerRevision: {type: integer, minimum: 1}
+        savedAt: {type: string, format: date-time}
     ApiErrorCode:
       type: string
       description: Stable public error identifier.
@@ -258,6 +731,13 @@ components:
         - AUTH_SERVICE_UNAVAILABLE
         - PROFILE_UNAVAILABLE
         - DELETION_UNAVAILABLE
+        - INVALID_REQUEST
+        - NOT_FOUND
+        - STATE_CONFLICT
+        - COOLDOWN_ACTIVE
+        - IDEMPOTENCY_KEY_CONFLICT
+        - ANSWER_REVISION_CONFLICT
+        - SERVICE_UNAVAILABLE
     ApiFailure:
       type: object
       required: [success, error]
@@ -271,6 +751,8 @@ components:
           required: [code, message]
           additionalProperties: false
           properties:
+            details:
+              $ref: "#/components/schemas/ErrorDetails"
             code:
               $ref: "#/components/schemas/ApiErrorCode"
             message:
@@ -399,6 +881,26 @@ components:
               enum: [purged]
               description: Terminal tombstone state reached by this request.
   responses:
+    BadRequest:
+      description: Invalid request (400), existing failure envelope
+      content:
+        application/json:
+          schema: {$ref: "#/components/schemas/ApiFailure"}
+    NotFound:
+      description: Unknown resource (404), existing failure envelope
+      content:
+        application/json:
+          schema: {$ref: "#/components/schemas/ApiFailure"}
+    Conflict:
+      description: State, cooldown, idempotency, or revision conflict (409). Codes are STATE_CONFLICT, COOLDOWN_ACTIVE, IDEMPOTENCY_KEY_CONFLICT, or ANSWER_REVISION_CONFLICT; details carries cooldownUntil or currentAnswer/currentRevision when applicable.
+      content:
+        application/json:
+          schema: {$ref: "#/components/schemas/ApiFailure"}
+    ServiceUnavailable:
+      description: Temporary service unavailability (503), existing failure envelope
+      content:
+        application/json:
+          schema: {$ref: "#/components/schemas/ApiFailure"}
     Unauthorized:
       description: |
         Missing, malformed, invalid, expired, or revoked credentials.

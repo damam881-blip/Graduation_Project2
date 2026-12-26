@@ -111,6 +111,7 @@ Map<String, dynamic> lessonSummaryData({
   required String titleEn,
   required String titleAr,
   int estimatedMinutes = 15,
+  String? quizId,
 }) {
   return {
     'lessonId': 'lesson-01-0$order',
@@ -119,6 +120,7 @@ Map<String, dynamic> lessonSummaryData({
     'summary': {'en': 'Summary', 'ar': 'الملخص'},
     'estimatedMinutes': estimatedMinutes,
     'contentVersion': kTestVersion,
+    'quizId': quizId,
   };
 }
 
@@ -128,6 +130,7 @@ Map<String, dynamic> lessonContentData({
   required String titleAr,
   required List<Map<String, dynamic>> sections,
   Map<String, dynamic>? checkpoint,
+  String? quizId,
 }) {
   return {
     'lessonId': 'lesson-01-0$order',
@@ -139,5 +142,6 @@ Map<String, dynamic> lessonContentData({
     'sections': sections,
     'checkpoint': checkpoint,
     'contentVersion': kTestVersion,
+    'quizId': quizId,
   };
 }

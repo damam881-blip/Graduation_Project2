@@ -58,9 +58,7 @@ void main() {
     expect(find.byType(AssessmentUnavailableScreen), findsNothing);
   });
 
-  testWidgets('AI tutor explains that no AI service ships in this version', (
-    tester,
-  ) async {
+  testWidgets('AI tutor shows the grounded chat entry state', (tester) async {
     await pump(
       tester,
       const AiTutorScreen(
@@ -69,9 +67,12 @@ void main() {
       ),
     );
 
-    expect(find.text("The AI tutor isn't available yet"), findsOneWidget);
-    expect(find.textContaining('no AI service'), findsOneWidget);
+    expect(find.text('Ask your first question'), findsOneWidget);
+    expect(
+      find.textContaining('Answers come only from approved lessons'),
+      findsOneWidget,
+    );
     expect(find.text('Network topologies'), findsOneWidget);
-    expect(find.byType(TextField), findsNothing);
+    expect(find.byType(TextField), findsOneWidget);
   });
 }

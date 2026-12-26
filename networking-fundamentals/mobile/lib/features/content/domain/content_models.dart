@@ -87,6 +87,7 @@ class LessonSummary {
     required this.summary,
     required this.estimatedMinutes,
     required this.contentVersion,
+    this.quizId,
   });
 
   factory LessonSummary.fromDocument(
@@ -100,6 +101,7 @@ class LessonSummary {
       summary: LocalizedText.fromValue(data['summary']),
       estimatedMinutes: (data['estimatedMinutes'] as num?)?.toInt() ?? 0,
       contentVersion: data['contentVersion'] as String? ?? '',
+      quizId: data['quizId'] as String?,
     );
   }
 
@@ -109,6 +111,9 @@ class LessonSummary {
   final LocalizedText summary;
   final int estimatedMinutes;
   final String contentVersion;
+
+  /// Identifier of the lesson quiz from the published lesson document.
+  final String? quizId;
 }
 
 /// Section kinds allowed by the content schema
@@ -245,6 +250,7 @@ class LessonContent {
     required this.checkpoint,
     required this.contentVersion,
     this.fromCache = false,
+    this.quizId,
   });
 
   factory LessonContent.fromDocument(
@@ -283,6 +289,7 @@ class LessonContent {
           : null,
       contentVersion: data['contentVersion'] as String? ?? '',
       fromCache: fromCache,
+      quizId: data['quizId'] as String?,
     );
   }
 
@@ -295,6 +302,9 @@ class LessonContent {
   final List<LessonSection> sections;
   final LessonCheckpoint? checkpoint;
   final String contentVersion;
+
+  /// Identifier of the lesson quiz from the published lesson document.
+  final String? quizId;
 
   /// True when this lesson was served from the on-device approved-content
   /// cache instead of a live Firestore read.

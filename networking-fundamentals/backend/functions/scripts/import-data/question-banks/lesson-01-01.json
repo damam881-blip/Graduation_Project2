@@ -1,0 +1,548 @@
+{
+  "quizId": "quiz-c01-l01",
+  "type": "lesson",
+  "courseId": "course-01",
+  "lessonId": "lesson-01-01",
+  "questions": [
+    {
+      "questionId": "q001",
+      "type": "mcq",
+      "prompt": {
+        "en": "What is the primary purpose of a computer network?",
+        "ar": "ما الغرض الأساسي من شبكة الحاسوب؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "To connect devices so they can exchange data and share resources.",
+            "ar": "ربط الأجهزة حتى تتمكن من تبادل البيانات ومشاركة الموارد."
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "To make every device work without connections.",
+            "ar": "جعل كل جهاز يعمل دون أي اتصالات."
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "To replace all computers with servers.",
+            "ar": "استبدال جميع الحواسيب بالخوادم."
+          }
+        },
+        {
+          "optionId": "d",
+          "text": {
+            "en": "To prevent devices from sharing information.",
+            "ar": "منع الأجهزة من مشاركة المعلومات."
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "A network connects devices to support data exchange and resource sharing, such as sharing files and printers.",
+        "ar": "تربط الشبكة الأجهزة لدعم تبادل البيانات ومشاركة الموارد، مثل مشاركة الملفات والطابعات."
+      },
+      "difficulty": "easy",
+      "sourceRef": "lesson-01-01/sec-01"
+    },
+    {
+      "questionId": "q002",
+      "type": "mcq",
+      "prompt": {
+        "en": "In networking terminology, what is a node?",
+        "ar": "ماذا تعني كلمة Node في مصطلحات الشبكات؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "A connection between two devices.",
+            "ar": "اتصال بين جهازين."
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "A device connected to a network.",
+            "ar": "جهاز متصل بالشبكة."
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "A group of countries connected together.",
+            "ar": "مجموعة من الدول المتصلة ببعضها."
+          }
+        },
+        {
+          "optionId": "d",
+          "text": {
+            "en": "A type of wireless signal only.",
+            "ar": "نوع من الإشارات اللاسلكية فقط."
+          }
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": {
+        "en": "A node is an individual device in a network. Examples include computers, phones, printers, and servers.",
+        "ar": "العقدة هي جهاز فردي داخل الشبكة، ومن أمثلتها الحواسيب والهواتف والطابعات والخوادم."
+      },
+      "difficulty": "easy",
+      "sourceRef": "lesson-01-01/sec-01"
+    },
+    {
+      "questionId": "q003",
+      "type": "mcq",
+      "prompt": {
+        "en": "Which statement correctly distinguishes a node from a link?",
+        "ar": "أي عبارة توضح الفرق الصحيح بين العقدة والرابط؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "A node is a connection, while a link is a device.",
+            "ar": "العقدة هي اتصال، بينما الرابط هو جهاز."
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "Both terms refer only to wireless signals.",
+            "ar": "كلا المصطلحين يشيران فقط إلى الإشارات اللاسلكية."
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "A node is a device, while a link is a connection between nodes.",
+            "ar": "العقدة هي جهاز، بينما الرابط هو اتصال بين العقد."
+          }
+        },
+        {
+          "optionId": "d",
+          "text": {
+            "en": "A node is a network area, while a link is an organization.",
+            "ar": "العقدة هي مساحة شبكة، بينما الرابط هو مؤسسة."
+          }
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": {
+        "en": "A node represents a device, whereas a link represents the connection that allows nodes to communicate.",
+        "ar": "تمثل العقدة جهازًا، بينما يمثل الرابط الاتصال الذي يسمح للعقد بالتواصل."
+      },
+      "difficulty": "easy",
+      "sourceRef": "lesson-01-01/sec-01"
+    },
+    {
+      "questionId": "q004",
+      "type": "mcq",
+      "prompt": {
+        "en": "Which of the following can be a network node?",
+        "ar": "أي مما يلي يمكن أن يكون عقدة في الشبكة؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "A fiber-optic cable.",
+            "ar": "كابل ألياف ضوئية."
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "A wireless radio connection.",
+            "ar": "اتصال لاسلكي عبر موجات الراديو."
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "A connection between two computers.",
+            "ar": "اتصال بين حاسوبين."
+          }
+        },
+        {
+          "optionId": "d",
+          "text": {
+            "en": "A printer connected to the network.",
+            "ar": "طابعة متصلة بالشبكة."
+          }
+        }
+      ],
+      "correctOptionId": "d",
+      "explanation": {
+        "en": "A printer is a device and can therefore act as a node. Cables, fiber, and wireless radio are examples of links.",
+        "ar": "الطابعة جهاز، ولذلك يمكن أن تكون عقدة. أما الكابلات والألياف الضوئية والموجات اللاسلكية فهي أمثلة على الروابط."
+      },
+      "difficulty": "medium",
+      "sourceRef": "lesson-01-01/sec-01"
+    },
+    {
+      "questionId": "q005",
+      "type": "mcq",
+      "prompt": {
+        "en": "Which list contains only examples of network links mentioned in the lesson?",
+        "ar": "أي قائمة تحتوي فقط على أمثلة لروابط الشبكة المذكورة في الدرس؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "Cables, fiber, and wireless radio.",
+            "ar": "الكابلات والألياف الضوئية والموجات اللاسلكية."
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "Computers, phones, and printers.",
+            "ar": "الحواسيب والهواتف والطابعات."
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "Servers, files, and applications.",
+            "ar": "الخوادم والملفات والتطبيقات."
+          }
+        },
+        {
+          "optionId": "d",
+          "text": {
+            "en": "Rooms, offices, and buildings.",
+            "ar": "الغرف والمكاتب والمباني."
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "Links are the connections between nodes. The lesson identifies cables, fiber, and wireless radio as examples.",
+        "ar": "الروابط هي الاتصالات بين العقد. ويذكر الدرس الكابلات والألياف الضوئية والموجات اللاسلكية كأمثلة عليها."
+      },
+      "difficulty": "easy",
+      "sourceRef": "lesson-01-01/sec-01"
+    },
+    {
+      "questionId": "q006",
+      "type": "mcq",
+      "prompt": {
+        "en": "Two laptops are connected so one can send a file to the other. What does this example demonstrate?",
+        "ar": "تم توصيل حاسوبين محمولين حتى يتمكن أحدهما من إرسال ملف إلى الآخر. ماذا يوضح هذا المثال؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "A network must cover an entire building.",
+            "ar": "يجب أن تغطي الشبكة مبنى كاملًا."
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "A network can connect devices to exchange data and share resources.",
+            "ar": "يمكن للشبكة ربط الأجهزة لتبادل البيانات ومشاركة الموارد."
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "A network must span multiple countries.",
+            "ar": "يجب أن تمتد الشبكة عبر عدة دول."
+          }
+        },
+        {
+          "optionId": "d",
+          "text": {
+            "en": "A network can operate without connected devices.",
+            "ar": "يمكن للشبكة العمل دون أجهزة متصلة."
+          }
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": {
+        "en": "The example shows that even two connected laptops can form a network when they exchange data or share a resource such as a file.",
+        "ar": "يوضح المثال أن حاسوبين محمولين متصلين يمكن أن يشكّلا شبكة عند تبادل البيانات أو مشاركة مورد مثل الملف."
+      },
+      "difficulty": "medium",
+      "sourceRef": "lesson-01-01/sec-01"
+    },
+    {
+      "questionId": "q007",
+      "type": "mcq",
+      "prompt": {
+        "en": "An organization connects devices throughout its office building. Which network category best matches this situation?",
+        "ar": "تربط مؤسسة أجهزتها في جميع أنحاء مبنى مكاتبها. أي فئة من الشبكات تناسب هذا الموقف؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "A WAN spanning several countries.",
+            "ar": "شبكة WAN تمتد عبر عدة دول."
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "The Internet, the largest WAN.",
+            "ar": "الإنترنت، أكبر شبكة WAN."
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "A LAN covering a limited area such as an office building.",
+            "ar": "شبكة LAN تغطي مساحة محدودة مثل مبنى مكاتب."
+          }
+        },
+        {
+          "optionId": "d",
+          "text": {
+            "en": "A WAN that connects cities through a service provider.",
+            "ar": "شبكة WAN تربط المدن من خلال مزود خدمة."
+          }
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": {
+        "en": "A LAN covers a small geographic area, and the lesson gives an office or building as an example.",
+        "ar": "تغطي شبكة LAN نطاقًا جغرافيًا صغيرًا، ويذكر الدرس المكتب أو المبنى مثالًا على ذلك."
+      },
+      "difficulty": "easy",
+      "sourceRef": "lesson-01-01/sec-03"
+    },
+    {
+      "questionId": "q008",
+      "type": "mcq",
+      "prompt": {
+        "en": "Which situation is the best example of a WAN?",
+        "ar": "أي موقف يمثل أفضل مثال على شبكة WAN؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "Devices connected within one room.",
+            "ar": "أجهزة متصلة داخل غرفة واحدة."
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "Computers connected within one office.",
+            "ar": "حواسيب متصلة داخل مكتب واحد."
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "A printer shared within one building.",
+            "ar": "طابعة تتم مشاركتها داخل مبنى واحد."
+          }
+        },
+        {
+          "optionId": "d",
+          "text": {
+            "en": "A network spanning multiple cities or countries.",
+            "ar": "شبكة تمتد عبر عدة مدن أو دول."
+          }
+        }
+      ],
+      "correctOptionId": "d",
+      "explanation": {
+        "en": "A WAN spans a large geographic area, such as multiple cities or countries.",
+        "ar": "تمتد الشبكة الواسعة عبر نطاق جغرافي كبير، مثل عدة مدن أو دول."
+      },
+      "difficulty": "easy",
+      "sourceRef": "lesson-01-01/sec-03"
+    },
+    {
+      "questionId": "q009",
+      "type": "mcq",
+      "prompt": {
+        "en": "According to the lesson, which statement about LAN ownership is correct?",
+        "ar": "وفقًا للدرس، أي عبارة عن ملكية الشبكة المحلية صحيحة؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "A LAN is usually owned by one organization.",
+            "ar": "عادةً ما تكون الشبكة المحلية مملوكة لمؤسسة واحدة."
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "A LAN must be owned by an international service provider.",
+            "ar": "يجب أن تكون الشبكة المحلية مملوكة لمزود خدمة دولي."
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "A LAN can only be owned by multiple countries.",
+            "ar": "لا يمكن أن تكون الشبكة المحلية مملوكة إلا لعدة دول."
+          }
+        },
+        {
+          "optionId": "d",
+          "text": {
+            "en": "A LAN has no owner under any circumstances.",
+            "ar": "لا يكون للشبكة المحلية مالك في أي ظرف."
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "The lesson states that a LAN is usually owned by one organization, unlike the typical WAN arrangement that relies on a service provider.",
+        "ar": "يوضح الدرس أن الشبكة المحلية تكون عادةً مملوكة لمؤسسة واحدة، بخلاف الشبكة الواسعة التي تعتمد عادةً على مزود خدمة."
+      },
+      "difficulty": "medium",
+      "sourceRef": "lesson-01-01/sec-03"
+    },
+    {
+      "questionId": "q010",
+      "type": "mcq",
+      "prompt": {
+        "en": "Why does a WAN usually rely on a service provider, according to the lesson?",
+        "ar": "لماذا تعتمد شبكة WAN عادةً على مزود خدمة وفقًا للدرس؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "Because a LAN must be owned by an international provider.",
+            "ar": "لأن الشبكة المحلية يجب أن تكون مملوكة لمزود خدمة دولي."
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "Because it spans large areas such as multiple cities or countries.",
+            "ar": "لأنها تمتد عبر مساحات واسعة مثل عدة مدن أو دول."
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "Because it is limited to a single room or office.",
+            "ar": "لأنها تقتصر على غرفة واحدة أو مكتب واحد."
+          }
+        },
+        {
+          "optionId": "d",
+          "text": {
+            "en": "Because every WAN is the Internet.",
+            "ar": "لأن كل شبكة WAN هي الإنترنت."
+          }
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": {
+        "en": "A WAN spans cities or countries and usually relies on a service provider to connect these large geographic areas.",
+        "ar": "تمتد شبكة WAN عبر المدن أو الدول، وتعتمد عادةً على مزود خدمة لربط هذه المناطق الجغرافية الواسعة."
+      },
+      "difficulty": "medium",
+      "sourceRef": "lesson-01-01/sec-03"
+    },
+    {
+      "questionId": "q011",
+      "type": "mcq",
+      "prompt": {
+        "en": "Which network is identified in the lesson as the largest WAN?",
+        "ar": "ما الشبكة التي يحددها الدرس باعتبارها أكبر شبكة WAN؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "A room network.",
+            "ar": "شبكة داخل غرفة."
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "An office LAN.",
+            "ar": "شبكة محلية داخل مكتب."
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "The Internet.",
+            "ar": "الإنترنت."
+          }
+        },
+        {
+          "optionId": "d",
+          "text": {
+            "en": "A single building network.",
+            "ar": "شبكة داخل مبنى واحد."
+          }
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": {
+        "en": "The lesson explicitly identifies the Internet as the largest WAN.",
+        "ar": "يحدد الدرس الإنترنت صراحةً باعتباره أكبر شبكة واسعة."
+      },
+      "difficulty": "easy",
+      "sourceRef": "lesson-01-01/sec-03"
+    },
+    {
+      "questionId": "q012",
+      "type": "mcq",
+      "prompt": {
+        "en": "A company wants employees to share printers and files and access the same information. Which network purpose does this demonstrate?",
+        "ar": "تريد شركة أن يشارك الموظفون الطابعات والملفات وأن يصلوا إلى المعلومات نفسها. أي غرض من أغراض الشبكات يوضحه ذلك؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "Making every employee use a separate isolated system.",
+            "ar": "جعل كل موظف يستخدم نظامًا منفصلًا ومعزولًا."
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "Removing all connections between devices.",
+            "ar": "إزالة جميع الاتصالات بين الأجهزة."
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "Preventing applications from communicating with servers.",
+            "ar": "منع التطبيقات من التواصل مع الخوادم."
+          }
+        },
+        {
+          "optionId": "d",
+          "text": {
+            "en": "Sharing resources and providing access to common information.",
+            "ar": "مشاركة الموارد وتوفير الوصول إلى المعلومات المشتركة."
+          }
+        }
+      ],
+      "correctOptionId": "d",
+      "explanation": {
+        "en": "Networks allow users to share printers and files, let applications communicate with servers, and access the same information.",
+        "ar": "تتيح الشبكات للمستخدمين مشاركة الطابعات والملفات، وتسمح للتطبيقات بالتواصل مع الخوادم، وتوفر الوصول إلى المعلومات نفسها."
+      },
+      "difficulty": "hard",
+      "sourceRef": "lesson-01-01/sec-04"
+    }
+  ]
+}

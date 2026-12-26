@@ -1,9 +1,9 @@
 # N3-03 - Git-Managed Bilingual Content
 
-**Task:** N3-03 - store the approved bilingual course content in Git with stable IDs, a `contentVersion`, public media, a YouTube fallback, and no protected assessment data.
-**Status:** implemented and verified.
-**Tree:** `backend\content\` (22 files: manifest, catalog, 6 courses, 12 lessons, 2 SVGs).
-**Validator:** `backend\tests\content.n3.test.mjs` (19 tests; no emulator required).
+**Task:** N3-03 - store the approved bilingual course content in Git with stable IDs, a `contentVersion`, public media, a guarded optional video fallback schema, and no protected assessment data.
+**Status:** implemented and verified; multimedia audit refreshed **2026-12-26**.
+**Tree:** `backend\content\` (32 content files excluding README: manifest, catalog, 6 courses, 12 lessons, 12 original SVGs).
+**Validator:** `backend\tests\content.n3.test.mjs` (19 tests; no emulator required; latest run 19/19 passed).
 **Tier rules:** `backend\content\README.md`.
 **Catalog contract:** `backend\docs\catalog-n3.md`.
 **Read contract:** `backend\docs\content-read-n3.md` (D-09).
@@ -17,9 +17,9 @@
 |---|---|---|
 | Content source | Catalog literals inside `scripts\catalog.cjs`; fixtures seeded placeholder sections | Git tree in `backend\content`; catalog is a loader over `content\catalog.json` |
 | Languages | English + Arabic names only | Full bilingual lesson bodies, checkpoints, captions, fallbacks |
-| Lesson bodies | Placeholder sections built by the fixture script | 12 authored lessons, 3 sections each, Markdown-in-JSON |
-| Media | None | 2 deterministic SVGs, declared in the manifest |
-| Video | None | 1 YouTube section with a bilingual fallback (FR-08) |
+| Lesson bodies | Placeholder sections built by the fixture script | 12 authored lessons, 3–4 sections each, Markdown-in-JSON |
+| Media | None | 12 original deterministic SVGs (one per lesson), declared in the manifest |
+| Video | None | 0 published video sections; video schema and bilingual fallback remain guarded and covered by a synthetic importer fixture |
 | Versioning | `v001` used by rules tests | `v003`, `formatVersion: 1`, declared in the manifest |
 | Protected data | Rules-only guarantee | Machine-checked: public tree cannot contain answer keys |
 | Validation | Catalog shape only | 19-test byte/schema/reference/protection suite |
@@ -36,8 +36,7 @@ backend\content\
   catalog.json                compact course/lesson catalog consumed by catalog.cjs
   courses\course-01..06.json  course metadata, finalQuizId, lessonIds
   lessons\lesson-NN-NN.json   sections, checkpoint question, quizId
-  media\network-diagram.svg   referenced by lesson-01-01
-  media\ipv4-octets.svg       referenced by lesson-02-01
+  media\*.svg                 12 original diagrams; one image section per lesson
   README.md                   authoring rules (not imported)
 ```
 
@@ -101,27 +100,40 @@ Each lesson file maps one-to-one to
 {en, ar}`, `options[2..6]` (`optionId` `a`..`f`, `text {en, ar}`),
 `maxRetries: null`. No answer field.
 
-Every lesson has at least one `text` section and at most one media block, so a
-lesson stays readable if the media fails.
+Every lesson has at least one `text` section and exactly one original SVG
+`image` media block. The 12 lessons total 47 sections across 32 content files.
+The lesson remains readable if the local image fails to load.
 
 ---
 
-## 5. Media and video policy
+## 5. Media and video policy (audited 2026-12-26)
 
-- Images are local SVGs under `media\`, declared in `manifest.media`, and
-  referenced by relative POSIX `asset` paths. A media file that is not
-  referenced fails the agreement check, and a referenced asset that is missing
-  or undeclared fails the suite.
+- All 12 lessons contain one original local SVG under `media\`, declared in
+  `manifest.media`, and referenced by relative POSIX `asset` paths. A media
+  file that is not referenced fails the agreement check, and a referenced asset
+  that is missing or undeclared fails the suite.
+- The original two diagrams (`network-diagram.svg` in `lesson-01-01` and
+  `ipv4-octets.svg` in `lesson-02-01`) were preserved. Ten new original
+  diagrams were added: `topologies-comparison.svg`, `nat-private-public.svg`,
+  `subnet-mask.svg`, `vlsm-plan.svg`, `switch-mac-learning.svg`,
+  `routing-longest-prefix.svg`, `dns-dhcp-flow.svg`, `http-email-flow.svg`,
+  `defense-in-depth.svg`, and `troubleshooting-flow.svg`.
 - SVGs must start with `<svg`, declare the SVG namespace and a `viewBox`, end
   with `</svg>`, and contain no `<script`.
-- Video sections use `provider: "youtube"` and an 11-character `videoId`.
-  `unlisted: true` records that the video is not publicly listed.
-- The sample `videoId` (`00000000000`) is intentionally unavailable. It
-  exercises FR-08: the bilingual `fallback` is shown when the player cannot
-  load. N3-04 maps `provider` + `videoId` to `videoUrl`; the client must use
-  `fallback` on error.
-- `caption` is required for both media types so the content is usable without
-  the media and screen readers have a label.
+- The pre-existing `lesson-01-02` section contained only an unavailable
+  placeholder video ID (`00000000000`), not a real source. It was replaced in
+  place by `topologies-comparison.svg` as `sec-02`; all other existing section
+  IDs were preserved.
+- **Published video count is 0.** No verified source, license, or transcript
+  was available, and `ffmpeg` is unavailable. No video URL/ID was invented.
+  The guarded video schema remains: `provider: "youtube"`, an 11-character
+  `videoId`, `unlisted`, bilingual `caption`, and bilingual `fallback`.
+  `content-import.n3.test.mjs` uses a synthetic video fixture to preserve
+  `provider` + `videoId` -> `videoUrl` and fallback mapping coverage. The
+  Flutter lesson reader currently has no video player and renders the fallback
+  text for video sections.
+- `caption` and `alt` are required in both languages for images so the content
+  is usable without the media and screen readers have a label.
 
 ---
 
@@ -167,14 +179,14 @@ The suite proves:
 
 1. manifest `v003` / `formatVersion 1` / `en,ar`;
 2. every manifest path exists and the tree has no orphan files;
-3. all 22 files are UTF-8 without BOM, LF-only, newline-terminated;
+3. all 32 content files are UTF-8 without BOM, LF-only, newline-terminated;
 4. course schema, order, `finalQuizId`, and locked IDs;
 5. lesson schema, course ownership, order, and `quizId`;
 6. contiguous unique section IDs per lesson;
 7. section types and their required keys;
-8. text presence and the one-media limit;
+8. text presence and exactly one original SVG media block per lesson;
 9. image existence, manifest agreement, and SVG shape;
-10. YouTube ID format, unlisted flag, bilingual caption and fallback;
+10. video schema remains guarded, but no unverified video is published;
 11. checkpoint public-only projection and option rules;
 12. no protected assessment token in any JSON file;
 13. `catalog.json` equals the course and lesson files;
@@ -182,7 +194,8 @@ The suite proves:
 15. schema-lock ID grammars;
 16. every bilingual pair is complete and free of placeholders;
 17. per-file size caps (4 KB course, 16 KB lesson, 32 KB catalog);
-18. `catalog.cjs` derives exactly this tree.
+18. `catalog.cjs` derives exactly this tree;
+19. manifest media count is 12 and all 12 referenced assets are declared.
 
 Fixture isolation: the suite reads files only and never touches an emulator
 namespace, so `demo-networking-p1` is unaffected.
@@ -193,14 +206,14 @@ namespace, so `demo-networking-p1` is unaffected.
 
 | Criterion | Evidence | Status |
 |---|---|---|
-| Content stored in Git | 22 files under `backend\content` | PASS |
+| Content stored in Git | 32 content files (excluding README) under `backend\content` | PASS |
 | Unique stable IDs | ID grammar + uniqueness subtests | PASS |
 | `contentVersion` | manifest + per-document + mismatch checks | PASS |
 | Bilingual EN/AR | recursive bilingual-pair check | PASS |
-| Media + YouTube fallback | image/video subtests | PASS |
+| Media + guarded optional video fallback | 12 original SVGs; zero unverified videos; synthetic importer video mapping test | PASS |
 | No protected bank data | token scan + checkpoint projection | PASS |
 | Single catalog source | `catalog.cjs` loader test | PASS |
-| No schema/rules/index change | this task adds content, tests, docs only | PASS |
+| No schema/rules/index change | content/media/test/doc updates only | PASS |
 
 ---
 
@@ -211,9 +224,14 @@ namespace, so `demo-networking-p1` is unaffected.
 - **AI source sections are N3-05.** They are intentionally absent here.
 - **Flutter rendering is N3-06.** The client must render Markdown safely and
   show `fallback` on video error.
-- The placeholder `videoId` is unavailable by design; a real course video must
-  be supplied before N3-07 review.
-- Arabic copy here is authored but not yet reviewed by a native speaker; N3-07
-  is the review gate.
-- No deployment and no git history in this environment; the tree is
-  Git-ready but not committed.
+- **Zero external videos are published.** No verified source/license/transcript
+  was available, `ffmpeg` is absent, and the Flutter lesson reader renders only
+  fallback text for video sections. A genuine video needs verified licensing,
+  source metadata, transcript/captions, and player support before publication.
+- Arabic content (including the new Arabic diagram alt/caption strings) is
+  authored but still requires native-speaker review; N3-07 remains the review
+  gate.
+- Physical Android rendering of the updated SVG diagrams was not re-verified
+  in this task; Flutter analyzer/widget tests are the executed evidence.
+- No deployment, commit, or push was performed; the tree is Git-ready but
+  uncommitted.

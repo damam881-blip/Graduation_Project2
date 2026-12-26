@@ -38,6 +38,20 @@
         "en": "Email uses **SMTP** to send and **IMAP** or **POP3** to retrieve. Web and mail traffic should use TLS so credentials and content stay private.",
         "ar": "يستخدم البريد **SMTP** للإرسال و**IMAP** أو **POP3** للاسترجاع. ينبغي أن يستخدم الويب والبريد TLS لتبقى بيانات الاعتماد والمحتوى خاصة."
       }
+    },
+    {
+      "order": 4,
+      "sectionId": "sec-04",
+      "type": "image",
+      "asset": "media/http-email-flow.svg",
+      "alt": {
+        "en": "HTTP request and response flow and email delivery path through SMTP, IMAP and POP3",
+        "ar": "مسار طلب واستجابة HTTP ومسار تسليم البريد عبر SMTP وIMAP وPOP3"
+      },
+      "caption": {
+        "en": "HTTP over TCP and the email delivery path",
+        "ar": "HTTP عبر TCP ومسار تسليم البريد الإلكتروني"
+      }
     }
   ],
   "checkpoint": {

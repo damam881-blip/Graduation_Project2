@@ -1,0 +1,1145 @@
+{
+  "quizId": "quiz-c03-final",
+  "questions": [
+    {
+      "questionId": "q001",
+      "type": "mcq",
+      "prompt": {
+        "en": "What does a subnet mask identify in an IP address?",
+        "ar": "ماذا يحدد قناع الشبكة الفرعية في عنوان IP؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "The boundary between network and host bits",
+            "ar": "الحد الفاصل بين بتات الشبكة وبتات المضيف"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "The email server address",
+            "ar": "عنوان خادم البريد الإلكتروني"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "The physical cable type",
+            "ar": "نوع الكابل الفعلي"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "The subnet mask determines which bits belong to the network and which belong to the host.",
+        "ar": "يحدد قناع الشبكة الفرعية البتات التابعة للشبكة والبتات التابعة للمضيف."
+      },
+      "difficulty": "easy",
+      "sourceRef": "lesson-03-01/sec-01"
+    },
+    {
+      "questionId": "q002",
+      "type": "mcq",
+      "prompt": {
+        "en": "Which bit value marks network bits in a subnet mask?",
+        "ar": "ما قيمة البت التي تحدد بتات الشبكة في قناع الشبكة الفرعية؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "0",
+            "ar": "0"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "1",
+            "ar": "1"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "Both values must be 0",
+            "ar": "يجب أن تكون القيمتان 0"
+          }
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": {
+        "en": "Network bits are marked with 1s in the subnet mask.",
+        "ar": "تُحدد بتات الشبكة بالرقم 1 في قناع الشبكة الفرعية."
+      },
+      "difficulty": "easy",
+      "sourceRef": "lesson-03-01/sec-01"
+    },
+    {
+      "questionId": "q003",
+      "type": "mcq",
+      "prompt": {
+        "en": "Which bit value marks host bits in a subnet mask?",
+        "ar": "ما قيمة البت التي تحدد بتات المضيف في قناع الشبكة الفرعية؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "1",
+            "ar": "1"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "0",
+            "ar": "0"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "255",
+            "ar": "255"
+          }
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": {
+        "en": "Host bits are marked with 0s in the subnet mask.",
+        "ar": "تُحدد بتات المضيف بالرقم 0 في قناع الشبكة الفرعية."
+      },
+      "difficulty": "easy",
+      "sourceRef": "lesson-03-01/sec-01"
+    },
+    {
+      "questionId": "q004",
+      "type": "mcq",
+      "prompt": {
+        "en": "What does the /24 prefix indicate?",
+        "ar": "ماذا تشير البادئة /24؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "24 network bits",
+            "ar": "24 بت للشبكة"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "24 host devices",
+            "ar": "24 جهاز مضيف"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "24 separate subnets",
+            "ar": "24 شبكة فرعية منفصلة"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "The /24 prefix means that 24 bits are network bits.",
+        "ar": "تعني البادئة /24 أن 24 بت مخصصة للشبكة."
+      },
+      "difficulty": "easy",
+      "sourceRef": "lesson-03-01/sec-01"
+    },
+    {
+      "questionId": "q005",
+      "type": "mcq",
+      "prompt": {
+        "en": "Which dotted-decimal subnet mask corresponds to /24?",
+        "ar": "أي قناع شبكة فرعية عشري منقط يقابل /24؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "255.255.255.0",
+            "ar": "255.255.255.0"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "255.255.0.255",
+            "ar": "255.255.0.255"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "255.0.255.0",
+            "ar": "255.0.255.0"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "The lesson gives 255.255.255.0 as the dotted-decimal form of /24.",
+        "ar": "يذكر الدرس أن 255.255.255.0 هي الصيغة العشرية المنقطة للبادئة /24."
+      },
+      "difficulty": "medium",
+      "sourceRef": "lesson-03-01/sec-01"
+    },
+    {
+      "questionId": "q006",
+      "type": "mcq",
+      "prompt": {
+        "en": "For 192.168.1.50/24, what is the network address?",
+        "ar": "بالنسبة إلى 192.168.1.50/24، ما عنوان الشبكة؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "192.168.1.50",
+            "ar": "192.168.1.50"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "192.168.1.0",
+            "ar": "192.168.1.0"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "192.168.1.255",
+            "ar": "192.168.1.255"
+          }
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": {
+        "en": "The lesson's example identifies 192.168.1.0 as the network address.",
+        "ar": "يحدد مثال الدرس 192.168.1.0 باعتباره عنوان الشبكة."
+      },
+      "difficulty": "medium",
+      "sourceRef": "lesson-03-01/sec-02"
+    },
+    {
+      "questionId": "q007",
+      "type": "mcq",
+      "prompt": {
+        "en": "For 192.168.1.50/24, what is the broadcast address?",
+        "ar": "بالنسبة إلى 192.168.1.50/24، ما عنوان البث؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "192.168.1.0",
+            "ar": "192.168.1.0"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "192.168.1.50",
+            "ar": "192.168.1.50"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "192.168.1.255",
+            "ar": "192.168.1.255"
+          }
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": {
+        "en": "The lesson's example identifies 192.168.1.255 as the broadcast address.",
+        "ar": "يحدد مثال الدرس 192.168.1.255 باعتباره عنوان البث."
+      },
+      "difficulty": "medium",
+      "sourceRef": "lesson-03-01/sec-02"
+    },
+    {
+      "questionId": "q008",
+      "type": "mcq",
+      "prompt": {
+        "en": "Which operation does a device apply between an IP address and its subnet mask to find the network?",
+        "ar": "ما العملية التي يطبقها الجهاز بين عنوان IP وقناع الشبكة الفرعية لإيجاد الشبكة؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "Bitwise AND",
+            "ar": "AND على مستوى البت"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "Bitwise OR",
+            "ar": "OR على مستوى البت"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "Decimal addition",
+            "ar": "الجمع العشري"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "The device finds the network by applying a bitwise AND between the address and mask.",
+        "ar": "يجد الجهاز الشبكة بتطبيق عملية AND على مستوى البت بين العنوان والقناع."
+      },
+      "difficulty": "easy",
+      "sourceRef": "lesson-03-01/sec-03"
+    },
+    {
+      "questionId": "q009",
+      "type": "mcq",
+      "prompt": {
+        "en": "Which two values are used in the bitwise AND operation to find the network?",
+        "ar": "ما القيمتان المستخدمتان في عملية AND على مستوى البت لإيجاد الشبكة؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "The IP address and subnet mask",
+            "ar": "عنوان IP وقناع الشبكة الفرعية"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "The device name and cable type",
+            "ar": "اسم الجهاز ونوع الكابل"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "The broadcast address and email address",
+            "ar": "عنوان البث وعنوان البريد الإلكتروني"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "The lesson specifies applying AND between the address and the mask.",
+        "ar": "يحدد الدرس تطبيق عملية AND بين العنوان والقناع."
+      },
+      "difficulty": "medium",
+      "sourceRef": "lesson-03-01/sec-03"
+    },
+    {
+      "questionId": "q010",
+      "type": "mcq",
+      "prompt": {
+        "en": "What do hosts in the same subnet share according to the lesson?",
+        "ar": "ما الذي تشترك فيه المضيفات الموجودة في الشبكة الفرعية نفسها وفقًا للدرس؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "The same network result from the bitwise AND operation",
+            "ar": "ناتج الشبكة نفسه من عملية AND على مستوى البت"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "The same physical device",
+            "ar": "الجهاز الفعلي نفسه"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "The same individual host address",
+            "ar": "عنوان المضيف الفردي نفسه"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "Hosts in the same subnet share the network result obtained by applying AND.",
+        "ar": "تشترك المضيفات في الشبكة الفرعية نفسها في ناتج الشبكة الناتج عن تطبيق AND."
+      },
+      "difficulty": "medium",
+      "sourceRef": "lesson-03-01/sec-03"
+    },
+    {
+      "questionId": "q011",
+      "type": "mcq",
+      "prompt": {
+        "en": "A device needs to determine which bits identify the host. Which information helps it do that?",
+        "ar": "يحتاج جهاز إلى تحديد البتات التي تمثل المضيف. ما المعلومة التي تساعده على ذلك؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "The subnet mask, where host bits are marked with 0",
+            "ar": "قناع الشبكة الفرعية، حيث تُحدد بتات المضيف بالرقم 0"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "The cable color",
+            "ar": "لون الكابل"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "The broadcast address alone",
+            "ar": "عنوان البث وحده"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "The subnet mask marks network bits with 1 and host bits with 0.",
+        "ar": "يحدد قناع الشبكة الفرعية بتات الشبكة بالرقم 1 وبتات المضيف بالرقم 0."
+      },
+      "difficulty": "medium",
+      "sourceRef": "lesson-03-01/sec-01"
+    },
+    {
+      "questionId": "q012",
+      "type": "mcq",
+      "prompt": {
+        "en": "Which statement correctly combines the meaning and dotted-decimal form of /24?",
+        "ar": "أي عبارة تجمع بشكل صحيح بين معنى /24 وصيغته العشرية المنقطة؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "24 network bits and mask 255.255.255.0",
+            "ar": "24 بت للشبكة والقناع 255.255.255.0"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "24 host bits and mask 255.0.255.0",
+            "ar": "24 بت للمضيف والقناع 255.0.255.0"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "24 network devices and mask 255.255.0.255",
+            "ar": "24 جهاز شبكة والقناع 255.255.0.255"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "The lesson connects /24 with 24 network bits and 255.255.255.0.",
+        "ar": "يربط الدرس بين /24 ووجود 24 بت للشبكة والقناع 255.255.255.0."
+      },
+      "difficulty": "hard",
+      "sourceRef": "lesson-03-01/sec-01"
+    },
+    {
+      "questionId": "q013",
+      "type": "mcq",
+      "prompt": {
+        "en": "What does VLSM allow different subnets to use?",
+        "ar": "ماذا تسمح VLSM للشبكات الفرعية المختلفة باستخدامه؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "Different mask sizes",
+            "ar": "أحجام أقنعة مختلفة"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "Only one identical mask size",
+            "ar": "حجم قناع واحد متطابق فقط"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "No subnet masks",
+            "ar": "من دون أقنعة شبكات فرعية"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "VLSM lets each subnet use a different mask size.",
+        "ar": "تسمح VLSM لكل شبكة فرعية باستخدام حجم قناع مختلف."
+      },
+      "difficulty": "easy",
+      "sourceRef": "lesson-03-02/sec-01"
+    },
+    {
+      "questionId": "q014",
+      "type": "mcq",
+      "prompt": {
+        "en": "Why does VLSM size each subnet according to its real host count?",
+        "ar": "لماذا تحدد VLSM حجم كل شبكة فرعية حسب عدد المضيفين الفعلي؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "To avoid giving every segment the same large block",
+            "ar": "لتجنب منح كل مقطع الكتلة الكبيرة نفسها"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "To make every subnet contain the same number of hosts",
+            "ar": "لجعل كل شبكة فرعية تحتوي على العدد نفسه من المضيفين"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "To eliminate the need for subnetting",
+            "ar": "لإلغاء الحاجة إلى تقسيم الشبكات"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "VLSM sizes each subnet for its actual host requirement instead of assigning every segment the same large block.",
+        "ar": "تحدد VLSM حجم كل شبكة فرعية حسب احتياجها الفعلي بدلًا من منح كل مقطع الكتلة الكبيرة نفسها."
+      },
+      "difficulty": "medium",
+      "sourceRef": "lesson-03-02/sec-01"
+    },
+    {
+      "questionId": "q015",
+      "type": "mcq",
+      "prompt": {
+        "en": "According to the example, what prefix does a segment requiring 50 hosts need?",
+        "ar": "وفقًا للمثال، ما البادئة التي يحتاج إليها مقطع يتطلب 50 مضيفًا؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "/28",
+            "ar": "/28"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "/26",
+            "ar": "/26"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "/24",
+            "ar": "/24"
+          }
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": {
+        "en": "The example assigns /26 to a segment with 50 hosts.",
+        "ar": "يخصص المثال البادئة /26 لمقطع يحتوي على 50 مضيفًا."
+      },
+      "difficulty": "easy",
+      "sourceRef": "lesson-03-02/sec-02"
+    },
+    {
+      "questionId": "q016",
+      "type": "mcq",
+      "prompt": {
+        "en": "How many usable addresses does the /26 subnet provide in the lesson's example?",
+        "ar": "كم عدد العناوين القابلة للاستخدام التي توفرها شبكة /26 في مثال الدرس؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "14",
+            "ar": "14"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "50",
+            "ar": "50"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "62",
+            "ar": "62"
+          }
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": {
+        "en": "The lesson states that /26 provides 62 usable addresses.",
+        "ar": "يذكر الدرس أن /26 يوفر 62 عنوانًا قابلًا للاستخدام."
+      },
+      "difficulty": "medium",
+      "sourceRef": "lesson-03-02/sec-02"
+    },
+    {
+      "questionId": "q017",
+      "type": "mcq",
+      "prompt": {
+        "en": "Which prefix can a segment with 10 hosts use in the example?",
+        "ar": "ما البادئة التي يمكن لمقطع يحتوي على 10 مضيفين استخدامها في المثال؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "/28",
+            "ar": "/28"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "/26",
+            "ar": "/26"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "/16",
+            "ar": "/16"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "The example uses /28 for a segment with 10 hosts.",
+        "ar": "يستخدم المثال /28 لمقطع يحتوي على 10 مضيفين."
+      },
+      "difficulty": "easy",
+      "sourceRef": "lesson-03-02/sec-02"
+    },
+    {
+      "questionId": "q018",
+      "type": "mcq",
+      "prompt": {
+        "en": "How many usable addresses does the /28 subnet provide in the example?",
+        "ar": "كم عدد العناوين القابلة للاستخدام التي توفرها شبكة /28 في المثال؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "10",
+            "ar": "10"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "14",
+            "ar": "14"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "28",
+            "ar": "28"
+          }
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": {
+        "en": "The lesson states that /28 provides 14 usable addresses.",
+        "ar": "يذكر الدرس أن /28 يوفر 14 عنوانًا قابلًا للاستخدام."
+      },
+      "difficulty": "medium",
+      "sourceRef": "lesson-03-02/sec-02"
+    },
+    {
+      "questionId": "q019",
+      "type": "mcq",
+      "prompt": {
+        "en": "When allocating multiple VLSM subnets, which should be allocated first?",
+        "ar": "عند تخصيص عدة شبكات فرعية باستخدام VLSM، أيها يجب تخصيصه أولًا؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "The largest subnets",
+            "ar": "الشبكات الفرعية الأكبر"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "The smallest subnets",
+            "ar": "الشبكات الفرعية الأصغر"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "The subnets with the shortest names",
+            "ar": "الشبكات الفرعية ذات الأسماء الأقصر"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "The lesson recommends allocating the largest subnets first.",
+        "ar": "يوصي الدرس بتخصيص الشبكات الفرعية الأكبر أولًا."
+      },
+      "difficulty": "easy",
+      "sourceRef": "lesson-03-02/sec-03"
+    },
+    {
+      "questionId": "q020",
+      "type": "mcq",
+      "prompt": {
+        "en": "What should be maintained when placing VLSM subnet allocations?",
+        "ar": "ما الذي يجب الحفاظ عليه عند وضع تخصيصات شبكات VLSM؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "Alignment",
+            "ar": "المحاذاة"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "Random placement",
+            "ar": "التوزيع العشوائي"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "Identical host counts",
+            "ar": "تطابق أعداد المضيفين"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "The lesson says to keep allocated subnets aligned.",
+        "ar": "يذكر الدرس ضرورة الحفاظ على محاذاة الشبكات الفرعية المخصصة."
+      },
+      "difficulty": "medium",
+      "sourceRef": "lesson-03-02/sec-03"
+    },
+    {
+      "questionId": "q021",
+      "type": "mcq",
+      "prompt": {
+        "en": "Why should a VLSM allocation plan be documented?",
+        "ar": "لماذا يجب توثيق خطة تخصيص VLSM؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "So routes and firewall rules stay predictable",
+            "ar": "لكي تبقى المسارات وقواعد الجدار الناري متوقعة"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "So all subnets use the same mask",
+            "ar": "لكي تستخدم جميع الشبكات الفرعية القناع نفسه"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "So hosts no longer need addresses",
+            "ar": "حتى لا تحتاج المضيفات إلى عناوين بعد ذلك"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "Documentation helps keep routes and firewall rules predictable.",
+        "ar": "يساعد التوثيق على إبقاء المسارات وقواعد الجدار الناري متوقعة."
+      },
+      "difficulty": "medium",
+      "sourceRef": "lesson-03-02/sec-03"
+    },
+    {
+      "questionId": "q022",
+      "type": "mcq",
+      "prompt": {
+        "en": "A segment requires 50 hosts while another requires 10. Which allocation matches the lesson's VLSM example?",
+        "ar": "يحتاج مقطع إلى 50 مضيفًا بينما يحتاج مقطع آخر إلى 10. أي تخصيص يتوافق مع مثال VLSM في الدرس؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "50 hosts: /26; 10 hosts: /28",
+            "ar": "50 مضيفًا: /26؛ و10 مضيفين: /28"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "50 hosts: /28; 10 hosts: /26",
+            "ar": "50 مضيفًا: /28؛ و10 مضيفين: /26"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "Both segments must use /26",
+            "ar": "يجب أن يستخدم المقطعان /26"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "The example assigns /26 to 50 hosts and /28 to 10 hosts.",
+        "ar": "يخصص المثال /26 لعدد 50 مضيفًا و/28 لعدد 10 مضيفين."
+      },
+      "difficulty": "medium",
+      "sourceRef": "lesson-03-02/sec-02"
+    },
+    {
+      "questionId": "q023",
+      "type": "mcq",
+      "prompt": {
+        "en": "Two network segments have different host requirements. Which VLSM approach is appropriate?",
+        "ar": "لدى مقطعين من الشبكة احتياجات مختلفة من المضيفين. ما أسلوب VLSM المناسب؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "Choose a mask size for each segment based on its host count",
+            "ar": "اختيار حجم قناع لكل مقطع حسب عدد مضيفيه"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "Always assign the same large block to both",
+            "ar": "تخصيص الكتلة الكبيرة نفسها لكليهما دائمًا"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "Ignore the number of hosts",
+            "ar": "تجاهل عدد المضيفين"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "VLSM allows different mask sizes so each segment can match its real host requirement.",
+        "ar": "تسمح VLSM بأحجام أقنعة مختلفة حتى يتناسب كل مقطع مع احتياجه الفعلي من المضيفين."
+      },
+      "difficulty": "medium",
+      "sourceRef": "lesson-03-02/sec-01"
+    },
+    {
+      "questionId": "q024",
+      "type": "mcq",
+      "prompt": {
+        "en": "A team allocates a small subnet before a much larger one. Which recommendation from the lesson should it reconsider?",
+        "ar": "خصص فريق شبكة فرعية صغيرة قبل شبكة أكبر بكثير. أي توصية من الدرس ينبغي له إعادة النظر فيها؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "Allocate the largest subnets first",
+            "ar": "تخصيص الشبكات الفرعية الأكبر أولًا"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "Use a different mask size for each subnet",
+            "ar": "استخدام حجم قناع مختلف لكل شبكة فرعية"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "Document the allocation plan",
+            "ar": "توثيق خطة التخصيص"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "The lesson explicitly recommends allocating the largest subnets first.",
+        "ar": "يوصي الدرس صراحة بتخصيص الشبكات الفرعية الأكبر أولًا."
+      },
+      "difficulty": "hard",
+      "sourceRef": "lesson-03-02/sec-03"
+    },
+    {
+      "questionId": "q025",
+      "type": "mcq",
+      "prompt": {
+        "en": "A subnet needs 10 hosts. Based on the example, which prefix and usable-address count match that requirement?",
+        "ar": "تحتاج شبكة فرعية إلى 10 مضيفين. وفقًا للمثال، أي بادئة وعدد عناوين قابلة للاستخدام يناسبان هذا الاحتياج؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "/28 with 14 usable addresses",
+            "ar": "/28 مع 14 عنوانًا قابلًا للاستخدام"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "/26 with 62 usable addresses",
+            "ar": "/26 مع 62 عنوانًا قابلًا للاستخدام"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "/24 with 10 usable addresses",
+            "ar": "/24 مع 10 عناوين قابلة للاستخدام"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "The lesson's example uses /28, which provides 14 usable addresses, for a 10-host segment.",
+        "ar": "يستخدم مثال الدرس /28 الذي يوفر 14 عنوانًا قابلًا للاستخدام لمقطع يحتاج إلى 10 مضيفين."
+      },
+      "difficulty": "hard",
+      "sourceRef": "lesson-03-02/sec-02"
+    },
+    {
+      "questionId": "q026",
+      "type": "mcq",
+      "prompt": {
+        "en": "What is the main difference between assigning every segment the same large block and using VLSM?",
+        "ar": "ما الفرق الأساسي بين منح كل مقطع الكتلة الكبيرة نفسها واستخدام VLSM؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "VLSM sizes each subnet for its actual host requirement",
+            "ar": "تحدد VLSM حجم كل شبكة فرعية حسب احتياجها الفعلي من المضيفين"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "VLSM removes all network masks",
+            "ar": "تلغي VLSM جميع أقنعة الشبكات"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "VLSM requires every segment to have the same host count",
+            "ar": "تتطلب VLSM أن يكون لكل مقطع عدد المضيفين نفسه"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "VLSM allows each subnet to use a different mask size according to its real host count.",
+        "ar": "تسمح VLSM لكل شبكة فرعية باستخدام حجم قناع مختلف وفقًا لعدد المضيفين الفعلي."
+      },
+      "difficulty": "hard",
+      "sourceRef": "lesson-03-02/sec-01"
+    },
+    {
+      "questionId": "q027",
+      "type": "mcq",
+      "prompt": {
+        "en": "A subnet designer wants routes and firewall rules to remain predictable. Which practice from the lesson supports this goal?",
+        "ar": "يريد مصمم شبكة فرعية أن تظل المسارات وقواعد الجدار الناري متوقعة. أي ممارسة من الدرس تدعم هذا الهدف؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "Document the subnet allocation plan",
+            "ar": "توثيق خطة تخصيص الشبكات الفرعية"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "Change subnet sizes without recording them",
+            "ar": "تغيير أحجام الشبكات الفرعية دون تسجيلها"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "Give every segment an unrelated random mask",
+            "ar": "منح كل مقطع قناعًا عشوائيًا غير مرتبط باحتياجه"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "The lesson links documenting the plan with predictable routes and firewall rules.",
+        "ar": "يربط الدرس توثيق الخطة بإمكانية توقع المسارات وقواعد الجدار الناري."
+      },
+      "difficulty": "medium",
+      "sourceRef": "lesson-03-02/sec-03"
+    },
+    {
+      "questionId": "q028",
+      "type": "mcq",
+      "prompt": {
+        "en": "A device must determine the network address from an IP address and a subnet mask. Which method is described in the lesson?",
+        "ar": "يجب على جهاز تحديد عنوان الشبكة من عنوان IP وقناع الشبكة الفرعية. ما الطريقة الموضحة في الدرس؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "Apply bitwise AND to the address and mask",
+            "ar": "تطبيق AND على مستوى البت على العنوان والقناع"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "Add the address and mask as decimal numbers",
+            "ar": "جمع العنوان والقناع كأرقام عشرية"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "Compare the cable types",
+            "ar": "مقارنة أنواع الكابلات"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "The lesson describes bitwise AND between the IP address and subnet mask as the way to find the network.",
+        "ar": "يوضح الدرس أن تطبيق AND على مستوى البت بين عنوان IP وقناع الشبكة الفرعية هو طريقة إيجاد الشبكة."
+      },
+      "difficulty": "hard",
+      "sourceRef": "lesson-03-01/sec-03"
+    },
+    {
+      "questionId": "q029",
+      "type": "mcq",
+      "prompt": {
+        "en": "A network uses different subnet mask sizes, allocates the largest subnets first, and documents the plan. Which approach is it following?",
+        "ar": "تستخدم شبكة أحجامًا مختلفة لأقنعة الشبكات الفرعية، وتخصص الشبكات الأكبر أولًا، وتوثق الخطة. أي أسلوب تتبعه؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "VLSM",
+            "ar": "VLSM"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "Using one identical mask for every segment",
+            "ar": "استخدام قناع متطابق لكل المقاطع"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "Replacing subnet masks with broadcast addresses",
+            "ar": "استبدال أقنعة الشبكات الفرعية بعناوين البث"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "These practices match the VLSM approach described in the second lesson.",
+        "ar": "تتوافق هذه الممارسات مع أسلوب VLSM الموضح في الدرس الثاني."
+      },
+      "difficulty": "hard",
+      "sourceRef": "lesson-03-02/sec-01"
+    },
+    {
+      "questionId": "q030",
+      "type": "mcq",
+      "prompt": {
+        "en": "Which statement correctly combines subnet-mask operation and VLSM planning?",
+        "ar": "أي عبارة تجمع بشكل صحيح بين عمل قناع الشبكة الفرعية وتخطيط VLSM؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "A subnet mask separates network and host bits; VLSM sizes subnets for their actual host requirements",
+            "ar": "يفصل قناع الشبكة الفرعية بين بتات الشبكة والمضيف؛ وتحدد VLSM أحجام الشبكات حسب احتياجات المضيفين الفعلية"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "A subnet mask assigns email protocols; VLSM makes every subnet identical",
+            "ar": "يخصص قناع الشبكة الفرعية بروتوكولات البريد الإلكتروني؛ وتجعل VLSM كل الشبكات الفرعية متطابقة"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "A subnet mask replaces the IP address; VLSM removes the need to document allocations",
+            "ar": "يستبدل قناع الشبكة الفرعية عنوان IP؛ وتلغي VLSM الحاجة إلى توثيق التخصيصات"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "The first lesson explains network and host bits, while the second explains sizing each subnet for its real host count.",
+        "ar": "يشرح الدرس الأول بتات الشبكة والمضيف، بينما يشرح الدرس الثاني تحديد حجم كل شبكة فرعية وفقًا لعدد المضيفين الفعلي."
+      },
+      "difficulty": "hard",
+      "sourceRef": "lesson-03-01/sec-01"
+    }
+  ]
+}

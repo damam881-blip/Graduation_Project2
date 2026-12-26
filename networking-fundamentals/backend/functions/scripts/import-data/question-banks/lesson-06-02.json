@@ -1,0 +1,461 @@
+{
+  "quizId": "quiz-c06-l02",
+  "questions": [
+    {
+      "questionId": "q001",
+      "type": "mcq",
+      "prompt": {
+        "en": "What is the main purpose of following a repeatable troubleshooting method?",
+        "ar": "ما الهدف الأساسي من اتباع منهجية ثابتة لاستكشاف الأخطاء؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "To investigate problems in an organized and consistent way",
+            "ar": "لفحص المشكلات بطريقة منظمة ومتسقة"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "To replace equipment before checking the symptoms",
+            "ar": "لاستبدال الأجهزة قبل فحص الأعراض"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "To make several changes without recording them",
+            "ar": "لإجراء تغييرات متعددة دون تسجيلها"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "A repeatable method provides an organized path from identifying symptoms to finding and confirming the cause.",
+        "ar": "توفر المنهجية الثابتة مسارًا منظمًا يبدأ بتحديد الأعراض وينتهي بالعثور على السبب والتأكد منه."
+      },
+      "difficulty": "easy",
+      "sourceRef": "lesson-06-02/sec-01"
+    },
+    {
+      "questionId": "q002",
+      "type": "mcq",
+      "prompt": {
+        "en": "Which action comes after gathering information in the troubleshooting process?",
+        "ar": "ما الخطوة التي تأتي بعد جمع المعلومات في عملية استكشاف الأخطاء؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "Document the final result",
+            "ar": "توثيق النتيجة النهائية"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "Form a hypothesis",
+            "ar": "وضع فرضية"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "Close the problem immediately",
+            "ar": "إغلاق المشكلة فورًا"
+          }
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": {
+        "en": "After defining the problem and gathering information, the technician forms a hypothesis about the likely cause.",
+        "ar": "بعد تحديد المشكلة وجمع المعلومات، يضع الفني فرضية حول السبب المحتمل."
+      },
+      "difficulty": "easy",
+      "sourceRef": "lesson-06-02/sec-01"
+    },
+    {
+      "questionId": "q003",
+      "type": "mcq",
+      "prompt": {
+        "en": "Why should a technician test only one change at a time?",
+        "ar": "لماذا يجب على الفني اختبار تغيير واحد فقط في كل مرة؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "To identify which change affects the problem",
+            "ar": "لتحديد التغيير الذي يؤثر في المشكلة"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "To avoid collecting any information",
+            "ar": "لتجنب جمع أي معلومات"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "To make troubleshooting take longer",
+            "ar": "لجعل استكشاف الأخطاء يستغرق وقتًا أطول"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "Changing one variable at a time makes it easier to connect an observed result to a specific change.",
+        "ar": "تغيير متغير واحد في كل مرة يجعل من السهل ربط النتيجة الملحوظة بتغيير محدد."
+      },
+      "difficulty": "easy",
+      "sourceRef": "lesson-06-02/sec-03"
+    },
+    {
+      "questionId": "q004",
+      "type": "mcq",
+      "prompt": {
+        "en": "A user reports having no internet connection. Which check is performed first in the lesson example?",
+        "ar": "أبلغ مستخدم عن عدم وجود اتصال بالإنترنت. ما أول فحص يتم في مثال الدرس؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "Test DNS resolution",
+            "ar": "اختبار ترجمة DNS"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "Check the link light",
+            "ar": "فحص ضوء الرابط"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "Replace the router",
+            "ar": "استبدال جهاز التوجيه"
+          }
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": {
+        "en": "The example begins by checking the link light before examining IP configuration, gateway connectivity, and DNS.",
+        "ar": "يبدأ المثال بفحص ضوء الرابط قبل مراجعة إعدادات IP والاتصال بالبوابة وDNS."
+      },
+      "difficulty": "easy",
+      "sourceRef": "lesson-06-02/sec-02"
+    },
+    {
+      "questionId": "q005",
+      "type": "mcq",
+      "prompt": {
+        "en": "After checking the link light in the no-internet example, what should be examined next?",
+        "ar": "بعد فحص ضوء الرابط في مثال عدم وجود الإنترنت، ما الذي يجب فحصه بعد ذلك؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "IP configuration",
+            "ar": "إعدادات IP"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "Email settings",
+            "ar": "إعدادات البريد الإلكتروني"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "The user's password history",
+            "ar": "سجل كلمات مرور المستخدم"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "The lesson's sequence checks IP configuration after the link light.",
+        "ar": "يتضمن ترتيب الفحوصات في الدرس مراجعة إعدادات IP بعد ضوء الرابط."
+      },
+      "difficulty": "easy",
+      "sourceRef": "lesson-06-02/sec-02"
+    },
+    {
+      "questionId": "q006",
+      "type": "mcq",
+      "prompt": {
+        "en": "In the lesson's no-internet example, which test follows checking the IP configuration?",
+        "ar": "في مثال عدم وجود الإنترنت بالدرس، ما الاختبار الذي يأتي بعد فحص إعدادات IP؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "Test DNS resolution",
+            "ar": "اختبار ترجمة DNS"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "Ping the gateway",
+            "ar": "إرسال اختبار Ping إلى البوابة"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "Replace the network cable immediately",
+            "ar": "استبدال كابل الشبكة فورًا"
+          }
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": {
+        "en": "The example checks gateway connectivity after reviewing IP configuration.",
+        "ar": "يفحص المثال الاتصال بالبوابة بعد مراجعة إعدادات IP."
+      },
+      "difficulty": "medium",
+      "sourceRef": "lesson-06-02/sec-02"
+    },
+    {
+      "questionId": "q007",
+      "type": "mcq",
+      "prompt": {
+        "en": "Which check comes last in the lesson's sequence for investigating a no-internet problem?",
+        "ar": "ما الفحص الأخير في ترتيب الدرس للتحقيق في مشكلة عدم وجود الإنترنت؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "Check the link light",
+            "ar": "فحص ضوء الرابط"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "Review IP configuration",
+            "ar": "مراجعة إعدادات IP"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "Test DNS resolution",
+            "ar": "اختبار ترجمة DNS"
+          }
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": {
+        "en": "The example tests DNS resolution after checking the link, IP configuration, and gateway.",
+        "ar": "يختبر المثال ترجمة DNS بعد فحص الرابط وإعدادات IP والبوابة."
+      },
+      "difficulty": "medium",
+      "sourceRef": "lesson-06-02/sec-02"
+    },
+    {
+      "questionId": "q008",
+      "type": "mcq",
+      "prompt": {
+        "en": "What is the benefit of performing troubleshooting checks in sequence?",
+        "ar": "ما فائدة تنفيذ فحوصات استكشاف الأخطاء بالترتيب؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "Each check helps narrow down the possible cause",
+            "ar": "يساعد كل فحص على تضييق نطاق الأسباب المحتملة"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "All possible causes are eliminated without testing",
+            "ar": "يتم استبعاد جميع الأسباب المحتملة دون اختبار"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "The original problem is automatically fixed",
+            "ar": "يتم إصلاح المشكلة الأصلية تلقائيًا"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "Each step provides information that helps narrow the investigation toward the cause.",
+        "ar": "توفر كل خطوة معلومات تساعد على تضييق نطاق البحث للوصول إلى السبب."
+      },
+      "difficulty": "medium",
+      "sourceRef": "lesson-06-02/sec-02"
+    },
+    {
+      "questionId": "q009",
+      "type": "mcq",
+      "prompt": {
+        "en": "During troubleshooting, what should be recorded after making a test change?",
+        "ar": "أثناء استكشاف الأخطاء، ما الذي يجب تسجيله بعد إجراء تغيير تجريبي؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "What was observed",
+            "ar": "ما تمت ملاحظته"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "Only the technician's guess",
+            "ar": "تخمين الفني فقط"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "Unrelated information about other devices",
+            "ar": "معلومات غير مرتبطة عن أجهزة أخرى"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "The lesson instructs technicians to record observations so the investigation is supported by evidence.",
+        "ar": "يوجه الدرس الفنيين إلى تسجيل الملاحظات حتى يستند التحقيق إلى الأدلة."
+      },
+      "difficulty": "easy",
+      "sourceRef": "lesson-06-02/sec-03"
+    },
+    {
+      "questionId": "q010",
+      "type": "mcq",
+      "prompt": {
+        "en": "A technician cannot resolve a network problem and needs to escalate it. What should accompany the escalation?",
+        "ar": "لم يتمكن الفني من حل مشكلة الشبكة ويحتاج إلى تصعيدها. ما الذي يجب إرفاقه مع التصعيد؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "Evidence collected during troubleshooting",
+            "ar": "الأدلة التي تم جمعها أثناء استكشاف المشكلة"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "An unsupported guess about the cause",
+            "ar": "تخمين غير مدعوم حول السبب"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "A list of unrelated software",
+            "ar": "قائمة ببرامج غير مرتبطة"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "The lesson says to escalate with evidence rather than guesses.",
+        "ar": "يوضح الدرس ضرورة تصعيد المشكلة بالأدلة بدلًا من التخمين."
+      },
+      "difficulty": "medium",
+      "sourceRef": "lesson-06-02/sec-03"
+    },
+    {
+      "questionId": "q011",
+      "type": "mcq",
+      "prompt": {
+        "en": "When can a technician consider the reported problem closed?",
+        "ar": "متى يمكن للفني اعتبار المشكلة المبلغ عنها منتهية؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "When the user stops reporting it, without checking",
+            "ar": "عندما يتوقف المستخدم عن الإبلاغ عنها دون التحقق"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "After confirming that the original symptom is gone",
+            "ar": "بعد التأكد من اختفاء العَرَض الأصلي"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "As soon as the first change is made",
+            "ar": "بمجرد إجراء أول تغيير"
+          }
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": {
+        "en": "Troubleshooting closes by verifying that the user's original symptom has disappeared.",
+        "ar": "تنتهي عملية استكشاف الأخطاء بالتحقق من زوال العَرَض الأصلي لدى المستخدم."
+      },
+      "difficulty": "easy",
+      "sourceRef": "lesson-06-02/sec-03"
+    },
+    {
+      "questionId": "q012",
+      "type": "mcq",
+      "prompt": {
+        "en": "A technician changes several network settings together, and the connection starts working. What is the main weakness of this approach?",
+        "ar": "غيّر فني عدة إعدادات للشبكة معًا، فعاد الاتصال للعمل. ما العيب الأساسي في هذا الأسلوب؟"
+      },
+      "options": [
+        {
+          "optionId": "a",
+          "text": {
+            "en": "It is difficult to identify which change resolved the issue",
+            "ar": "يصعب تحديد أي تغيير أدى إلى حل المشكلة"
+          }
+        },
+        {
+          "optionId": "b",
+          "text": {
+            "en": "It guarantees that the root cause was identified",
+            "ar": "يضمن تحديد السبب الجذري للمشكلة"
+          }
+        },
+        {
+          "optionId": "c",
+          "text": {
+            "en": "It automatically creates a complete troubleshooting record",
+            "ar": "ينشئ تلقائيًا سجلًا كاملًا لاستكشاف الأخطاء"
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "en": "Changing multiple variables together makes it difficult to determine which change affected the result. The lesson recommends testing one change at a time.",
+        "ar": "يؤدي تغيير عدة متغيرات معًا إلى صعوبة تحديد التغيير الذي أثّر في النتيجة. يوصي الدرس باختبار تغيير واحد في كل مرة."
+      },
+      "difficulty": "hard",
+      "sourceRef": "lesson-06-02/sec-03"
+    }
+  ]
+}

@@ -34,11 +34,14 @@ final class ApiSuccess<T> extends ApiResult<T> {
 }
 
 final class ApiFailure extends ApiResult<Never> {
-  const ApiFailure(this.code, this.message, this.status);
+  const ApiFailure(this.code, this.message, this.status, {this.details});
 
   final String code;
   final String message;
   final int status;
+
+  /// Optional structured conflict metadata from `error.details`, when present.
+  final Map<String, dynamic>? details;
 
   /// `503` from the backend, or `0` for a transport failure, is safe to retry.
   bool get isRetryable => status == 503 || status == 0;
@@ -48,7 +51,7 @@ final class ApiFailure extends ApiResult<Never> {
 class ApiClient {
   ApiClient({http.Client? httpClient}) : _http = httpClient ?? http.Client();
 
-  static const Duration _timeout = Duration(seconds: 10);
+  static const Duration _timeout = Duration(seconds: 60);
 
   final http.Client _http;
 
@@ -73,6 +76,65 @@ class ApiClient {
           )
           .timeout(_timeout);
 
+      return _parse(response);
+    } on TimeoutException {
+      return const ApiFailure(
+        'NETWORK_TIMEOUT',
+        'The backend did not answer in time.',
+        0,
+      );
+    } catch (_) {
+      return const ApiFailure(
+        'NETWORK_ERROR',
+        'Cannot reach the backend. Check Wi-Fi and the local emulator.',
+        0,
+      );
+    }
+  }
+
+  /// Sends `GET {baseUrl}/{path}` with a bearer token and the given query
+  /// parameters. Envelope parsing matches [postJson].
+  Future<ApiResult<Map<String, dynamic>>> getJson(
+    String path, {
+    required String idToken,
+    Map<String, String>? query,
+  }) async {
+    final uri = Uri.parse('${ApiConfig.baseUrl}/$path');
+    final requestUri = (query == null || query.isEmpty)
+        ? uri
+        : uri.replace(queryParameters: query);
+
+    try {
+      final response = await _http
+          .get(requestUri, headers: {'Authorization': 'Bearer $idToken'})
+          .timeout(_timeout);
+
+      return _parse(response);
+    } on TimeoutException {
+      return const ApiFailure(
+        'NETWORK_TIMEOUT',
+        'The backend did not answer in time.',
+        0,
+      );
+    } catch (_) {
+      return const ApiFailure(
+        'NETWORK_ERROR',
+        'Cannot reach the backend. Check Wi-Fi and the local emulator.',
+        0,
+      );
+    }
+  }
+
+  /// Sends `DELETE {baseUrl}/{path}` with a bearer token.
+  Future<ApiResult<Map<String, dynamic>>> deleteJson(
+    String path, {
+    required String idToken,
+  }) async {
+    final uri = Uri.parse('${ApiConfig.baseUrl}/$path');
+    try {
+      final response = await _http
+          .delete(uri, headers: {'Authorization': 'Bearer $idToken'})
+          .timeout(_timeout);
       return _parse(response);
     } on TimeoutException {
       return const ApiFailure(
@@ -116,7 +178,9 @@ class ApiClient {
     final message = error is Map && error['message'] is String
         ? error['message'] as String
         : 'Unexpected response from the backend.';
+    final rawDetails = error is Map ? error['details'] : null;
+    final details = rawDetails is Map<String, dynamic> ? rawDetails : null;
 
-    return ApiFailure(code, message, response.statusCode);
+    return ApiFailure(code, message, response.statusCode, details: details);
   }
 }
